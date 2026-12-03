@@ -1,0 +1,120 @@
+docker compose -p jdk052-verify build
+#1 [internal] load local bake definitions
+#1 reading from stdin 634B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 346B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.2s
+
+#4 [internal] load metadata for docker.io/library/nginx:alpine
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 63B done
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+#6 DONE 0.1s
+
+#7 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#7 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 16.11kB done
+#8 DONE 0.0s
+
+#9 [build 2/7] WORKDIR /work
+#9 CACHED
+
+#10 [build 3/7] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [build 4/7] RUN npm ci
+#11 CACHED
+
+#12 [build 5/7] COPY index.html tsconfig.json ./
+#12 CACHED
+
+#13 [build 6/7] COPY src ./src
+#13 DONE 0.1s
+
+#14 [build 7/7] RUN npm run typecheck && npm run build
+#14 0.254 
+#14 0.254 > jdk-052@1.0.0 typecheck
+#14 0.254 > tsc --noEmit
+#14 0.254 
+#14 1.249 
+#14 1.249 > jdk-052@1.0.0 build
+#14 1.249 > vite build
+#14 1.249 
+#14 1.417 vite v6.4.6 building for production...
+#14 1.455 transforming...
+#14 2.493 ✓ 1661 modules transformed.
+#14 2.642 rendering chunks...
+#14 2.649 computing gzip size...
+#14 2.663 dist/index.html                                                     0.47 kB │ gzip:   0.33 kB
+#14 2.663 dist/assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff       5.62 kB
+#14 2.663 dist/assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff       5.71 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff     5.79 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff     5.82 kB
+#14 2.663 dist/assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2      5.87 kB
+#14 2.663 dist/assets/barlow-vietnamese-700-normal-4Jt4k04K.woff              6.22 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2    6.91 kB
+#14 2.663 dist/assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2      6.93 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff         7.20 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff         7.27 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2    7.69 kB
+#14 2.663 dist/assets/barlow-vietnamese-700-normal-D6euyNzi.woff2             7.85 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2        8.36 kB
+#14 2.663 dist/assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2        9.35 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff       11.77 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff       11.83 kB
+#14 2.663 dist/assets/barlow-latin-ext-700-normal-CctuGmmz.woff              12.60 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff           13.14 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff           13.21 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2      13.35 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2      14.33 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2          14.71 kB
+#14 2.663 dist/assets/barlow-latin-ext-700-normal-BLuWmldJ.woff2             14.84 kB
+#14 2.663 dist/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2          15.62 kB
+#14 2.663 dist/assets/barlow-latin-700-normal-__SGTsZ1.woff                  19.77 kB
+#14 2.663 dist/assets/barlow-latin-700-normal-A9pxMQ4z.woff2                 22.79 kB
+#14 2.663 dist/assets/index-nmIrenie.css                                     14.59 kB │ gzip:   3.58 kB
+#14 2.664 dist/assets/index-CWAvL1V8.js                                     730.07 kB │ gzip: 200.35 kB
+#14 2.664 
+#14 2.664 (!) Some chunks are larger than 500 kB after minification. Consider:
+#14 2.664 - Using dynamic import() to code-split the application
+#14 2.664 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+#14 2.664 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#14 2.664 ✓ built in 1.23s
+#14 DONE 2.7s
+
+#15 [stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#15 CACHED
+
+#16 [stage-1 3/3] COPY --from=build /work/dist /usr/share/nginx/html
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:11d47312a047de238354d96e64ecfc1516580f862c50093ae467d1b1c6b375c2
+#17 exporting manifest sha256:11d47312a047de238354d96e64ecfc1516580f862c50093ae467d1b1c6b375c2 0.0s done
+#17 exporting config sha256:5cc4fbaf4e8d585c27a3635c064d56f56ce7b8f69fbf5b8797a86e7f6216d7a6 0.0s done
+#17 exporting attestation manifest sha256:4807eb17e2f257ac60aa981422071fe46d072ab7e2f33060aaf9a771b6b26996 0.0s done
+#17 exporting manifest list sha256:d8a1e2e9a61fa238351f2e554f88157473eedae2875d142b322ba02acabea649 done
+#17 naming to docker.io/library/jdk052-verify-desk:latest 0.0s done
+#17 unpacking to docker.io/library/jdk052-verify-desk:latest 0.0s done
+#17 DONE 0.2s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image jdk052-verify-desk Building 
+ Image jdk052-verify-desk Built 
+
+exit=0

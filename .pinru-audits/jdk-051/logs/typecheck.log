@@ -1,0 +1,6 @@
+command: npm run typecheck
+
+> saltgate-priory@1.0.0 typecheck
+> tsc --noEmit
+
+exit: 0

@@ -1,0 +1,19 @@
+command: docker compose -p jdk051-saltgate config
+name: jdk051-saltgate
+services:
+  saltgate:
+    build:
+      context: /Users/cool/work/self-project/solo/SoloSkill/jdk-051
+      dockerfile: Dockerfile
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "8051"
+        protocol: tcp
+networks:
+  default:
+    name: jdk051-saltgate_default
+exit: 0

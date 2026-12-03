@@ -1,0 +1,6 @@
+from: survey
+to: coast
+steps: 装备短镐，站在西厢淤塞 2,3 开坝，再返回营地等到高潮。
+expected: 淤塞变成水道，高潮海水经新口进入院落。
+observed: 显示变为水道高程 0；高潮后还愿陶碗与青铜别针流失。
+log: logs/browser.log

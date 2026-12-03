@@ -1,0 +1,3 @@
+command: docker compose -p jdk051-saltgate build
+rebuilt after CoastMap unused import fix
+exit:0

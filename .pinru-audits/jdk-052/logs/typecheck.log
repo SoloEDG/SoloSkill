@@ -1,0 +1,7 @@
+npm run typecheck
+
+> jdk-052@1.0.0 typecheck
+> tsc --noEmit
+
+
+exit=0

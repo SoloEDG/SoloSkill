@@ -1,0 +1,2630 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "bc16d838a0202de1fcf02a922c9038fd6dfd33868b71ab185c7cb34658b07f67",
+  "promptSha256": "89b47a779b3ca49c6fbcbdf0261078c61e30865d85460ae44074d643a36e88a4",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "original": "只生成 10个0-1代码生成。5个Feature迭代。"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk052-verify config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk052-verify build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose ps、port，curl 首页、静态脚本和 /inspection",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "Playwright Chromium：容器桌面和窄屏的实际操作与 canvas 像素读取",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "9a77c730a779f9239c90d5493903887186854b6a3b0c8a621ae16e5dfdadac32",
+    "afterSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+    "beforeTotal": 752,
+    "afterTotal": 767,
+    "appended": 15,
+    "range": [
+      753,
+      767
+    ],
+    "promptSha256": "89b47a779b3ca49c6fbcbdf0261078c61e30865d85460ae44074d643a36e88a4",
+    "status": "pending-p6",
+    "exactReadback": true,
+    "archiveLog": "logs/archive.log",
+    "items": [
+      {
+        "number": 753,
+        "line": 1783,
+        "taskId": "gen-01",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 754,
+        "line": 1786,
+        "taskId": "gen-02",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 755,
+        "line": 1789,
+        "taskId": "gen-03",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 756,
+        "line": 1792,
+        "taskId": "gen-04",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 757,
+        "line": 1795,
+        "taskId": "gen-05",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 758,
+        "line": 1798,
+        "taskId": "gen-06",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 759,
+        "line": 1801,
+        "taskId": "gen-07",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 760,
+        "line": 1804,
+        "taskId": "gen-08",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 761,
+        "line": 1807,
+        "taskId": "gen-09",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 762,
+        "line": 1810,
+        "taskId": "gen-10",
+        "category": "0-1代码生成"
+      },
+      {
+        "number": 763,
+        "line": 1813,
+        "taskId": "feature-01",
+        "category": "Feature迭代"
+      },
+      {
+        "number": 764,
+        "line": 1816,
+        "taskId": "feature-02",
+        "category": "Feature迭代"
+      },
+      {
+        "number": 765,
+        "line": 1819,
+        "taskId": "feature-03",
+        "category": "Feature迭代"
+      },
+      {
+        "number": 766,
+        "line": 1822,
+        "taskId": "feature-04",
+        "category": "Feature迭代"
+      },
+      {
+        "number": 767,
+        "line": 1825,
+        "taskId": "feature-05",
+        "category": "Feature迭代"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "goal": "绑定碰撞代理",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。仅支持有名关节点，绘制球柱供观察，无法输出绑定体。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "给皮衣角色制作一套随骨段运动的碰撞代理。",
+        "attempt": "导入衣壳包并查看同步骨架",
+        "observed": "仅支持有名关节点，绘制球柱供观察，无法输出绑定体",
+        "expected": "有效结果可实查地满足绑定碰撞代理，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/skeleton/lib/decodeClip.ts",
+          "quote": "payload.format !== 'motion-desk/1'"
+        },
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "quote": "const bone = new Mesh(linkGeometry, links);"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "肘弯两侧的采样都能被单独覆盖，扩大两边却可能封住通道；相邻录制帧各自合格时，插值途中仍可能露出肘尖。",
+          "reasoning": "由最坏帧间包络分配胶囊预算，并对弯肘通道保留可通行下界",
+          "failureCase": "只看屈肘的两个采样端点，两边胶囊都通过，中间肘尖暴露或两胶囊封住通过空间。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请在双角色窗口一侧播放输入，另一侧显示代理实际经过的姿态和最窄间隙。",
+          "reason": "端到端需完成导入带误差的衣壳参考与实测间隔、求解覆盖/通道的代理绑定、用于显示实际覆盖与通道、从异常证据跳到子帧、读写可复核代理文件。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "肘弯两侧的采样都能被单独覆盖，扩大两边却可能封住通道；相邻录制帧各自合格时，插值途中仍可能露出肘尖。",
+          "reason": "由最坏帧间包络分配胶囊预算，并对弯肘通道保留可通行下界"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "交付的绑定数据读回后，应能复核同一处穿出或侵入。",
+          "reason": "只看屈肘的两个采样端点，两边胶囊都通过。直接流程会使中间肘尖暴露或两胶囊封住通过空间。"
+        }
+      ],
+      "designDecision": {
+        "tension": "肘弯两侧的采样都能被单独覆盖，扩大两边却可能封住通道；相邻录制帧各自合格时，插值途中仍可能露出肘尖。现有结果仅是仅支持有名关节点，绘制球柱供观察，无法输出绑定体。由最坏帧间包络分配胶囊预算，并对弯肘通道保留可通行下界。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；仅支持有名关节点，绘制球柱供观察，无法输出绑定体。",
+        "simplestApproach": "按帧扩大骨段胶囊并检查静态覆盖",
+        "remainingDecision": "由最坏帧间包络分配胶囊预算，并对弯肘通道保留可通行下界",
+        "options": [
+          {
+            "approach": "自适应包络与误差细分",
+            "validWhen": "明确动作速度和平滑段",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核用于显示实际覆盖与通道。"
+          },
+          {
+            "approach": "需要�举大量候选时可用联合离散代理分配",
+            "validWhen": "有少量可枚举的骨段与代理数",
+            "cost": "在更复杂的边界要补查非局部证据。反例：只看屈肘的两个采样端点，两边胶囊都通过。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为自适应包络与误差细分。",
+        "correctnessImpact": "同一查验步骤的错误结果为中间肘尖暴露或两胶囊封住通过空间。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "只看屈肘的两个采样端点，两边胶囊都通过",
+          "expected": "有效结果可实查地满足绑定碰撞代理，保留相应缺测或冲突证据。",
+          "wrongResult": "中间肘尖暴露或两胶囊封住通过空间",
+          "constraintQuote": "肘弯两侧的采样都能被单独覆盖，扩大两边却可能封住通道；相邻录制帧各自合格时，插值途中仍可能露出肘尖。",
+          "whyRoutineFixFails": "常规路线只做按帧扩大骨段胶囊并检查静态覆盖，无法推出由最坏帧间包络分配胶囊预算，并对弯肘通道保留可通行下界。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/lib/decodeShell.ts",
+          "action": "add",
+          "reason": "导入带误差的衣壳参考与实测间隔。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/fitProxies.ts",
+          "action": "add",
+          "reason": "求解覆盖/通道的代理绑定。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "action": "modify",
+          "reason": "用于显示实际覆盖与通道。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "从异常证据跳到子帧。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/proxyFile.ts",
+          "action": "add",
+          "reason": "读写可复核代理文件。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达仅支持有名关节点，绘制球柱供观察，无法输出绑定体。四文件常规路线尝试是按帧扩大骨段胶囊并检查静态覆盖。省去读写可复核代理文件仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "导入衣壳包并查看同步骨架，换用完整且相容的输入完成绑定碰撞代理。",
+          "expected": "有效结果可实查地满足绑定碰撞代理，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "只看屈肘的两个采样端点，两边胶囊都通过",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：中间肘尖暴露或两胶囊封住通过空间。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 70,
+          "line": 139,
+          "difference": "旧题预测单牌倒下所扫空间，新题从全段证据反求骨段绑定体并保住一条通道。"
+        },
+        "nearestBatch": {
+          "id": "gen-05",
+          "difference": "本题目标为绑定碰撞代理；近邻的切入操作为给有尾饰的角色新增二级运动制作台。"
+        },
+        "finalReviewer": "review-gen-first.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "导入带误差的衣壳参考与实测间隔、求解覆盖/通道的代理绑定、用于显示实际覆盖与通道、从异常证据跳到子帧、读写可复核代理文件。需要交叉验证边界：只看屈肘的两个采样端点，两边胶囊都通过。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需由最坏帧间包络分配胶囊预算，并对弯肘通道保留可通行下界，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_first",
+        "independent": true,
+        "log": "review-gen-first.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-02",
+      "goal": "异长角色迁移",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。第二份数据替换第一份，双列仍共用新骨架。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "同一段探身扶桌的动作要交给手臂更短、腿更长的另一个角色。",
+        "attempt": "导入不同关节数的第二骨架",
+        "observed": "第二份数据替换第一份，双列仍共用新骨架",
+        "expected": "有效结果可实查地满足异长角色迁移，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/main.tsx",
+          "quote": "setTake(current => ({ clip, serial: current.serial + 1 }));"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "quote": "joints={clip.joints} selected={jointId}"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "结果要使用目标骨长，保留触点发生的顺序和时间；两处同时支撑时允许改变骨盆走位，但不能为了拉到桌边拖走支撑脚。",
+          "reasoning": "需联合调整目标根、支撑和肘姿连续分支",
+          "failureCase": "短臂在手触桌时遇到脚底触点，伸后收，逐帧选择同等残差的另一种肘构型导致翻肘或拉动支撑脚。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "双列同步回看并标出实际接触误差与不可达的时段。",
+          "reason": "端到端需完成采纳目标骨架与对应、求可持续接触的空间轨迹、不同骨架在同钟中各自渲染、显示触点误差并跳转、提交目标独立动作。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "结果要使用目标骨长，保留触点发生的顺序和时间；两处同时支撑时允许改变骨盆走位，但不能为了拉到桌边拖走支撑脚。",
+          "reason": "需联合调整目标根、支撑和肘姿连续分支"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "改一组映射可重算候选，确认后导出能独立播放的目标动作，携带原关节对应和触点依据。",
+          "reason": "短臂在手触桌时遇到脚底触点，伸后收。直接流程会使逐帧选择同等残差的另一种肘构型导致翻肘或拉动支撑脚。"
+        }
+      ],
+      "designDecision": {
+        "tension": "结果要使用目标骨长，保留触点发生的顺序和时间；两处同时支撑时允许改变骨盆走位，但不能为了拉到桌边拖走支撑脚。现有结果仅是第二份数据替换第一份，双列仍共用新骨架。需联合调整目标根、支撑和肘姿连续分支。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；第二份数据替换第一份，双列仍共用新骨架。",
+        "simplestApproach": "逐帧 IK 保触点后对关键角度平滑",
+        "remainingDecision": "需联合调整目标根、支撑和肘姿连续分支",
+        "options": [
+          {
+            "approach": "全段联合优化根轨迹和肘分支",
+            "validWhen": "双支撑阶段约束互相依赖",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核不同骨架在同钟中各自渲染。"
+          },
+          {
+            "approach": "以少量可靠姿态为锚的连续追踪",
+            "validWhen": "单支撑且分支分离时可更快，近奇异处需重新取候选",
+            "cost": "在更复杂的边界要补查非局部证据。反例：短臂在手触桌时遇到脚底触点，伸后收。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为全段联合优化根轨迹和肘分支。",
+        "correctnessImpact": "同一查验步骤的错误结果为逐帧选择同等残差的另一种肘构型导致翻肘或拉动支撑脚。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "短臂在手触桌时遇到脚底触点，伸后收",
+          "expected": "有效结果可实查地满足异长角色迁移，保留相应缺测或冲突证据。",
+          "wrongResult": "逐帧选择同等残差的另一种肘构型导致翻肘或拉动支撑脚",
+          "constraintQuote": "结果要使用目标骨长，保留触点发生的顺序和时间；两处同时支撑时允许改变骨盆走位，但不能为了拉到桌边拖走支撑脚。",
+          "whyRoutineFixFails": "常规路线只做逐帧 IK 保触点后对关键角度平滑，无法推出需联合调整目标根、支撑和肘姿连续分支。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/lib/decodeTarget.ts",
+          "action": "add",
+          "reason": "采纳目标骨架与对应。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/retarget.ts",
+          "action": "add",
+          "reason": "求可持续接触的空间轨迹。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "不同骨架在同钟中各自渲染。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/ui/RetargetPanel.tsx",
+          "action": "add",
+          "reason": "显示触点误差并跳转。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/retargetFile.ts",
+          "action": "add",
+          "reason": "提交目标独立动作。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达第二份数据替换第一份，双列仍共用新骨架。四文件常规路线尝试是逐帧 IK 保触点后对关键角度平滑。省去提交目标独立动作仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "导入不同关节数的第二骨架，换用完整且相容的输入完成异长角色迁移。",
+          "expected": "有效结果可实查地满足异长角色迁移，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "短臂在手触桌时遇到脚底触点，伸后收",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：逐帧选择同等残差的另一种肘构型导致翻肘或拉动支撑脚。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 38,
+          "line": 75,
+          "difference": "旧题规划受限攀移，新题把既有动作迁移到异长骨架且保留原触点。"
+        },
+        "nearestBatch": {
+          "id": "feature-01",
+          "difference": "本题目标为异长角色迁移；近邻的切入操作为在现有脚滑定位和锁定里接入可旋转的移动踏板。"
+        },
+        "finalReviewer": "review-gen-first.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "采纳目标骨架与对应、求可持续接触的空间轨迹、不同骨架在同钟中各自渲染、显示触点误差并跳转、提交目标独立动作。需要交叉验证边界：短臂在手触桌时遇到脚底触点，伸后收。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需需联合调整目标根、支撑和肘姿连续分支，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_first",
+        "independent": true,
+        "log": "review-gen-first.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-03",
+      "goal": "从左右握把反求刚体轨迹",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。导入只认骨架绝对点，插值只生成单关节坐标。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "双手倒换持柄时想从动捕恢复道具自身的姿态轨迹。",
+        "attempt": "载入附加握把观测并用插值检查",
+        "observed": "导入只认骨架绝对点，插值只生成单关节坐标",
+        "expected": "有效结果可实查地满足从左右握把反求刚体轨迹，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/skeleton/lib/decodeClip.ts",
+          "quote": "payload.format !== 'motion-desk/1'"
+        },
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "quote": "const bone = new Mesh(linkGeometry, links);"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两手同时握住时，两处观测可能各自准确却不符合刚体的固定握距；右手旋到握把另一侧后，继续沿用左手的朝向又会令道具突转。",
+          "reasoning": "需从接触分支决定可识别姿态并隔离真实转动和切换支撑噪声",
+          "failureCase": "右手转到另一侧并接替遮挡左手，逐帧最小残差令刚体绕两握把连线跳转，或者拉长握距。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "允许我点开发生冲突的区间，在同步回放里检查握把残差和两次交接间的角速度。",
+          "reason": "端到端需完成声明轮廓与握把接触观测、求刚体轨迹与自由度、同步舞台显示道具、保留交接归属和角速证据、交付可读回道具轨。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两手同时握住时，两处观测可能各自准确却不符合刚体的固定握距；右手旋到握把另一侧后，继续沿用左手的朝向又会令道具突转。",
+          "reason": "需从接触分支决定可识别姿态并隔离真实转动和切换支撑噪声"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "对握不全且朝向缺证据的片段应说明有哪些姿态仍可成立，确认后的道具轨迹可以连同角色动作读回检查，无法确认的片段保留空缺。",
+          "reason": "右手转到另一侧并接替遮挡左手。直接流程会使逐帧最小残差令刚体绕两握把连线跳转，或者拉长握距。"
+        }
+      ],
+      "designDecision": {
+        "tension": "两手同时握住时，两处观测可能各自准确却不符合刚体的固定握距；右手旋到握把另一侧后，继续沿用左手的朝向又会令道具突转。现有结果仅是导入只认骨架绝对点，插值只生成单关节坐标。需从接触分支决定可识别姿态并隔离真实转动和切换支撑噪声。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；导入只认骨架绝对点，插值只生成单关节坐标。",
+        "simplestApproach": "用靠近手点的位置拟合每一帧并平滑",
+        "remainingDecision": "需从接触分支决定可识别姿态并隔离真实转动和切换支撑噪声",
+        "options": [
+          {
+            "approach": "带握持切换的全段拟合",
+            "validWhen": "两手信息分布在不同时段",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核同步舞台显示道具。"
+          },
+          {
+            "approach": "对有唯一方向观测的区间用直接刚体拟合再证边界",
+            "validWhen": "两只手朝向和位置完整的区间",
+            "cost": "在更复杂的边界要补查非局部证据。反例：右手转到另一侧并接替遮挡左手。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为带握持切换的全段拟合。",
+        "correctnessImpact": "同一查验步骤的错误结果为逐帧最小残差令刚体绕两握把连线跳转，或者拉长握距。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "右手转到另一侧并接替遮挡左手",
+          "expected": "有效结果可实查地满足从左右握把反求刚体轨迹，保留相应缺测或冲突证据。",
+          "wrongResult": "逐帧最小残差令刚体绕两握把连线跳转，或者拉长握距",
+          "constraintQuote": "两手同时握住时，两处观测可能各自准确却不符合刚体的固定握距；右手旋到握把另一侧后，继续沿用左手的朝向又会令道具突转。",
+          "whyRoutineFixFails": "常规路线只做用靠近手点的位置拟合每一帧并平滑，无法推出需从接触分支决定可识别姿态并隔离真实转动和切换支撑噪声。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/lib/decodeGrips.ts",
+          "action": "add",
+          "reason": "声明轮廓与握把接触观测。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/fitProp.ts",
+          "action": "add",
+          "reason": "求刚体轨迹与自由度。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "action": "modify",
+          "reason": "同步舞台显示道具。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/ui/GripEvidence.tsx",
+          "action": "add",
+          "reason": "保留交接归属和角速证据。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/propFile.ts",
+          "action": "add",
+          "reason": "交付可读回道具轨。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达导入只认骨架绝对点，插值只生成单关节坐标。四文件常规路线尝试是用靠近手点的位置拟合每一帧并平滑。省去交付可读回道具轨仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "载入附加握把观测并用插值检查，换用完整且相容的输入完成从左右握把反求刚体轨迹。",
+          "expected": "有效结果可实查地满足从左右握把反求刚体轨迹，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "右手转到另一侧并接替遮挡左手",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：逐帧最小残差令刚体绕两握把连线跳转，或者拉长握距。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 693,
+          "line": 1587,
+          "difference": "旧题用实时两指驱动实体，新题从已录的双手采样反推独立刚体和不确定姿态。"
+        },
+        "nearestBatch": {
+          "id": "gen-08",
+          "difference": "本题目标为从左右握把反求刚体轨迹；近邻的切入操作为把遮挡后失去标签的采集点接回同一人的关节。"
+        },
+        "finalReviewer": "review-gen-first.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "声明轮廓与握把接触观测、求刚体轨迹与自由度、同步舞台显示道具、保留交接归属和角速证据、交付可读回道具轨。需要交叉验证边界：右手转到另一侧并接替遮挡左手。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需需从接触分支决定可识别姿态并隔离真实转动和切换支撑噪声，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_first",
+        "independent": true,
+        "log": "review-gen-first.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-04",
+      "goal": "恢复人体个体骨长及局部关节偏置",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。只有单片拓扑和即帧坐标，无法联合保留多片标定。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "为多次表演共用的骨架加一个人体标定台。",
+        "attempt": "导入多次表演并观察关节更新",
+        "observed": "只有单片拓扑和即帧坐标，无法联合保留多片标定",
+        "expected": "有效结果可实查地满足恢复人体个体骨长及局部关节偏置，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/skeleton/lib/decodeClip.ts",
+          "quote": "payload.format !== 'motion-desk/1'"
+        },
+        {
+          "path": "src/app/main.tsx",
+          "quote": "setTake(current => ({ clip, serial: current.serial + 1 }));"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "quote": "joints={clip.joints} selected={jointId}"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "每根骨段的真实长度与采样点相对转动中心的偏移都需要估计。",
+          "reasoning": "同时辨认规约、关节两侧同中心约束和采样可观测维数，在重贴窗口内还要联立安装变化和该表演者不变的解剖尺寸",
+          "failureCase": "扣留屈肘片，给静立和绕单轴的转肩片，重贴前后分别有短采样，报出观察轨迹不能分辨的中心方向为定值，或把片段专属安装变化吸收到共同骨长。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "确认后的标定套到原片时要能比较前后关节中心，保留旧输入，并导出可套用到同一人的标定数据。",
+          "reason": "端到端需完成收集多片骨段运动学语料、联合估计骨长和中心方向、在两列对照标定前后、提供独立片段残差及可辨认度、读写可复用标定数据。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "每根骨段的真实长度与采样点相对转动中心的偏移都需要估计。",
+          "reason": "同时辨认规约、关节两侧同中心约束和采样可观测维数，在重贴窗口内还要联立安装变化和该表演者不变的解剖尺寸"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "确认后的标定套到原片时要能比较前后关节中心，保留旧输入，并导出可套用到同一人的标定数据。",
+          "reason": "扣留屈肘片，给静立和绕单轴的转肩片，重贴前后分别有短采样。直接流程会使报出观察轨迹不能分辨的中心方向为定值，或把片段专属安装变化吸收到共同骨长。"
+        }
+      ],
+      "designDecision": {
+        "tension": "每根骨段的真实长度与采样点相对转动中心的偏移都需要估计。现有结果仅是只有单片拓扑和即帧坐标，无法联合保留多片标定。同时辨认规约、关节两侧同中心约束和采样可观测维数，在重贴窗口内还要联立安装变化和该表演者不变的解剖尺寸。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；只有单片拓扑和即帧坐标，无法联合保留多片标定。",
+        "simplestApproach": "对各段时间内的观察点距离取中位数再套到全片",
+        "remainingDecision": "同时辨认规约、关节两侧同中心约束和采样可观测维数，在重贴窗口内还要联立安装变化和该表演者不变的解剖尺寸",
+        "options": [
+          {
+            "approach": "按身份汇集各段证据做受约束最小二乘和秩检查",
+            "validWhen": "各片共用可信位姿与局部轴",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核在两列对照标定前后。"
+          },
+          {
+            "approach": "分骨段定初值后用跨关节共享中心复核",
+            "validWhen": "部分骨段有足够转轴信息时可独立定其初始范围",
+            "cost": "在更复杂的边界要补查非局部证据。反例：扣留屈肘片，给静立和绕单轴的转肩片，重贴前后分别有短采样。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为按身份汇集各段证据做受约束最小二乘和秩检查。",
+        "correctnessImpact": "同一查验步骤的错误结果为报出观察轨迹不能分辨的中心方向为定值，或把片段专属安装变化吸收到共同骨长。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "扣留屈肘片，给静立和绕单轴的转肩片，重贴前后分别有短采样",
+          "expected": "有效结果可实查地满足恢复人体个体骨长及局部关节偏置，保留相应缺测或冲突证据。",
+          "wrongResult": "报出观察轨迹不能分辨的中心方向为定值，或把片段专属安装变化吸收到共同骨长",
+          "constraintQuote": "每根骨段的真实长度与采样点相对转动中心的偏移都需要估计。",
+          "whyRoutineFixFails": "常规路线只做对各段时间内的观察点距离取中位数再套到全片，无法推出同时辨认规约、关节两侧同中心约束和采样可观测维数，在重贴窗口内还要联立安装变化和该表演者不变的解剖尺寸。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/model/calibrationInputs.ts",
+          "action": "add",
+          "reason": "收集多片骨段运动学语料。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/skeleton/lib/estimateAnatomy.ts",
+          "action": "add",
+          "reason": "联合估计骨长和中心方向。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "在两列对照标定前后。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/skeleton/lib/scoreCalibration.ts",
+          "action": "add",
+          "reason": "提供独立片段残差及可辨认度。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/calibrationFile.ts",
+          "action": "add",
+          "reason": "读写可复用标定数据。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达只有单片拓扑和即帧坐标，无法联合保留多片标定。四文件常规路线尝试是对各段时间内的观察点距离取中位数再套到全片。省去读写可复用标定数据仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "导入多次表演并观察关节更新，换用完整且相容的输入完成恢复人体个体骨长及局部关节偏置。",
+          "expected": "有效结果可实查地满足恢复人体个体骨长及局部关节偏置，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "扣留屈肘片，给静立和绕单轴的转肩片，重贴前后分别有短采样",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：报出观察轨迹不能分辨的中心方向为定值，或把片段专属安装变化吸收到共同骨长。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 561,
+          "line": 1167,
+          "difference": "旧题标定跨光源样片颜色，新题估同人骨长、活动关节中心和重贴边界。"
+        },
+        "nearestBatch": {
+          "id": "gen-02",
+          "difference": "本题目标为恢复人体个体骨长及局部关节偏置；近邻的切入操作为同一段探身扶桌的动作要交给手臂更短、腿更长的另一个角色。"
+        },
+        "finalReviewer": "review-gen-first.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "收集多片骨段运动学语料、联合估计骨长和中心方向、在两列对照标定前后、提供独立片段残差及可辨认度、读写可复用标定数据。需要交叉验证边界：扣留屈肘片，给静立和绕单轴的转肩片，重贴前后分别有短采样。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需同时辨认规约、关节两侧同中心约束和采样可观测维数，在重贴窗口内还要联立安装变化和该表演者不变的解剖尺寸，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_first",
+        "independent": true,
+        "log": "review-gen-first.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-05",
+      "goal": "尾链接触二级运动",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。只能打开已有绝对帧，无法根据根部重放碰撞状态。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "给有尾饰的角色新增二级运动制作台。",
+        "attempt": "载入尾链规格并播放、拖动",
+        "observed": "只能打开已有绝对帧，无法根据根部重放碰撞状态",
+        "expected": "有效结果可实查地满足尾链接触二级运动，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "quote": "const bone = new Mesh(linkGeometry, links);"
+        },
+        {
+          "path": "src/features/transport/model/useTransport.ts",
+          "quote": "setFrame(current => (current + advance) % frameCount);"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "播放时尾梢要甩动、碰板回弹并逐渐停稳；撞到挡板的同时仍需保住铰限和段长。",
+          "reasoning": "需要在连续接触发生时协同投影铰限、段长与非虚假碰撞冲量，提供可重演状态",
+          "failureCase": "转身两端都在挡板外，但半步穿板，尾梢漏碰，或每次拖回该帧弹跳不同。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "停在接触正中倒拖再播放、直接进入同一帧以及从头播放应该重现一致的尾链，导出的文件保留舞台约束、求解起始状态与实际接触证据，读回后可用两档精度重算并核对同一次撞板。",
+          "reason": "端到端需完成维护尾链规格和运动状态、推导接触积分和铰限约束、同步显示真实尾迹和接触、为拖动和定位重建中途状态、写出可复看轨迹。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "播放时尾梢要甩动、碰板回弹并逐渐停稳；撞到挡板的同时仍需保住铰限和段长。",
+          "reason": "需要在连续接触发生时协同投影铰限、段长与非虚假碰撞冲量，提供可重演状态"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "允许我对照不同细分精度下的首次接触和尾梢路径，结论未稳定的区间能从时间线跳查。",
+          "reason": "转身两端都在挡板外，但半步穿板。直接流程会使尾梢漏碰，或每次拖回该帧弹跳不同。"
+        }
+      ],
+      "designDecision": {
+        "tension": "播放时尾梢要甩动、碰板回弹并逐渐停稳；撞到挡板的同时仍需保住铰限和段长。现有结果仅是只能打开已有绝对帧，无法根据根部重放碰撞状态。需要在连续接触发生时协同投影铰限、段长与非虚假碰撞冲量，提供可重演状态。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；只能打开已有绝对帧，无法根据根部重放碰撞状态。",
+        "simplestApproach": "对每帧根位置做弹簧跟随、碰撞后投影回外部",
+        "remainingDecision": "需要在连续接触发生时协同投影铰限、段长与非虚假碰撞冲量，提供可重演状态",
+        "options": [
+          {
+            "approach": "事件子步与有界根轨迹求接触时点",
+            "validWhen": "固定薄挡板和线性输入",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核同步显示真实尾迹和接触。"
+          },
+          {
+            "approach": "细分约束动力系统与收敛检查",
+            "validWhen": "摆体有持续接触且固定步可复演",
+            "cost": "在更复杂的边界要补查非局部证据。反例：转身两端都在挡板外，但半步穿板。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为事件子步与有界根轨迹求接触时点。",
+        "correctnessImpact": "同一查验步骤的错误结果为尾梢漏碰，或每次拖回该帧弹跳不同。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "转身两端都在挡板外，但半步穿板",
+          "expected": "有效结果可实查地满足尾链接触二级运动，保留相应缺测或冲突证据。",
+          "wrongResult": "尾梢漏碰，或每次拖回该帧弹跳不同",
+          "constraintQuote": "播放时尾梢要甩动、碰板回弹并逐渐停稳；撞到挡板的同时仍需保住铰限和段长。",
+          "whyRoutineFixFails": "常规路线只做对每帧根位置做弹簧跟随、碰撞后投影回外部，无法推出需要在连续接触发生时协同投影铰限、段长与非虚假碰撞冲量，提供可重演状态。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/lib/decodeTailSpec.ts",
+          "action": "add",
+          "reason": "维护尾链规格和运动状态。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/tailDynamics.ts",
+          "action": "add",
+          "reason": "推导接触积分和铰限约束。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "action": "modify",
+          "reason": "同步显示真实尾迹和接触。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/model/tailSeek.ts",
+          "action": "add",
+          "reason": "为拖动和定位重建中途状态。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/tailFile.ts",
+          "action": "add",
+          "reason": "写出可复看轨迹。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达只能打开已有绝对帧，无法根据根部重放碰撞状态。四文件常规路线尝试是对每帧根位置做弹簧跟随、碰撞后投影回外部。省去写出可复看轨迹仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "载入尾链规格并播放、拖动，换用完整且相容的输入完成尾链接触二级运动。",
+          "expected": "有效结果可实查地满足尾链接触二级运动，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "转身两端都在挡板外，但半步穿板",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：尾梢漏碰，或每次拖回该帧弹跳不同。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 536,
+          "line": 1088,
+          "difference": "旧题寻找电压脉冲抑制单片反弹，新题由已录骨架驱动附属链并复算接触。"
+        },
+        "nearestBatch": {
+          "id": "gen-01",
+          "difference": "本题目标为尾链接触二级运动；近邻的切入操作为给皮衣角色制作一套随骨段运动的碰撞代理。"
+        },
+        "finalReviewer": "review-gen-first.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "维护尾链规格和运动状态、推导接触积分和铰限约束、同步显示真实尾迹和接触、为拖动和定位重建中途状态、写出可复看轨迹。需要交叉验证边界：转身两端都在挡板外，但半步穿板。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需需要在连续接触发生时协同投影铰限、段长与非虚假碰撞冲量，提供可重演状态，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_first",
+        "independent": true,
+        "log": "review-gen-first.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-06",
+      "goal": "附带时间与共用朝向的素材检索",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。只有逐帧当前数据，导入另一段会清掉查询来源。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "在可重开的本地动作库里按零散姿势找连续片段。",
+        "attempt": "用当前取样查看两姿势，再导入另一素材",
+        "observed": "只有逐帧当前数据，导入另一段会清掉查询来源",
+        "expected": "有效结果可实查地满足附带时间与共用朝向的素材检索，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/main.tsx",
+          "quote": "setTake(current => ({ clip, serial: current.serial + 1 }));"
+        },
+        {
+          "path": "src/features/compare/model/comparison.ts",
+          "quote": "const result = sample(clip, edits, frame);"
+        },
+        {
+          "path": "src/features/transport/model/useTransport.ts",
+          "quote": "setFrame(current => (current + advance) % frameCount);"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "我会从当前动作选两三个局部姿势，给出其中哪几处必须依次发生、允许相隔多久，以及哪些关节可容忍缺测。",
+          "reasoning": "必须把跨姿势共享朝向与顺序窗口联立，并区分缺测与合格，查询匹配结果还需要引用实际版次并对同名新版局部重证",
+          "failureCase": "两次探步外形相似，其中一次手动作却需转相反朝向，随后再导入其中一个同名片，单姿势结果打高分但不能成为共同解释，或结果重指向新版而丢旧证据。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "允许在双列核对原时间、命中证据和缺测，取出该版素材的原始区间继续修整。",
+          "reason": "端到端需完成持久化多片素材和版次、实现时序和方位联合检索、维护命中证据和受影响结果、独立比较历史版次和原时钟、从原始区间开修整工作区。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "我会从当前动作选两三个局部姿势，给出其中哪几处必须依次发生、允许相隔多久，以及哪些关节可容忍缺测。",
+          "reason": "必须把跨姿势共享朝向与顺序窗口联立，并区分缺测与合格，查询匹配结果还需要引用实际版次并对同名新版局部重证"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "允许在双列核对原时间、命中证据和缺测，取出该版素材的原始区间继续修整。",
+          "reason": "两次探步外形相似，其中一次手动作却需转相反朝向，随后再导入其中一个同名片。直接流程会使单姿势结果打高分但不能成为共同解释，或结果重指向新版而丢旧证据。"
+        }
+      ],
+      "designDecision": {
+        "tension": "我会从当前动作选两三个局部姿势，给出其中哪几处必须依次发生、允许相隔多久，以及哪些关节可容忍缺测。现有结果仅是只有逐帧当前数据，导入另一段会清掉查询来源。必须把跨姿势共享朝向与顺序窗口联立，并区分缺测与合格，查询匹配结果还需要引用实际版次并对同名新版局部重证。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；只有逐帧当前数据，导入另一段会清掉查询来源。",
+        "simplestApproach": "分别比较局部形状，过滤超时匹配并截取区间",
+        "remainingDecision": "必须把跨姿势共享朝向与顺序窗口联立，并区分缺测与合格，查询匹配结果还需要引用实际版次并对同名新版局部重证",
+        "options": [
+          {
+            "approach": "按少量可靠关节生成共同朝向假设再搜索时间窗口",
+            "validWhen": "候选动作有可识别跨关节姿势",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核维护命中证据和受影响结果。"
+          },
+          {
+            "approach": "时间搜索与连续朝向拟合联合求解",
+            "validWhen": "多个事件各自只有弱轴向证据",
+            "cost": "在更复杂的边界要补查非局部证据。反例：两次探步外形相似，其中一次手动作却需转相反朝向，随后再导入其中一个同名片。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为按少量可靠关节生成共同朝向假设再搜索时间窗口。",
+        "correctnessImpact": "同一查验步骤的错误结果为单姿势结果打高分但不能成为共同解释，或结果重指向新版而丢旧证据。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "两次探步外形相似，其中一次手动作却需转相反朝向，随后再导入其中一个同名片",
+          "expected": "有效结果可实查地满足附带时间与共用朝向的素材检索，保留相应缺测或冲突证据。",
+          "wrongResult": "单姿势结果打高分但不能成为共同解释，或结果重指向新版而丢旧证据",
+          "constraintQuote": "我会从当前动作选两三个局部姿势，给出其中哪几处必须依次发生、允许相隔多久，以及哪些关节可容忍缺测。",
+          "whyRoutineFixFails": "常规路线只做分别比较局部形状，过滤超时匹配并截取区间，无法推出必须把跨姿势共享朝向与顺序窗口联立，并区分缺测与合格，查询匹配结果还需要引用实际版次并对同名新版局部重证。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/model/takeLibrary.ts",
+          "action": "add",
+          "reason": "持久化多片素材和版次。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/findMotion.ts",
+          "action": "add",
+          "reason": "实现时序和方位联合检索。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/model/searchEvidence.ts",
+          "action": "add",
+          "reason": "维护命中证据和受影响结果。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "独立比较历史版次和原时钟。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "从原始区间开修整工作区。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达只有逐帧当前数据，导入另一段会清掉查询来源。四文件常规路线尝试是分别比较局部形状，过滤超时匹配并截取区间。省去从原始区间开修整工作区仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用当前取样查看两姿势，再导入另一素材，换用完整且相容的输入完成附带时间与共用朝向的素材检索。",
+          "expected": "有效结果可实查地满足附带时间与共用朝向的素材检索，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两次探步外形相似，其中一次手动作却需转相反朝向，随后再导入其中一个同名片",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：单姿势结果打高分但不能成为共同解释，或结果重指向新版而丢旧证据。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 641,
+          "line": 1423,
+          "difference": "旧题证明单演出平移周期，新题按共用朝向和有序姿势找到原素材的具体版次和区间。"
+        },
+        "nearestBatch": {
+          "id": "feature-02",
+          "difference": "本题目标为附带时间与共用朝向的素材检索；近邻的切入操作为双列现在按同一帧显示。"
+        },
+        "finalReviewer": "review-gen-second.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "持久化多片素材和版次、实现时序和方位联合检索、维护命中证据和受影响结果、独立比较历史版次和原时钟、从原始区间开修整工作区。需要交叉验证边界：两次探步外形相似，其中一次手动作却需转相反朝向，随后再导入其中一个同名片。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需必须把跨姿势共享朝向与顺序窗口联立，并区分缺测与合格，查询匹配结果还需要引用实际版次并对同名新版局部重证，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_second",
+        "independent": true,
+        "log": "review-gen-second.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-07",
+      "goal": "惯性读数去漂并保留真实长转",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。只支持绝对位置和空缺，键偏移没有角速度模型。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "接入带角速度的惯性采集记录，做一套能保留真实长转向的去漂流程。",
+        "attempt": "通过导入加入角速度并尝试修整",
+        "observed": "只支持绝对位置和空缺，键偏移没有角速度模型",
+        "expected": "有效结果可实查地满足惯性读数去漂并保留真实长转，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/skeleton/lib/decodeClip.ts",
+          "quote": "payload.format !== 'motion-desk/1'"
+        },
+        {
+          "path": "src/features/repair/lib/repairMath.ts",
+          "quote": "const weight = t * t * (3 - 2 * t);"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "传感器缓慢偏置和表演者的低速转身都能累积成同样的朝向变化；单足支撑期间若脚自身带转，也不能把它当成朝向完全已知。",
+          "reasoning": "需联合分辨真实慢转与可观测偏置，缺测自由度保持不确定",
+          "failureCase": "一侧脚有缺测的半周转身，即使角度终点正确也抹去中间真实转量。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "只有选定有据结果后才写入修整和交付采样，源角速度与锚点仍可复查。",
+          "reason": "端到端需完成导入角速度和舞台锚点、估计方向演变和偏置、保存候选与置信轴、呈现双列累计转量和缺证据区间、采纳后导出可核验结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "传感器缓慢偏置和表演者的低速转身都能累积成同样的朝向变化；单足支撑期间若脚自身带转，也不能把它当成朝向完全已知。",
+          "reason": "需联合分辨真实慢转与可观测偏置，缺测自由度保持不确定"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "用一段确实转过半周、随后一处脚部缺测的动作验证，明确标注仍可能成立的解释。",
+          "reason": "一侧脚有缺测的半周转身。直接流程会使即使角度终点正确也抹去中间真实转量。"
+        }
+      ],
+      "designDecision": {
+        "tension": "传感器缓慢偏置和表演者的低速转身都能累积成同样的朝向变化；单足支撑期间若脚自身带转，也不能把它当成朝向完全已知。现有结果仅是只支持绝对位置和空缺，键偏移没有角速度模型。需联合分辨真实慢转与可观测偏置，缺测自由度保持不确定。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；只支持绝对位置和空缺，键偏移没有角速度模型。",
+        "simplestApproach": "积分角速度后用首尾已知方向线性消漂",
+        "remainingDecision": "需联合分辨真实慢转与可观测偏置，缺测自由度保持不确定",
+        "options": [
+          {
+            "approach": "多区段偏置估计配可靠姿势锚",
+            "validWhen": "静置证据分布较均匀",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核保存候选与置信轴。"
+          },
+          {
+            "approach": "按转轴可观测度保持多种解释，延迟提交",
+            "validWhen": "一段仅有单足且方向约束退化",
+            "cost": "在更复杂的边界要补查非局部证据。反例：一侧脚有缺测的半周转身。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为多区段偏置估计配可靠姿势锚。",
+        "correctnessImpact": "同一查验步骤的错误结果为即使角度终点正确也抹去中间真实转量。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "一侧脚有缺测的半周转身",
+          "expected": "有效结果可实查地满足惯性读数去漂并保留真实长转，保留相应缺测或冲突证据。",
+          "wrongResult": "即使角度终点正确也抹去中间真实转量",
+          "constraintQuote": "传感器缓慢偏置和表演者的低速转身都能累积成同样的朝向变化；单足支撑期间若脚自身带转，也不能把它当成朝向完全已知。",
+          "whyRoutineFixFails": "常规路线只做积分角速度后用首尾已知方向线性消漂，无法推出需联合分辨真实慢转与可观测偏置，缺测自由度保持不确定。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/lib/decodeInertial.ts",
+          "action": "add",
+          "reason": "导入角速度和舞台锚点。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/estimateBias.ts",
+          "action": "add",
+          "reason": "估计方向演变和偏置。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/model/orientationCandidates.ts",
+          "action": "add",
+          "reason": "保存候选与置信轴。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "呈现双列累计转量和缺证据区间。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/inertialFile.ts",
+          "action": "add",
+          "reason": "采纳后导出可核验结果。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达只支持绝对位置和空缺，键偏移没有角速度模型。四文件常规路线尝试是积分角速度后用首尾已知方向线性消漂。省去采纳后导出可核验结果仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "通过导入加入角速度并尝试修整，换用完整且相容的输入完成惯性读数去漂并保留真实长转。",
+          "expected": "有效结果可实查地满足惯性读数去漂并保留真实长转，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "一侧脚有缺测的半周转身",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：即使角度终点正确也抹去中间真实转量。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 52,
+          "line": 103,
+          "difference": "旧题校准两台设备时钟判胜，新题在同钟内估传感器角速度偏置和真实空间转身。"
+        },
+        "nearestBatch": {
+          "id": "feature-04",
+          "difference": "本题目标为惯性读数去漂并保留真实长转；近邻的切入操作为异常列表目前把同一帧的多处大跳动分开显示。"
+        },
+        "finalReviewer": "review-gen-second.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "导入角速度和舞台锚点、估计方向演变和偏置、保存候选与置信轴、呈现双列累计转量和缺证据区间、采纳后导出可核验结果。需要交叉验证边界：一侧脚有缺测的半周转身。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需需联合分辨真实慢转与可观测偏置，缺测自由度保持不确定，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_second",
+        "independent": true,
+        "log": "review-gen-second.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-08",
+      "goal": "恢复交叉观测的关节身份",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。插值假定身份已固定，不接受候选或干扰点。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "把遮挡后失去标签的采集点接回同一人的关节。",
+        "attempt": "尝试导入无标签三维观测并插值",
+        "observed": "插值假定身份已固定，不接受候选或干扰点",
+        "expected": "有效结果可实查地满足恢复交叉观测的关节身份，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/motion.ts",
+          "quote": "export type Pose = Readonly<Record<string, Vec3 | null>>;"
+        },
+        {
+          "path": "src/features/skeleton/lib/decodeClip.ts",
+          "quote": "payload.format !== 'motion-desk/1'"
+        },
+        {
+          "path": "src/features/repair/lib/repairMath.ts",
+          "quote": "const weight = t * t * (3 - 2 * t);"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两个手腕交叉时同一观测只可属于一个关节，短时找不到允许空着；两种分配在交叉帧看来一样近，却可能只有一种能延续到后面的已知锁点并符合相邻骨段的长度范围。",
+          "reasoning": "未来锁点和骨长跨帧制约分派，必须保留延迟决议的竞争支路",
+          "failureCase": "两腕交叉，只有后帧标过右腕且中间缺一只，最小局部残差接错手且后锁点出现跳动。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "点开疑难区间时，双列应分别显示观测、候选连线与归属变化，能定位无关点和真正缺测。",
+          "reason": "端到端需完成导入原观测及人工锁点、做有空值的时序关节匹配、维护歧义及补锚的影响区、画双列原点和候选线、写回并输出观测来源。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两个手腕交叉时同一观测只可属于一个关节，短时找不到允许空着；两种分配在交叉帧看来一样近，却可能只有一种能延续到后面的已知锁点并符合相邻骨段的长度范围。",
+          "reason": "未来锁点和骨长跨帧制约分派，必须保留延迟决议的竞争支路"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "点开疑难区间时，双列应分别显示观测、候选连线与归属变化，能定位无关点和真正缺测。",
+          "reason": "两腕交叉，只有后帧标过右腕且中间缺一只。直接流程会使最小局部残差接错手且后锁点出现跳动。"
+        }
+      ],
+      "designDecision": {
+        "tension": "两个手腕交叉时同一观测只可属于一个关节，短时找不到允许空着；两种分配在交叉帧看来一样近，却可能只有一种能延续到后面的已知锁点并符合相邻骨段的长度范围。现有结果仅是插值假定身份已固定，不接受候选或干扰点。未来锁点和骨长跨帧制约分派，必须保留延迟决议的竞争支路。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；插值假定身份已固定，不接受候选或干扰点。",
+        "simplestApproach": "按每帧最近距离做一对一分派，丢弃低可信点",
+        "remainingDecision": "未来锁点和骨长跨帧制约分派，必须保留延迟决议的竞争支路",
+        "options": [
+          {
+            "approach": "按候选路径累积证据保留并剪枝",
+            "validWhen": "交叉之前身份足够明确，一部分后帧可锚定",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核维护歧义及补锚的影响区。"
+          },
+          {
+            "approach": "把交叉区间整体作为约束匹配重新解",
+            "validWhen": "几乎等距且连续多个帧缺测",
+            "cost": "在更复杂的边界要补查非局部证据。反例：两腕交叉，只有后帧标过右腕且中间缺一只。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为按候选路径累积证据保留并剪枝。",
+        "correctnessImpact": "同一查验步骤的错误结果为最小局部残差接错手且后锁点出现跳动。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "两腕交叉，只有后帧标过右腕且中间缺一只",
+          "expected": "有效结果可实查地满足恢复交叉观测的关节身份，保留相应缺测或冲突证据。",
+          "wrongResult": "最小局部残差接错手且后锁点出现跳动",
+          "constraintQuote": "两个手腕交叉时同一观测只可属于一个关节，短时找不到允许空着；两种分配在交叉帧看来一样近，却可能只有一种能延续到后面的已知锁点并符合相邻骨段的长度范围。",
+          "whyRoutineFixFails": "常规路线只做按每帧最近距离做一对一分派，丢弃低可信点，无法推出未来锁点和骨长跨帧制约分派，必须保留延迟决议的竞争支路。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/lib/decodeObservations.ts",
+          "action": "add",
+          "reason": "导入原观测及人工锁点。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/matchMarkers.ts",
+          "action": "add",
+          "reason": "做有空值的时序关节匹配。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/model/markerEvidence.ts",
+          "action": "add",
+          "reason": "维护歧义及补锚的影响区。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "action": "modify",
+          "reason": "画双列原点和候选线。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/markerFile.ts",
+          "action": "add",
+          "reason": "写回并输出观测来源。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达插值假定身份已固定，不接受候选或干扰点。四文件常规路线尝试是按每帧最近距离做一对一分派，丢弃低可信点。省去写回并输出观测来源仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "尝试导入无标签三维观测并插值，换用完整且相容的输入完成恢复交叉观测的关节身份。",
+          "expected": "有效结果可实查地满足恢复交叉观测的关节身份，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两腕交叉，只有后帧标过右腕且中间缺一只",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：最小局部残差接错手且后锁点出现跳动。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 649,
+          "line": 1447,
+          "difference": "旧题保留生长图案的连续音乐声线，新题恢复观测点关节身份并可追溯地写回数据。"
+        },
+        "nearestBatch": {
+          "id": "gen-03",
+          "difference": "本题目标为恢复交叉观测的关节身份；近邻的切入操作为双手倒换持柄时想从动捕恢复道具自身的姿态轨迹。"
+        },
+        "finalReviewer": "review-gen-second.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "导入原观测及人工锁点、做有空值的时序关节匹配、维护歧义及补锚的影响区、画双列原点和候选线、写回并输出观测来源。需要交叉验证边界：两腕交叉，只有后帧标过右腕且中间缺一只。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需未来锁点和骨长跨帧制约分派，必须保留延迟决议的竞争支路，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_second",
+        "independent": true,
+        "log": "review-gen-second.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-09",
+      "goal": "给腾空段校正质心弹道",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。每次只改一个关节的局部权重，没有接触/质量/世界目标。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "制作空翻腾空段的重力校正工具。",
+        "attempt": "设置当前关节偏移并导出",
+        "observed": "每次只改一个关节的局部权重，没有接触/质量/世界目标",
+        "expected": "有效结果可实查地满足给腾空段校正质心弹道，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/motion.ts",
+          "quote": "export type Pose = Readonly<Record<string, Vec3 | null>>;"
+        },
+        {
+          "path": "src/features/repair/lib/repairMath.ts",
+          "quote": "const weight = t * t * (3 - 2 * t);"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "只在空中改变身体姿态时，全身质心仍要走无外力突变的弹道；重新安置骨盆保住弹道的同时，离地前的支撑脚与落地触点不能被带跑，离地速度须匹配起跳前最后两次可靠质心采样，落地冲击只能从实际触地时刻计入。",
+          "reasoning": "脚触点、初速、帧间世界框穿越与质心制约全身姿态的联合自由度",
+          "failureCase": "两端触点固定，甩臂中途腕须穿过固定舞台框，平移保质心时腕偏出框，单改腕又改全身质心。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "给我一段中途大幅甩臂的样片，能在双列回放里对照质心、垂直速度和两端的脚底位置。",
+          "reason": "端到端需完成记录接触、质量和姿态目标、求带接触与速度的弹道、解空中空间造型约束、对照质心速度和足触、原格式兼容并写校正取样。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "只在空中改变身体姿态时，全身质心仍要走无外力突变的弹道；重新安置骨盆保住弹道的同时，离地前的支撑脚与落地触点不能被带跑，离地速度须匹配起跳前最后两次可靠质心采样，落地冲击只能从实际触地时刻计入。",
+          "reason": "脚触点、初速、帧间世界框穿越与质心制约全身姿态的联合自由度"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "触点与关键姿态在给定容差内无共同结果时能定位冲突，确认的修整动作导回后还可核对同一段弹道。",
+          "reason": "两端触点固定，甩臂中途腕须穿过固定舞台框。直接流程会使平移保质心时腕偏出框，单改腕又改全身质心。"
+        }
+      ],
+      "designDecision": {
+        "tension": "只在空中改变身体姿态时，全身质心仍要走无外力突变的弹道；重新安置骨盆保住弹道的同时，离地前的支撑脚与落地触点不能被带跑，离地速度须匹配起跳前最后两次可靠质心采样，落地冲击只能从实际触地时刻计入。现有结果仅是每次只改一个关节的局部权重，没有接触/质量/世界目标。脚触点、初速、帧间世界框穿越与质心制约全身姿态的联合自由度。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；每次只改一个关节的局部权重，没有接触/质量/世界目标。",
+        "simplestApproach": "拟合抛物线再统一平移修整姿态",
+        "remainingDecision": "脚触点、初速、帧间世界框穿越与质心制约全身姿态的联合自由度",
+        "options": [
+          {
+            "approach": "联合受约束的质量分布逆运动学",
+            "validWhen": "导出触点与质心容差双向影响",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核解空中空间造型约束。"
+          },
+          {
+            "approach": "先固定弹道后在剩余姿态自由度做约束补偿",
+            "validWhen": "两端观测能决定弹道且约束可达",
+            "cost": "在更复杂的边界要补查非局部证据。反例：两端触点固定，甩臂中途腕须穿过固定舞台框。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为联合受约束的质量分布逆运动学。",
+        "correctnessImpact": "同一查验步骤的错误结果为平移保质心时腕偏出框，单改腕又改全身质心。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "两端触点固定，甩臂中途腕须穿过固定舞台框",
+          "expected": "有效结果可实查地满足给腾空段校正质心弹道，保留相应缺测或冲突证据。",
+          "wrongResult": "平移保质心时腕偏出框，单改腕又改全身质心",
+          "constraintQuote": "只在空中改变身体姿态时，全身质心仍要走无外力突变的弹道；重新安置骨盆保住弹道的同时，离地前的支撑脚与落地触点不能被带跑，离地速度须匹配起跳前最后两次可靠质心采样，落地冲击只能从实际触地时刻计入。",
+          "whyRoutineFixFails": "常规路线只做拟合抛物线再统一平移修整姿态，无法推出脚触点、初速、帧间世界框穿越与质心制约全身姿态的联合自由度。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/repair/model/flightConstraints.ts",
+          "action": "add",
+          "reason": "记录接触、质量和姿态目标。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/ballisticCurve.ts",
+          "action": "add",
+          "reason": "求带接触与速度的弹道。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/solveFlightPoses.ts",
+          "action": "add",
+          "reason": "解空中空间造型约束。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "对照质心速度和足触。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "action": "modify",
+          "reason": "原格式兼容并写校正取样。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达每次只改一个关节的局部权重，没有接触/质量/世界目标。四文件常规路线尝试是拟合抛物线再统一平移修整姿态。省去原格式兼容并写校正取样仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "设置当前关节偏移并导出，换用完整且相容的输入完成给腾空段校正质心弹道。",
+          "expected": "有效结果可实查地满足给腾空段校正质心弹道，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两端触点固定，甩臂中途腕须穿过固定舞台框",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：平移保质心时腕偏出框，单改腕又改全身质心。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 95,
+          "line": 189,
+          "difference": "旧题验坡段车辆速度，新题经分段质量核验腾空质心和两个支撑边界。"
+        },
+        "nearestBatch": {
+          "id": "feature-05",
+          "difference": "本题目标为给腾空段校正质心弹道；近邻的切入操作为已有的关键姿态偏移一次只施加一段过渡。"
+        },
+        "finalReviewer": "review-gen-second.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "记录接触、质量和姿态目标、求带接触与速度的弹道、解空中空间造型约束、对照质心速度和足触、原格式兼容并写校正取样。需要交叉验证边界：两端触点固定，甩臂中途腕须穿过固定舞台框。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需脚触点、初速、帧间世界框穿越与质心制约全身姿态的联合自由度，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_second",
+        "independent": true,
+        "log": "review-gen-second.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "gen-10",
+      "goal": "受世界坐标误差约束的层级压缩",
+      "difficulty": "困难",
+      "categoryEvidence": "新增完整数据、推理和结果流程。逐帧绝对坐标 JSON，导不出有预算的层级姿态。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "做一个小型运行时骨架包制作台，允许为修整后的动作指定总字节预算、重点末端的世界坐标容差，并给每个受保护的触点配置锁定时段和允许偏离舞台触点的距离。",
+        "attempt": "导出选区与整片并检查文件",
+        "observed": "逐帧绝对坐标 JSON，导不出有预算的层级姿态",
+        "expected": "有效结果可实查地满足受世界坐标误差约束的层级压缩，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/motion.ts",
+          "quote": "export type Pose = Readonly<Record<string, Vec3 | null>>;"
+        },
+        {
+          "path": "src/features/compare/model/comparison.ts",
+          "quote": "const result = sample(clip, edits, frame);"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "预算紧张时要能比较怎样保住重点末端，无法同时满足时在预算内优先保住接触，以重点末端的最大误差排序并显示超限依据，供我调整后试包。",
+          "reasoning": "需共同分配祖先误差和保护接触的码率并检查真实解码中间态，固定段长与局部转动使端点抵消不能推出帧间抵消",
+          "failureCase": "几级祖先角误差同向，触点位于两关键帧之间，普通关节误差各自都合格，手端叠加超限，或帧间离开接触面。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "预算紧张时要能比较怎样保住重点末端，无法同时满足时在预算内优先保住接触，以重点末端的最大误差排序并显示超限依据，供我调整后试包。",
+          "reason": "端到端需完成定义层级和预算、为解码误差优化关键采样与精度、实现包写出和随机解码、独立连续检查骨链和接触、在比较与时间线定位超限。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "预算紧张时要能比较怎样保住重点末端，无法同时满足时在预算内优先保住接触，以重点末端的最大误差排序并显示超限依据，供我调整后试包。",
+          "reason": "需共同分配祖先误差和保护接触的码率并检查真实解码中间态，固定段长与局部转动使端点抵消不能推出帧间抵消"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "预算紧张时要能比较怎样保住重点末端，无法同时满足时在预算内优先保住接触，以重点末端的最大误差排序并显示超限依据，供我调整后试包。",
+          "reason": "几级祖先角误差同向，触点位于两关键帧之间。直接流程会使普通关节误差各自都合格，手端叠加超限，或帧间离开接触面。"
+        }
+      ],
+      "designDecision": {
+        "tension": "预算紧张时要能比较怎样保住重点末端，无法同时满足时在预算内优先保住接触，以重点末端的最大误差排序并显示超限依据，供我调整后试包。现有结果仅是逐帧绝对坐标 JSON，导不出有预算的层级姿态。需共同分配祖先误差和保护接触的码率并检查真实解码中间态，固定段长与局部转动使端点抵消不能推出帧间抵消。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；逐帧绝对坐标 JSON，导不出有预算的层级姿态。",
+        "simplestApproach": "每关节单独稀疏关键帧与定长编码",
+        "remainingDecision": "需共同分配祖先误差和保护接触的码率并检查真实解码中间态，固定段长与局部转动使端点抵消不能推出帧间抵消",
+        "options": [
+          {
+            "approach": "围绕整条链的敏感度分配比特，并实测误差",
+            "validWhen": "长链和末端容差主导",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核实现包写出和随机解码。"
+          },
+          {
+            "approach": "以重点触点分段并挑选局部编码率",
+            "validWhen": "接触时段很短且触点可作压缩边界",
+            "cost": "在更复杂的边界要补查非局部证据。反例：几级祖先角误差同向，触点位于两关键帧之间。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为围绕整条链的敏感度分配比特，并实测误差。",
+        "correctnessImpact": "同一查验步骤的错误结果为普通关节误差各自都合格，手端叠加超限，或帧间离开接触面。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "几级祖先角误差同向，触点位于两关键帧之间",
+          "expected": "有效结果可实查地满足受世界坐标误差约束的层级压缩，保留相应缺测或冲突证据。",
+          "wrongResult": "普通关节误差各自都合格，手端叠加超限，或帧间离开接触面",
+          "constraintQuote": "预算紧张时要能比较怎样保住重点末端，无法同时满足时在预算内优先保住接触，以重点末端的最大误差排序并显示超限依据，供我调整后试包。",
+          "whyRoutineFixFails": "常规路线只做每关节单独稀疏关键帧与定长编码，无法推出需共同分配祖先误差和保护接触的码率并检查真实解码中间态，固定段长与局部转动使端点抵消不能推出帧间抵消。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/transport/model/codecTarget.ts",
+          "action": "add",
+          "reason": "定义层级和预算。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/encodeMotion.ts",
+          "action": "add",
+          "reason": "为解码误差优化关键采样与精度。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/skeleton/lib/decodePackedRig.ts",
+          "action": "add",
+          "reason": "实现包写出和随机解码。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/measureDecodedError.ts",
+          "action": "add",
+          "reason": "独立连续检查骨链和接触。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "在比较与时间线定位超限。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达逐帧绝对坐标 JSON，导不出有预算的层级姿态。四文件常规路线尝试是每关节单独稀疏关键帧与定长编码。省去在比较与时间线定位超限仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "导出选区与整片并检查文件，换用完整且相容的输入完成受世界坐标误差约束的层级压缩。",
+          "expected": "有效结果可实查地满足受世界坐标误差约束的层级压缩，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "几级祖先角误差同向，触点位于两关键帧之间",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：普通关节误差各自都合格，手端叠加超限，或帧间离开接触面。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 576,
+          "line": 1216,
+          "difference": "旧题压缩后检验声学辨认，新题编码并证明末端空间误差和实际触点约束。"
+        },
+        "nearestBatch": {
+          "id": "feature-03",
+          "difference": "本题目标为受世界坐标误差约束的层级压缩；近邻的切入操作为把现有选区导出扩展为可单独替换走位的根运动交付。"
+        },
+        "finalReviewer": "review-gen-second.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "定义层级和预算、为解码误差优化关键采样与精度、实现包写出和随机解码、独立连续检查骨链和接触、在比较与时间线定位超限。需要交叉验证边界：几级祖先角误差同向，触点位于两关键帧之间。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需需共同分配祖先误差和保护接触的码率并检查真实解码中间态，固定段长与局部转动使端点抵消不能推出帧间抵消，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_gen_second",
+        "independent": true,
+        "log": "review-gen-second.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "feature-01",
+      "goal": "移动踏板坐标里的脚滑修整",
+      "difficulty": "困难",
+      "categoryEvidence": "依托已有工作流扩展新的业务结果。仅用绝对 XZ 检测和锁足。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "在现有脚滑定位和锁定里接入可旋转的移动踏板。",
+        "attempt": "定位脚滑、锁定再尝试导入踏板位姿",
+        "observed": "仅用绝对 XZ 检测和锁足",
+        "expected": "有效结果可实查地满足移动踏板坐标里的脚滑修整，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/anomalies/lib/scan.ts",
+          "quote": "joint.id.toLowerCase().includes('foot')"
+        },
+        {
+          "path": "src/features/repair/lib/repairMath.ts",
+          "quote": "return point ? [anchor[0], point[1], anchor[2]] : null;"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "用一只脚踏着旋转板、另一只脚还在地面的跨步验证，若两处锁点同时成立会把腿拉过合理长度，面板应定位冲突区间，让我比较可行的接触归属，不把扭曲的姿势当成已处理。",
+          "reasoning": "双支撑冲突时要区分错误接触归属和整腿可达性，且在换板时保持姿态连续",
+          "failureCase": "异步跨板且另一脚踏地时踏板刚开始转，脚随板表面移动被误报，分别锁定令一条腿不现实。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "播放与导出都要能核对实际落点和对应的踏板时刻。",
+          "reason": "端到端需完成舞台位姿与脚部检测、比较接触候选和冲突、约束足腿修整并复核离地边界、显示板面与实际足下落点、输出保留踏板时刻和世界坐标。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "用一只脚踏着旋转板、另一只脚还在地面的跨步验证，若两处锁点同时成立会把腿拉过合理长度，面板应定位冲突区间，让我比较可行的接触归属，不把扭曲的姿势当成已处理。",
+          "reason": "双支撑冲突时要区分错误接触归属和整腿可达性，且在换板时保持姿态连续"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "播放与导出都要能核对实际落点和对应的踏板时刻。",
+          "reason": "异步跨板且另一脚踏地时踏板刚开始转。直接流程会使脚随板表面移动被误报，分别锁定令一条腿不现实。"
+        }
+      ],
+      "designDecision": {
+        "tension": "用一只脚踏着旋转板、另一只脚还在地面的跨步验证，若两处锁点同时成立会把腿拉过合理长度，面板应定位冲突区间，让我比较可行的接触归属，不把扭曲的姿势当成已处理。现有结果仅是仅用绝对 XZ 检测和锁足。双支撑冲突时要区分错误接触归属和整腿可达性，且在换板时保持姿态连续。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；仅用绝对 XZ 检测和锁足。",
+        "simplestApproach": "按各脚单独变换到板局部坐标后锁定",
+        "remainingDecision": "双支撑冲突时要区分错误接触归属和整腿可达性，且在换板时保持姿态连续",
+        "options": [
+          {
+            "approach": "按支撑历史生成有序的接触归属并联合求全身",
+            "validWhen": "同时踩在两个坐标系且接触区间重叠",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核约束足腿修整并复核离地边界。"
+          },
+          {
+            "approach": "以已确认的支撑阶段为边界局部求解",
+            "validWhen": "单支撑及会合阶段能提供足端姿态的锚",
+            "cost": "在更复杂的边界要补查非局部证据。反例：异步跨板且另一脚踏地时踏板刚开始转。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为按支撑历史生成有序的接触归属并联合求全身。",
+        "correctnessImpact": "同一查验步骤的错误结果为脚随板表面移动被误报，分别锁定令一条腿不现实。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "异步跨板且另一脚踏地时踏板刚开始转",
+          "expected": "有效结果可实查地满足移动踏板坐标里的脚滑修整，保留相应缺测或冲突证据。",
+          "wrongResult": "脚随板表面移动被误报，分别锁定令一条腿不现实",
+          "constraintQuote": "用一只脚踏着旋转板、另一只脚还在地面的跨步验证，若两处锁点同时成立会把腿拉过合理长度，面板应定位冲突区间，让我比较可行的接触归属，不把扭曲的姿势当成已处理。",
+          "whyRoutineFixFails": "常规路线只做按各脚单独变换到板局部坐标后锁定，无法推出双支撑冲突时要区分错误接触归属和整腿可达性，且在换板时保持姿态连续。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/anomalies/lib/scan.ts",
+          "action": "modify",
+          "reason": "舞台位姿与脚部检测。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/model/contacts.ts",
+          "action": "add",
+          "reason": "比较接触候选和冲突。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/repairMath.ts",
+          "action": "modify",
+          "reason": "约束足腿修整并复核离地边界。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/stage.ts",
+          "action": "modify",
+          "reason": "显示板面与实际足下落点。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "action": "modify",
+          "reason": "输出保留踏板时刻和世界坐标。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达仅用绝对 XZ 检测和锁足。四文件常规路线尝试是按各脚单独变换到板局部坐标后锁定。省去输出保留踏板时刻和世界坐标仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "定位脚滑、锁定再尝试导入踏板位姿，换用完整且相容的输入完成移动踏板坐标里的脚滑修整。",
+          "expected": "有效结果可实查地满足移动踏板坐标里的脚滑修整，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "异步跨板且另一脚踏地时踏板刚开始转",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：脚随板表面移动被误报，分别锁定令一条腿不现实。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 44,
+          "line": 87,
+          "difference": "旧题找移动攀点可出发窗口，新题判断脚随板移动、锁定采集接触并交付修复。"
+        },
+        "nearestBatch": {
+          "id": "gen-02",
+          "difference": "本题目标为移动踏板坐标里的脚滑修整；近邻的切入操作为同一段探身扶桌的动作要交给手臂更短、腿更长的另一个角色。"
+        },
+        "finalReviewer": "review-features.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "舞台位姿与脚部检测、比较接触候选和冲突、约束足腿修整并复核离地边界、显示板面与实际足下落点、输出保留踏板时刻和世界坐标。需要交叉验证边界：异步跨板且另一脚踏地时踏板刚开始转。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需双支撑冲突时要区分错误接触归属和整腿可达性，且在换板时保持姿态连续，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_features",
+        "independent": true,
+        "log": "review-features.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "feature-02",
+      "goal": "给双列建立可编辑的时间对应",
+      "difficulty": "困难",
+      "categoryEvidence": "依托已有工作流扩展新的业务结果。导入替换片段，时间头只给左右相同的 frame。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "双列现在按同一帧显示。",
+        "attempt": "打开第二条片段、拖播放头",
+        "observed": "导入替换片段，时间头只给左右相同的 frame",
+        "expected": "有效结果可实查地满足给双列建立可编辑的时间对应，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/main.tsx",
+          "quote": "setTake(current => ({ clip, serial: current.serial + 1 }));"
+        },
+        {
+          "path": "src/features/transport/model/useTransport.ts",
+          "quote": "setFrame(current => (current + advance) % frameCount);"
+        },
+        {
+          "path": "src/features/compare/model/comparison.ts",
+          "quote": "const result = sample(clip, edits, frame);"
+        },
+        {
+          "path": "src/app/useWorkspace.ts",
+          "quote": "transport.seek(target.frame);"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两次外形一样的探步中若只有一次后接转身，不能把孤立的高相似姿势当作整段对应；缺测段也不能自动把所有后续步子向前挤一格。",
+          "reasoning": "需要联合匹配重复事件与缺测处分支，并能按任一侧独立寻址",
+          "failureCase": "两段中只有一个相似探步接转身，另一处存在缺帧，局部错误对应把后续所有事件前移。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "双列现在按同一帧显示。",
+          "reason": "端到端需完成新增双来源素材、求带缺口和硬锚的单调时映射、比较两侧原始帧和时间、播放和异常反向导航、维持候选确认和跨过缺区的联动。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两次外形一样的探步中若只有一次后接转身，不能把孤立的高相似姿势当作整段对应；缺测段也不能自动把所有后续步子向前挤一格。",
+          "reason": "需要联合匹配重复事件与缺测处分支，并能按任一侧独立寻址"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "跳转、倒拖和同步播放都应遵循同一组已确认关系，从任一侧点异常可以回到它本来的采样时刻。",
+          "reason": "两段中只有一个相似探步接转身，另一处存在缺帧。直接流程会使局部错误对应把后续所有事件前移。"
+        }
+      ],
+      "designDecision": {
+        "tension": "两次外形一样的探步中若只有一次后接转身，不能把孤立的高相似姿势当作整段对应；缺测段也不能自动把所有后续步子向前挤一格。现有结果仅是导入替换片段，时间头只给左右相同的 frame。需要联合匹配重复事件与缺测处分支，并能按任一侧独立寻址。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；导入替换片段，时间头只给左右相同的 frame。",
+        "simplestApproach": "按锁点拉伸时间，挑最近的每帧姿态",
+        "remainingDecision": "需要联合匹配重复事件与缺测处分支，并能按任一侧独立寻址",
+        "options": [
+          {
+            "approach": "按时间单调与事件证据生成多个分支",
+            "validWhen": "重复步子仅靠局部证据无法唯一判断",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核比较两侧原始帧和时间。"
+          },
+          {
+            "approach": "在可信锚点之间分段生成并验证映射",
+            "validWhen": "两端锚点可限定位移且未观测区另作区分",
+            "cost": "在更复杂的边界要补查非局部证据。反例：两段中只有一个相似探步接转身，另一处存在缺帧。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为按时间单调与事件证据生成多个分支。",
+        "correctnessImpact": "同一查验步骤的错误结果为局部错误对应把后续所有事件前移。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "两段中只有一个相似探步接转身，另一处存在缺帧",
+          "expected": "有效结果可实查地满足给双列建立可编辑的时间对应，保留相应缺测或冲突证据。",
+          "wrongResult": "局部错误对应把后续所有事件前移",
+          "constraintQuote": "两次外形一样的探步中若只有一次后接转身，不能把孤立的高相似姿势当作整段对应；缺测段也不能自动把所有后续步子向前挤一格。",
+          "whyRoutineFixFails": "常规路线只做按锁点拉伸时间，挑最近的每帧姿态，无法推出需要联合匹配重复事件与缺测处分支，并能按任一侧独立寻址。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/model/compareTakes.ts",
+          "action": "add",
+          "reason": "新增双来源素材。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/lib/alignRhythm.ts",
+          "action": "add",
+          "reason": "求带缺口和硬锚的单调时映射。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "比较两侧原始帧和时间。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/model/useTransport.ts",
+          "action": "modify",
+          "reason": "播放和异常反向导航。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/app/useWorkspace.ts",
+          "action": "modify",
+          "reason": "维持候选确认和跨过缺区的联动。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达导入替换片段，时间头只给左右相同的 frame。四文件常规路线尝试是按锁点拉伸时间，挑最近的每帧姿态。省去维持候选确认和跨过缺区的联动仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "打开第二条片段、拖播放头，换用完整且相容的输入完成给双列建立可编辑的时间对应。",
+          "expected": "有效结果可实查地满足给双列建立可编辑的时间对应，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两段中只有一个相似探步接转身，另一处存在缺帧",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：局部错误对应把后续所有事件前移。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 80,
+          "line": 159,
+          "difference": "旧题比较骨牌事件和首处分岔，新题求非匀速可逆播放寻址并区分两边真实时间。"
+        },
+        "nearestBatch": {
+          "id": "gen-06",
+          "difference": "本题目标为给双列建立可编辑的时间对应；近邻的切入操作为在可重开的本地动作库里按零散姿势找连续片段。"
+        },
+        "finalReviewer": "review-features.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "新增双来源素材、求带缺口和硬锚的单调时映射、比较两侧原始帧和时间、播放和异常反向导航、维持候选确认和跨过缺区的联动。需要交叉验证边界：两段中只有一个相似探步接转身，另一处存在缺帧。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需需要联合匹配重复事件与缺测处分支，并能按任一侧独立寻址，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_features",
+        "independent": true,
+        "log": "review-features.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "feature-03",
+      "goal": "输出可替换根轨并支持真实重组",
+      "difficulty": "困难",
+      "categoryEvidence": "依托已有工作流扩展新的业务结果。只能读一套绝对坐标，没有根轨或合成。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "把现有选区导出扩展为可单独替换走位的根运动交付。",
+        "attempt": "导出选区并重新导入比较",
+        "observed": "只能读一套绝对坐标，没有根轨或合成",
+        "expected": "有效结果可实查地满足输出可替换根轨并支持真实重组，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        },
+        {
+          "path": "src/features/skeleton/lib/decodeClip.ts",
+          "quote": "payload.format !== 'motion-desk/1'"
+        },
+        {
+          "path": "src/features/compare/model/comparison.ts",
+          "quote": "const result = sample(clip, edits, frame);"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "被锁的脚底要留在舞台触点，腿长和选区边界姿态必须保住；替代走位与这些限制冲突时标出无法接入的位置。",
+          "reasoning": "替代轨的接触与边界在时空上同时冲突，需分配根和肢体补偿并能保留失败证据",
+          "failureCase": "不同用时的新轨预先转弯，旧片要保住地面脚，精确分解原片仍无法保证替换后接触，或切段重组叠加转向。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "双列要能先从文件重组原动作，再把位移轨替换成一条转弯更早、用时更短的走位，在指定区间预览。",
+          "reason": "端到端需完成扩大时间线提取范围编辑、保存起始姿态与位移朝向、做替换轨时空约束重组、比较实际解码和足底残差、文件读写及选区拼接。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "被锁的脚底要留在舞台触点，腿长和选区边界姿态必须保住；替代走位与这些限制冲突时标出无法接入的位置。",
+          "reason": "替代轨的接触与边界在时空上同时冲突，需分配根和肢体补偿并能保留失败证据"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "把现有选区导出扩展为可单独替换走位的根运动交付。",
+          "reason": "不同用时的新轨预先转弯，旧片要保住地面脚。直接流程会使精确分解原片仍无法保证替换后接触，或切段重组叠加转向。"
+        }
+      ],
+      "designDecision": {
+        "tension": "被锁的脚底要留在舞台触点，腿长和选区边界姿态必须保住；替代走位与这些限制冲突时标出无法接入的位置。现有结果仅是只能读一套绝对坐标，没有根轨或合成。替代轨的接触与边界在时空上同时冲突，需分配根和肢体补偿并能保留失败证据。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；只能读一套绝对坐标，没有根轨或合成。",
+        "simplestApproach": "做逐帧刚性逆变换，再套用新根轨",
+        "remainingDecision": "替代轨的接触与边界在时空上同时冲突，需分配根和肢体补偿并能保留失败证据",
+        "options": [
+          {
+            "approach": "时间对应与有界全身补偿联合检查",
+            "validWhen": "异时长根轨有多个可行接入方案",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核做替换轨时空约束重组。"
+          },
+          {
+            "approach": "先由接点和脚锁定时间锚，再只求可用身体补偿",
+            "validWhen": "明确接点与整段锁区时可减少求解范围",
+            "cost": "在更复杂的边界要补查非局部证据。反例：不同用时的新轨预先转弯，旧片要保住地面脚。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为时间对应与有界全身补偿联合检查。",
+        "correctnessImpact": "同一查验步骤的错误结果为精确分解原片仍无法保证替换后接触，或切段重组叠加转向。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "不同用时的新轨预先转弯，旧片要保住地面脚",
+          "expected": "有效结果可实查地满足输出可替换根轨并支持真实重组，保留相应缺测或冲突证据。",
+          "wrongResult": "精确分解原片仍无法保证替换后接触，或切段重组叠加转向",
+          "constraintQuote": "被锁的脚底要留在舞台触点，腿长和选区边界姿态必须保住；替代走位与这些限制冲突时标出无法接入的位置。",
+          "whyRoutineFixFails": "常规路线只做做逐帧刚性逆变换，再套用新根轨，无法推出替代轨的接触与边界在时空上同时冲突，需分配根和肢体补偿并能保留失败证据。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/transport/ui/TransportBar.tsx",
+          "action": "modify",
+          "reason": "扩大时间线提取范围编辑。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "action": "modify",
+          "reason": "保存起始姿态与位移朝向。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/recomposeRoot.ts",
+          "action": "add",
+          "reason": "做替换轨时空约束重组。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "比较实际解码和足底残差。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/skeleton/lib/decodeClip.ts",
+          "action": "modify",
+          "reason": "文件读写及选区拼接。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达只能读一套绝对坐标，没有根轨或合成。四文件常规路线尝试是做逐帧刚性逆变换，再套用新根轨。省去文件读写及选区拼接仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "导出选区并重新导入比较，换用完整且相容的输入完成输出可替换根轨并支持真实重组。",
+          "expected": "有效结果可实查地满足输出可替换根轨并支持真实重组，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "不同用时的新轨预先转弯，旧片要保住地面脚",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：精确分解原片仍无法保证替换后接触，或切段重组叠加转向。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 544,
+          "line": 1112,
+          "difference": "旧题重组影像层，新题替换根位移和转向轨后调整人体姿态并验证锁脚接点。"
+        },
+        "nearestBatch": {
+          "id": "gen-10",
+          "difference": "本题目标为输出可替换根轨并支持真实重组；近邻的切入操作为做一个小型运行时骨架包制作台，允许为修整后的动作指定总字节预算、重点末端的世界坐标容差，并给每个受保护的触点配置锁定时段和允许偏离舞台触点的距离。"
+        },
+        "finalReviewer": "review-features.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "扩大时间线提取范围编辑、保存起始姿态与位移朝向、做替换轨时空约束重组、比较实际解码和足底残差、文件读写及选区拼接。需要交叉验证边界：不同用时的新轨预先转弯，旧片要保住地面脚。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需替代轨的接触与边界在时空上同时冲突，需分配根和肢体补偿并能保留失败证据，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_features",
+        "independent": true,
+        "log": "review-features.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "feature-04",
+      "goal": "归因整身坐标离散断点",
+      "difficulty": "困难",
+      "categoryEvidence": "依托已有工作流扩展新的业务结果。逐关节几何检测，不辨整身原因。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "异常列表目前把同一帧的多处大跳动分开显示。",
+        "attempt": "点击多个尖峰并尝试导入舞台固定点",
+        "observed": "逐关节几何检测，不辨整身原因",
+        "expected": "有效结果可实查地满足归因整身坐标离散断点，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/anomalies/lib/scan.ts",
+          "quote": "joint.id.toLowerCase().includes('foot')"
+        },
+        {
+          "path": "src/features/compare/model/comparison.ts",
+          "quote": "const result = sample(clip, edits, frame);"
+        },
+        {
+          "path": "src/features/repair/model/useRepairs.ts",
+          "quote": "setPast(previous => [...previous.slice(-29), edits]);"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "只有能解释固定点且不抹去真实表演变化的坐标修正，才可应用到该断点及其后续有效段。",
+          "reasoning": "人体拟合有小残差不证明场景重置，需联合固定点约束和观测充足性来选择修正，在相邻两次断点之间汇合分散证据而不混段",
+          "failureCase": "两次设备重置旁有一次真实跨步，地面固定点在各帧轮流出现，抹掉真实跨步并扭曲后续接触。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "确认后重新扫描全身和脚滑并标出归并关系；撤销可回到逐关节证据，后续导出要反映当前采纳状态。",
+          "reason": "端到端需完成引入同步舞台证据、生成断点约束和有效区间、局部重放两种解释、提交或撤销全身修整并重扫、待确认归并状态随导出反映。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "只有能解释固定点且不抹去真实表演变化的坐标修正，才可应用到该断点及其后续有效段。",
+          "reason": "人体拟合有小残差不证明场景重置，需联合固定点约束和观测充足性来选择修正，在相邻两次断点之间汇合分散证据而不混段"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "确认后重新扫描全身和脚滑并标出归并关系；撤销可回到逐关节证据，后续导出要反映当前采纳状态。",
+          "reason": "两次设备重置旁有一次真实跨步，地面固定点在各帧轮流出现。直接流程会使抹掉真实跨步并扭曲后续接触。"
+        }
+      ],
+      "designDecision": {
+        "tension": "只有能解释固定点且不抹去真实表演变化的坐标修正，才可应用到该断点及其后续有效段。现有结果仅是逐关节几何检测，不辨整身原因。人体拟合有小残差不证明场景重置，需联合固定点约束和观测充足性来选择修正，在相邻两次断点之间汇合分散证据而不混段。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；逐关节几何检测，不辨整身原因。",
+        "simplestApproach": "对断点前后做最小刚体残差匹配并统一应用",
+        "remainingDecision": "人体拟合有小残差不证明场景重置，需联合固定点约束和观测充足性来选择修正，在相邻两次断点之间汇合分散证据而不混段",
+        "options": [
+          {
+            "approach": "使用固定点建立变换候选并按舞台可靠度验证",
+            "validWhen": "有效固定点分布不退化",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核局部重放两种解释。"
+          },
+          {
+            "approach": "同时对两种解释作验证并保留轴向空缺",
+            "validWhen": "舞台部分标记看不到但有前后局部证据",
+            "cost": "在更复杂的边界要补查非局部证据。反例：两次设备重置旁有一次真实跨步，地面固定点在各帧轮流出现。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为使用固定点建立变换候选并按舞台可靠度验证。",
+        "correctnessImpact": "同一查验步骤的错误结果为抹掉真实跨步并扭曲后续接触。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "两次设备重置旁有一次真实跨步，地面固定点在各帧轮流出现",
+          "expected": "有效结果可实查地满足归因整身坐标离散断点，保留相应缺测或冲突证据。",
+          "wrongResult": "抹掉真实跨步并扭曲后续接触",
+          "constraintQuote": "只有能解释固定点且不抹去真实表演变化的坐标修正，才可应用到该断点及其后续有效段。",
+          "whyRoutineFixFails": "常规路线只做对断点前后做最小刚体残差匹配并统一应用，无法推出人体拟合有小残差不证明场景重置，需联合固定点约束和观测充足性来选择修正，在相邻两次断点之间汇合分散证据而不混段。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/skeleton/lib/decodeLandmarks.ts",
+          "action": "add",
+          "reason": "引入同步舞台证据。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/anomalies/lib/solveDiscontinuity.ts",
+          "action": "add",
+          "reason": "生成断点约束和有效区间。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/ui/ComparePanel.tsx",
+          "action": "modify",
+          "reason": "局部重放两种解释。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/app/useWorkspace.ts",
+          "action": "modify",
+          "reason": "提交或撤销全身修整并重扫。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/anomalies/ui/AnomalyPanel.tsx",
+          "action": "modify",
+          "reason": "待确认归并状态随导出反映。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达逐关节几何检测，不辨整身原因。四文件常规路线尝试是对断点前后做最小刚体残差匹配并统一应用。省去待确认归并状态随导出反映仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "点击多个尖峰并尝试导入舞台固定点，换用完整且相容的输入完成归因整身坐标离散断点。",
+          "expected": "有效结果可实查地满足归因整身坐标离散断点，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两次设备重置旁有一次真实跨步，地面固定点在各帧轮流出现",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：抹掉真实跨步并扭曲后续接触。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 725,
+          "line": 1687,
+          "difference": "旧题区分能损和磁场改变，新题用固定点恢复多段坐标并保留真实演员跨步。"
+        },
+        "nearestBatch": {
+          "id": "gen-07",
+          "difference": "本题目标为归因整身坐标离散断点；近邻的切入操作为接入带角速度的惯性采集记录，做一套能保留真实长转向的去漂流程。"
+        },
+        "finalReviewer": "review-features.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "引入同步舞台证据、生成断点约束和有效区间、局部重放两种解释、提交或撤销全身修整并重扫、待确认归并状态随导出反映。需要交叉验证边界：两次设备重置旁有一次真实跨步，地面固定点在各帧轮流出现。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需人体拟合有小残差不证明场景重置，需联合固定点约束和观测充足性来选择修正，在相邻两次断点之间汇合分散证据而不混段，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_features",
+        "independent": true,
+        "log": "review-features.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    },
+    {
+      "id": "feature-05",
+      "goal": "在挡板与速度边界下成组求关键姿态",
+      "difficulty": "困难",
+      "categoryEvidence": "依托已有工作流扩展新的业务结果。每次偏移立即应用，只保存逐帧绝对位置。从同一个冻结项目独立实现。",
+      "baselineGap": {
+        "quote": "已有的关键姿态偏移一次只施加一段过渡。",
+        "attempt": "在单帧偏移后重复操作，观察修整和导回",
+        "observed": "每次偏移立即应用，只保存逐帧绝对位置",
+        "expected": "有效结果可实查地满足在挡板与速度边界下成组求关键姿态，保留相应缺测或冲突证据。",
+        "log": "logs/browserSmoke.log"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/repair/lib/repairMath.ts",
+          "quote": "const weight = t * t * (3 - 2 * t);"
+        },
+        {
+          "path": "src/features/repair/model/useRepairs.ts",
+          "quote": "setPast(previous => [...previous.slice(-29), edits]);"
+        },
+        {
+          "path": "src/features/transport/lib/exportMotion.ts",
+          "quote": "sample(clip, edits, start + index)"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "我可以边看双列边改过渡范围，在舞台上摆一个手不能穿过的立板，并限定过渡中的手速。",
+          "reasoning": "需推导可行绕板路径、时间预算与锁定切向的共同域，不能靠单点插值或守卫",
+          "failureCase": "两锁点之间的直线穿板，两侧绕行耗时不同，帧端合格，但帧间穿板或局部手速超限。"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "我可以边看双列边改过渡范围，在舞台上摆一个手不能穿过的立板，并限定过渡中的手速。",
+          "reason": "端到端需完成保存分组锁点和缓动证据、联合求连续避障限速、在双列预演并提示冲突、原子确认和整组撤销、导回检查帧间轨迹。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "我可以边看双列边改过渡范围，在舞台上摆一个手不能穿过的立板，并限定过渡中的手速。",
+          "reason": "需推导可行绕板路径、时间预算与锁定切向的共同域，不能靠单点插值或守卫"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "确认时将整组作用一次写入修整，撤销应整组恢复，交付文件读回后，在两个录制帧之间也能复核实际手速、绕板路径和锁点。",
+          "reason": "两锁点之间的直线穿板，两侧绕行耗时不同。直接流程会使帧端合格，但帧间穿板或局部手速超限。"
+        }
+      ],
+      "designDecision": {
+        "tension": "我可以边看双列边改过渡范围，在舞台上摆一个手不能穿过的立板，并限定过渡中的手速。现有结果仅是每次偏移立即应用，只保存逐帧绝对位置。需推导可行绕板路径、时间预算与锁定切向的共同域，不能靠单点插值或守卫。",
+        "baselineReuse": "从已复核入口复用帧序列、选区、同钟或有名关节坐标；每次偏移立即应用，只保存逐帧绝对位置。",
+        "simplestApproach": "分段三次插值满足硬锁点再调窗口",
+        "remainingDecision": "需推导可行绕板路径、时间预算与锁定切向的共同域，不能靠单点插值或守卫",
+        "options": [
+          {
+            "approach": "按板两侧生成候选路径并时间参数化",
+            "validWhen": "单个立板允许两种绕行，锁位附近对速度有限制",
+            "cost": "需为边界保存观测残差及不可确定状态，并校核在双列预演并提示冲突。"
+          },
+          {
+            "approach": "在受约束样条中联合求窗口与切线",
+            "validWhen": "两个窗口高度重叠，局部控制可用于保持旁段连续",
+            "cost": "在更复杂的边界要补查非局部证据。反例：两锁点之间的直线穿板，两侧绕行耗时不同。"
+          }
+        ],
+        "choice": "按证据充分程度选择可回放的策略，保留能导致不同验收结果的候选；参考路线为按板两侧生成候选路径并时间参数化。",
+        "correctnessImpact": "同一查验步骤的错误结果为帧端合格，但帧间穿板或局部手速超限。正确结果需能在界面和约定交付流程复核。",
+        "counterexample": {
+          "steps": "两锁点之间的直线穿板，两侧绕行耗时不同",
+          "expected": "有效结果可实查地满足在挡板与速度边界下成组求关键姿态，保留相应缺测或冲突证据。",
+          "wrongResult": "帧端合格，但帧间穿板或局部手速超限",
+          "constraintQuote": "我可以边看双列边改过渡范围，在舞台上摆一个手不能穿过的立板，并限定过渡中的手速。",
+          "whyRoutineFixFails": "常规路线只做分段三次插值满足硬锁点再调窗口，无法推出需推导可行绕板路径、时间预算与锁定切向的共同域，不能靠单点插值或守卫。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/repair/model/keyGroup.ts",
+          "action": "add",
+          "reason": "保存分组锁点和缓动证据。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/lib/continuousNudge.ts",
+          "action": "add",
+          "reason": "联合求连续避障限速。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/compare/model/comparison.ts",
+          "action": "modify",
+          "reason": "在双列预演并提示冲突。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/repair/model/useRepairs.ts",
+          "action": "modify",
+          "reason": "原子确认和整组撤销。读取、求解和呈现各自接受独立验证。"
+        },
+        {
+          "path": "src/features/transport/lib/keyGroupFile.ts",
+          "action": "add",
+          "reason": "导回检查帧间轨迹。读取、求解和呈现各自接受独立验证。"
+        }
+      ],
+      "minimality": "已有入口可直达每次偏移立即应用，只保存逐帧绝对位置。四文件常规路线尝试是分段三次插值满足硬锁点再调窗口。省去导回检查帧间轨迹仍可能产生可看的帧，但不能完成原有输入和独立交付的证据闭环。具体反例与最简判断以独立报告为准。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "在单帧偏移后重复操作，观察修整和导回，换用完整且相容的输入完成在挡板与速度边界下成组求关键姿态。",
+          "expected": "有效结果可实查地满足在挡板与速度边界下成组求关键姿态，保留相应缺测或冲突证据。"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两锁点之间的直线穿板，两侧绕行耗时不同",
+          "expected": "观察到目标证据或明确标记不能确认的范围，不能出现：帧端合格，但帧间穿板或局部手速超限。"
+        }
+      ],
+      "ruleA": {
+        "nearestHistory": {
+          "number": 388,
+          "line": 775,
+          "difference": "旧题设置器件关键帧和验证光路，新题共同求解重叠手部过渡的避障与连续限速。"
+        },
+        "nearestBatch": {
+          "id": "gen-09",
+          "difference": "本题目标为在挡板与速度边界下成组求关键姿态；近邻的切入操作为制作空翻腾空段的重力校正工具。"
+        },
+        "finalReviewer": "review-features.md"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": "保存分组锁点和缓动证据、联合求连续避障限速、在双列预演并提示冲突、原子确认和整组撤销、导回检查帧间轨迹。需要交叉验证边界：两锁点之间的直线穿板，两侧绕行耗时不同。",
+        "efficientPathAnalysis": "允许一次并行读取输入、编辑、比较和交付入口，批量实现与检查；复用当前时钟、绝对采样和工作区装配。核心仍需需推导可行绕板路径、时间预算与锁定切向的共同域，不能靠单点插值或守卫，并使用可核对的输入比较正常、冲突以及采纳或读回情况。现有设计审查不能证明有效调用次数。",
+        "estimate": {
+          "status": "工作量预审，无可靠次数下限",
+          "effectiveCalls": null,
+          "excludedCalls": null,
+          "trajectory": null
+        },
+        "runs": []
+      },
+      "review": {
+        "reviewer": "review_features",
+        "independent": true,
+        "log": "review-features.md",
+        "reviewerHasFinalSnapshot": true,
+        "verdict": "pending",
+        "baselineCapability": "absent",
+        "p6Verdict": "pending",
+        "semanticVerdict": "pass",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "simpleSolutionSuffices": false,
+        "reason": "依据对应独立原始报告的最终快照段；最终逐题验收仍等待 P6。",
+        "p6Analysis": "无该题完整解题轨迹，未进行调用 ID 去重计数。"
+      }
+    }
+  ],
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "Vite 静态构建和 nginx 托管，无业务接口。JSON 从文件输入并在浏览器内解码，修整在内存中，用户通过 JSON 下载。",
+    "cohesion": "模块公开入口装配于 Workspace。骨架负责导入与拓扑，异常不写编辑，修整拥有帧增量，比较和传输各自消费。所有域连接经过共享文档、选择帧及公开回调。",
+    "capacityLog": "capacity.md",
+    "interactions": [
+      {
+        "from": "anomalies",
+        "to": "repair",
+        "steps": "点击左腕跳动 F047",
+        "expected": "选中左腕及 F47–48",
+        "observed": "准确定位，插值后标已处理",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "repair",
+        "to": "compare",
+        "steps": "选右肘 F109 后补点、撤销并重做",
+        "expected": "原始列缺测，结果列随操作更新",
+        "observed": "补点及历史状态与原始数据隔离",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "skeleton",
+        "to": "transport",
+        "steps": "上载与样片不同的骨架文件再播放",
+        "expected": "新关节数量，时钟从 F000 开始",
+        "observed": "导回 17 关节文件及单根文件均通过",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "transport",
+        "to": "compare",
+        "steps": "播放直至 F109 之后再暂停",
+        "expected": "双列跟同一帧，画面像素发生变化",
+        "observed": "动态画面与三视图渲染像素存在",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "repair",
+        "to": "transport",
+        "steps": "锁定右足 F72–80 后导出选区",
+        "expected": "9 帧且水平方向锚定",
+        "observed": "读出 9 帧同一脚 X/Z",
+        "log": "logs/browserSmoke.log"
+      }
+    ],
+    "responsibilities": {
+      "skeleton": "导入和骨架选择",
+      "anomalies": "检测和定位异常",
+      "repair": "区间、关键姿态与编辑历史",
+      "compare": "双骨架同标尺的取样与绘制",
+      "transport": "时钟、时间轴及导出"
+    }
+  },
+  "review": {
+    "author": "/root",
+    "reviewer": "/root/review_gen_first、/root/review_gen_second、/root/review_features",
+    "independent": true,
+    "verdict": "pending",
+    "finalReview": true,
+    "log": "independent-review.md",
+    "reports": [
+      "review-gen-first.md",
+      "review-gen-second.md",
+      "review-features.md"
+    ]
+  }
+}

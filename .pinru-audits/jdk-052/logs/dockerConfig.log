@@ -1,0 +1,20 @@
+docker compose -p jdk052-verify config
+name: jdk052-verify
+services:
+  desk:
+    build:
+      context: /Users/cool/.codex/visualizations/2026/12/02/01a2376a-8de1-7fc3-a8ff-73b4fe8dbf9b/jdk-052
+      dockerfile: Dockerfile
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "8052"
+        protocol: tcp
+networks:
+  default:
+    name: jdk052-verify_default
+
+exit=0

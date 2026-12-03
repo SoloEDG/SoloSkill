@@ -1,0 +1,19 @@
+archive-prompts.mjs 2026-12-02
+prompt: /Users/cool/work/self-project/solo/SoloSkill/jdk-051/jdk-051_提示词_1202.md
+status: candidate_pending_p5_p6
+date: 2026-12-02
+
+beforeSha256: 7f464d080293dd4684b568621cf43841f5995422302f1f31220511d121149086
+beforeCount: 727
+
+appended: 10
+total: 737
+project: jdk-051
+promptSha256: 687411e5b7e08e4ffbee5b0e68520d69ea69afc02c0d2c1e90e766006d3fbd01
+bankSha256: 7e1bc645aff34c7577055d56df152e134b862cc13296bd2211861cb24c757a34
+newIds: 728-737
+taskIds: gen-01 .. gen-10
+
+回读：编号 1–737 连续；十题正文与当前提示词完全一致；同项目同哈希同题号不重复追加。
+规则 A 语义核对见 capacity.md 与 independent.md，文字预检不能替代。
+状态为候选待验收（独立复核 H3 未过，P6 未实跑），不是通过。

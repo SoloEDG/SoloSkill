@@ -1,0 +1,34 @@
+docker compose -p jdk052-verify ps
+NAME                   IMAGE                COMMAND                  SERVICE   CREATED                  STATUS                  PORTS
+jdk052-verify-desk-1   jdk052-verify-desk   "/docker-entrypoint.…"   desk      Less than a second ago   Up Less than a second   127.0.0.1:8052->80/tcp
+
+exit=0
+port: 127.0.0.1:8052
+
+home: <!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151819" />
+    <title>Motion Desk · 动作捕捉修整台</title>
+    <script type="module" crossorigin src="/assets/index-CWAvL1V8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-nmIrenie.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+asset: HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Thu, 03 Dec 2026 01:18:31 GMT
+Content-Type: application/javascript
+Content-Length: 730070
+Last-Modified: Thu, 03 Dec 2026 01:18:30 GMT
+Connection: keep-alive
+ETag: "6b10c366-b23d6"
+Accept-Ranges: bytes
+
+
+route matches home: true

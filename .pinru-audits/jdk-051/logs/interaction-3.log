@@ -1,0 +1,6 @@
+from: survey
+to: archive
+steps: 走到西厢 3,3 细探唱诗班花砖，再装入并运回营地卸货。
+expected: 档案新增线索并改图，背囊与营地记录同一件遗物。
+observed: 档案 1 条线索「北墙并不是滩沙」；卸货后营地 1 件、流失无（当时尚未高潮）。
+log: logs/browser.log

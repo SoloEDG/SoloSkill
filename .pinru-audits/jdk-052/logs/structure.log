@@ -1,0 +1,8 @@
+node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .
+技术栈: React + TypeScript
+业务文件: 33
+功能模块: anomalies, compare, repair, skeleton, transport
+
+结构静态预检通过；仍须复核模块职责、运行时交互，并实际构建和启动 Docker。此结果不代表最终交付验收通过。
+
+exit=0

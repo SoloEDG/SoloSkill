@@ -1,0 +1,7 @@
+docker compose -p jdk052-verify up -d --no-build
+ Container jdk052-verify-desk-1 Recreate 
+ Container jdk052-verify-desk-1 Recreated 
+ Container jdk052-verify-desk-1 Starting 
+ Container jdk052-verify-desk-1 Started 
+
+exit=0

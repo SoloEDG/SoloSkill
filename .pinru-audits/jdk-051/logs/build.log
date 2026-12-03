@@ -1,0 +1,15 @@
+command: npm run build
+
+> saltgate-priory@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 58 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.79 kB │ gzip:  0.46 kB
+dist/assets/index-CxOjylUC.css    3.11 kB │ gzip:  1.21 kB
+dist/assets/index-KyhIf-Qs.js   212.94 kB │ gzip: 68.41 kB
+✓ built in 304ms
+exit: 0

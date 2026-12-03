@@ -1,0 +1,6 @@
+from: tide
+to: coast
+steps: 在营地等待潮时，观察表定潮高从 1 到 0 再到 3，以及潮坪与院落是否上水。
+expected: 高程低于潮高且经外海连通的格子上水；营地高程 4 仍可站。
+observed: 第 12 拍高潮停积潮高 3 格，营地仍可站；潮坪与切开后的院落遗物流失。
+log: logs/browser.log

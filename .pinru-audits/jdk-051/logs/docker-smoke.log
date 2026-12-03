@@ -1,0 +1,6 @@
+command: docker compose -p jdk051-saltgate up -d after rebuild
+NAME                         IMAGE                                                                     COMMAND                  SERVICE    CREATED              STATUS              PORTS
+jdk051-saltgate-saltgate-1   sha256:6205cb0d9e0f9b6803ddd933247a6a3d786e84c53d5eeb8cef3c654882c3adf9   "/docker-entrypoint.…"   saltgate   About a minute ago   Up About a minute   127.0.0.1:8051->80/tcp
+home=200
+deep=200
+exit:0
