@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { chromium } from '/Users/cool/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ channel: 'chrome' });
+const page = await browser.newPage({ viewport: { width: 1440, height: 950 }, acceptDownloads: true });
+const errors=[];
+page.on('pageerror',e=>errors.push(e.message));
+try {
+  await page.goto('http://127.0.0.1:8056');
+  await page.getByRole('heading',{name:'编队图形',exact:true}).waitFor();
+  const before=await page.getByTestId('peak-speed').textContent();
+  const shot=await page.getByLabel('无人机演出预览').evaluate(n=>n.toDataURL());
+  await page.getByLabel('X位置',{exact:true}).fill('25');
+  await page.getByLabel('演出时刻',{exact:true}).fill('10');
+  assert.notEqual(await page.getByLabel('无人机演出预览').evaluate(n=>n.toDataURL()),shot);
+  await page.getByLabel('速度上限',{exact:true}).fill('2');
+  const after=await page.getByTestId('peak-speed').textContent();
+  assert.ok(parseFloat(after)<=2.01);
+  await page.getByLabel('最小间距',{exact:true}).fill('6');
+  const risk=page.locator('.conflicts li button').first();
+  await risk.click();
+  assert.ok(+await page.getByLabel('演出时刻',{exact:true}).inputValue()>=0);
+  const downloading=page.waitForEvent('download');
+  await page.getByRole('button',{name:'下载编排',exact:true}).click();
+  const output=await downloading;
+  await output.saveAs(new URL('./logs/independent-plan.json',import.meta.url).pathname);
+  const plan=JSON.parse(await fs.readFile(new URL('./logs/independent-plan.json',import.meta.url),'utf8'));
+  assert.equal(plan.count,40);assert.equal(plan.legs.length,3);
+  assert.equal(plan.formations.find(f=>f.id==='heart').center.x,25);
+  assert.ok(plan.legs.every(l=>l.peakSpeed<=2.01));
+  await page.screenshot({path:new URL('./logs/independent-desktop.png',import.meta.url).pathname});
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({URL:page.url(),actions:['移动心形 X=25','拖到10秒','速度=2','安全间距=6并点风险','下载并解码'],before,after,count:plan.count,legs:plan.legs.length,errors},null,2));
+} finally { await browser.close(); }

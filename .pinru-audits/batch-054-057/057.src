@@ -1,0 +1,325 @@
+@@ src/shared/document.ts
+export type Pointing = { ra: number; dec: number };
+export type Receiver = { center: number; span: number; gain: number };
+export type Filter = { smooth: number; notch: boolean; threshold: number };
+export type Spectrum = { time: number; bins: number[]; pointing: Pointing; receiver: Receiver };
+export type Observation = { id: string; start: number; end: number; rows: Spectrum[]; pointing: Pointing; receiver: Receiver };
+export type Candidate = { frequency: number; strength: number; index: number };
+export type Verdict = 'celestial' | 'terrestrial';
+export type LogEntry = { id: string; time: number; text: string; result?: 'correct' | 'wrong'; observation?: Observation };
+export const budgetSeconds = 120;
+@@ src/shared/frequency.ts
+import type { Receiver } from './document';
+export const binCount = 128;
+export function frequencyAt(receiver: Receiver, index: number) {
+  return receiver.center - receiver.span / 2 + (index + .5) / binCount * receiver.span;
+}
+export function indexAt(receiver: Receiver, frequency: number) {
+  return Math.max(0, Math.min(binCount - 1, Math.floor((frequency - receiver.center + receiver.span / 2) / receiver.span * binCount)));
+}
+@@ src/features/scan/model/sky.ts
+import type { Pointing } from '../../../shared/document';
+export const scanFields: { name: string; pointing: Pointing }[] = [
+  { name: '天鹅座方向', pointing: { ra: 192, dec: 24 } },
+  { name: '猎户座方向', pointing: { ra: 85, dec: -12 } },
+  { name: '空白参考区', pointing: { ra: 270, dec: 52 } },
+];
+export function angularDistance(first: Pointing, last: Pointing) {
+  const radians = Math.PI / 180;
+  const cosine = Math.sin(first.dec * radians) * Math.sin(last.dec * radians)
+    + Math.cos(first.dec * radians) * Math.cos(last.dec * radians) * Math.cos((first.ra - last.ra) * radians);
+  return Math.acos(Math.max(-1, Math.min(1, cosine))) / radians;
+}
+@@ src/features/scan/lib/drawSky.ts
+import type { Pointing } from '../../../shared/document';
+export function drawSky(context: CanvasRenderingContext2D, pointing: Pointing) {
+  context.fillStyle = '#101a30'; context.fillRect(0, 0, 960, 390);
+  context.strokeStyle = '#28354b'; context.lineWidth = 1;
+  for (let x = 0; x <= 960; x += 80) { context.beginPath(); context.moveTo(x, 0); context.lineTo(x, 390); context.stroke(); }
+  for (let y = 0; y <= 390; y += 65) { context.beginPath(); context.moveTo(0, y); context.lineTo(960, y); context.stroke(); }
+  for (let star = 0; star < 210; star++) {
+    const x = (star * 119.3 + 17) % 960;
+    const y = (star * 71.17 + 37) % 390;
+    context.fillStyle = star % 7 ? '#8f9daf' : '#dfdfb6';
+    context.beginPath(); context.arc(x, y, star % 7 ? .8 : 1.8, 0, Math.PI * 2); context.fill();
+  }
+  const x = pointing.ra / 360 * 960;
+  const y = (90 - pointing.dec) / 180 * 390;
+  context.strokeStyle = '#f4cf78'; context.lineWidth = 1.7;
+  context.beginPath(); context.ellipse(x, y, 42, 27, 0, 0, Math.PI * 2); context.stroke();
+  context.beginPath(); context.moveTo(x - 57, y); context.lineTo(x + 57, y); context.moveTo(x, y - 40); context.lineTo(x, y + 40); context.stroke();
+  context.fillStyle = '#e4c584'; context.font = '13px monospace';
+  context.fillText(`RA ${pointing.ra.toFixed(1)}° / DEC ${pointing.dec.toFixed(1)}°`, Math.min(650, x + 50), Math.max(22, y - 18));
+}
+@@ src/features/scan/ui/SkyCanvas.tsx
+import { useEffect, useRef } from 'react';
+import type { Pointing } from '../../../shared/document';
+import { drawSky } from '../lib/drawSky';
+export function SkyCanvas({ pointing, update }: { pointing: Pointing; update: (value: Pointing) => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { ref.current!.width = 960; ref.current!.height = 390; drawSky(ref.current!.getContext('2d')!, pointing); }, [pointing]);
+  return <canvas ref={ref} aria-label="天区扫描图" onClick={event => {
+    const box = event.currentTarget.getBoundingClientRect();
+    update({ ra: Math.round((event.clientX - box.left) / box.width * 360), dec: Math.round(90 - (event.clientY - box.top) / box.height * 180) });
+  }} />;
+}
+@@ src/features/scan/ui/ScanPanel.tsx
+import type { Pointing } from '../../../shared/document';
+import { scanFields } from '../model/sky';
+export function ScanPanel({ pointing, update, observe, remaining }: { pointing: Pointing; update: (pointing: Pointing) => void; observe: () => void; remaining: number }) {
+  return <section><h2>天区扫描</h2><div className="field-buttons">{scanFields.map(field => <button key={field.name} onClick={() => update({ ...field.pointing })}>{field.name}</button>)}</div>
+    <label>赤经 <output>{pointing.ra.toFixed(0)}°</output><input aria-label="赤经" type="range" min="0" max="360" value={pointing.ra} onChange={event => update({ ...pointing, ra: +event.target.value })} /></label>
+    <label>赤纬 <output>{pointing.dec.toFixed(0)}°</output><input aria-label="赤纬" type="range" min="-90" max="90" value={pointing.dec} onChange={event => update({ ...pointing, dec: +event.target.value })} /></label>
+    <button className="primary full" disabled={remaining < 4} onClick={observe}>积分观测 4 s</button>
+  </section>;
+}
+@@ src/features/scan/index.ts
+export { angularDistance } from './model/sky';
+export { SkyCanvas } from './ui/SkyCanvas';
+export { ScanPanel } from './ui/ScanPanel';
+@@ src/features/tuning/model/sources.ts
+import type { Pointing } from '../../../shared/document';
+export type RadioSource = { pointing: Pointing; frequency: number; drift: number; period: number; terrestrial: boolean };
+export const radioSources: RadioSource[] = [
+  { pointing: { ra: 192, dec: 24 }, frequency: 1420.34, drift: .00035, period: 8, terrestrial: false },
+  { pointing: { ra: 85, dec: -12 }, frequency: 1419.68, drift: -.0002, period: 5.5, terrestrial: false },
+  { pointing: { ra: 0, dec: 0 }, frequency: 1420.62, drift: 0, period: 0, terrestrial: true },
+];
+export function noise(time: number, index: number) {
+  const hash = Math.sin(time * 127.31 + index * 311.17) * 43758.5453;
+  return hash - Math.floor(hash);
+}
+@@ src/features/tuning/lib/capture.ts
+import type { Observation, Pointing, Receiver, Spectrum } from '../../../shared/document';
+import { binCount, frequencyAt } from '../../../shared/frequency';
+import { angularDistance } from '../../scan';
+import { noise, radioSources } from '../model/sources';
+export function capture(pointing: Pointing, receiver: Receiver, start: number): Observation {
+  const rows: Spectrum[] = Array.from({ length: 16 }, (_, row) => {
+    const time = start + (row + .5) * .25;
+    const bins = Array.from({ length: binCount }, (_, index) => {
+      const frequency = frequencyAt(receiver, index);
+      let intensity = .5 + noise(time, index) * .75;
+      for (const source of radioSources) {
+        const attenuation = source.terrestrial ? 1 : Math.exp(-Math.pow(angularDistance(pointing, source.pointing) / 13, 2));
+        const phase = source.period ? (time % source.period) / source.period : .15;
+        const pulse = source.period ? .08 + 4 * Math.exp(-Math.pow((phase - .3) / .13, 2)) : 2;
+        const width = Math.max(.012, receiver.span / binCount);
+        intensity += pulse * attenuation * Math.exp(-Math.pow((frequency - source.frequency - source.drift * time) / width, 2));
+      }
+      return intensity * receiver.gain;
+    });
+    return { time, bins, pointing: { ...pointing }, receiver: { ...receiver } };
+  });
+  return { id: crypto.randomUUID(), start, end: start + 4, rows, pointing: { ...pointing }, receiver: { ...receiver } };
+}
+@@ src/features/tuning/ui/TuningPanel.tsx
+import type { Receiver } from '../../../shared/document';
+export function TuningPanel({ receiver, update }: { receiver: Receiver; update: (receiver: Receiver) => void }) {
+  return <section><h2>频段调谐 <span>MHz</span></h2>
+    <label>中心频率 <output>{receiver.center.toFixed(2)}</output><input aria-label="中心频率" type="range" min="1419" max="1421" step=".01" value={receiver.center} onChange={event => update({ ...receiver, center: +event.target.value })} /></label>
+    <label>接收带宽<select aria-label="接收带宽" value={receiver.span} onChange={event => update({ ...receiver, span: +event.target.value })}><option value="2">2.0 MHz</option><option value="1">1.0 MHz</option><option value=".5">0.5 MHz</option></select></label>
+    <label>增益 <output>{receiver.gain.toFixed(1)}×</output><input aria-label="接收增益" type="range" min=".5" max="2" step=".1" value={receiver.gain} onChange={event => update({ ...receiver, gain: +event.target.value })} /></label>
+  </section>;
+}
+@@ src/features/tuning/index.ts
+export { capture } from './lib/capture';
+export { radioSources } from './model/sources';
+export { TuningPanel } from './ui/TuningPanel';
+@@ src/features/filtering/lib/filter.ts
+import type { Filter, Spectrum } from '../../../shared/document';
+import { frequencyAt } from '../../../shared/frequency';
+export function filterSpectrum(row: Spectrum, filter: Filter) {
+  const bins = row.bins.map((_, index) => {
+    const start = Math.max(0, index - filter.smooth);
+    const end = Math.min(row.bins.length, index + filter.smooth + 1);
+    return row.bins.slice(start, end).reduce((sum, value) => sum + value, 0) / (end - start);
+  });
+  return bins.map((value, index) => filter.notch && Math.abs(frequencyAt(row.receiver, index) - 1420.62) < .045 ? 0 : value / row.receiver.gain);
+}
+@@ src/features/filtering/model/average.ts
+import type { Filter, Observation } from '../../../shared/document';
+import { filterSpectrum } from '../lib/filter';
+export function averageSpectrum(observation: Observation, filter: Filter) {
+  const output = Array(observation.rows[0].bins.length).fill(0) as number[];
+  for (const row of observation.rows) filterSpectrum(row, filter).forEach((value, index) => output[index] += value / observation.rows.length);
+  return output;
+}
+@@ src/features/filtering/ui/FilterPanel.tsx
+import type { Filter } from '../../../shared/document';
+export function FilterPanel({ filter, update }: { filter: Filter; update: (filter: Filter) => void }) {
+  return <section><h2>信号过滤</h2><label>平滑半径 <output>{filter.smooth} 个频格</output>
+    <input aria-label="平滑半径" type="range" min="0" max="3" step="1" value={filter.smooth} onChange={event => update({ ...filter, smooth: +event.target.value })} /></label>
+    <label>候选门槛 <output>{filter.threshold.toFixed(1)}</output><input aria-label="候选门槛" type="range" min="1" max="3" step=".1" value={filter.threshold} onChange={event => update({ ...filter, threshold: +event.target.value })} /></label>
+    <label className="check"><input aria-label="剔除已知地面载波" type="checkbox" checked={filter.notch} onChange={event => update({ ...filter, notch: event.target.checked })} />剔除 1420.62 MHz 已知载波</label>
+  </section>;
+}
+@@ src/features/filtering/index.ts
+export { filterSpectrum } from './lib/filter';
+export { averageSpectrum } from './model/average';
+export { FilterPanel } from './ui/FilterPanel';
+@@ src/features/analysis/model/candidates.ts
+import type { Candidate, Observation } from '../../../shared/document';
+import { frequencyAt } from '../../../shared/frequency';
+export function findCandidates(bins: number[], observation: Observation, threshold: number): Candidate[] {
+  return bins.flatMap((strength, index) =>
+    strength >= threshold && strength >= (bins[index - 1] ?? -Infinity) && strength > (bins[index + 1] ?? -Infinity)
+      ? [{ frequency: frequencyAt(observation.receiver, index), strength, index }] : []);
+}
+@@ src/features/analysis/lib/judge.ts
+import type { Observation, Verdict } from '../../../shared/document';
+import { angularDistance } from '../../scan';
+import { radioSources } from '../../tuning';
+export function judge(observation: Observation, frequency: number, verdict: Verdict) {
+  const time = (observation.start + observation.end) / 2;
+  const source = radioSources.find(source => Math.abs(source.frequency + source.drift * time - frequency) < .055
+    && (source.terrestrial || angularDistance(observation.pointing, source.pointing) < 15));
+  if (!source) return false;
+  return (source.terrestrial ? 'terrestrial' : 'celestial') === verdict;
+}
+@@ src/features/analysis/lib/drawWaterfall.ts
+import type { Filter, Observation } from '../../../shared/document';
+import { filterSpectrum } from '../../filtering';
+export function drawWaterfall(canvas: HTMLCanvasElement, observations: Observation[], filter: Filter) {
+  canvas.width = 960; canvas.height = 300;
+  const context = canvas.getContext('2d')!;
+  context.fillStyle = '#0c1528'; context.fillRect(0, 0, 960, 300);
+  const rows = observations.flatMap(observation => observation.rows).slice(-80);
+  rows.forEach((row, y) => {
+    const bins = filterSpectrum(row, filter);
+    bins.forEach((value, x) => {
+      const strength = Math.min(1, value / 4);
+      context.fillStyle = `rgb(${Math.round(13 + strength * 225)},${Math.round(28 + strength * 166)},${Math.round(51 + strength * 28)})`;
+      context.fillRect(x * 7.5, y * 300 / Math.max(1, rows.length), 7.6, 300 / Math.max(1, rows.length) + .2);
+    });
+  });
+}
+@@ src/features/analysis/ui/Waterfall.tsx
+import { useEffect, useRef } from 'react';
+import type { Filter, Observation } from '../../../shared/document';
+import { drawWaterfall } from '../lib/drawWaterfall';
+export function Waterfall({ observations, filter }: { observations: Observation[]; filter: Filter }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => drawWaterfall(ref.current!, observations, filter), [observations, filter]);
+  return <canvas ref={ref} aria-label="频谱瀑布图" />;
+}
+@@ src/features/analysis/ui/AnalysisPanel.tsx
+import type { Candidate, Observation, Verdict } from '../../../shared/document';
+import { useEffect, useRef } from 'react';
+export function AnalysisPanel({ observation, bins, candidates, claim, remaining }: {
+  observation?: Observation; bins: number[]; candidates: Candidate[]; claim: (candidate: Candidate, verdict: Verdict) => void; remaining: number;
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const context = canvas.current!.getContext('2d')!;
+    context.clearRect(0, 0, 640, 130);
+    context.strokeStyle = '#efc76e'; context.lineWidth = 2; context.beginPath();
+    bins.forEach((value, index) => {
+      const x = index / Math.max(1, bins.length - 1) * 640;
+      const y = 122 - Math.min(5, value) / 5 * 112;
+      if (index === 0) context.moveTo(x, y); else context.lineTo(x, y);
+    });
+    context.stroke();
+  }, [bins]);
+  return <section className="event-analysis"><h2>事件分析 <span>{observation ? `${observation.start}–${observation.end} s` : '等待观测'}</span></h2>
+    <canvas ref={canvas} width="640" height="130" aria-label="平均频谱" />
+    <div className="candidate-list">{candidates.length ? candidates.map(candidate => <div key={candidate.index}>
+      <span className="mono">{candidate.frequency.toFixed(4)} MHz</span><span>强度 {candidate.strength.toFixed(2)}</span>
+      <button disabled={remaining < 8} onClick={() => claim(candidate, 'celestial')}>判为天体</button>
+      <button disabled={remaining < 8} onClick={() => claim(candidate, 'terrestrial')}>判为地面</button></div>) : <p>没有超过门槛的局部峰。调整指向，连续观测检查变化。</p>}</div>
+  </section>;
+}
+@@ src/features/analysis/index.ts
+export { findCandidates } from './model/candidates';
+export { judge } from './lib/judge';
+export { Waterfall } from './ui/Waterfall';
+export { AnalysisPanel } from './ui/AnalysisPanel';
+@@ src/features/log/model/entries.ts
+import type { LogEntry } from '../../../shared/document';
+export function appendLog(entries: LogEntry[], text: string, time: number, extra: Partial<LogEntry> = {}) {
+  return [...entries, { ...extra, id: crypto.randomUUID(), text, time }];
+}
+@@ src/features/log/lib/download.ts
+import type { LogEntry } from '../../../shared/document';
+export function downloadLog(entries: LogEntry[]) {
+  const blob = new Blob([JSON.stringify({ version: 1, entries }, null, 2)], { type: 'application/json' });
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = href; link.download = 'radio-observation-log.json'; link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+@@ src/features/log/ui/LogPanel.tsx
+import type { LogEntry, Observation } from '../../../shared/document';
+import { downloadLog } from '../lib/download';
+export function LogPanel({ entries, review }: { entries: LogEntry[]; review: (observation: Observation) => void }) {
+  return <section className="observation-log"><h2>观测日志 <button onClick={() => downloadLog(entries)}>下载日志</button></h2>
+    <ol>{entries.slice().reverse().map(entry => <li key={entry.id} className={entry.result ?? ''}><span className="mono">T+{entry.time}s</span>
+      <span>{entry.text}</span>{entry.observation && <button onClick={() => review(entry.observation!)}>复看原始观测</button>}</li>)}</ol>
+  </section>;
+}
+@@ src/features/log/index.ts
+export { appendLog } from './model/entries';
+export { LogPanel } from './ui/LogPanel';
+@@ src/app/useObservatory.ts
+import { useMemo, useState } from 'react';
+import type { Candidate, Filter, LogEntry, Observation, Pointing, Receiver, Verdict } from '../shared/document';
+import { budgetSeconds } from '../shared/document';
+import { capture } from '../features/tuning';
+import { averageSpectrum } from '../features/filtering';
+import { findCandidates, judge } from '../features/analysis';
+import { appendLog } from '../features/log';
+export function useObservatory() {
+  const [pointing, setPointing] = useState<Pointing>({ ra: 192, dec: 24 });
+  const [receiver, setReceiver] = useState<Receiver>({ center: 1420, span: 2, gain: 1 });
+  const [filter, setFilter] = useState<Filter>({ smooth: 0, notch: false, threshold: 1.4 });
+  const [elapsed, setElapsed] = useState(0);
+  const [observations, setObservations] = useState<Observation[]>([]);
+  const [selected, setSelected] = useState<Observation>();
+  const [entries, setEntries] = useState<LogEntry[]>([]);
+  const [claims, setClaims] = useState<string[]>([]);
+  const [score, setScore] = useState(0);
+  const bins = useMemo(() => selected ? averageSpectrum(selected, filter) : [], [selected, filter]);
+  const candidates = selected ? findCandidates(bins, selected, filter.threshold) : [];
+  function observe() {
+    if (elapsed + 4 > budgetSeconds) return;
+    const observation = capture(pointing, receiver, elapsed);
+    setElapsed(value => value + 4);
+    setObservations(previous => [...previous, observation]);
+    setSelected(observation);
+    setEntries(previous => appendLog(previous, `积分 4 s · RA ${pointing.ra}° / DEC ${pointing.dec}° · ${receiver.center.toFixed(2)} MHz`, observation.end, { observation }));
+  }
+  function claim(candidate: Candidate, verdict: Verdict) {
+    if (!selected || elapsed + 8 > budgetSeconds) return;
+    const key = selected.id + '/' + candidate.index;
+    if (claims.includes(key)) return;
+    const correct = judge(selected, candidate.frequency, verdict);
+    setClaims(previous => [...previous, key]);
+    setElapsed(value => value + 8);
+    setScore(value => value + (correct ? 10 : -5));
+    setEntries(previous => appendLog(previous, `${candidate.frequency.toFixed(4)} MHz 判为${verdict === 'celestial' ? '天体' : '地面'}，${correct ? '验证正确 +10' : '判断有误 -5'}，复核占用 8 s`, elapsed + 8, { result: correct ? 'correct' : 'wrong', observation: selected }));
+  }
+  return { pointing, setPointing, receiver, setReceiver, filter, setFilter, elapsed, observations, selected, setSelected, entries, score, bins, candidates, observe, claim, remaining: budgetSeconds - elapsed };
+}
+@@ src/app/Workspace.tsx
+import { useObservatory } from './useObservatory';
+import { SkyCanvas, ScanPanel } from '../features/scan';
+import { TuningPanel } from '../features/tuning';
+import { FilterPanel } from '../features/filtering';
+import { AnalysisPanel, Waterfall } from '../features/analysis';
+import { LogPanel } from '../features/log';
+export function Workspace() {
+  const radio = useObservatory();
+  const selectedReceiver = radio.selected?.receiver;
+  const visible = radio.observations.filter(observation => observation.receiver.center === selectedReceiver?.center && observation.receiver.span === selectedReceiver?.span);
+  return <div className="radio-app"><header><div><span className="eyebrow">DEEP FIELD / RADIO SEARCH</span><h1>深空来信 <span>射电信号搜寻游戏</span></h1></div>
+    <div className="radio-budget"><strong data-testid="remaining">{radio.remaining} s</strong><span>剩余观测时段</span><span>得分 {radio.score}</span></div></header>
+    <main className="radio-layout"><aside><ScanPanel pointing={radio.pointing} update={radio.setPointing} observe={radio.observe} remaining={radio.remaining} />
+      <TuningPanel receiver={radio.receiver} update={radio.setReceiver} /><FilterPanel filter={radio.filter} update={radio.setFilter} /></aside>
+      <div className="radio-center"><section className="sky-panel"><h2>天区扫描 <span>点击星图选择指向</span></h2><SkyCanvas pointing={radio.pointing} update={radio.setPointing} /></section>
+        <section className="waterfall-panel"><h2>连续观测 <span>{selectedReceiver ? `${(selectedReceiver.center - selectedReceiver.span / 2).toFixed(2)}–${(selectedReceiver.center + selectedReceiver.span / 2).toFixed(2)} MHz` : '频谱瀑布'}</span></h2>
+          <Waterfall observations={visible} filter={radio.filter} /><p>向下为观测先后；保留同带宽历史，指向变化可由日志核对。</p></section>
+        <AnalysisPanel observation={radio.selected} bins={radio.bins} candidates={radio.candidates} claim={radio.claim} remaining={radio.remaining} />
+      </div><aside><LogPanel entries={radio.entries} review={radio.setSelected} />
+        <section><h2>观测任务</h2><p>先连续观测，再改变指向和过滤条件。天体脉冲随时间变化，地面载波会出现在多个天区。</p><p>本地合成信号。每次积分消耗 4 秒，判断复核消耗 8 秒。</p></section></aside>
+    </main></div>;
+}

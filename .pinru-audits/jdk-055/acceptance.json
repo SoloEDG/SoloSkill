@@ -1,0 +1,3021 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "bc1e76060e62f7315e40a80f5f4e6011e9479698c72e297205e81c091126169f",
+  "promptSha256": "03f3734f930ca2dddaebce699f3eb542f20392c51593fcc2371e160cfa42d1e6",
+  "status": "pending-p6",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿用上一项目，每项目10个0-1代码生成、5个Feature迭代"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node <skill>/scripts/check-cohesion.mjs <project>",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p <id>-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p <id>-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose ps + HTTP首页、静态入口和深链接",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node ../batch-054-057/browser.mjs，独立浏览器重跑",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "React与浏览器本地运算，Vite构建由nginx静态托管，无业务后端。",
+    "cohesion": "五模块通过公开入口、共享领域文档及少量上层路由连通。结构检查与浏览器操作分别验证。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "cameras": "同一程序化演出的四机位画面及选择",
+      "switcher": "预监和直播切换、节目状态按时刻确认",
+      "graphics": "预监字幕编辑与送播图层",
+      "audio": "音乐、人声、环境和主输出增益及WebAudio监听",
+      "review": "按节目时钟回看已播状态、事件跳转与记录下载"
+    },
+    "interactions": [
+      {
+        "from": "cameras",
+        "to": "switcher",
+        "steps": "选侧台预监，编辑标题，核对送出前PGM保持原画面",
+        "expected": "相关计算与视图使用相同输入",
+        "observed": "浏览器实际操作及断言通过",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "switcher",
+        "to": "graphics",
+        "steps": "CUT送出后核对摄像机和字幕同时变化",
+        "expected": "新计算输出进入对应视图",
+        "observed": "真实画布/读数随输入变化",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "audio",
+        "to": "review",
+        "steps": "启动演出后暂停，调整人声推子，拖回零时刻核对已播状态；开启实际音频监听并暂停、下载节目记录",
+        "expected": "回看、记录或预览对应确认结果",
+        "observed": "本次日志含实际状态与下载内容验证",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "review": {
+    "author": "Codex /root",
+    "reviewer": "audit_054_055",
+    "independent": true,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "promptBank": {
+    "beforeSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+    "beforeCount": 767,
+    "currentSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+    "currentCount": 767,
+    "status": "pending",
+    "range": null,
+    "entries": []
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "difficulty": "困难",
+      "goal": "给演出加一台绿幕机位，让主唱与半透明薄纱能合到另一幅舞台画面",
+      "itemSha256": "bb66662a7c96d006b92c2ec3f5079a85caa71cbca6d9048351e333f9c47d715e",
+      "categoryEvidence": "新增完整能力。没有绿幕、透明度证据和素材输入。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "给演出加一台绿幕机位，让主唱与半透明薄纱能合到另一幅舞台画面。",
+        "attempt": "选侧台预监，编辑标题，核对送出前PGM保持原画面",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为没有绿幕、透明度证据和素材输入。",
+        "expected": "给演出加一台绿幕机位，让主唱与半透明薄纱能合到另一幅舞台画面",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "背景换成亮暗不同的画面时保住真实纱纹和肤色，节目回看能复现当时采用的背景、遮罩及尚未确认的边缘。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "薄纱会混入背景绿光，真绿衣却要保留，手臂从纱后经过时两者的遮挡次序也会变化。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "预监里可查看原片、透明度和溢色修正，证据不足的边缘标成待确认，不能静默吃掉衣饰。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "薄纱会混入背景绿光，真绿衣却要保留，手臂从纱后经过时两者的遮挡次序也会变化。",
+          "failureCase": "预监里可查看原片、透明度和溢色修正，证据不足的边缘标成待确认，不能静默吃掉衣饰。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "薄纱会混入背景绿光，真绿衣却要保留，手臂从纱后经过时两者的遮挡次序也会变化。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有绿幕、透明度证据和素材输入将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "薄纱会混入背景绿光，真绿衣却要保留，手臂从纱后经过时两者的遮挡次序也会变化。",
+          "steps": "薄纱会混入背景绿光，真绿衣却要保留，手臂从纱后经过时两者的遮挡次序也会变化。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "绿幕素材、背景和保护证据及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入时序matte/溢色与未决支持并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/cameras/lib/keyerSolver.ts",
+          "action": "add",
+          "reason": "时序matte/溢色与未决支持属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/cameras/ui/KeyerPanel.tsx",
+          "action": "add",
+          "reason": "绿幕素材、背景和保护证据和原片/alpha/留出动作检查的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/cameras/lib/keyerRender.ts",
+          "action": "add",
+          "reason": "原片/alpha/留出动作检查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“带无人背景、保护前景和运动观测的时序透明度/前景色推导。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "给演出加一台绿幕机位，让主唱与半透明薄纱能合到另一幅舞台画面。允许先采一段无人背景，圈出确定属于演员的绿色衣饰，再记录几帧边缘运动。",
+          "expected": "给演出加一台绿幕机位，让主唱与半透明薄纱能合到另一幅舞台画面"
+        },
+        {
+          "kind": "boundary",
+          "steps": "预监里可查看原片、透明度和溢色修正，证据不足的边缘标成待确认，不能静默吃掉衣饰。",
+          "expected": "背景换成亮暗不同的画面时保住真实纱纹和肤色，节目回看能复现当时采用的背景、遮罩及尚未确认的边缘。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有绿幕、透明度证据和素材输入",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-01",
+        "itemSha256": "bb66662a7c96d006b92c2ec3f5079a85caa71cbca6d9048351e333f9c47d715e",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "带无人背景、保护前景和运动观测的时序透明度/前景色推导。 真实绿衣与混绿薄纱可同色，跨人遮挡时需独立证据支持matte而非单帧阈值。",
+        "shortcutAnalysis": "最简核对从“带无人背景、保护前景和运动观测的时序透明度/前景色推导。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "绿幕素材、背景和保护证据及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入时序matte/溢色与未决支持并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/cameras/lib/keyerSolver.ts",
+            "action": "add",
+            "reason": "时序matte/溢色与未决支持属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/cameras/ui/KeyerPanel.tsx",
+            "action": "add",
+            "reason": "绿幕素材、背景和保护证据和原片/alpha/留出动作检查的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/cameras/lib/keyerRender.ts",
+            "action": "add",
+            "reason": "原片/alpha/留出动作检查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-02",
+      "difficulty": "困难",
+      "goal": "想把一台固定特写机改为可预约构图的云台机",
+      "itemSha256": "9957d67a62bde174be478f88bc2f1876f3bc6e0f13454caba780f41100846188",
+      "categoryEvidence": "新增完整能力。机位是固定视角，无云台动力与构图预约。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "想把一台固定特写机改为可预约构图的云台机。",
+        "attempt": "CUT送出后核对摄像机和字幕同时变化",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为机位是固定视角，无云台动力与构图预约。",
+        "expected": "想把一台固定特写机改为可预约构图的云台机",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "确认后摄像机实际沿轨迹走，切入的画面、字幕安全区和节目回看都来自那一刻真实的机位与镜头状态。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "给它设置转头速度、加速度、焦距范围和舞台可见区，我能在未来某个音乐点预约两位演员都进画面，同时锁住当前必须播完的一段特写。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "主唱横穿近处立柱时，能达到目标角度也可能没有可播画面，先拉广能避遮挡却可能失去最低人物大小。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给它设置转头速度、加速度、焦距范围和舞台可见区，我能在未来某个音乐点预约两位演员都进画面，同时锁住当前必须播完的一段特写。",
+          "failureCase": "主唱横穿近处立柱时，能达到目标角度也可能没有可播画面，先拉广能避遮挡却可能失去最低人物大小。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "给它设置转头速度、加速度、焦距范围和舞台可见区，我能在未来某个音乐点预约两位演员都进画面，同时锁住当前必须播完的一段特写。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "机位是固定视角，无云台动力与构图预约将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "给它设置转头速度、加速度、焦距范围和舞台可见区，我能在未来某个音乐点预约两位演员都进画面，同时锁住当前必须播完的一段特写。",
+          "steps": "给它设置转头速度、加速度、焦距范围和舞台可见区，我能在未来某个音乐点预约两位演员都进画面，同时锁住当前必须播完的一段特写。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "机械镜头和预约构图及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入约束轨迹/投影/遮挡可达性并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/cameras/lib/ptzSolver.ts",
+          "action": "add",
+          "reason": "约束轨迹/投影/遮挡可达性属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/cameras/ui/PtzPanel.tsx",
+          "action": "add",
+          "reason": "机械镜头和预约构图和预监轨迹及预约冲突的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/cameras/lib/ptzRender.ts",
+          "action": "add",
+          "reason": "预监轨迹及预约冲突的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“带拍摄占用的云台角度/焦距可达轨迹与构图预约。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想把一台固定特写机改为可预约构图的云台机。给它设置转头速度、加速度、焦距范围和舞台可见区，我能在未来某个音乐点预约两位演员都进画面，同时锁住当前必须播完的一段特写。",
+          "expected": "想把一台固定特写机改为可预约构图的云台机"
+        },
+        {
+          "kind": "boundary",
+          "steps": "主唱横穿近处立柱时，能达到目标角度也可能没有可播画面，先拉广能避遮挡却可能失去最低人物大小。",
+          "expected": "确认后摄像机实际沿轨迹走，切入的画面、字幕安全区和节目回看都来自那一刻真实的机位与镜头状态。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "机位是固定视角，无云台动力与构图预约",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-02",
+        "itemSha256": "9957d67a62bde174be478f88bc2f1876f3bc6e0f13454caba780f41100846188",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "带拍摄占用的云台角度/焦距可达轨迹与构图预约。 达到角度不等于避柱且人够大，保持当前镜头与下一时窗的连续轨迹需联合计划。",
+        "shortcutAnalysis": "最简核对从“带拍摄占用的云台角度/焦距可达轨迹与构图预约。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "机械镜头和预约构图及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入约束轨迹/投影/遮挡可达性并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/cameras/lib/ptzSolver.ts",
+            "action": "add",
+            "reason": "约束轨迹/投影/遮挡可达性属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/cameras/ui/PtzPanel.tsx",
+            "action": "add",
+            "reason": "机械镜头和预约构图和预监轨迹及预约冲突的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/cameras/lib/ptzRender.ts",
+            "action": "add",
+            "reason": "预监轨迹及预约冲突的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-03",
+      "difficulty": "困难",
+      "goal": "加一条来自模拟远端的机位素材，数据包按录制时刻到达，有乱序、延迟波动和一小段丢包",
+      "itemSha256": "f31dbe688c06c1cada1ac378ee6133da6358f6719177a63a2f02afc8ab5829b4",
+      "categoryEvidence": "新增完整能力。无数据包、接收缓冲和远端时钟。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "加一条来自模拟远端的机位素材，数据包按录制时刻到达，有乱序、延迟波动和一小段丢包。",
+        "attempt": "启动演出后暂停，调整人声推子，拖回零时刻核对已播状态",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为无数据包、接收缓冲和远端时钟。",
+        "expected": "加一条来自模拟远端的机位素材，数据包按录制时刻到达，有乱序、延迟波动和一小段丢包",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "节目回看保留真正播出的帧与声音及缺失标记，重复同一包序应得到相同节目。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "接入前允许给最大可接受节目延迟和音画误差，预监能查看缓冲占用及可播范围。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "节目回看保留真正播出的帧与声音及缺失标记，重复同一包序应得到相同节目。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "接入前允许给最大可接受节目延迟和音画误差，预监能查看缓冲占用及可播范围。",
+          "failureCase": "节目回看保留真正播出的帧与声音及缺失标记，重复同一包序应得到相同节目。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "接入前允许给最大可接受节目延迟和音画误差，预监能查看缓冲占用及可播范围。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "无数据包、接收缓冲和远端时钟将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "接入前允许给最大可接受节目延迟和音画误差，预监能查看缓冲占用及可播范围。",
+          "steps": "接入前允许给最大可接受节目延迟和音画误差，预监能查看缓冲占用及可播范围。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "时间戳包序和延迟/带宽界及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入时钟/重排/追赶/缺失映射并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/cameras/lib/remoteFeedSolver.ts",
+          "action": "add",
+          "reason": "时钟/重排/追赶/缺失映射属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/cameras/ui/RemoteFeedPanel.tsx",
+          "action": "add",
+          "reason": "时间戳包序和延迟/带宽界和预监缓存与实际缺帧证据的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/cameras/lib/remoteFeedRender.ts",
+          "action": "add",
+          "reason": "预监缓存与实际缺帧证据的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“源钟/节目钟映射、乱序包缓存和有界延迟下的实际播出决策。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "加一条来自模拟远端的机位素材，数据包按录制时刻到达，有乱序、延迟波动和一小段丢包。接入前允许给最大可接受节目延迟和音画误差，预监能查看缓冲占用及可播范围。",
+          "expected": "加一条来自模拟远端的机位素材，数据包按录制时刻到达，有乱序、延迟波动和一小段丢包"
+        },
+        {
+          "kind": "boundary",
+          "steps": "节目回看保留真正播出的帧与声音及缺失标记，重复同一包序应得到相同节目。",
+          "expected": "节目回看保留真正播出的帧与声音及缺失标记，重复同一包序应得到相同节目。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "无数据包、接收缓冲和远端时钟",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-03",
+        "itemSha256": "f31dbe688c06c1cada1ac378ee6133da6358f6719177a63a2f02afc8ab5829b4",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "源钟/节目钟映射、乱序包缓存和有界延迟下的实际播出决策。 固定缓冲在漂移下超时，纯丢帧伤起拍，音画证据与延迟界需共同选择。",
+        "shortcutAnalysis": "最简核对从“源钟/节目钟映射、乱序包缓存和有界延迟下的实际播出决策。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "时间戳包序和延迟/带宽界及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入时钟/重排/追赶/缺失映射并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/cameras/lib/remoteFeedSolver.ts",
+            "action": "add",
+            "reason": "时钟/重排/追赶/缺失映射属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/cameras/ui/RemoteFeedPanel.tsx",
+            "action": "add",
+            "reason": "时间戳包序和延迟/带宽界和预监缓存与实际缺帧证据的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/cameras/lib/remoteFeedRender.ts",
+            "action": "add",
+            "reason": "预监缓存与实际缺帧证据的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-04",
+      "difficulty": "困难",
+      "goal": "我要把一段隔行扫描的旧机位接进当前逐帧节目",
+      "itemSha256": "5e61c6ad5d253c6e5c85adfe6912be541ba24c8e9d67343acc53ffaac0d5b868",
+      "categoryEvidence": "新增完整能力。无隔行输入或场时刻。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "我要把一段隔行扫描的旧机位接进当前逐帧节目。",
+        "attempt": "开启实际音频监听并暂停、下载节目记录",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为无隔行输入或场时刻。",
+        "expected": "我要把一段隔行扫描的旧机位接进当前逐帧节目",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "回看可从最终帧回到参与的原场，导出的逐帧节目在指定帧率下持续核对动作与字幕出现时刻。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "直接合两场会在运动边缘长梳齿，逐场拉伸又可能把静止细字跳成闪烁。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请在预监逐场查看采用的时间证据，为运动区和静区保住各自能证明的细节，并与其他机位的同一动作对齐。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "直接合两场会在运动边缘长梳齿，逐场拉伸又可能把静止细字跳成闪烁。",
+          "failureCase": "请在预监逐场查看采用的时间证据，为运动区和静区保住各自能证明的细节，并与其他机位的同一动作对齐。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "直接合两场会在运动边缘长梳齿，逐场拉伸又可能把静止细字跳成闪烁。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "无隔行输入或场时刻将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "直接合两场会在运动边缘长梳齿，逐场拉伸又可能把静止细字跳成闪烁。",
+          "steps": "直接合两场会在运动边缘长梳齿，逐场拉伸又可能把静止细字跳成闪烁。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "真实场素材/场序/场时刻及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入场感知重建和节目帧映射并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/cameras/lib/deinterlaceSolver.ts",
+          "action": "add",
+          "reason": "场感知重建和节目帧映射属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/cameras/ui/DeinterlacePanel.tsx",
+          "action": "add",
+          "reason": "真实场素材/场序/场时刻和场贡献与未决像素回查的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/cameras/lib/deinterlaceRender.ts",
+          "action": "add",
+          "reason": "场贡献与未决像素回查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“按原场时刻和采样支持的运动感知逐帧重建。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我要把一段隔行扫描的旧机位接进当前逐帧节目。素材会注明上下场顺序、场率和每场实际曝光时刻，舞台上既有快速横移的人，也有原地细条纹背景。",
+          "expected": "我要把一段隔行扫描的旧机位接进当前逐帧节目"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请在预监逐场查看采用的时间证据，为运动区和静区保住各自能证明的细节，并与其他机位的同一动作对齐。",
+          "expected": "回看可从最终帧回到参与的原场，导出的逐帧节目在指定帧率下持续核对动作与字幕出现时刻。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "无隔行输入或场时刻",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-04",
+        "itemSha256": "5e61c6ad5d253c6e5c85adfe6912be541ba24c8e9d67343acc53ffaac0d5b868",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "按原场时刻和采样支持的运动感知逐帧重建。 合场保静态却梳齿，单场保运动却失细字，欠采样与缺场只能保不确定域。",
+        "shortcutAnalysis": "最简核对从“按原场时刻和采样支持的运动感知逐帧重建。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "真实场素材/场序/场时刻及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入场感知重建和节目帧映射并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/cameras/lib/deinterlaceSolver.ts",
+            "action": "add",
+            "reason": "场感知重建和节目帧映射属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/cameras/ui/DeinterlacePanel.tsx",
+            "action": "add",
+            "reason": "真实场素材/场序/场时刻和场贡献与未决像素回查的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/cameras/lib/deinterlaceRender.ts",
+            "action": "add",
+            "reason": "场贡献与未决像素回查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-05",
+      "difficulty": "困难",
+      "goal": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄",
+      "itemSha256": "03d3c7edbecc89a66439040d751f66e496f025f485bc01410f5774b24fce74f3",
+      "categoryEvidence": "新增完整能力。只有合成振荡器，没有多话筒直达/混响分量。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄。",
+        "attempt": "选侧台预监，编辑标题，核对送出前PGM保持原画面",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为只有合成振荡器，没有多话筒直达/混响分量。",
+        "expected": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "确认后用同一延时和来源状态送节目，跨机位切镜不会重置声波相位，回看及试听可核对走动前后的音色与真正参与的话筒。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "确认后用同一延时和来源状态送节目，跨机位切镜不会重置声波相位，回看及试听可核对走动前后的音色与真正参与的话筒。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄。",
+          "failureCase": "确认后用同一延时和来源状态送节目，跨机位切镜不会重置声波相位，回看及试听可核对走动前后的音色与真正参与的话筒。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "只有合成振荡器，没有多话筒直达/混响分量将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄。",
+          "steps": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "原始话筒波形/位置/钟差及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入多声源传递支持和延时混合并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/audio/lib/micAlignSolver.ts",
+          "action": "add",
+          "reason": "多声源传递支持和延时混合属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/audio/ui/MicAlignPanel.tsx",
+          "action": "add",
+          "reason": "原始话筒波形/位置/钟差和按人相位/混响/试听对照的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/audio/lib/micAlignRender.ts",
+          "action": "add",
+          "reason": "按人相位/混响/试听对照的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“多人物共享麦的直达传递/钟差可辨性及共同分数延时混合。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄。为话筒提供位置、原始片段及已知时钟误差，演员走动时传播时延持续变化，另一位歌手还可能被两支话筒共同收到。",
+          "expected": "舞台主唱同时被近讲话筒和两支远处话筒收进来，我想在音频控制里判断它们相加后为何有时更薄"
+        },
+        {
+          "kind": "boundary",
+          "steps": "确认后用同一延时和来源状态送节目，跨机位切镜不会重置声波相位，回看及试听可核对走动前后的音色与真正参与的话筒。",
+          "expected": "确认后用同一延时和来源状态送节目，跨机位切镜不会重置声波相位，回看及试听可核对走动前后的音色与真正参与的话筒。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "只有合成振荡器，没有多话筒直达/混响分量",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-05",
+        "itemSha256": "03d3c7edbecc89a66439040d751f66e496f025f485bc01410f5774b24fce74f3",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "多人物共享麦的直达传递/钟差可辨性及共同分数延时混合。 对齐一人会削弱另一人，联合保两人和减少话筒有真实质量差异，混响不能当直达。",
+        "shortcutAnalysis": "最简核对从“多人物共享麦的直达传递/钟差可辨性及共同分数延时混合。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "原始话筒波形/位置/钟差及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入多声源传递支持和延时混合并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/audio/lib/micAlignSolver.ts",
+            "action": "add",
+            "reason": "多声源传递支持和延时混合属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/audio/ui/MicAlignPanel.tsx",
+            "action": "add",
+            "reason": "原始话筒波形/位置/钟差和按人相位/混响/试听对照的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/audio/lib/micAlignRender.ts",
+            "action": "add",
+            "reason": "按人相位/混响/试听对照的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-06",
+      "difficulty": "困难",
+      "goal": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响",
+      "itemSha256": "543ef6498d506319094eeff1ec245009ce6510a8739c36f7788d7862522e4a20",
+      "categoryEvidence": "新增完整能力。无返送总线及传递回路。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响。",
+        "attempt": "CUT送出后核对摄像机和字幕同时变化",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为无返送总线及传递回路。",
+        "expected": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "预监能分别试听各人的返送，切入直播只改变送播来源，节目记录仍能核对当时返送和主输出各经过哪些通路。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请根据真实连接给出在误差范围内仍稳定的返送设置，标出最先失稳的频段及相关回路，并用一个有环却稳定的正例验证。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响。",
+          "failureCase": "请根据真实连接给出在误差范围内仍稳定的返送设置，标出最先失稳的频段及相关回路，并用一个有环却稳定的正例验证。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "无返送总线及传递回路将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响。",
+          "steps": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "返送拓扑与响应误差及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入闭环稳定、可达增益和失稳见证并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/audio/lib/mixMinusSolver.ts",
+          "action": "add",
+          "reason": "闭环稳定、可达增益和失稳见证属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/audio/ui/MixMinusPanel.tsx",
+          "action": "add",
+          "reason": "返送拓扑与响应误差和各人返送试听及路径证据的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/audio/lib/mixMinusRender.ts",
+          "action": "add",
+          "reason": "各人返送试听及路径证据的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“带延时/频段误差的返送传递矩阵鲁棒稳定设置。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响。允许输入每条回传的延时与分频段增益范围，某些线路必须保留最低监听音量。",
+          "expected": "想给三位远端嘉宾建立各自的返送，每个人听得到主持和其他嘉宾，也能保留一小部分自己的现场混响"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请根据真实连接给出在误差范围内仍稳定的返送设置，标出最先失稳的频段及相关回路，并用一个有环却稳定的正例验证。",
+          "expected": "预监能分别试听各人的返送，切入直播只改变送播来源，节目记录仍能核对当时返送和主输出各经过哪些通路。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "无返送总线及传递回路",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-06",
+        "itemSha256": "543ef6498d506319094eeff1ec245009ce6510a8739c36f7788d7862522e4a20",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "带延时/频段误差的返送传递矩阵鲁棒稳定设置。 独立环小于1不能证明多环叠加稳定，删环又违反最低监听，需保稳定有环正例。",
+        "shortcutAnalysis": "最简核对从“带延时/频段误差的返送传递矩阵鲁棒稳定设置。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "返送拓扑与响应误差及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入闭环稳定、可达增益和失稳见证并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/audio/lib/mixMinusSolver.ts",
+            "action": "add",
+            "reason": "闭环稳定、可达增益和失稳见证属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/audio/ui/MixMinusPanel.tsx",
+            "action": "add",
+            "reason": "返送拓扑与响应误差和各人返送试听及路径证据的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/audio/lib/mixMinusRender.ts",
+            "action": "add",
+            "reason": "各人返送试听及路径证据的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-07",
+      "difficulty": "困难",
+      "goal": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪",
+      "itemSha256": "a0aaaa51711121991566068621ede18a5ee88e50f1488119d037ab6d9ad2c5cc",
+      "categoryEvidence": "新增完整能力。无最终画面频闪检测与可行修改。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪。",
+        "attempt": "启动演出后暂停，调整人声推子，拖回零时刻核对已播状态",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为无最终画面频闪检测与可行修改。",
+        "expected": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用快切加字幕闪出的案例核对修改后的完整节目，确认后回看和下载都采用同一份经过检测的画面。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "用快切加字幕闪出的案例核对修改后的完整节目，确认后回看和下载都采用同一份经过检测的画面。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪。",
+          "failureCase": "用快切加字幕闪出的案例核对修改后的完整节目，确认后回看和下载都采用同一份经过检测的画面。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "无最终画面频闪检测与可行修改将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪。",
+          "steps": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "安全阈值和受保护节目锚及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入最终像素检测与可播修改求解并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/switcher/lib/flashSafeSolver.ts",
+          "action": "add",
+          "reason": "最终像素检测与可播修改求解属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/switcher/ui/FlashSafePanel.tsx",
+          "action": "add",
+          "reason": "安全阈值和受保护节目锚和原稿/修订同步比较和无解条件的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/switcher/lib/flashSafeRender.ts",
+          "action": "add",
+          "reason": "原稿/修订同步比较和无解条件的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“最终合成像素频闪检测与受锚点/可辨内容约束的修改。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪。新增播出安全工作区，检查最终画面中人、灯光和字幕共同造成的亮度变化，允许固定几个必须切到位的节目锚点、主角最低可辨亮度和字幕最短显示时间。",
+          "expected": "演出中两个单独看都安全的机位交替快切，合成节目却可能产生大面积频闪"
+        },
+        {
+          "kind": "boundary",
+          "steps": "用快切加字幕闪出的案例核对修改后的完整节目，确认后回看和下载都采用同一份经过检测的画面。",
+          "expected": "用快切加字幕闪出的案例核对修改后的完整节目，确认后回看和下载都采用同一份经过检测的画面。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "无最终画面频闪检测与可行修改",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-07",
+        "itemSha256": "a0aaaa51711121991566068621ede18a5ee88e50f1488119d037ab6d9ad2c5cc",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "最终合成像素频闪检测与受锚点/可辨内容约束的修改。 全幅压暗破人物下限，独立修改字幕破最短读时，最终完整合成才具有安全性。",
+        "shortcutAnalysis": "最简核对从“最终合成像素频闪检测与受锚点/可辨内容约束的修改。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "安全阈值和受保护节目锚及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入最终像素检测与可播修改求解并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/switcher/lib/flashSafeSolver.ts",
+            "action": "add",
+            "reason": "最终像素检测与可播修改求解属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/switcher/ui/FlashSafePanel.tsx",
+            "action": "add",
+            "reason": "安全阈值和受保护节目锚和原稿/修订同步比较和无解条件的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/switcher/lib/flashSafeRender.ts",
+            "action": "add",
+            "reason": "原稿/修订同步比较和无解条件的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-08",
+      "difficulty": "困难",
+      "goal": "我要在舞台中央放一块虚拟立体标牌，摄像机转向时牌有真实透视，演员经过牌前会遮住它",
+      "itemSha256": "72b12a654c7ec10ff212e5c27ea36dd5be6c1f51f7d48737b40ba257f286438c",
+      "categoryEvidence": "新增完整能力。无三维牌面和遮挡实体。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "我要在舞台中央放一块虚拟立体标牌，摄像机转向时牌有真实透视，演员经过牌前会遮住它。",
+        "attempt": "开启实际音频监听并暂停、下载节目记录",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为无三维牌面和遮挡实体。",
+        "expected": "我要在舞台中央放一块虚拟立体标牌，摄像机转向时牌有真实透视，演员经过牌前会遮住它",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "切入和字幕包装应使用同一时刻的空间关系，回看能逐机位检查遮挡，不因当前选了另一台预监就改变已经播出的标牌位置。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两人交叉时，一个在牌前、另一个在牌后，单张人物剪影不能把整个人群统一盖到最前。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "切入和字幕包装应使用同一时刻的空间关系，回看能逐机位检查遮挡，不因当前选了另一台预监就改变已经播出的标牌位置。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两人交叉时，一个在牌前、另一个在牌后，单张人物剪影不能把整个人群统一盖到最前。",
+          "failureCase": "切入和字幕包装应使用同一时刻的空间关系，回看能逐机位检查遮挡，不因当前选了另一台预监就改变已经播出的标牌位置。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "两人交叉时，一个在牌前、另一个在牌后，单张人物剪影不能把整个人群统一盖到最前。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "无三维牌面和遮挡实体将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "两人交叉时，一个在牌前、另一个在牌后，单张人物剪影不能把整个人群统一盖到最前。",
+          "steps": "两人交叉时，一个在牌前、另一个在牌后，单张人物剪影不能把整个人群统一盖到最前。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "机位几何/舞台/演员证据及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入空间投影/遮挡/不确定支持并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/cameras/lib/stageSignSolver.ts",
+          "action": "add",
+          "reason": "空间投影/遮挡/不确定支持属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/cameras/ui/StageSignPanel.tsx",
+          "action": "add",
+          "reason": "机位几何/舞台/演员证据和重投影残差与遮挡预监的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/cameras/lib/stageSignRender.ts",
+          "action": "add",
+          "reason": "重投影残差与遮挡预监的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“经多机位几何标定与逐人深度证据的3D标牌遮挡。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我要在舞台中央放一块虚拟立体标牌，摄像机转向时牌有真实透视，演员经过牌前会遮住它。允许标定舞台地面、各机位内参和少量有深度的参照点，再给演员可修订的前后区域证据。",
+          "expected": "我要在舞台中央放一块虚拟立体标牌，摄像机转向时牌有真实透视，演员经过牌前会遮住它"
+        },
+        {
+          "kind": "boundary",
+          "steps": "切入和字幕包装应使用同一时刻的空间关系，回看能逐机位检查遮挡，不因当前选了另一台预监就改变已经播出的标牌位置。",
+          "expected": "切入和字幕包装应使用同一时刻的空间关系，回看能逐机位检查遮挡，不因当前选了另一台预监就改变已经播出的标牌位置。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "无三维牌面和遮挡实体",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-08",
+        "itemSha256": "72b12a654c7ec10ff212e5c27ea36dd5be6c1f51f7d48737b40ba257f286438c",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "经多机位几何标定与逐人深度证据的3D标牌遮挡。 人群单掩膜无法一人牌前一人牌后，近处参照不能替远处确定重投影。",
+        "shortcutAnalysis": "最简核对从“经多机位几何标定与逐人深度证据的3D标牌遮挡。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "机位几何/舞台/演员证据及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入空间投影/遮挡/不确定支持并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/cameras/lib/stageSignSolver.ts",
+            "action": "add",
+            "reason": "空间投影/遮挡/不确定支持属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/cameras/ui/StageSignPanel.tsx",
+            "action": "add",
+            "reason": "机位几何/舞台/演员证据和重投影残差与遮挡预监的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/cameras/lib/stageSignRender.ts",
+            "action": "add",
+            "reason": "重投影残差与遮挡预监的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-09",
+      "difficulty": "困难",
+      "goal": "现场刚结束一个关键动作，我想把它慢放一次后接回直播",
+      "itemSha256": "c78683837ef8827ea6f3994b981cd74243174929b619d1211bff503fe6453258",
+      "categoryEvidence": "新增完整能力。只有历史时刻查看，无慢放取材和节目回接。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "现场刚结束一个关键动作，我想把它慢放一次后接回直播。",
+        "attempt": "选侧台预监，编辑标题，核对送出前PGM保持原画面",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为只有历史时刻查看，无慢放取材和节目回接。",
+        "expected": "现场刚结束一个关键动作，我想把它慢放一次后接回直播",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "无可行安排时保留原直播，确认方案后节目回看能核对每段的原始时刻与播出时刻。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "慢放越慢越能看细节，却会占掉交代现场的时间，直接跳回当前时刻可能漏掉刚才那段动作。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "声音按所选政策随画面或保留现场，不能在接头重唱一句。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "慢放越慢越能看细节，却会占掉交代现场的时间，直接跳回当前时刻可能漏掉刚才那段动作。",
+          "failureCase": "声音按所选政策随画面或保留现场，不能在接头重唱一句。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "慢放越慢越能看细节，却会占掉交代现场的时间，直接跳回当前时刻可能漏掉刚才那段动作。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "只有历史时刻查看，无慢放取材和节目回接将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "慢放越慢越能看细节，却会占掉交代现场的时间，直接跳回当前时刻可能漏掉刚才那段动作。",
+          "steps": "慢放越慢越能看细节，却会占掉交代现场的时间，直接跳回当前时刻可能漏掉刚才那段动作。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "源缓冲和回放/现场必播区间及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入变速取材/覆盖/实时锚计划并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/review/lib/instantReplaySolver.ts",
+          "action": "add",
+          "reason": "变速取材/覆盖/实时锚计划属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/review/ui/InstantReplayPanel.tsx",
+          "action": "add",
+          "reason": "源缓冲和回放/现场必播区间和方案比较与已播/待补范围的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/review/lib/instantReplayRender.ts",
+          "action": "add",
+          "reason": "方案比较与已播/待补范围的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“源时钟到播出时钟的完整内容覆盖、慢放和回接锚联合规划。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现场刚结束一个关键动作，我想把它慢放一次后接回直播。选回放起止、可用慢放速度和下一次必须直播的音乐锚点，中间仍在发生的一段主唱动作也规定要完整交代。",
+          "expected": "现场刚结束一个关键动作，我想把它慢放一次后接回直播"
+        },
+        {
+          "kind": "boundary",
+          "steps": "声音按所选政策随画面或保留现场，不能在接头重唱一句。",
+          "expected": "无可行安排时保留原直播，确认方案后节目回看能核对每段的原始时刻与播出时刻。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "只有历史时刻查看，无慢放取材和节目回接",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-09",
+        "itemSha256": "c78683837ef8827ea6f3994b981cd74243174929b619d1211bff503fe6453258",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "源时钟到播出时钟的完整内容覆盖、慢放和回接锚联合规划。 最慢细节和必须播出的现场片段争用同一时段，跳回现在会丢内容或重唱接头。",
+        "shortcutAnalysis": "最简核对从“源时钟到播出时钟的完整内容覆盖、慢放和回接锚联合规划。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "源缓冲和回放/现场必播区间及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入变速取材/覆盖/实时锚计划并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/review/lib/instantReplaySolver.ts",
+            "action": "add",
+            "reason": "变速取材/覆盖/实时锚计划属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/review/ui/InstantReplayPanel.tsx",
+            "action": "add",
+            "reason": "源缓冲和回放/现场必播区间和方案比较与已播/待补范围的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/review/lib/instantReplayRender.ts",
+            "action": "add",
+            "reason": "方案比较与已播/待补范围的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-10",
+      "difficulty": "困难",
+      "goal": "想用一台虚拟老电视验收当前节目",
+      "itemSha256": "23fffc8d762d5e50b722f83eecf73d438050d6797ac889113b8ed94c4cb6591d",
+      "categoryEvidence": "新增完整能力。无复合视频载波编解码。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "想用一台虚拟老电视验收当前节目。",
+        "attempt": "CUT送出后核对摄像机和字幕同时变化",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为无复合视频载波编解码。",
+        "expected": "想用一台虚拟老电视验收当前节目",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "节目回看和下载保留当时标准与接收条件，逐帧重播能复现真实串扰。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "新增复合视频传输与接收预览，可选择扫描标准、色副载波锁定误差和接收带宽，把最终节目画面编码后再解回屏幕。",
+          "reason": "复合视频亮色频谱重叠和运动色边在不同解码带宽下互相妨碍，须保留可辨边界和残余歧义。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "一条黑白细纹可能解成假彩，真实高饱和服饰的边也可能漏进亮度，开强去彩会消掉前者却损失后者细节。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "新增复合视频传输与接收预览，可选择扫描标准、色副载波锁定误差和接收带宽，把最终节目画面编码后再解回屏幕。",
+          "reasoning": "复合视频亮色频谱重叠和运动色边在不同解码带宽下互相妨碍，须保留可辨边界和残余歧义。",
+          "failureCase": "一条黑白细纹可能解成假彩，真实高饱和服饰的边也可能漏进亮度，开强去彩会消掉前者却损失后者细节。"
+        }
+      ],
+      "designDecision": {
+        "tension": "复合视频亮色频谱重叠和运动色边在不同解码带宽下互相妨碍，须保留可辨边界和残余歧义。",
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "simplestApproach": "原画面作色相偏移",
+        "remainingDecision": "复合视频亮色频谱重叠和运动色边在不同解码带宽下互相妨碍，须保留可辨边界和残余歧义。",
+        "options": [
+          {
+            "approach": "原画面作色相偏移",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导复合视频亮色频谱重叠和运动色边在不同解码带宽下互相妨碍，须保留可辨边界和残余歧义。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "新增复合视频传输与接收预览，可选择扫描标准、色副载波锁定误差和接收带宽，把最终节目画面编码后再解回屏幕。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "无复合视频载波编解码将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "新增复合视频传输与接收预览，可选择扫描标准、色副载波锁定误差和接收带宽，把最终节目画面编码后再解回屏幕。",
+          "steps": "新增复合视频传输与接收预览，可选择扫描标准、色副载波锁定误差和接收带宽，把最终节目画面编码后再解回屏幕。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "复合视频亮色频谱重叠和运动色边在不同解码带宽下互相妨碍，须保留可辨边界和残余歧义。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "扫描标准/锁相/带宽及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入真实复合调制与接收解码并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/cameras/lib/compositeVideoSolver.ts",
+          "action": "add",
+          "reason": "真实复合调制与接收解码属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/cameras/ui/CompositeVideoPanel.tsx",
+          "action": "add",
+          "reason": "扫描标准/锁相/带宽和波形和亮色歧义/模糊比较的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/cameras/lib/compositeVideoRender.ts",
+          "action": "add",
+          "reason": "波形和亮色歧义/模糊比较的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“复合视频扫描调制、色副载波误差接收与亮色串扰支持。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想用一台虚拟老电视验收当前节目。新增复合视频传输与接收预览，可选择扫描标准、色副载波锁定误差和接收带宽，把最终节目画面编码后再解回屏幕。",
+          "expected": "想用一台虚拟老电视验收当前节目"
+        },
+        {
+          "kind": "boundary",
+          "steps": "一条黑白细纹可能解成假彩，真实高饱和服饰的边也可能漏进亮度，开强去彩会消掉前者却损失后者细节。",
+          "expected": "节目回看和下载保留当时标准与接收条件，逐帧重播能复现真实串扰。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "无复合视频载波编解码",
+          "复合视频亮色频谱重叠和运动色边在不同解码带宽下互相妨碍，须保留可辨边界和残余歧义。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-10",
+        "itemSha256": "23fffc8d762d5e50b722f83eecf73d438050d6797ac889113b8ed94c4cb6591d",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "复合视频扫描调制、色副载波误差接收与亮色串扰支持。 同频段亮细纹与真实彩边使去彩和带宽不能独立选，模糊界限制粗暴滤波。",
+        "shortcutAnalysis": "最简核对从“复合视频扫描调制、色副载波误差接收与亮色串扰支持。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "扫描标准/锁相/带宽及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入真实复合调制与接收解码并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/cameras/lib/compositeVideoSolver.ts",
+            "action": "add",
+            "reason": "真实复合调制与接收解码属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/cameras/ui/CompositeVideoPanel.tsx",
+            "action": "add",
+            "reason": "扫描标准/锁相/带宽和波形和亮色歧义/模糊比较的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/cameras/lib/compositeVideoRender.ts",
+            "action": "add",
+            "reason": "波形和亮色歧义/模糊比较的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-01",
+      "difficulty": "困难",
+      "goal": "预监里的字幕当前固定在下方，我想让它在人物和转场中找到可读的位置",
+      "itemSha256": "ac67d0de6858cf4799698083c09e67f8bb4ce17bac4d34e476f89e53e951f5b1",
+      "categoryEvidence": "依托现有工作流的新能力。字幕固定下方，无时序保护区或布局路线。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "预监里的字幕当前固定在下方，我想让它在人物和转场中找到可读的位置。",
+        "attempt": "启动演出后暂停，调整人声推子，拖回零时刻核对已播状态",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为字幕固定下方，无时序保护区或布局路线。",
+        "expected": "预监里的字幕当前固定在下方，我想让它在人物和转场中找到可读的位置",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "主标题和副标题一起进入直播，局部取景与节目回看采用确认的布局，临时改字后重新核对真实宽度。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。",
+          "failureCase": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "字幕固定下方，无时序保护区或布局路线将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。",
+          "steps": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "逐机位保护区/字幕约束及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入连续位置/换行/时序求解并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/graphics/lib/captionRouteSolver.ts",
+          "action": "add",
+          "reason": "连续位置/换行/时序求解属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/graphics/ui/CaptionRoutePanel.tsx",
+          "action": "add",
+          "reason": "逐机位保护区/字幕约束和轨迹、受挡和确认布局的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/graphics/lib/captionRouteRender.ts",
+          "action": "add",
+          "reason": "轨迹、受挡和确认布局的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“字幕形状、受保护人物区与速度约束的时空布局。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "预监里的字幕当前固定在下方，我想让它在人物和转场中找到可读的位置。允许为每路机位标出随动作移动的脸、手势和台上实字，给字幕设最小字号、可用区域及允许移动速度。",
+          "expected": "预监里的字幕当前固定在下方，我想让它在人物和转场中找到可读的位置"
+        },
+        {
+          "kind": "boundary",
+          "steps": "一次叠化中两路人物可能从两侧夹住原字幕位，单看起止都能放下，中途却没有连续可行通道。",
+          "expected": "主标题和副标题一起进入直播，局部取景与节目回看采用确认的布局，临时改字后重新核对真实宽度。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "字幕固定下方，无时序保护区或布局路线",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-01",
+        "itemSha256": "ac67d0de6858cf4799698083c09e67f8bb4ce17bac4d34e476f89e53e951f5b1",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "字幕形状、受保护人物区与速度约束的时空布局。 起止各可放不证明中途有通道，提前移动/改行/出现时刻影响阅读完整性。",
+        "shortcutAnalysis": "最简核对从“字幕形状、受保护人物区与速度约束的时空布局。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "逐机位保护区/字幕约束及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入连续位置/换行/时序求解并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/graphics/lib/captionRouteSolver.ts",
+            "action": "add",
+            "reason": "连续位置/换行/时序求解属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/graphics/ui/CaptionRoutePanel.tsx",
+            "action": "add",
+            "reason": "逐机位保护区/字幕约束和轨迹、受挡和确认布局的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/graphics/lib/captionRouteRender.ts",
+            "action": "add",
+            "reason": "轨迹、受挡和确认布局的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-02",
+      "difficulty": "困难",
+      "goal": "在现有多机位画面里加入变焦镜头的几何校准",
+      "itemSha256": "b1ec26889e789922822e255702c39b12207807a280fdbad027479be5b90e1c06",
+      "categoryEvidence": "依托现有工作流的新能力。镜头仅元数据和固定裁框，无几何校准。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "在现有多机位画面里加入变焦镜头的几何校准。",
+        "attempt": "开启实际音频监听并暂停、下载节目记录",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为镜头仅元数据和固定裁框，无几何校准。",
+        "expected": "在现有多机位画面里加入变焦镜头的几何校准",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "切换机位后各自使用对应镜头档案，节目回看能核对当时焦距、清晰位置和经过校正的视野。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两段都能对齐中央网格的校准，可能在边缘给出相反弯曲，近处参照也无法单独证明远景的呼吸比例。",
+          "reason": "中央拟合可一致而离轴畸变和随深度的拉焦呼吸不同，必须用多深度参照和保留片确定可信校正域。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "切换机位后各自使用对应镜头档案，节目回看能核对当时焦距、清晰位置和经过校正的视野。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两段都能对齐中央网格的校准，可能在边缘给出相反弯曲，近处参照也无法单独证明远景的呼吸比例。",
+          "reasoning": "中央拟合可一致而离轴畸变和随深度的拉焦呼吸不同，必须用多深度参照和保留片确定可信校正域。",
+          "failureCase": "切换机位后各自使用对应镜头档案，节目回看能核对当时焦距、清晰位置和经过校正的视野。"
+        }
+      ],
+      "designDecision": {
+        "tension": "中央拟合可一致而离轴畸变和随深度的拉焦呼吸不同，必须用多深度参照和保留片确定可信校正域。",
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "simplestApproach": "每焦距独立平面单应",
+        "remainingDecision": "中央拟合可一致而离轴畸变和随深度的拉焦呼吸不同，必须用多深度参照和保留片确定可信校正域。",
+        "options": [
+          {
+            "approach": "每焦距独立平面单应",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导中央拟合可一致而离轴畸变和随深度的拉焦呼吸不同，必须用多深度参照和保留片确定可信校正域。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "两段都能对齐中央网格的校准，可能在边缘给出相反弯曲，近处参照也无法单独证明远景的呼吸比例。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "镜头仅元数据和固定裁框，无几何校准将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "两段都能对齐中央网格的校准，可能在边缘给出相反弯曲，近处参照也无法单独证明远景的呼吸比例。",
+          "steps": "两段都能对齐中央网格的校准，可能在边缘给出相反弯曲，近处参照也无法单独证明远景的呼吸比例。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "中央拟合可一致而离轴畸变和随深度的拉焦呼吸不同，必须用多深度参照和保留片确定可信校正域。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "网格/深度/焦距/对焦观测及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入内参/外参/呼吸联合可辨域并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/cameras/lib/lensCalibrationSolver.ts",
+          "action": "add",
+          "reason": "内参/外参/呼吸联合可辨域属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/cameras/ui/LensCalibrationPanel.tsx",
+          "action": "add",
+          "reason": "网格/深度/焦距/对焦观测和预监残差/构图及留出拉焦检查的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/cameras/lib/lensCalibrationRender.ts",
+          "action": "add",
+          "reason": "预监残差/构图及留出拉焦检查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“跨焦距/深度的镜头内参、畸变与呼吸和外参共同标定。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "在现有多机位画面里加入变焦镜头的几何校准。导入同镜头在不同焦距、对焦距离拍下的已知网格和深度参照，区分镜头畸变、拉焦呼吸与摄像机本身的移动。",
+          "expected": "在现有多机位画面里加入变焦镜头的几何校准"
+        },
+        {
+          "kind": "boundary",
+          "steps": "切换机位后各自使用对应镜头档案，节目回看能核对当时焦距、清晰位置和经过校正的视野。",
+          "expected": "切换机位后各自使用对应镜头档案，节目回看能核对当时焦距、清晰位置和经过校正的视野。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "镜头仅元数据和固定裁框，无几何校准",
+          "中央拟合可一致而离轴畸变和随深度的拉焦呼吸不同，必须用多深度参照和保留片确定可信校正域。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-02",
+        "itemSha256": "b1ec26889e789922822e255702c39b12207807a280fdbad027479be5b90e1c06",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "跨焦距/深度的镜头内参、畸变与呼吸和外参共同标定。 中央平面对齐无法区分边缘曲率或远景呼吸，真实舞台曲线不能当畸变证据。",
+        "shortcutAnalysis": "最简核对从“跨焦距/深度的镜头内参、畸变与呼吸和外参共同标定。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "网格/深度/焦距/对焦观测及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入内参/外参/呼吸联合可辨域并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/cameras/lib/lensCalibrationSolver.ts",
+            "action": "add",
+            "reason": "内参/外参/呼吸联合可辨域属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/cameras/ui/LensCalibrationPanel.tsx",
+            "action": "add",
+            "reason": "网格/深度/焦距/对焦观测和预监残差/构图及留出拉焦检查的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/cameras/lib/lensCalibrationRender.ts",
+            "action": "add",
+            "reason": "预监残差/构图及留出拉焦检查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-03",
+      "difficulty": "困难",
+      "goal": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手",
+      "itemSha256": "1edcd6c5a779672da8a4cb4b31e0ac35111f0f8c9aaf538b92fcf6574b787edb",
+      "categoryEvidence": "依托现有工作流的新能力。同播出时刻取源，无连续取材时间映射。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手。",
+        "attempt": "选侧台预监，编辑标题，核对送出前PGM保持原画面",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为同播出时刻取源，无连续取材时间映射。",
+        "expected": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "确认后节目画面与声音按选择的同一映射播放，回看能从接头逐帧返回真实原始时刻。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手。",
+          "reason": "重复动作的时间分支、连续加减速和后续音乐锚点共同限制全段取材映射。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "确认后节目画面与声音按选择的同一映射播放，回看能从接头逐帧返回真实原始时刻。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手。",
+          "reasoning": "重复动作的时间分支、连续加减速和后续音乐锚点共同限制全段取材映射。",
+          "failureCase": "确认后节目画面与声音按选择的同一映射播放，回看能从接头逐帧返回真实原始时刻。"
+        }
+      ],
+      "designDecision": {
+        "tension": "重复动作的时间分支、连续加减速和后续音乐锚点共同限制全段取材映射。",
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "simplestApproach": "用固定延迟对齐同一时刻",
+        "remainingDecision": "重复动作的时间分支、连续加减速和后续音乐锚点共同限制全段取材映射。",
+        "options": [
+          {
+            "approach": "用固定延迟对齐同一时刻",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导重复动作的时间分支、连续加减速和后续音乐锚点共同限制全段取材映射。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "同播出时刻取源，无连续取材时间映射将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手。",
+          "steps": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "重复动作的时间分支、连续加减速和后续音乐锚点共同限制全段取材映射。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "动作对应/遮挡/音乐锚及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入候选匹配和连续有界时间映射并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/switcher/lib/actionMatchSolver.ts",
+          "action": "add",
+          "reason": "候选匹配和连续有界时间映射属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/switcher/ui/ActionMatchPanel.tsx",
+          "action": "add",
+          "reason": "动作对应/遮挡/音乐锚和动作接头与整段可行比较的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/switcher/lib/actionMatchRender.ts",
+          "action": "add",
+          "reason": "动作接头与整段可行比较的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“有动作身份/遮挡证据和音乐锚的连续时间重映射。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手。可圈两边的同一肢体和被桌沿挡住的区段，设置必须准时保留的音乐点及画面允许的最大加减速。",
+          "expected": "现在按同一节目时刻切换机位，我想增加动作接镜，允许把后一机位的取材时间在限定范围内前后挪动，接住前一镜头里刚抬起的手"
+        },
+        {
+          "kind": "boundary",
+          "steps": "确认后节目画面与声音按选择的同一映射播放，回看能从接头逐帧返回真实原始时刻。",
+          "expected": "确认后节目画面与声音按选择的同一映射播放，回看能从接头逐帧返回真实原始时刻。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "同播出时刻取源，无连续取材时间映射",
+          "重复动作的时间分支、连续加减速和后续音乐锚点共同限制全段取材映射。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-03",
+        "itemSha256": "1edcd6c5a779672da8a4cb4b31e0ac35111f0f8c9aaf538b92fcf6574b787edb",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "有动作身份/遮挡证据和音乐锚的连续时间重映射。 孤立最近姿态可错轮，接头相似不代表整段能按速度/加速度赶上锚点。",
+        "shortcutAnalysis": "最简核对从“有动作身份/遮挡证据和音乐锚的连续时间重映射。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "动作对应/遮挡/音乐锚及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入候选匹配和连续有界时间映射并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/switcher/lib/actionMatchSolver.ts",
+            "action": "add",
+            "reason": "候选匹配和连续有界时间映射属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/switcher/ui/ActionMatchPanel.tsx",
+            "action": "add",
+            "reason": "动作对应/遮挡/音乐锚和动作接头与整段可行比较的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/switcher/lib/actionMatchRender.ts",
+            "action": "add",
+            "reason": "动作接头与整段可行比较的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-04",
+      "difficulty": "困难",
+      "goal": "把现有音乐、人声和环境推子扩展为能交付可懂对白的动态混音",
+      "itemSha256": "6c002718cc8c3ed48fd9f9af82b7c3f0096d6d2d310abb16c584205b8d47d5e4",
+      "categoryEvidence": "依托现有工作流的新能力。只有线性标量推子，无频段掩蔽约束或动态包络。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "把现有音乐、人声和环境推子扩展为能交付可懂对白的动态混音。",
+        "attempt": "CUT送出后核对摄像机和字幕同时变化",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为只有线性标量推子，无频段掩蔽约束或动态包络。",
+        "expected": "把现有音乐、人声和环境推子扩展为能交付可懂对白的动态混音",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "节目回看与导出应采用实际听到的包络及主输出。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "输入节目综合响度范围、真峰值上限、对白关键频带相对掩蔽声的最低余量、允许的增益变化速度及安静音乐段最大增益偏差。",
+          "reason": "对白关键频带掩蔽、保护音乐偏差及有限包络变化速度在同一时间域相争。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "使用同一场节目中安静段、强拍和齐唱的对照核验，无可行混音时说明需要放宽哪个条件。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "输入节目综合响度范围、真峰值上限、对白关键频带相对掩蔽声的最低余量、允许的增益变化速度及安静音乐段最大增益偏差。",
+          "reasoning": "对白关键频带掩蔽、保护音乐偏差及有限包络变化速度在同一时间域相争。",
+          "failureCase": "使用同一场节目中安静段、强拍和齐唱的对照核验，无可行混音时说明需要放宽哪个条件。"
+        }
+      ],
+      "designDecision": {
+        "tension": "对白关键频带掩蔽、保护音乐偏差及有限包络变化速度在同一时间域相争。",
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "simplestApproach": "门控响度测量后单增益及峰值限幅",
+        "remainingDecision": "对白关键频带掩蔽、保护音乐偏差及有限包络变化速度在同一时间域相争。",
+        "options": [
+          {
+            "approach": "门控响度测量后单增益及峰值限幅",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导对白关键频带掩蔽、保护音乐偏差及有限包络变化速度在同一时间域相争。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "输入节目综合响度范围、真峰值上限、对白关键频带相对掩蔽声的最低余量、允许的增益变化速度及安静音乐段最大增益偏差。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "只有线性标量推子，无频段掩蔽约束或动态包络将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "输入节目综合响度范围、真峰值上限、对白关键频带相对掩蔽声的最低余量、允许的增益变化速度及安静音乐段最大增益偏差。",
+          "steps": "输入节目综合响度范围、真峰值上限、对白关键频带相对掩蔽声的最低余量、允许的增益变化速度及安静音乐段最大增益偏差。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "对白关键频带掩蔽、保护音乐偏差及有限包络变化速度在同一时间域相争。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "原声轨、对白和保护频带及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入受约束包络/声谱/节目质量测量并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/audio/lib/dynamicMixSolver.ts",
+          "action": "add",
+          "reason": "受约束包络/声谱/节目质量测量属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/audio/ui/DynamicMixPanel.tsx",
+          "action": "add",
+          "reason": "原声轨、对白和保护频带和试听和频段/时段冲突的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/audio/lib/dynamicMixRender.ts",
+          "action": "add",
+          "reason": "试听和频段/时段冲突的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“对白关键频带、音乐保护段和节目真峰/响度下的动态混音包络。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "把现有音乐、人声和环境推子扩展为能交付可懂对白的动态混音。输入节目综合响度范围、真峰值上限、对白关键频带相对掩蔽声的最低余量、允许的增益变化速度及安静音乐段最大增益偏差。",
+          "expected": "把现有音乐、人声和环境推子扩展为能交付可懂对白的动态混音"
+        },
+        {
+          "kind": "boundary",
+          "steps": "使用同一场节目中安静段、强拍和齐唱的对照核验，无可行混音时说明需要放宽哪个条件。",
+          "expected": "节目回看与导出应采用实际听到的包络及主输出。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "只有线性标量推子，无频段掩蔽约束或动态包络",
+          "对白关键频带掩蔽、保护音乐偏差及有限包络变化速度在同一时间域相争。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-04",
+        "itemSha256": "6c002718cc8c3ed48fd9f9af82b7c3f0096d6d2d310abb16c584205b8d47d5e4",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "对白关键频带、音乐保护段和节目真峰/响度下的动态混音包络。 齐唱使普通侧链错跟，最后限幅可破原对白余量，保护音乐使统一ducking不可行。",
+        "shortcutAnalysis": "最简核对从“对白关键频带、音乐保护段和节目真峰/响度下的动态混音包络。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "原声轨、对白和保护频带及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入受约束包络/声谱/节目质量测量并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/audio/lib/dynamicMixSolver.ts",
+            "action": "add",
+            "reason": "受约束包络/声谱/节目质量测量属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/audio/ui/DynamicMixPanel.tsx",
+            "action": "add",
+            "reason": "原声轨、对白和保护频带和试听和频段/时段冲突的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/audio/lib/dynamicMixRender.ts",
+            "action": "add",
+            "reason": "试听和频段/时段冲突的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-05",
+      "difficulty": "困难",
+      "goal": "节目回看希望能制作一份竖屏交付",
+      "itemSha256": "b4b77ada805c97b82036ef5c65276229c4bde6d6b3c237a1f1fd32a882c0a206",
+      "categoryEvidence": "依托现有工作流的新能力。回看保留横版固定画布，无竖屏取景和动态分屏。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "节目回看希望能制作一份竖屏交付。",
+        "attempt": "启动演出后暂停，调整人声推子，拖回零时刻核对已播状态",
+        "observed": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。 本题缺口为回看保留横版固定画布，无竖屏取景和动态分屏。",
+        "expected": "节目回看希望能制作一份竖屏交付",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "竖屏字幕要按实际空位重新布局，点局部能回查横版源位置，下载图像、字幕和声音在同一播出时钟上对齐。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有cameras、switcher、graphics、audio、review相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两人分站画面两边时，各自都能进框却无法在单框里共同保留，下一镜头接近时提前分屏又可能遮住交接手势。",
+          "reason": "固定取景速度、双人关键动作覆盖、受限分屏时段和字幕避让需要共同求一条连续交付。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "竖屏字幕要按实际空位重新布局，点局部能回查横版源位置，下载图像、字幕和声音在同一播出时钟上对齐。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两人分站画面两边时，各自都能进框却无法在单框里共同保留，下一镜头接近时提前分屏又可能遮住交接手势。",
+          "reasoning": "固定取景速度、双人关键动作覆盖、受限分屏时段和字幕避让需要共同求一条连续交付。",
+          "failureCase": "竖屏字幕要按实际空位重新布局，点局部能回查横版源位置，下载图像、字幕和声音在同一播出时钟上对齐。"
+        }
+      ],
+      "designDecision": {
+        "tension": "固定取景速度、双人关键动作覆盖、受限分屏时段和字幕避让需要共同求一条连续交付。",
+        "baselineReuse": "机位为同一个合成舞台的固定裁框，素材不含外部采集。节目日志保存camera、字幕和四路增益快照，回看能还原这些状态。没有其他媒体输入、物理机位、时钟协议或高级声画处理。",
+        "simplestApproach": "逐帧居中裁切或独立跟人",
+        "remainingDecision": "固定取景速度、双人关键动作覆盖、受限分屏时段和字幕避让需要共同求一条连续交付。",
+        "options": [
+          {
+            "approach": "逐帧居中裁切或独立跟人",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导固定取景速度、双人关键动作覆盖、受限分屏时段和字幕避让需要共同求一条连续交付。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "两人分站画面两边时，各自都能进框却无法在单框里共同保留，下一镜头接近时提前分屏又可能遮住交接手势。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "回看保留横版固定画布，无竖屏取景和动态分屏将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "两人分站画面两边时，各自都能进框却无法在单框里共同保留，下一镜头接近时提前分屏又可能遮住交接手势。",
+          "steps": "两人分站画面两边时，各自都能进框却无法在单框里共同保留，下一镜头接近时提前分屏又可能遮住交接手势。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "固定取景速度、双人关键动作覆盖、受限分屏时段和字幕避让需要共同求一条连续交付。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };"
+        },
+        {
+          "path": "src/features/cameras/lib/drawCamera.ts",
+          "quote": "export function drawCamera("
+        },
+        {
+          "path": "src/features/switcher/model/program.ts",
+          "quote": "export function stateAt(cues: Cue[], time: number): OnAir {"
+        },
+        {
+          "path": "src/features/audio/lib/useAudioMonitor.ts",
+          "quote": "export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "已播源内容和关键保护区及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+        },
+        {
+          "path": "src/app/useStudio.ts",
+          "action": "modify",
+          "reason": "基线状态/时钟/历史归此入口所有，接入裁框路径/分屏/字幕时空求解并把确认/失效时机传播给旧流程。"
+        },
+        {
+          "path": "src/features/review/lib/portraitSolver.ts",
+          "action": "add",
+          "reason": "裁框路径/分屏/字幕时空求解属于独立领域计算，不能嵌入组件或以UI估值替代。"
+        },
+        {
+          "path": "src/features/review/ui/PortraitPanel.tsx",
+          "action": "add",
+          "reason": "已播源内容和关键保护区和竖横逐帧对照及源位置回查的真实操作与反馈，基线现有面板没有其数据。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+        },
+        {
+          "path": "src/features/review/lib/portraitRender.ts",
+          "action": "add",
+          "reason": "竖横逐帧对照及源位置回查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+        }
+      ],
+      "minimality": "最简核对从“横版节目时钟上的多主体覆盖、移动裁框、合法分屏及字幕布局。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "节目回看希望能制作一份竖屏交付。沿现有播出记录选定必须看见的脸、手势和字幕，给移动取景框设置速度上限，允许在少量标出的时段切为上下分屏。",
+          "expected": "节目回看希望能制作一份竖屏交付"
+        },
+        {
+          "kind": "boundary",
+          "steps": "竖屏字幕要按实际空位重新布局，点局部能回查横版源位置，下载图像、字幕和声音在同一播出时钟上对齐。",
+          "expected": "竖屏字幕要按实际空位重新布局，点局部能回查横版源位置，下载图像、字幕和声音在同一播出时钟上对齐。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "回看保留横版固定画布，无竖屏取景和动态分屏",
+          "固定取景速度、双人关键动作覆盖、受限分屏时段和字幕避让需要共同求一条连续交付。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-05",
+        "itemSha256": "b4b77ada805c97b82036ef5c65276229c4bde6d6b3c237a1f1fd32a882c0a206",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "designDecisionAnalysis": "横版节目时钟上的多主体覆盖、移动裁框、合法分屏及字幕布局。 单框跟一人丢另一人，独立分屏会遮手势或字幕，须共同确定模式与连续取景。",
+        "shortcutAnalysis": "最简核对从“横版节目时钟上的多主体覆盖、移动裁框、合法分屏及字幕布局。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "已播源内容和关键保护区及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+          },
+          {
+            "path": "src/app/useStudio.ts",
+            "action": "modify",
+            "reason": "基线状态/时钟/历史归此入口所有，接入裁框路径/分屏/字幕时空求解并把确认/失效时机传播给旧流程。"
+          },
+          {
+            "path": "src/features/review/lib/portraitSolver.ts",
+            "action": "add",
+            "reason": "裁框路径/分屏/字幕时空求解属于独立领域计算，不能嵌入组件或以UI估值替代。"
+          },
+          {
+            "path": "src/features/review/ui/PortraitPanel.tsx",
+            "action": "add",
+            "reason": "已播源内容和关键保护区和竖横逐帧对照及源位置回查的真实操作与反馈，基线现有面板没有其数据。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+          },
+          {
+            "path": "src/features/review/lib/portraitRender.ts",
+            "action": "add",
+            "reason": "竖横逐帧对照及源位置回查的实际像素/波形和原始采样回查映射，省略会使预监只剩名义设置。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+        "evidenceLog": "independent-review.md",
+        "baselineLog": "logs/independent-browser.log",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    }
+  ]
+}

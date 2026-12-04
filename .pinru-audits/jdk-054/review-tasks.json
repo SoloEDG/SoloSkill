@@ -1,0 +1,812 @@
+[
+  {
+    "id": "gen-01",
+    "itemSha256": "a5a7144f2af47edae0382740cae30c666235fff91a08f23cc3bc21b460692a5d",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "分层地下水有限储水与可干湿水头通量，加地下/地表界面守恒交换。 同高两泉的承压侧补给不同，开夹层不能独立更新某一泉后让另泉读旧水头。",
+    "shortcutAnalysis": "最简核对从“分层地下水有限储水与可干湿水头通量，加地下/地表界面守恒交换。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "地下介质和剖面输入及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入水头/饱和与界面补排推进并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/groundwaterSolver.ts",
+        "action": "add",
+        "reason": "水头/饱和与界面补排推进属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/GroundwaterPanel.tsx",
+        "action": "add",
+        "reason": "地下介质和剖面输入和地下剖面、量账和可解析域输出的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/groundwaterEvidence.ts",
+        "action": "add",
+        "reason": "地下剖面、量账和可解析域输出的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-02",
+    "itemSha256": "a635ebb1383088554d3dff694d4efb9710241e025ecd07673de88159c19cf52f",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "含水土体稳定、滑体移动堆积与溃口水沙共同推进。 固定堵体浅水与孤立坡度触发都无法解释漫顶蚀去支撑后的新失稳次序。",
+    "shortcutAnalysis": "最简核对从“含水土体稳定、滑体移动堆积与溃口水沙共同推进。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "湿土抗剪和滑体界限输入及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入移动土体/堵体/冲刷的共同事件并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/landslideSolver.ts",
+        "action": "add",
+        "reason": "移动土体/堵体/冲刷的共同事件属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/LandslidePanel.tsx",
+        "action": "add",
+        "reason": "湿土抗剪和滑体界限输入和洪峰与土体去向检查的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/landslideEvidence.ts",
+        "action": "add",
+        "reason": "洪峰与土体去向检查的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-03",
+    "itemSha256": "0ce8c4dfd92981d7459c5c28df47df4030376720322cfc44ceddcec65798b9d0",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "二维横流/曲率作用、岸线迁移与真实沙洲重算河网。 单线侧移无法同时保留临时洪泛分支与截弯后旧弯蓄水。",
+    "shortcutAnalysis": "最简核对从“二维横流/曲率作用、岸线迁移与真实沙洲重算河网。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "岸床抗蚀与初始弯形及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入侧向冲淤和可用水域拓扑并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/meanderSolver.ts",
+        "action": "add",
+        "reason": "侧向冲淤和可用水域拓扑属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/MeanderPanel.tsx",
+        "action": "add",
+        "reason": "岸床抗蚀与初始弯形和中线、岸线和分支证据的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/meanderEvidence.ts",
+        "action": "add",
+        "reason": "中线、岸线和分支证据的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-04",
+    "itemSha256": "bd2215a43429a21a8eac8a74853522892e60bea91c31e4a81bcd770f7c95cfe3",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "按粒级活动层与下层建立可动质量和选择性输沙。 独立分级浓度还需由真实表层组成改变后续可动性，平均粒径不能给出次序反转的护底。",
+    "shortcutAnalysis": "最简核对从“按粒级活动层与下层建立可动质量和选择性输沙。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "粒级及真实层组成输入及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入活动层护底/分级通量交换并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/grainBedSolver.ts",
+        "action": "add",
+        "reason": "活动层护底/分级通量交换属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/GrainBedPanel.tsx",
+        "action": "add",
+        "reason": "粒级及真实层组成输入和组成剖面与逐级质量账的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/grainBedEvidence.ts",
+        "action": "add",
+        "reason": "组成剖面与逐级质量账的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-05",
+    "itemSha256": "f0030bd50a7888e17ebf4e7673dc79ff4287927f23a44cdcaf426c86b3fecbf1",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "有来源与双龄的层栈/水中物质联合输运，并从实际柱段取芯。 简单事件列表不能表达混合老料重蚀后的体积和双龄，层栈与物质批次需共享去向。",
+    "shortcutAnalysis": "最简核对从“有来源与双龄的层栈/水中物质联合输运，并从实际柱段取芯。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "源物料标记和取芯位置及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入剥蚀/沉积混合、双龄和实际样品扣量并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/coreSampleSolver.ts",
+        "action": "add",
+        "reason": "剥蚀/沉积混合、双龄和实际样品扣量属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/CoreSamplePanel.tsx",
+        "action": "add",
+        "reason": "源物料标记和取芯位置和真实柱图与间断及来源比例的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/coreSampleEvidence.ts",
+        "action": "add",
+        "reason": "真实柱图与间断及来源比例的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-06",
+    "itemSha256": "eba0c702ff128ff153c3ec8178793bb5d670f3f96ce6fb1473e2d7bc703bd12c",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "冰体质量流、基底冻结/滑动、碎屑与融水共同演化。 表面速度相同不确定基底磨蚀，融水和底屑会反过来改变滑动与磨蚀有效域。",
+    "shortcutAnalysis": "最简核对从“冰体质量流、基底冻结/滑动、碎屑与融水共同演化。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "冰雪补给/基底/碎屑参数及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入冰流及底屑融水守恒耦合并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/glacierSolver.ts",
+        "action": "add",
+        "reason": "冰流及底屑融水守恒耦合属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/GlacierPanel.tsx",
+        "action": "add",
+        "reason": "冰雪补给/基底/碎屑参数和冰/水/碎屑剖面和退冰痕迹的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/glacierEvidence.ts",
+        "action": "add",
+        "reason": "冰/水/碎屑剖面和退冰痕迹的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-07",
+    "itemSha256": "16e7f876f6262a45d561033506a51a68ba379a52bbde7a88c28cfdb949f1a409",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "有质量风输沙、随地形变化的遮蔽与坡面塌落。 以地表高程直接向下风搬运无法处理在空未落地沙及改地形之后的真实落点。",
+    "shortcutAnalysis": "最简核对从“有质量风输沙、随地形变化的遮蔽与坡面塌落。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "风及可用沙层输入及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入风遮蔽、跃移沉降和休止角流并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/dunesSolver.ts",
+        "action": "add",
+        "reason": "风遮蔽、跃移沉降和休止角流属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/DunesPanel.tsx",
+        "action": "add",
+        "reason": "风及可用沙层输入和脊线迁移及空中/地面/外流账的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/dunesEvidence.ts",
+        "action": "add",
+        "reason": "脊线迁移及空中/地面/外流账的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-08",
+    "itemSha256": "3702ed624f2b982ce8589f7f43e955d16d4eed63e3323d88b43d11cf51d1ef39",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "高固相屈服/架构与液体穿架渗流的分相推进。 单一混合速度会让停止石堆里的水一起停止，无法判断侧沟开始输水的时刻。",
+    "shortcutAnalysis": "最简核对从“高固相屈服/架构与液体穿架渗流的分相推进。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "固液物质和屈服/支撑参数及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入固液分选、堵口渗水和再起动并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/debrisSolver.ts",
+        "action": "add",
+        "reason": "固液分选、堵口渗水和再起动属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/DebrisPanel.tsx",
+        "action": "add",
+        "reason": "固液物质和屈服/支撑参数和分相储存/流出与风险时刻的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/debrisEvidence.ts",
+        "action": "add",
+        "reason": "分相储存/流出与风险时刻的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-09",
+    "itemSha256": "ad493c930c2298e26ee052578fe16beda6ec035428be4633c44e5884605f339f",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "有限吸附位竞争、两染料反应和真实水通量共同推进。 独立一阶储库不能以同一位点预算预测高亲和新染料挤出的旧染料尾峰，变干湿支持域需联合结算。",
+    "shortcutAnalysis": "最简核对从“有限吸附位竞争、两染料反应和真实水通量共同推进。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "投放物种、亲和/吸附容量和采样窗及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入竞争吸附反应/水沙通量/有效面积并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/tracerSolver.ts",
+        "action": "add",
+        "reason": "竞争吸附反应/水沙通量/有效面积属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/TracerPanel.tsx",
+        "action": "add",
+        "reason": "投放物种、亲和/吸附容量和采样窗和尾峰取证和逐物质总量的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/tracerEvidence.ts",
+        "action": "add",
+        "reason": "尾峰取证和逐物质总量的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "gen-10",
+    "itemSha256": "7595d57bca14b8fd1bc1257afc5ee0a8011d4b721e139f47a0c61ba475cb7fe2",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "0-1代码生成",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "材料坐标的斜向断层运动与空间地形、水沙保守重映射。 垂向bed增量无法处理断层张开/挤占和两侧物质重叠，新空间中的沟道必须仍来自真实物质。",
+    "shortcutAnalysis": "最简核对从“材料坐标的斜向断层运动与空间地形、水沙保守重映射。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "断层几何、两块位移轨迹及物质点及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入断块体积支持与水沙保守重映射并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/faultSolver.ts",
+        "action": "add",
+        "reason": "断块体积支持与水沙保守重映射属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/FaultPanel.tsx",
+        "action": "add",
+        "reason": "断层几何、两块位移轨迹及物质点和物质轨迹剖面和侵蚀/错动收支的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/faultEvidence.ts",
+        "action": "add",
+        "reason": "物质轨迹剖面和侵蚀/错动收支的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "feature-01",
+    "itemSha256": "f1bf75e609d8a016644357ed517b1335bc537fb684bc876cfaa29bca5b6cdbd3",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "Feature迭代",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "空间水汽与双滴相平流、凝结蒸发及实际落雨共同推进。 沿路线即刻落雨无法处理越脊才落的滴与蒸发回汽，必须同时间核算三相质量和空间支持。",
+    "shortcutAnalysis": "最简核对从“空间水汽与双滴相平流、凝结蒸发及实际落雨共同推进。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "水汽场/风/温度和滴相输入及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入风汽滴相输运与地形凝结反馈并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/rainfall/lib/cloudSolver.ts",
+        "action": "add",
+        "reason": "风汽滴相输运与地形凝结反馈属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/rainfall/ui/CloudPanel.tsx",
+        "action": "add",
+        "reason": "水汽场/风/温度和滴相输入和雨影、在空滴和实际雨量来源的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/rainfall/lib/cloudEvidence.ts",
+        "action": "add",
+        "reason": "雨影、在空滴和实际雨量来源的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "feature-02",
+    "itemSha256": "4a1c72966bb602668ff2c852ef3726c9ba3cf86bda80a8414ba4edf8dae934bc",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "Feature迭代",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "根系与含水、冠层截雨、带土根盘失稳/占河耦合。 静态减蚀乘数和一次倒树状态不能保存真实根盘体积及倒伏后的新水路。",
+    "shortcutAnalysis": "最简核对从“根系与含水、冠层截雨、带土根盘失稳/占河耦合。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "根系/冠层/含水参数及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入根土失稳、截雨与河流占据耦合并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/vegetation/lib/rootPlateSolver.ts",
+        "action": "add",
+        "reason": "根土失稳、截雨与河流占据耦合属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/vegetation/ui/RootPlatePanel.tsx",
+        "action": "add",
+        "reason": "根系/冠层/含水参数和起动时间、根盘和原位土水去向的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/vegetation/lib/rootPlateEvidence.ts",
+        "action": "add",
+        "reason": "起动时间、根盘和原位土水去向的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "feature-03",
+    "itemSha256": "f15742f97a73a2123a18f4c558d4858cbe3894b3e7de361d978ea99de0fef063",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "Feature迭代",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "可空蚀的三维层体/断面支撑域，崩落物转入可搬碎块。 单高程/单硬度无法表示悬挑空洞，水能接触的软层和顶盖支撑必须共享体积拓扑。",
+    "shortcutAnalysis": "最简核对从“可空蚀的三维层体/断面支撑域，崩落物转入可搬碎块。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "分层、悬挑和开挖输入及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入出露表面蚀损与盖层支撑/崩落并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/terrain/lib/strataSolver.ts",
+        "action": "add",
+        "reason": "出露表面蚀损与盖层支撑/崩落属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/terrain/ui/StrataPanel.tsx",
+        "action": "add",
+        "reason": "分层、悬挑和开挖输入和层界、空蚀剖面和物质账的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/terrain/lib/strataEvidence.ts",
+        "action": "add",
+        "reason": "层界、空蚀剖面和物质账的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "feature-04",
+    "itemSha256": "a1bcf4943a7e15ff0bddc3aae02e2ae964686aba1fe3c4acc53111a7933243fe",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "Feature迭代",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "非共形界面通量与可移动细化区域的保守重映射。 完整细网格可作真值却不交付局部加密；只插值水深会在粗细界面造水并改变雨/植被覆盖。",
+    "shortcutAnalysis": "最简核对从“非共形界面通量与可移动细化区域的保守重映射。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "物理加密区与误差/时间控制及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入粗细通量、覆盖和边界移动守恒并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/terrain/lib/adaptiveMeshSolver.ts",
+        "action": "add",
+        "reason": "粗细通量、覆盖和边界移动守恒属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/terrain/ui/AdaptiveMeshPanel.tsx",
+        "action": "add",
+        "reason": "物理加密区与误差/时间控制和网格覆盖/共同时间及参考差异的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/terrain/lib/adaptiveMeshEvidence.ts",
+        "action": "add",
+        "reason": "网格覆盖/共同时间及参考差异的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  },
+  {
+    "id": "feature-05",
+    "itemSha256": "494c3ce6dd4157f6a9697d0ce81ae190423831900d700cabad0b211d6a0e4cbf",
+    "difficultyGates": {
+      "H1": true,
+      "H2": true,
+      "H3": true
+    },
+    "actualDifficulty": "困难",
+    "semanticVerdict": "pass",
+    "simpleSolutionSuffices": false,
+    "baselineCapability": "absent",
+    "category": "Feature迭代",
+    "ruleA": "clear",
+    "designDecisionAnalysis": "槽/滩独立水位-面积映射与岸顶连通、双向回水交换。 单格平均水深无法支持同格窄槽和隔离滩水；修改槽深需解释旧体积如何分配。",
+    "shortcutAnalysis": "最简核对从“槽/滩独立水位-面积映射与岸顶连通、双向回水交换。”出发。状态类型、私有推进/节目所有者、纯领域算子、功能UI与应用装配有不同实际职责；把功能UI写进app或求解塞进组件会违反当前模块职责规则。但仍可能把证据投影并回求解输出、复用既有面板和公共接口而减少路径。当前无参考实现/diff证明该合并一定不足，故necessaryChanges为可审查拟议落点，fileNecessityVerdict保留pending，不能按六条路径宣称至少五文件已独立证明。",
+    "necessaryChanges": [
+      {
+        "path": "src/shared/document.ts",
+        "action": "modify",
+        "reason": "断面、岸顶与支汊输入及其版本、原始证据和求解支持域需要被命令/状态消费者共同表示，基线类型没有该信息。"
+      },
+      {
+        "path": "src/app/useExperiment.ts",
+        "action": "modify",
+        "reason": "基线状态/时钟/历史归此入口所有，接入槽滩容积/水位、连通和水沙交换并把确认/失效时机传播给旧流程。"
+      },
+      {
+        "path": "src/features/river/lib/channelSectionSolver.ts",
+        "action": "add",
+        "reason": "槽滩容积/水位、连通和水沙交换属于独立领域计算，不能嵌入组件或以UI估值替代。"
+      },
+      {
+        "path": "src/features/river/ui/ChannelSectionPanel.tsx",
+        "action": "add",
+        "reason": "断面、岸顶与支汊输入和断面水量、回水和残水证据的真实操作与反馈，基线现有面板没有其数据。"
+      },
+      {
+        "path": "src/app/Workspace.tsx",
+        "action": "modify",
+        "reason": "挂载新业务UI并将状态所有者的命令/证据送入已有模块，使正常入口可操作。"
+      },
+      {
+        "path": "src/features/river/lib/channelSectionEvidence.ts",
+        "action": "add",
+        "reason": "断面水量、回水和残水证据的纯数据/量账与绘制投影，从求解中分出只读可复核证据，省略会使显示无法回指原状态。"
+      }
+    ],
+    "fileNecessityVerdict": "pending",
+    "p6Verdict": "pending",
+    "p6Analysis": "仅工作量预审，未进行独立题目完整实跑。有效调用、排除数和工具分布没有实测。",
+    "evidenceLog": "independent-review.md",
+    "baselineLog": "logs/independent-browser.log"
+  }
+]

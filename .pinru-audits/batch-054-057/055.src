@@ -1,0 +1,359 @@
+@@ src/shared/document.ts
+export type CameraId = 'wide' | 'close' | 'side' | 'overhead';
+export type Camera = { id: CameraId; name: string; lens: string; x: number; y: number; zoom: number };
+export type LowerThird = { title: string; detail: string; enabled: boolean };
+export type Mixer = { music: number; voice: number; ambience: number; master: number };
+export type OnAir = { camera: CameraId; graphic: LowerThird; mixer: Mixer };
+export type Cue = { time: number; state: OnAir; action: string };
+export const cameraIds: CameraId[] = ['wide', 'close', 'side', 'overhead'];
+@@ src/shared/time.ts
+export function timecode(time: number) {
+  const frames = Math.floor(time * 25);
+  return [Math.floor(frames / 1500), Math.floor(frames / 25) % 60, frames % 25].map(value => String(value).padStart(2, '0')).join(':');
+}
+export const showDuration = 180;
+@@ src/features/cameras/model/cameras.ts
+import type { Camera } from '../../../shared/document';
+export const cameras: Camera[] = [
+  { id: 'wide', name: '全景主机', lens: '24 mm', x: .5, y: .48, zoom: 1 },
+  { id: 'close', name: '主唱特写', lens: '85 mm', x: .5, y: .51, zoom: 2.25 },
+  { id: 'side', name: '侧台跟拍', lens: '50 mm', x: .33, y: .49, zoom: 1.65 },
+  { id: 'overhead', name: '舞台俯拍', lens: '35 mm', x: .55, y: .38, zoom: 1.25 },
+];
+@@ src/features/cameras/lib/stage.ts
+export function performersAt(time: number) {
+  return [
+    { x: 640 + Math.sin(time * .32) * 110, y: 410, color: '#f2c1a4', label: '主唱' },
+    { x: 320 + Math.sin(time * .21) * 38, y: 420, color: '#b8caf2', label: '吉他' },
+    { x: 980 + Math.cos(time * .29) * 42, y: 408, color: '#ead18f', label: '贝斯' },
+  ];
+}
+@@ src/features/cameras/lib/drawCamera.ts
+import type { Camera } from '../../../shared/document';
+import { performersAt } from './stage';
+export function drawCamera(context: CanvasRenderingContext2D, camera: Camera, time: number, width: number, height: number) {
+  context.save();
+  context.fillStyle = '#100d21';
+  context.fillRect(0, 0, width, height);
+  context.scale(width / 1280, height / 720);
+  context.translate(640, 360);
+  context.scale(camera.zoom, camera.zoom);
+  context.translate(-camera.x * 1280, -camera.y * 720);
+  const glow = context.createLinearGradient(0, 100, 0, 720);
+  glow.addColorStop(0, '#211b48');
+  glow.addColorStop(1, '#5d3059');
+  context.fillStyle = glow;
+  context.fillRect(-1000, -1000, 4000, 3000);
+  for (let index = 0; index < 9; index++) {
+    const start = 80 + index * 145;
+    const end = start + Math.sin(time * .6 + index) * 140;
+    context.fillStyle = index % 2 ? 'rgba(194,109,218,.16)' : 'rgba(108,169,235,.17)';
+    context.beginPath();
+    context.moveTo(start, 20);
+    context.lineTo(end - 115, 640);
+    context.lineTo(end + 115, 640);
+    context.closePath();
+    context.fill();
+  }
+  context.fillStyle = '#29213b';
+  context.fillRect(70, 480, 1140, 200);
+  context.strokeStyle = '#9b76ae';
+  context.lineWidth = 2;
+  context.strokeRect(70, 480, 1140, 40);
+  for (const person of performersAt(time)) {
+    context.save();
+    context.translate(person.x, person.y);
+    context.fillStyle = '#15131c';
+    context.beginPath();
+    context.ellipse(0, 95, 64, 13, 0, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = person.color;
+    context.beginPath();
+    context.arc(0, -45, 20, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = '#191c2a';
+    context.fillRect(-22, -25, 44, 70);
+    context.strokeStyle = person.color;
+    context.lineWidth = 12;
+    const swing = Math.sin(time * 3.1 + person.x) * 16;
+    context.beginPath();
+    context.moveTo(-18, -10);
+    context.lineTo(-42, 22 + swing);
+    context.moveTo(18, -10);
+    context.lineTo(42, 18 - swing);
+    context.stroke();
+    context.strokeStyle = '#12121a';
+    context.lineWidth = 14;
+    context.beginPath();
+    context.moveTo(-12, 42); context.lineTo(-19, 97);
+    context.moveTo(12, 42); context.lineTo(20, 97);
+    context.stroke();
+    context.restore();
+  }
+  context.restore();
+}
+@@ src/features/cameras/ui/CameraCanvas.tsx
+import { useEffect, useRef } from 'react';
+import type { Camera } from '../../../shared/document';
+import { drawCamera } from '../lib/drawCamera';
+export function CameraCanvas({ camera, time, label }: { camera: Camera; time: number; label: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current!;
+    canvas.width = 1280;
+    canvas.height = 720;
+    drawCamera(canvas.getContext('2d')!, camera, time, canvas.width, canvas.height);
+  }, [camera, time]);
+  return <canvas ref={ref} aria-label={label} />;
+}
+@@ src/features/cameras/ui/CameraBank.tsx
+import type { CameraId } from '../../../shared/document';
+import { cameras } from '../model/cameras';
+import { CameraCanvas } from './CameraCanvas';
+export function CameraBank({ time, preview, program, select }: { time: number; preview: CameraId; program: CameraId; select: (id: CameraId) => void }) {
+  return <section className="camera-bank"><h2>摄像机画面 <span>4 路同步演出</span></h2><div className="camera-grid">
+    {cameras.map((camera, index) => <button key={camera.id} aria-label={`预监 ${camera.name}`} aria-pressed={preview === camera.id} className={program === camera.id ? 'live-camera' : ''} onClick={() => select(camera.id)}>
+      <div className="camera-card-label"><span>CAM {index + 1}</span><span>{program === camera.id ? 'PGM' : preview === camera.id ? 'PVW' : camera.lens}</span></div>
+      <CameraCanvas camera={camera} time={time} label={camera.name} /><strong>{camera.name}</strong>
+    </button>)}
+  </div></section>;
+}
+@@ src/features/cameras/index.ts
+export { cameras } from './model/cameras';
+export { CameraCanvas } from './ui/CameraCanvas';
+export { CameraBank } from './ui/CameraBank';
+@@ src/features/graphics/model/graphic.ts
+import type { LowerThird } from '../../../shared/document';
+export const initialGraphic: LowerThird = { title: '山海之间', detail: '原创现场 · 冬日音乐会', enabled: true };
+export function updateGraphic(graphic: LowerThird, field: 'title' | 'detail', text: string): LowerThird {
+  return { ...graphic, [field]: text.slice(0, field === 'title' ? 28 : 45) };
+}
+@@ src/features/graphics/lib/graphicStyle.ts
+export function graphicFontSize(text: string) {
+  return text.length > 16 ? 'clamp(12px, 1.5vw, 20px)' : 'clamp(14px, 1.9vw, 26px)';
+}
+@@ src/features/graphics/ui/GraphicOverlay.tsx
+import type { LowerThird } from '../../../shared/document';
+import { graphicFontSize } from '../lib/graphicStyle';
+export function GraphicOverlay({ graphic }: { graphic: LowerThird }) {
+  if (!graphic.enabled) return null;
+  return <div className="lower-third"><strong style={{ fontSize: graphicFontSize(graphic.title) }}>{graphic.title}</strong><span>{graphic.detail}</span></div>;
+}
+@@ src/features/graphics/ui/GraphicsPanel.tsx
+import type { LowerThird } from '../../../shared/document';
+import { updateGraphic } from '../model/graphic';
+export function GraphicsPanel({ graphic, update, onAir, toggle }: { graphic: LowerThird; update: (graphic: LowerThird) => void; onAir: boolean; toggle: () => void }) {
+  return <section><h2>字幕包装 <span>编辑预监稿</span></h2>
+    <label>主标题<input aria-label="字幕主标题" value={graphic.title} maxLength={28} onChange={event => update(updateGraphic(graphic, 'title', event.target.value))} /></label>
+    <label>副标题<input aria-label="字幕副标题" value={graphic.detail} maxLength={45} onChange={event => update(updateGraphic(graphic, 'detail', event.target.value))} /></label>
+    <label className="check"><input type="checkbox" checked={graphic.enabled} onChange={event => update({ ...graphic, enabled: event.target.checked })} />下次切入时带字幕</label>
+    <button aria-pressed={onAir} onClick={toggle}>{onAir ? '撤下直播字幕' : '将预监字幕送出'}</button>
+  </section>;
+}
+@@ src/features/graphics/index.ts
+export { initialGraphic } from './model/graphic';
+export { GraphicOverlay } from './ui/GraphicOverlay';
+export { GraphicsPanel } from './ui/GraphicsPanel';
+@@ src/features/switcher/model/program.ts
+import type { Cue, OnAir } from '../../../shared/document';
+export function commitCue(cues: Cue[], state: OnAir, time: number, action: string) {
+  const retained = cues.filter(cue => cue.time <= time);
+  return [...retained, { time, state: structuredClone(state), action }];
+}
+export function stateAt(cues: Cue[], time: number): OnAir {
+  let result = cues[0].state;
+  for (const cue of cues) {
+    if (cue.time > time) break;
+    result = cue.state;
+  }
+  return result;
+}
+@@ src/features/switcher/lib/cutLabel.ts
+import type { CameraId } from '../../../shared/document';
+const cameraNames: Record<CameraId, string> = { wide: '全景主机', close: '主唱特写', side: '侧台跟拍', overhead: '舞台俯拍' };
+export function cutLabel(from: CameraId, to: CameraId) {
+  return `${cameraNames[from]} → ${cameraNames[to]}`;
+}
+@@ src/features/switcher/ui/SwitcherPanel.tsx
+import { timecode } from '../../../shared/time';
+export function SwitcherPanel({ time, running, toggle, take, canTake }: { time: number; running: boolean; toggle: () => void; take: () => void; canTake: boolean }) {
+  return <section className="switcher"><h2>导播切换 <span className="mono">{timecode(time)}</span></h2>
+    <div className="actions"><button onClick={toggle}>{running ? '暂停演出' : '开始演出'}</button><button className="take-button" disabled={!canTake} onClick={take}>CUT · 切入直播</button></div>
+  </section>;
+}
+@@ src/features/switcher/index.ts
+export { commitCue, stateAt } from './model/program';
+export { cutLabel } from './lib/cutLabel';
+export { SwitcherPanel } from './ui/SwitcherPanel';
+@@ src/features/audio/model/mixer.ts
+import type { Mixer } from '../../../shared/document';
+export const initialMixer: Mixer = { music: .54, voice: .75, ambience: .22, master: .65 };
+export const mixerLabels: Record<keyof Mixer, string> = { music: '音乐', voice: '人声', ambience: '环境', master: '主输出' };
+@@ src/features/audio/lib/useAudioMonitor.ts
+import { useEffect, useRef } from 'react';
+import type { Mixer } from '../../../shared/document';
+export function useAudioMonitor(mixer: Mixer, time: number, enabled: boolean) {
+  const engine = useRef<{ context: AudioContext; gains: GainNode[]; oscillators: OscillatorNode[] } | null>(null);
+  useEffect(() => {
+    if (!enabled) {
+      const current = engine.current;
+      engine.current = null;
+      void current?.context.close();
+      return;
+    }
+    const context = new AudioContext();
+    const gains = [0, 1, 2].map(() => context.createGain());
+    const oscillators = [110, 220, 329.63].map((frequency, index) => {
+      const oscillator = context.createOscillator();
+      oscillator.frequency.value = frequency;
+      oscillator.type = index === 1 ? 'sine' : 'triangle';
+      oscillator.connect(gains[index]).connect(context.destination);
+      gains[index].gain.value = 0;
+      oscillator.start();
+      return oscillator;
+    });
+    engine.current = { context, gains, oscillators };
+    void context.resume();
+    return () => { engine.current = null; void context.close(); };
+  }, [enabled]);
+  useEffect(() => {
+    const current = engine.current;
+    if (!current) return;
+    const pulse = .55 + Math.sin(time * 3.2) * .2;
+    [mixer.music, mixer.voice, mixer.ambience].forEach((gain, index) => {
+      current.gains[index].gain.setTargetAtTime(gain * mixer.master * .06 * pulse, current.context.currentTime, .025);
+    });
+  }, [mixer, time, enabled]);
+}
+@@ src/features/audio/lib/levels.ts
+import type { Mixer } from '../../../shared/document';
+export function levelsAt(mixer: Mixer, time: number) {
+  return (['music', 'voice', 'ambience'] as const).map((key, index) => ({
+    key, value: mixer[key] * mixer.master * (.35 + Math.abs(Math.sin(time * (2 + index) + index)) * .65),
+  }));
+}
+@@ src/features/audio/ui/AudioPanel.tsx
+import type { Mixer } from '../../../shared/document';
+import { mixerLabels } from '../model/mixer';
+import { levelsAt } from '../lib/levels';
+export function AudioPanel({ mixer, update, time, monitor, setMonitor }: {
+  mixer: Mixer; update: (mixer: Mixer, label: string) => void; time: number; monitor: boolean; setMonitor: (value: boolean) => void;
+}) {
+  const levels = levelsAt(mixer, time);
+  return <section><h2>音频控制 <span>合成演出监听</span></h2><div className="mixer">
+    {(Object.keys(mixerLabels) as (keyof Mixer)[]).map(key => <label key={key}>{mixerLabels[key]}<output>{Math.round(mixer[key] * 100)}%</output>
+      <input aria-label={mixerLabels[key] + '音量'} type="range" min="0" max="1" step=".01" value={mixer[key]} onChange={event => update({ ...mixer, [key]: +event.target.value }, mixerLabels[key])} />
+      {key !== 'master' && <meter aria-label={mixerLabels[key] + '电平'} min="0" max="1" value={levels.find(level => level.key === key)!.value} />}
+    </label>)}
+  </div><label className="check"><input type="checkbox" checked={monitor} onChange={event => setMonitor(event.target.checked)} />开启声音监听</label></section>;
+}
+@@ src/features/audio/index.ts
+export { initialMixer } from './model/mixer';
+export { useAudioMonitor } from './lib/useAudioMonitor';
+export { AudioPanel } from './ui/AudioPanel';
+@@ src/features/review/model/review.ts
+import type { Cue } from '../../../shared/document';
+export function nearestCue(cues: Cue[], time: number) {
+  return cues.filter(cue => cue.time <= time).at(-1);
+}
+@@ src/features/review/lib/downloadProgram.ts
+import type { Cue } from '../../../shared/document';
+export function downloadProgram(cues: Cue[], duration: number) {
+  const blob = new Blob([JSON.stringify({ version: 1, fps: 25, duration, cues }, null, 2)], { type: 'application/json' });
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = 'live-program.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+@@ src/features/review/ui/ReviewPanel.tsx
+import type { Cue } from '../../../shared/document';
+import { timecode } from '../../../shared/time';
+import { nearestCue } from '../model/review';
+import { downloadProgram } from '../lib/downloadProgram';
+export function ReviewPanel({ cues, duration, time, review, seek, live }: {
+  cues: Cue[]; duration: number; time: number; review: boolean; seek: (value: number) => void; live: () => void;
+}) {
+  return <section className="review-panel"><h2>节目回看 <span>{review ? '历史节目' : '跟随直播'}</span></h2>
+    <input aria-label="节目回看时刻" type="range" min="0" max={Math.max(.04, duration)} step=".04" value={time} onChange={event => seek(+event.target.value)} />
+    <div className="actions"><span className="mono">{timecode(time)} / {timecode(duration)}</span><button onClick={live}>返回直播</button><button onClick={() => downloadProgram(cues, duration)}>下载节目记录</button></div>
+    <ol className="cue-list">{cues.slice(-8).reverse().map((cue, index) => <li key={cues.length - index} className={nearestCue(cues, time) === cue ? 'current-cue' : ''}>
+      <button onClick={() => seek(cue.time)}><span className="mono">{timecode(cue.time)}</span>{cue.action}</button>
+    </li>)}</ol>
+  </section>;
+}
+@@ src/features/review/index.ts
+export { ReviewPanel } from './ui/ReviewPanel';
+@@ src/app/useStudio.ts
+import { useEffect, useState } from 'react';
+import type { CameraId, Cue, LowerThird, Mixer, OnAir } from '../shared/document';
+import { showDuration } from '../shared/time';
+import { initialGraphic } from '../features/graphics';
+import { initialMixer } from '../features/audio';
+import { commitCue, cutLabel, stateAt } from '../features/switcher';
+const first: OnAir = { camera: 'wide', graphic: { ...initialGraphic, enabled: false }, mixer: initialMixer };
+export function useStudio() {
+  const [time, setTime] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [preview, setPreview] = useState<CameraId>('close');
+  const [graphic, setGraphic] = useState(initialGraphic);
+  const [cues, setCues] = useState<Cue[]>([{ time: 0, state: first, action: '节目就绪' }]);
+  const [reviewTime, setReviewTime] = useState<number | null>(null);
+  useEffect(() => {
+    if (!running) return;
+    let previous = performance.now();
+    const timer = setInterval(() => {
+      const now = performance.now();
+      const elapsed = Math.min(.2, (now - previous) / 1000);
+      previous = now;
+      setTime(value => Math.min(showDuration, value + elapsed));
+    }, 40);
+    return () => clearInterval(timer);
+  }, [running]);
+  useEffect(() => { if (time >= showDuration) setRunning(false); }, [time]);
+  const program = stateAt(cues, time);
+  const outputTime = reviewTime ?? time;
+  const output = stateAt(cues, outputTime);
+  function commit(next: OnAir, action: string) {
+    setCues(previous => commitCue(previous, next, time, action));
+  }
+  return {
+    time, running, preview, graphic, cues, program, output, outputTime, review: reviewTime !== null,
+    setPreview, setGraphic: (value: LowerThird) => setGraphic(value),
+    toggle: () => setRunning(value => !value),
+    take: () => { commit({ ...program, camera: preview, graphic: { ...graphic } }, cutLabel(program.camera, preview)); setPreview(program.camera); },
+    setMixer: (mixer: Mixer, label: string) => commit({ ...program, mixer }, label + '音量调整'),
+    toggleGraphic: () => commit({ ...program, graphic: program.graphic.enabled ? { ...program.graphic, enabled: false } : { ...graphic, enabled: true } }, program.graphic.enabled ? '撤下字幕' : '送出字幕'),
+    seek: (value: number) => setReviewTime(value), live: () => setReviewTime(null),
+  };
+}
+@@ src/app/Workspace.tsx
+import { useState } from 'react';
+import { cameras, CameraBank, CameraCanvas } from '../features/cameras';
+import { GraphicsPanel, GraphicOverlay } from '../features/graphics';
+import { AudioPanel, useAudioMonitor } from '../features/audio';
+import { SwitcherPanel } from '../features/switcher';
+import { ReviewPanel } from '../features/review';
+import { timecode } from '../shared/time';
+import { useStudio } from './useStudio';
+export function Workspace() {
+  const studio = useStudio();
+  const [monitor, setMonitor] = useState(false);
+  useAudioMonitor(studio.output.mixer, studio.outputTime, monitor && studio.running);
+  const previewCamera = cameras.find(camera => camera.id === studio.preview)!;
+  const programCamera = cameras.find(camera => camera.id === studio.output.camera)!;
+  return <div className="studio-app"><header><div><span className="eyebrow">ON AIR / STUDIO</span><h1>现场导播 <span>冬日音乐会</span></h1></div>
+    <span className="time-display mono">{timecode(studio.time)}</span></header>
+    <main><div className="monitor-grid">
+      <section className="monitor preview-monitor"><h2><span>PVW · 预监</span>{previewCamera.name}</h2>
+        <div className="video-frame"><CameraCanvas camera={previewCamera} time={studio.time} label="预监画面" /><GraphicOverlay graphic={studio.graphic} /></div></section>
+      <section className="monitor program-monitor"><h2><span>{studio.review ? 'REVIEW · 回看' : 'PGM · 直播'}</span>{programCamera.name}</h2>
+        <div className="video-frame"><CameraCanvas camera={programCamera} time={studio.outputTime} label="节目画面" /><GraphicOverlay graphic={studio.output.graphic} /></div></section>
+    </div><div className="studio-lower"><div><CameraBank time={studio.time} preview={studio.preview} program={studio.program.camera} select={studio.setPreview} />
+      <SwitcherPanel time={studio.time} running={studio.running} toggle={studio.toggle} take={studio.take} canTake={!studio.review} />
+      <ReviewPanel cues={studio.cues} duration={studio.time} time={studio.outputTime} review={studio.review} seek={studio.seek} live={studio.live} /></div>
+      <aside><GraphicsPanel graphic={studio.graphic} update={studio.setGraphic} onAir={studio.program.graphic.enabled} toggle={studio.toggleGraphic} />
+        <AudioPanel mixer={studio.program.mixer} update={studio.setMixer} time={studio.time} monitor={monitor} setMonitor={setMonitor} /></aside>
+    </div></main></div>;
+}

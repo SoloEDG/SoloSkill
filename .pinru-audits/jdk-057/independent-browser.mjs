@@ -1,0 +1,35 @@
+import { chromium } from '/Users/cool/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import fs from 'node:fs/promises';
+const browser = await chromium.launch({channel:'chrome'});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const errors=[];
+page.on('pageerror',error=>errors.push(String(error)));
+page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+const events=[];
+try {
+ await page.goto('http://127.0.0.1:8057');
+ events.push({step:'首次进入',remaining:await page.getByTestId('remaining').textContent(),candidates:await page.locator('.candidate-list').innerText()});
+ await page.getByRole('button',{name:'积分观测 4 s',exact:true}).click();
+ await page.getByRole('button',{name:'积分观测 4 s',exact:true}).click();
+ const spectrum=page.getByLabel('平均频谱');
+ const before=await spectrum.evaluate(node=>node.toDataURL());
+ events.push({step:'连续两次积分',remaining:await page.getByTestId('remaining').textContent(),candidates:await page.locator('.candidate-list').innerText()});
+ await page.getByLabel('剔除已知地面载波').check();
+ const after=await spectrum.evaluate(node=>node.toDataURL());
+ events.push({step:'原始观测重过滤',spectrumChanged:before!==after,remaining:await page.getByTestId('remaining').textContent()});
+ await page.getByRole('button',{name:'空白参考区',exact:true}).click();
+ await page.getByRole('button',{name:'积分观测 4 s',exact:true}).click();
+ await page.getByLabel('剔除已知地面载波').uncheck();
+ events.push({step:'指向改空白区后积分',remaining:await page.getByTestId('remaining').textContent(),candidates:await page.locator('.candidate-list').innerText()});
+ await page.getByRole('button',{name:'复看原始观测',exact:true}).last().click();
+ events.push({step:'复看最早原观测',remaining:await page.getByTestId('remaining').textContent(),analysis:await page.locator('.event-analysis').innerText()});
+ const downloadTask=page.waitForEvent('download');
+ await page.getByRole('button',{name:'下载日志',exact:true}).click();
+ const download=await downloadTask;
+ await download.saveAs(import.meta.dirname+'/logs/independent-log.json');
+ const payload=JSON.parse(await fs.readFile(import.meta.dirname+'/logs/independent-log.json','utf8'));
+ events.push({step:'日志下载',version:payload.version,entries:payload.entries.length,first:payload.entries[0].observation});
+ await page.screenshot({path:import.meta.dirname+'/logs/independent-desktop.png',fullPage:true});
+ await fs.writeFile(import.meta.dirname+'/logs/independent-browser.json',JSON.stringify({url:page.url(),events,errors},null,2));
+ console.log(JSON.stringify({events:events.map(({first,...rest})=>rest),errors},null,2));
+} finally {await browser.close();}

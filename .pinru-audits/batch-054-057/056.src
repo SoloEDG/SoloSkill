@@ -1,0 +1,333 @@
+@@ src/shared/document.ts
+export type Vec3 = { x: number; y: number; z: number };
+export type ShapeKind = 'ring' | 'heart' | 'wave' | 'star';
+export type Formation = { id: string; name: string; kind: ShapeKind; center: Vec3; scale: number; hold: number; duration: number };
+export type FlightPath = { drone: number; points: [Vec3, Vec3, Vec3, Vec3] };
+export type Leg = { from: string; to: string; start: number; duration: number; end: number; paths: FlightPath[]; peakSpeed: number };
+export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };
+export type Conflict = { first: number; second: number; time: number; distance: number; leg: number };
+@@ src/shared/vector.ts
+import type { Vec3 } from './document';
+export function add(a: Vec3, b: Vec3): Vec3 { return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z }; }
+export function subtract(a: Vec3, b: Vec3): Vec3 { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
+export function scale(a: Vec3, factor: number): Vec3 { return { x: a.x * factor, y: a.y * factor, z: a.z * factor }; }
+export function distance(a: Vec3, b: Vec3) { return Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); }
+@@ src/features/formations/model/formations.ts
+import type { Formation } from '../../../shared/document';
+export const initialFormations: Formation[] = [
+  { id: 'opening', name: '序幕 · 光环', kind: 'ring', center: { x: 0, y: 0, z: 48 }, scale: 25, hold: 4, duration: 9 },
+  { id: 'heart', name: '相遇 · 心形', kind: 'heart', center: { x: 7, y: 0, z: 53 }, scale: 25, hold: 5, duration: 12 },
+  { id: 'wave', name: '流动 · 光潮', kind: 'wave', center: { x: -5, y: 0, z: 46 }, scale: 25, hold: 4, duration: 10 },
+  { id: 'finale', name: '终章 · 星芒', kind: 'star', center: { x: 0, y: 0, z: 52 }, scale: 28, hold: 6, duration: 10 },
+];
+@@ src/features/formations/lib/shapePoints.ts
+import type { Formation, Vec3 } from '../../../shared/document';
+export function shapePoints(formation: Formation, count: number): Vec3[] {
+  return Array.from({ length: count }, (_, index) => {
+    const t = index / count * Math.PI * 2;
+    let x = Math.cos(t);
+    let z = Math.sin(t);
+    if (formation.kind === 'heart') {
+      x = Math.pow(Math.sin(t), 3);
+      z = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17;
+    }
+    if (formation.kind === 'star') {
+      const radius = .68 + .32 * Math.cos(5 * t);
+      x *= radius; z *= radius;
+    }
+    if (formation.kind === 'wave') {
+      x = index / (count - 1) * 2 - 1;
+      z = Math.sin(x * Math.PI * 1.8) * .5;
+    }
+    return {
+      x: formation.center.x + x * formation.scale,
+      y: formation.center.y + Math.sin(t * 3) * 2,
+      z: formation.center.z + z * formation.scale,
+    };
+  });
+}
+@@ src/features/formations/ui/FormationPanel.tsx
+import type { Formation, ShapeKind } from '../../../shared/document';
+export function FormationPanel({ formations, active, select, update }: {
+  formations: Formation[]; active: string; select: (id: string) => void; update: (formation: Formation) => void;
+}) {
+  const current = formations.find(formation => formation.id === active)!;
+  return <section><h2>编队图形</h2><ol className="formation-list">{formations.map((formation, index) => <li key={formation.id}>
+    <button aria-pressed={active === formation.id} onClick={() => select(formation.id)}><span className="mono">{String(index + 1).padStart(2, '0')}</span>{formation.name}</button></li>)}</ol>
+    <label>图形<select aria-label="编队图形" value={current.kind} onChange={event => update({ ...current, kind: event.target.value as ShapeKind })}>
+      <option value="ring">光环</option><option value="heart">心形</option><option value="wave">光潮</option><option value="star">星芒</option></select></label>
+    {(['x', 'y', 'z'] as const).map(axis => <label key={axis}>{axis.toUpperCase()} 位置 <output>{current.center[axis]} m</output>
+      <input aria-label={axis.toUpperCase() + '位置'} type="range" min={axis === 'z' ? 30 : -30} max={axis === 'z' ? 80 : 30} value={current.center[axis]} onChange={event => update({ ...current, center: { ...current.center, [axis]: +event.target.value } })} /></label>)}
+    <label>图形尺度 <output>{current.scale} m</output><input aria-label="图形尺度" type="range" min="15" max="35" value={current.scale} onChange={event => update({ ...current, scale: +event.target.value })} /></label>
+  </section>;
+}
+@@ src/features/formations/index.ts
+export { initialFormations } from './model/formations';
+export { shapePoints } from './lib/shapePoints';
+export { FormationPanel } from './ui/FormationPanel';
+@@ src/features/paths/lib/bezier.ts
+import type { FlightPath, Vec3 } from '../../../shared/document';
+export function bezier(path: FlightPath, t: number): Vec3 {
+  const [p0, p1, p2, p3] = path.points;
+  const u = 1 - t;
+  return {
+    x: u ** 3 * p0.x + 3 * u ** 2 * t * p1.x + 3 * u * t ** 2 * p2.x + t ** 3 * p3.x,
+    y: u ** 3 * p0.y + 3 * u ** 2 * t * p1.y + 3 * u * t ** 2 * p2.y + t ** 3 * p3.y,
+    z: u ** 3 * p0.z + 3 * u ** 2 * t * p1.z + 3 * u * t ** 2 * p2.z + t ** 3 * p3.z,
+  };
+}
+export function bezierSpeed(path: FlightPath, t: number) {
+  const [a, b, c, d] = path.points;
+  const axis = (key: keyof Vec3) => 3 * ((1 - t) ** 2 * (b[key] - a[key]) + 2 * (1 - t) * t * (c[key] - b[key]) + t ** 2 * (d[key] - c[key]));
+  return Math.hypot(axis('x'), axis('y'), axis('z'));
+}
+@@ src/features/paths/model/makePaths.ts
+import type { FlightPath, Vec3 } from '../../../shared/document';
+export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {
+  return from.map((start, drone) => {
+    const end = to[drone];
+    const side = drone % 2 ? 1 : -1;
+    return {
+      drone, points: [
+        start,
+        { x: start.x + (end.x - start.x) / 3, y: start.y + side * bend, z: start.z + (end.z - start.z) / 3 + lift },
+        { x: start.x + (end.x - start.x) * 2 / 3, y: end.y + side * bend, z: start.z + (end.z - start.z) * 2 / 3 + lift },
+        end,
+      ],
+    };
+  });
+}
+@@ src/features/paths/ui/PathPanel.tsx
+export function PathPanel({ lift, bend, update }: { lift: number; bend: number; update: (lift: number, bend: number) => void }) {
+  return <section><h2>飞行路径</h2>
+    <label>过渡抬升 <output>{lift} m</output><input aria-label="过渡抬升" type="range" min="0" max="20" value={lift} onChange={event => update(+event.target.value, bend)} /></label>
+    <label>交错侧移 <output>{bend} m</output><input aria-label="交错侧移" type="range" min="0" max="16" value={bend} onChange={event => update(lift, +event.target.value)} /></label>
+    <p>编号对应同一架飞机，曲线与抵达时间随图形重算。</p></section>;
+}
+@@ src/features/paths/index.ts
+export { makePaths } from './model/makePaths';
+export { bezier, bezierSpeed } from './lib/bezier';
+export { PathPanel } from './ui/PathPanel';
+@@ src/features/timeline/model/plan.ts
+import type { Formation, ShowPlan } from '../../../shared/document';
+import { shapePoints } from '../../formations';
+import { bezierSpeed, makePaths } from '../../paths';
+export function makePlan(formations: Formation[], count: number, maxSpeed: number, lift: number, bend: number): ShowPlan {
+  let time = formations[0].hold;
+  const legs = formations.slice(1).map((destination, index) => {
+    const source = formations[index];
+    const paths = makePaths(shapePoints(source, count), shapePoints(destination, count), lift, bend);
+    const peakParametric = Math.max(...paths.flatMap(path => Array.from({ length: 65 }, (_, sample) => bezierSpeed(path, sample / 64))));
+    const duration = Math.max(destination.duration, Math.ceil(peakParametric / maxSpeed * 10) / 10);
+    const leg = { from: source.id, to: destination.id, start: time, duration, end: time + duration, paths, peakSpeed: peakParametric / duration };
+    time = leg.end + destination.hold;
+    return leg;
+  });
+  return { formations, legs, total: time, count };
+}
+@@ src/features/timeline/lib/locationAt.ts
+import type { ShowPlan } from '../../../shared/document';
+export function locationAt(plan: ShowPlan, time: number) {
+  const moving = plan.legs.find(leg => time >= leg.start && time < leg.end);
+  if (moving) return { leg: moving, progress: (time - moving.start) / moving.duration, formation: null };
+  const arrived = plan.legs.filter(leg => time >= leg.end).at(-1);
+  return { leg: null, progress: 0, formation: plan.formations.find(formation => formation.id === (arrived?.to ?? plan.formations[0].id))! };
+}
+@@ src/features/timeline/ui/TimelinePanel.tsx
+import type { Formation, ShowPlan } from '../../../shared/document';
+export function TimelinePanel({ plan, time, seek, running, toggle, active, update }: {
+  plan: ShowPlan; time: number; seek: (time: number) => void; running: boolean; toggle: () => void; active: string; update: (formation: Formation) => void;
+}) {
+  const selected = plan.formations.find(formation => formation.id === active)!;
+  return <section className="flight-timeline"><div className="section-heading"><h2>时间编排</h2><div className="actions"><span className="mono">{time.toFixed(1)} / {plan.total.toFixed(1)} s</span>
+    <button className="primary" onClick={toggle}>{running ? '暂停预览' : '播放演出'}</button></div></div>
+    <div className="timeline-legs">{plan.legs.map((leg, index) => <button key={leg.to} onClick={() => seek(leg.start)} style={{ flex: leg.duration }}><span>{plan.formations[index].name} → {plan.formations[index + 1].name}</span><strong>{leg.duration.toFixed(1)} s</strong></button>)}</div>
+    <input aria-label="演出时刻" type="range" min="0" max={plan.total} step=".05" value={time} onChange={event => seek(+event.target.value)} />
+    <div className="timing-fields"><label>停留秒数<input aria-label="停留秒数" type="number" min="1" max="20" value={selected.hold} onChange={event => update({ ...selected, hold: Math.max(1, Math.min(20, +event.target.value)) })} /></label>
+    <label>转场最短秒数<input aria-label="转场最短秒数" type="number" min="2" max="40" value={selected.duration} onChange={event => update({ ...selected, duration: Math.max(2, Math.min(40, +event.target.value)) })} /></label></div>
+  </section>;
+}
+@@ src/features/timeline/index.ts
+export { makePlan } from './model/plan';
+export { locationAt } from './lib/locationAt';
+export { TimelinePanel } from './ui/TimelinePanel';
+@@ src/features/safety/model/check.ts
+import type { Conflict, ShowPlan } from '../../../shared/document';
+import { distance } from '../../../shared/vector';
+import { bezier } from '../../paths';
+import { shapePoints } from '../../formations';
+export function checkPlan(plan: ShowPlan, minimum: number) {
+  const conflicts: Conflict[] = [];
+  plan.formations.forEach((formation, index) => {
+    const points = shapePoints(formation, plan.count);
+    const time = index === 0 ? 0 : plan.legs[index - 1].end;
+    for (let i = 0; i < points.length; i++) {
+      for (let j = i + 1; j < points.length; j++) {
+        const separation = distance(points[i], points[j]);
+        if (separation < minimum) conflicts.push({ first: i, second: j, distance: separation, time, leg: index - 1 });
+      }
+    }
+  });
+  plan.legs.forEach((leg, legIndex) => {
+    for (let i = 0; i < leg.paths.length; i++) {
+      for (let j = i + 1; j < leg.paths.length; j++) {
+        let best = Infinity;
+        let moment = 0;
+        for (let sample = 0; sample <= 80; sample++) {
+          const t = sample / 80;
+          const separation = distance(bezier(leg.paths[i], t), bezier(leg.paths[j], t));
+          if (separation < best) { best = separation; moment = t; }
+        }
+        if (best < minimum) conflicts.push({ first: i, second: j, distance: best, time: leg.start + moment * leg.duration, leg: legIndex });
+      }
+    }
+  });
+  return conflicts.sort((a, b) => a.time - b.time);
+}
+@@ src/features/safety/lib/report.ts
+import type { Conflict, ShowPlan } from '../../../shared/document';
+export function safetySummary(plan: ShowPlan, conflicts: Conflict[]) {
+  return { count: conflicts.length, speed: Math.max(...plan.legs.map(leg => leg.peakSpeed)), shortest: Math.min(...conflicts.map(conflict => conflict.distance)) };
+}
+@@ src/features/safety/ui/SafetyPanel.tsx
+import type { Conflict, ShowPlan } from '../../../shared/document';
+import { safetySummary } from '../lib/report';
+export function SafetyPanel({ plan, conflicts, minimum, maxSpeed, limits, seek }: {
+  plan: ShowPlan; conflicts: Conflict[]; minimum: number; maxSpeed: number; limits: (minimum: number, maxSpeed: number) => void; seek: (time: number) => void;
+}) {
+  const summary = safetySummary(plan, conflicts);
+  return <section><h2>碰撞检查 <span className={summary.count ? 'warning' : 'success'}>{summary.count ? summary.count + ' 处风险' : '采样未见风险'}</span></h2>
+    <label>最小间距 <output>{minimum} m</output><input aria-label="最小间距" type="range" min="1" max="6" step=".2" value={minimum} onChange={event => limits(+event.target.value, maxSpeed)} /></label>
+    <label>速度上限 <output>{maxSpeed} m/s</output><input aria-label="速度上限" type="range" min="2" max="8" step=".5" value={maxSpeed} onChange={event => limits(minimum, +event.target.value)} /></label>
+    <dl><div><dt>转场峰值速度</dt><dd data-testid="peak-speed">{summary.speed.toFixed(2)} m/s</dd></div></dl>
+    <p>曲线以 80 段检查；实际飞行需另行专业验证。</p>
+    <ol className="conflicts">{conflicts.slice(0, 10).map((conflict, index) => <li key={index}><button onClick={() => seek(conflict.time)}><span>#{conflict.first + 1} / #{conflict.second + 1}</span><span>{conflict.distance.toFixed(2)} m · {conflict.time.toFixed(1)} s</span></button></li>)}</ol>
+  </section>;
+}
+@@ src/features/safety/index.ts
+export { checkPlan } from './model/check';
+export { SafetyPanel } from './ui/SafetyPanel';
+@@ src/features/preview/model/positions.ts
+import type { ShowPlan, Vec3 } from '../../../shared/document';
+import { locationAt } from '../../timeline';
+import { shapePoints } from '../../formations';
+import { bezier } from '../../paths';
+export function positionsAt(plan: ShowPlan, time: number): Vec3[] {
+  const location = locationAt(plan, time);
+  return location.leg ? location.leg.paths.map(path => bezier(path, location.progress)) : shapePoints(location.formation!, plan.count);
+}
+@@ src/features/preview/lib/projection.ts
+import type { Vec3 } from '../../../shared/document';
+export function project(point: Vec3, top: boolean) {
+  return top ? { x: 450 + point.x * 5, y: 250 + point.y * 7 } : { x: 450 + point.x * 5 + point.y * 2.1, y: 555 - point.z * 5 + point.y * 1.4 };
+}
+@@ src/features/preview/lib/download.ts
+import type { ShowPlan } from '../../../shared/document';
+export function downloadPlan(plan: ShowPlan) {
+  const blob = new Blob([JSON.stringify({ version: 1, units: 'meters-seconds', ...plan }, null, 2)], { type: 'application/json' });
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = 'drone-show-plan.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+@@ src/features/preview/ui/ShowCanvas.tsx
+import { useEffect, useRef } from 'react';
+import type { ShowPlan } from '../../../shared/document';
+import { bezier } from '../../paths';
+import { positionsAt } from '../model/positions';
+import { project } from '../lib/projection';
+export function ShowCanvas({ plan, time, top, trails }: { plan: ShowPlan; time: number; top: boolean; trails: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current!;
+    canvas.width = 900; canvas.height = 600;
+    const context = canvas.getContext('2d')!;
+    context.fillStyle = '#0e162c'; context.fillRect(0, 0, 900, 600);
+    for (let star = 0; star < 100; star++) {
+      context.fillStyle = 'rgba(199,214,255,.3)';
+      context.fillRect((star * 127.7) % 900, (star * 79.3) % 450, 1, 1);
+    }
+    context.strokeStyle = '#293453'; context.lineWidth = 1;
+    for (let value = -80; value <= 80; value += 10) {
+      const a = project({ x: value, y: -35, z: 0 }, top);
+      const b = project({ x: value, y: 35, z: 0 }, top);
+      context.beginPath(); context.moveTo(a.x, a.y); context.lineTo(b.x, b.y); context.stroke();
+    }
+    if (trails) for (const leg of plan.legs) for (const path of leg.paths) {
+      context.strokeStyle = 'rgba(130,166,236,.10)';
+      context.beginPath();
+      for (let i = 0; i <= 20; i++) {
+        const point = project(bezier(path, i / 20), top);
+        if (i === 0) context.moveTo(point.x, point.y); else context.lineTo(point.x, point.y);
+      }
+      context.stroke();
+    }
+    positionsAt(plan, time).forEach((position, drone) => {
+      const point = project(position, top);
+      const hue = 190 + drone / plan.count * 125;
+      const halo = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, 10);
+      halo.addColorStop(0, `hsla(${hue},100%,80%,.8)`);
+      halo.addColorStop(1, `hsla(${hue},100%,80%,0)`);
+      context.fillStyle = halo; context.fillRect(point.x - 10, point.y - 10, 20, 20);
+      context.fillStyle = '#e3efff'; context.beginPath(); context.arc(point.x, point.y, 2.7, 0, Math.PI * 2); context.fill();
+    });
+  }, [plan, time, top, trails]);
+  return <canvas ref={ref} aria-label="无人机演出预览" />;
+}
+@@ src/features/preview/ui/PreviewPanel.tsx
+import type { ShowPlan } from '../../../shared/document';
+import { downloadPlan } from '../lib/download';
+export function PreviewPanel({ plan, top, setTop, trails, setTrails }: {
+  plan: ShowPlan; top: boolean; setTop: (value: boolean) => void; trails: boolean; setTrails: (value: boolean) => void;
+}) {
+  return <div className="preview-toolbar"><div className="segmented"><button aria-pressed={!top} onClick={() => setTop(false)}>观众视角</button>
+    <button aria-pressed={top} onClick={() => setTop(true)}>俯视平面</button></div>
+    <label className="check"><input type="checkbox" checked={trails} onChange={event => setTrails(event.target.checked)} />显示路径</label>
+    <button onClick={() => downloadPlan(plan)}>下载编排</button></div>;
+}
+@@ src/features/preview/index.ts
+export { ShowCanvas } from './ui/ShowCanvas';
+export { PreviewPanel } from './ui/PreviewPanel';
+@@ src/app/Workspace.tsx
+import { useEffect, useMemo, useState } from 'react';
+import type { Formation } from '../shared/document';
+import { FormationPanel, initialFormations } from '../features/formations';
+import { PathPanel } from '../features/paths';
+import { makePlan, TimelinePanel } from '../features/timeline';
+import { checkPlan, SafetyPanel } from '../features/safety';
+import { PreviewPanel, ShowCanvas } from '../features/preview';
+export function Workspace() {
+  const [formations, setFormations] = useState(initialFormations);
+  const [active, setActive] = useState('heart');
+  const [lift, setLift] = useState(5);
+  const [bend, setBend] = useState(5);
+  const [minimum, setMinimum] = useState(2.4);
+  const [maxSpeed, setMaxSpeed] = useState(5);
+  const [time, setTime] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [top, setTop] = useState(false);
+  const [trails, setTrails] = useState(true);
+  const plan = useMemo(() => makePlan(formations, 40, maxSpeed, lift, bend), [formations, maxSpeed, lift, bend]);
+  const conflicts = useMemo(() => checkPlan(plan, minimum), [plan, minimum]);
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => setTime(value => value + .08), 80);
+    return () => clearInterval(timer);
+  }, [running]);
+  useEffect(() => {
+    if (time >= plan.total) { setTime(plan.total); setRunning(false); }
+  }, [time, plan.total]);
+  function update(formation: Formation) {
+    setRunning(false);
+    setFormations(previous => previous.map(item => item.id === formation.id ? formation : item));
+  }
+  function seek(value: number) { setRunning(false); setTime(value); }
+  return <div className="drone-app"><header><div><span className="eyebrow">SKY CHOREOGRAPHY</span><h1>星序 <span>无人机夜空编队设计器</span></h1></div><span className="mono">40 AIRCRAFT / 3D</span></header>
+    <main className="drone-layout"><aside><FormationPanel formations={formations} active={active} select={setActive} update={update} /><PathPanel lift={lift} bend={bend} update={(nextLift, nextBend) => { setLift(nextLift); setBend(nextBend); setRunning(false); }} /></aside>
+      <div className="show-center"><PreviewPanel plan={plan} top={top} setTop={setTop} trails={trails} setTrails={setTrails} /><ShowCanvas plan={plan} time={time} top={top} trails={trails} />
+        <TimelinePanel plan={plan} time={time} seek={seek} running={running} toggle={() => { if (time >= plan.total) setTime(0); setRunning(value => !value); }} active={active} update={update} /></div>
+      <aside><SafetyPanel plan={plan} conflicts={conflicts} minimum={minimum} maxSpeed={maxSpeed} seek={seek} limits={(nextMinimum, nextSpeed) => { setMinimum(nextMinimum); setMaxSpeed(nextSpeed); setRunning(false); }} /></aside>
+    </main></div>;
+}

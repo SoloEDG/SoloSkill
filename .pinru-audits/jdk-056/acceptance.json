@@ -1,0 +1,3070 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "a636e45970bbfd1e56e18f176fde25ece2e455608109ebfeb0b28155afb72c22",
+  "promptSha256": "e54df2a28f64a931058a295116c33b3e8d6c9664839bd68ffd20eed68f25bbb0",
+  "status": "pending-p6",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿用上一项目，每项目10个0-1代码生成、5个Feature迭代"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node <skill>/scripts/check-cohesion.mjs <project>",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p <id>-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p <id>-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose ps + HTTP首页、静态入口和深链接",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node ../batch-054-057/browser.mjs，独立浏览器重跑",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "React与浏览器本地运算，Vite构建由nginx静态托管，无业务后端。",
+    "cohesion": "五模块通过公开入口、共享领域文档及少量上层路由连通。结构检查与浏览器操作分别验证。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "formations": "四种可调位置尺度的40机图形",
+      "paths": "每机固定身份的三次曲线路径",
+      "timeline": "按速度约束安排转场与停留、时刻定位",
+      "safety": "静态和曲线80段间距采样及速度摘要",
+      "preview": "三维投影、路径与位置绘制、编排下载"
+    },
+    "interactions": [
+      {
+        "from": "formations",
+        "to": "paths",
+        "steps": "修改心形X位置，核对相邻曲线和抵达时间重算",
+        "expected": "相关计算与视图使用相同输入",
+        "observed": "浏览器实际操作及断言通过",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "paths",
+        "to": "timeline",
+        "steps": "拖到中间时刻查看实际三维位置，再改速度上限为2",
+        "expected": "新计算输出进入对应视图",
+        "observed": "真实画布/读数随输入变化",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "safety",
+        "to": "preview",
+        "steps": "增大最小间距，点风险条目定位时刻并切换俯视；下载40架三段曲线，核对时长、峰速和坐标",
+        "expected": "回看、记录或预览对应确认结果",
+        "observed": "本次日志含实际状态与下载内容验证",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "review": {
+    "author": "Codex /root",
+    "reviewer": "audit_056",
+    "independent": true,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "promptBank": {
+    "beforeSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+    "beforeCount": 767,
+    "currentSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+    "currentCount": 767,
+    "status": "pending",
+    "range": null,
+    "entries": []
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "difficulty": "困难",
+      "goal": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形",
+      "itemSha256": "7235ae448cd326770408008e188248f71daca1b3a4f2dfbf3008263ac5fdf573",
+      "categoryEvidence": "新增完整能力。没有三维障碍体与穿越时窗。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形。",
+        "attempt": "修改心形X位置，核对相邻曲线和抵达时间重算",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有三维障碍体与穿越时窗。",
+        "expected": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "没有同时满足的方案时指出被哪段通道或身份约束卡住，确认前保留原编排，确认后时间轴、风险列表和演出预览共同采用新的到位时刻。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "没有同时满足的方案时指出被哪段通道或身份约束卡住，确认前保留原编排，确认后时间轴、风险列表和演出预览共同采用新的到位时刻。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形。",
+          "failureCase": "没有同时满足的方案时指出被哪段通道或身份约束卡住，确认前保留原编排，确认后时间轴、风险列表和演出预览共同采用新的到位时刻。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有三维障碍体与穿越时窗将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形。",
+          "steps": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "表达分段路径、异步通过时刻和同一候选身份，原单曲线Leg不足以表示受限窄门中的等待绕行。"
+        },
+        {
+          "path": "src/features/paths/lib/airspace.ts",
+          "action": "add",
+          "reason": "新增三维建筑和限高实体的空间谓词及可核对余量。"
+        },
+        {
+          "path": "src/features/paths/model/routeSolver.ts",
+          "action": "add",
+          "reason": "联合求目标分配、通过次序与路径，输出可行和受阻见证。"
+        },
+        {
+          "path": "src/features/formations/ui/AirspacePanel.tsx",
+          "action": "add",
+          "reason": "可操作录入空域与身份锁，不把独立新控件塞入纯计划器。"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "action": "modify",
+          "reason": "采用求解的到离时刻和等待片段，原所有机同段共同时间不够。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "核对障碍/连续间距与候选路径，原80段名义检查不能证明新空域安全。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "显示空域、通过次序及候选真实路径，让空间约束有可见证据。"
+        }
+      ],
+      "minimality": "联合目标映射、三维通道和时间顺序，独立最短路加固定优先级不能代替整群可达证明。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形。允许锁定少量飞机的目标身份，其余可重新分配，入口和出口还规定最早、最晚通过时刻。",
+          "expected": "给演出加一片有建筑、限高层和窄门的三维飞行区，我想把同一批飞机从光环安全送到另一侧心形"
+        },
+        {
+          "kind": "boundary",
+          "steps": "没有同时满足的方案时指出被哪段通道或身份约束卡住，确认前保留原编排，确认后时间轴、风险列表和演出预览共同采用新的到位时刻。",
+          "expected": "没有同时满足的方案时指出被哪段通道或身份约束卡住，确认前保留原编排，确认后时间轴、风险列表和演出预览共同采用新的到位时刻。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有三维障碍体与穿越时窗",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-01",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          591,
+          87
+        ],
+        "designDecisionAnalysis": "联合目标映射、三维通道和时间顺序，独立最短路加固定优先级不能代替整群可达证明。",
+        "shortcutAnalysis": "联合目标映射、三维通道和时间顺序，独立最短路加固定优先级不能代替整群可达证明。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/shared/document.ts",
+            "action": "modify",
+            "reason": "表达分段路径、异步通过时刻和同一候选身份，原单曲线Leg不足以表示受限窄门中的等待绕行。"
+          },
+          {
+            "path": "src/features/paths/lib/airspace.ts",
+            "action": "add",
+            "reason": "新增三维建筑和限高实体的空间谓词及可核对余量。"
+          },
+          {
+            "path": "src/features/paths/model/routeSolver.ts",
+            "action": "add",
+            "reason": "联合求目标分配、通过次序与路径，输出可行和受阻见证。"
+          },
+          {
+            "path": "src/features/formations/ui/AirspacePanel.tsx",
+            "action": "add",
+            "reason": "可操作录入空域与身份锁，不把独立新控件塞入纯计划器。"
+          },
+          {
+            "path": "src/features/timeline/model/plan.ts",
+            "action": "modify",
+            "reason": "采用求解的到离时刻和等待片段，原所有机同段共同时间不够。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "核对障碍/连续间距与候选路径，原80段名义检查不能证明新空域安全。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "显示空域、通过次序及候选真实路径，让空间约束有可见证据。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "7235ae448cd326770408008e188248f71daca1b3a4f2dfbf3008263ac5fdf573",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-02",
+      "difficulty": "困难",
+      "goal": "演到中途有几架飞机电量偏低，我想模拟失联后的应急收队",
+      "itemSha256": "5d89bc6647d8f07d12a53248ed3277b33e6516adda4808546a5a3d49b8fe8068",
+      "categoryEvidence": "新增完整能力。没有电量、失效或地面落点占用。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "演到中途有几架飞机电量偏低，我想模拟失联后的应急收队。",
+        "attempt": "拖到中间时刻查看实际三维位置，再改速度上限为2",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有电量、失效或地面落点占用。",
+        "expected": "演到中途有几架飞机电量偏低，我想模拟失联后的应急收队",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "对最差电量和短时继续飞的情形能查看见证轨迹，没有可靠收队路径就明确标红，回放保留失效前实际位置，下载记录包含决定采用哪些落点的依据。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "给每架记录剩余能量范围、可控降落速度和失联后继续保持原指令的最长时间，地面有容量有限的降落区及禁入人群。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请在选定失效时刻给出可完成的整组避让与降落，仍在演出的飞机也参与连续间距检查。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给每架记录剩余能量范围、可控降落速度和失联后继续保持原指令的最长时间，地面有容量有限的降落区及禁入人群。",
+          "failureCase": "请在选定失效时刻给出可完成的整组避让与降落，仍在演出的飞机也参与连续间距检查。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "给每架记录剩余能量范围、可控降落速度和失联后继续保持原指令的最长时间，地面有容量有限的降落区及禁入人群。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有电量、失效或地面落点占用将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "给每架记录剩余能量范围、可控降落速度和失联后继续保持原指令的最长时间，地面有容量有限的降落区及禁入人群。",
+          "steps": "给每架记录剩余能量范围、可控降落速度和失联后继续保持原指令的最长时间，地面有容量有限的降落区及禁入人群。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/safety/model/emergencyState.ts",
+          "action": "add",
+          "reason": "登记失效时刻、能源范围及可控下降语义。"
+        },
+        {
+          "path": "src/features/paths/model/emergencyTrajectory.ts",
+          "action": "add",
+          "reason": "生成有旧指令迟延的真实应急轨迹及鲁棒可达见证。"
+        },
+        {
+          "path": "src/features/timeline/model/landingPlan.ts",
+          "action": "add",
+          "reason": "联合安排落点占用和收队次序，不能逐机最近匹配。"
+        },
+        {
+          "path": "src/features/safety/ui/EmergencyPanel.tsx",
+          "action": "add",
+          "reason": "输入/确认降落区和失效场景，呈现不可证明收队的位置。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "按正常与失效实际在场时段核对两类轨迹，原固定40机静态驻留模型不够。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "在失效前继续用原计划，之后显示实际应急位置并保留接续状态。"
+        }
+      ],
+      "minimality": "从同一失效前状态保留旧指令继续执行分支，联合能源下界、降落容量和在场者避让。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "演到中途有几架飞机电量偏低，我想模拟失联后的应急收队。给每架记录剩余能量范围、可控降落速度和失联后继续保持原指令的最长时间，地面有容量有限的降落区及禁入人群。",
+          "expected": "演到中途有几架飞机电量偏低，我想模拟失联后的应急收队"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请在选定失效时刻给出可完成的整组避让与降落，仍在演出的飞机也参与连续间距检查。",
+          "expected": "对最差电量和短时继续飞的情形能查看见证轨迹，没有可靠收队路径就明确标红，回放保留失效前实际位置，下载记录包含决定采用哪些落点的依据。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有电量、失效或地面落点占用",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-02",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          604,
+          183
+        ],
+        "designDecisionAnalysis": "从同一失效前状态保留旧指令继续执行分支，联合能源下界、降落容量和在场者避让。",
+        "shortcutAnalysis": "从同一失效前状态保留旧指令继续执行分支，联合能源下界、降落容量和在场者避让。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/safety/model/emergencyState.ts",
+            "action": "add",
+            "reason": "登记失效时刻、能源范围及可控下降语义。"
+          },
+          {
+            "path": "src/features/paths/model/emergencyTrajectory.ts",
+            "action": "add",
+            "reason": "生成有旧指令迟延的真实应急轨迹及鲁棒可达见证。"
+          },
+          {
+            "path": "src/features/timeline/model/landingPlan.ts",
+            "action": "add",
+            "reason": "联合安排落点占用和收队次序，不能逐机最近匹配。"
+          },
+          {
+            "path": "src/features/safety/ui/EmergencyPanel.tsx",
+            "action": "add",
+            "reason": "输入/确认降落区和失效场景，呈现不可证明收队的位置。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "按正常与失效实际在场时段核对两类轨迹，原固定40机静态驻留模型不够。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "在失效前继续用原计划，之后显示实际应急位置并保留接续状态。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "5d89bc6647d8f07d12a53248ed3277b33e6516adda4808546a5a3d49b8fe8068",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-03",
+      "difficulty": "困难",
+      "goal": "我想检查一架飞机穿过上方飞机下洗区时是否会短暂失高",
+      "itemSha256": "96f9a24a4179c66a853840d98102caef7847b4f10096fee29a6017af71c0039a",
+      "categoryEvidence": "新增完整能力。没有下洗锥与补偿动力。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "我想检查一架飞机穿过上方飞机下洗区时是否会短暂失高。",
+        "attempt": "增大最小间距，点风险条目定位时刻并切换俯视",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有下洗锥与补偿动力。",
+        "expected": "我想检查一架飞机穿过上方飞机下洗区时是否会短暂失高",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "对照误差范围内的最不利情况，尚不能证明安全的穿越保留未决，改动路径后重算相关时段并导出实际风险证据。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "给各机旋翼下洗锥随推力变化的范围和速度衰减，允许输入近似空气响应及误差界，路径、姿态和当时加速共同决定受影响程度。",
+          "reason": "上机推力决定下洗场，下机补偿余量与偏移反馈改变后机受风和连续实体间距。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "对照误差范围内的最不利情况，尚不能证明安全的穿越保留未决，改动路径后重算相关时段并导出实际风险证据。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给各机旋翼下洗锥随推力变化的范围和速度衰减，允许输入近似空气响应及误差界，路径、姿态和当时加速共同决定受影响程度。",
+          "reasoning": "上机推力决定下洗场，下机补偿余量与偏移反馈改变后机受风和连续实体间距。",
+          "failureCase": "对照误差范围内的最不利情况，尚不能证明安全的穿越保留未决，改动路径后重算相关时段并导出实际风险证据。"
+        }
+      ],
+      "designDecision": {
+        "tension": "上机推力决定下洗场，下机补偿余量与偏移反馈改变后机受风和连续实体间距。",
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "simplestApproach": "只判断中心线间距或固定风偏",
+        "remainingDecision": "上机推力决定下洗场，下机补偿余量与偏移反馈改变后机受风和连续实体间距。",
+        "options": [
+          {
+            "approach": "只判断中心线间距或固定风偏",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导上机推力决定下洗场，下机补偿余量与偏移反馈改变后机受风和连续实体间距。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "给各机旋翼下洗锥随推力变化的范围和速度衰减，允许输入近似空气响应及误差界，路径、姿态和当时加速共同决定受影响程度。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有下洗锥与补偿动力将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "给各机旋翼下洗锥随推力变化的范围和速度衰减，允许输入近似空气响应及误差界，路径、姿态和当时加速共同决定受影响程度。",
+          "steps": "给各机旋翼下洗锥随推力变化的范围和速度衰减，允许输入近似空气响应及误差界，路径、姿态和当时加速共同决定受影响程度。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "上机推力决定下洗场，下机补偿余量与偏移反馈改变后机受风和连续实体间距。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/paths/model/wakeParameters.ts",
+          "action": "add",
+          "reason": "管理旋翼锥、响应和误差条件。"
+        },
+        {
+          "path": "src/features/paths/lib/wakeField.ts",
+          "action": "add",
+          "reason": "由实际发射机状态构造受流支持及叠加。"
+        },
+        {
+          "path": "src/features/paths/model/wakeDynamics.ts",
+          "action": "add",
+          "reason": "在同一时间下耦合补偿推力、失高与后机受流。"
+        },
+        {
+          "path": "src/features/paths/ui/WakePanel.tsx",
+          "action": "add",
+          "reason": "输入条件、选择最不利见证并查看补偿边界。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "让预览实际位置来自耦合动力而非原bezier名义位置。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "检查偏离之后的真实相遇及未决误差，不能复用名义间距结论。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "呈现下洗支撑和实际偏离方向，与风险证据一致。"
+        }
+      ],
+      "minimality": "下洗是随上机真实推力、姿态和偏移变化的内生场，一次名义场施加漏掉失高后的连锁。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想检查一架飞机穿过上方飞机下洗区时是否会短暂失高。给各机旋翼下洗锥随推力变化的范围和速度衰减，允许输入近似空气响应及误差界，路径、姿态和当时加速共同决定受影响程度。",
+          "expected": "我想检查一架飞机穿过上方飞机下洗区时是否会短暂失高"
+        },
+        {
+          "kind": "boundary",
+          "steps": "对照误差范围内的最不利情况，尚不能证明安全的穿越保留未决，改动路径后重算相关时段并导出实际风险证据。",
+          "expected": "对照误差范围内的最不利情况，尚不能证明安全的穿越保留未决，改动路径后重算相关时段并导出实际风险证据。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有下洗锥与补偿动力",
+          "上机推力决定下洗场，下机补偿余量与偏移反馈改变后机受风和连续实体间距。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-03",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          65,
+          596
+        ],
+        "designDecisionAnalysis": "下洗是随上机真实推力、姿态和偏移变化的内生场，一次名义场施加漏掉失高后的连锁。",
+        "shortcutAnalysis": "下洗是随上机真实推力、姿态和偏移变化的内生场，一次名义场施加漏掉失高后的连锁。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/paths/model/wakeParameters.ts",
+            "action": "add",
+            "reason": "管理旋翼锥、响应和误差条件。"
+          },
+          {
+            "path": "src/features/paths/lib/wakeField.ts",
+            "action": "add",
+            "reason": "由实际发射机状态构造受流支持及叠加。"
+          },
+          {
+            "path": "src/features/paths/model/wakeDynamics.ts",
+            "action": "add",
+            "reason": "在同一时间下耦合补偿推力、失高与后机受流。"
+          },
+          {
+            "path": "src/features/paths/ui/WakePanel.tsx",
+            "action": "add",
+            "reason": "输入条件、选择最不利见证并查看补偿边界。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "让预览实际位置来自耦合动力而非原bezier名义位置。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "检查偏离之后的真实相遇及未决误差，不能复用名义间距结论。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "呈现下洗支撑和实际偏离方向，与风险证据一致。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "96f9a24a4179c66a853840d98102caef7847b4f10096fee29a6017af71c0039a",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-04",
+      "difficulty": "困难",
+      "goal": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度",
+      "itemSha256": "d491bf3a722196575b04b074d6f1bd93aac97b0cc31904f546b70b1adb8e044b",
+      "categoryEvidence": "新增完整能力。没有时空风场和推力余量。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度。",
+        "attempt": "下载40架三段曲线，核对时长、峰速和坐标",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有时空风场和推力余量。",
+        "expected": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "预览可切换两者，调整某图形位置后时序和风场取样一同更新，下载保留哪些结论对全部允许阵风成立。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请在同一可实现风场里检查图案误差、连续间距与控制余量，提供一份可行补偿和一份支持最大风险的风场见证。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度。",
+          "failureCase": "请在同一可实现风场里检查图案误差、连续间距与控制余量，提供一份可行补偿和一份支持最大风险的风场见证。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有时空风场和推力余量将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度。",
+          "steps": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/paths/model/windParameters.ts",
+          "action": "add",
+          "reason": "登记已知时空基函数和合法系数域。"
+        },
+        {
+          "path": "src/features/paths/model/windDynamics.ts",
+          "action": "add",
+          "reason": "按实际位置/时刻求群体受风和推力饱和响应。"
+        },
+        {
+          "path": "src/features/safety/lib/jointWindProof.ts",
+          "action": "add",
+          "reason": "在同一系数组合中求证风险及可行补偿，不能独立拼最坏点。"
+        },
+        {
+          "path": "src/features/paths/ui/WindPanel.tsx",
+          "action": "add",
+          "reason": "让用户输入场、切换补偿和风场见证。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "采样被选同一风场的实际轨迹与图案误差。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "输出与实际控制余量及误差域绑定的连续安全结论。"
+        }
+      ],
+      "minimality": "用共同有界时空系数驱动全群，保留抵风和加速的推力竞争，独立最坏包络不是可实现见证。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度。输入已知时空风场基函数及各系数的允许范围、机体推力和倾角上限，转弯时抵风与加速共用有限推力。",
+          "expected": "在编队区加入随时间变化的阵风，我想知道同一阵风下整组图案能保持到什么程度"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请在同一可实现风场里检查图案误差、连续间距与控制余量，提供一份可行补偿和一份支持最大风险的风场见证。",
+          "expected": "预览可切换两者，调整某图形位置后时序和风场取样一同更新，下载保留哪些结论对全部允许阵风成立。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有时空风场和推力余量",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-04",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          45,
+          529
+        ],
+        "designDecisionAnalysis": "用共同有界时空系数驱动全群，保留抵风和加速的推力竞争，独立最坏包络不是可实现见证。",
+        "shortcutAnalysis": "用共同有界时空系数驱动全群，保留抵风和加速的推力竞争，独立最坏包络不是可实现见证。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/paths/model/windParameters.ts",
+            "action": "add",
+            "reason": "登记已知时空基函数和合法系数域。"
+          },
+          {
+            "path": "src/features/paths/model/windDynamics.ts",
+            "action": "add",
+            "reason": "按实际位置/时刻求群体受风和推力饱和响应。"
+          },
+          {
+            "path": "src/features/safety/lib/jointWindProof.ts",
+            "action": "add",
+            "reason": "在同一系数组合中求证风险及可行补偿，不能独立拼最坏点。"
+          },
+          {
+            "path": "src/features/paths/ui/WindPanel.tsx",
+            "action": "add",
+            "reason": "让用户输入场、切换补偿和风场见证。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "采样被选同一风场的实际轨迹与图案误差。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "输出与实际控制余量及误差域绑定的连续安全结论。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "d491bf3a722196575b04b074d6f1bd93aac97b0cc31904f546b70b1adb8e044b",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-05",
+      "difficulty": "困难",
+      "goal": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点",
+      "itemSha256": "248d1546ce04885defe18daaed91a00d9556df7abb305bbb7d8bdd446639820f",
+      "categoryEvidence": "新增完整能力。没有充电、替补、起降走廊。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点。",
+        "attempt": "修改心形X位置，核对相邻曲线和抵达时间重算",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有充电、替补、起降走廊。",
+        "expected": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "改动一个图形后重新核算受影响的轮换，回放和下载均保持同一组飞机身份。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "改动一个图形后重新核算受影响的轮换，回放和下载均保持同一组飞机身份。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点。",
+          "failureCase": "改动一个图形后重新核算受影响的轮换，回放和下载均保持同一组飞机身份。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有充电、替补、起降走廊将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点。",
+          "steps": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/formations/model/aircraft.ts",
+          "action": "add",
+          "reason": "保留飞机身份、电池与替补资产，灯点不能兼任实际机体。"
+        },
+        {
+          "path": "src/features/timeline/model/rotationPlan.ts",
+          "action": "add",
+          "reason": "联合充电、起降走廊、灯点履行和交接时刻。"
+        },
+        {
+          "path": "src/features/formations/ui/FleetPanel.tsx",
+          "action": "add",
+          "reason": "录入资产/充电条件和不可缺席灯点，比较轮替方案。"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "action": "modify",
+          "reason": "按实际进入退出的飞机生成不同活动路径，原编号一一到下图点不够。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "按真实在场身份检查交接、起降和静态灯点，原40固定索引不够。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "在同一时刻呈现空中亮点和地面占用，不能继续把槽位当飞机。"
+        }
+      ],
+      "minimality": "全场身份、能源与地面服务共同制约轮替，先到后走的同灯点也需真实避让。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点。输入每架电池能量、回程消耗、充电曲线和地面起降走廊容量，图案中有几处灯点在指定时段不能缺席。",
+          "expected": "一场长演出需要中途换电，我想用有限备用机接替正在表演的灯点"
+        },
+        {
+          "kind": "boundary",
+          "steps": "改动一个图形后重新核算受影响的轮换，回放和下载均保持同一组飞机身份。",
+          "expected": "改动一个图形后重新核算受影响的轮换，回放和下载均保持同一组飞机身份。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有充电、替补、起降走廊",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-05",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          527,
+          604,
+          283
+        ],
+        "designDecisionAnalysis": "全场身份、能源与地面服务共同制约轮替，先到后走的同灯点也需真实避让。",
+        "shortcutAnalysis": "全场身份、能源与地面服务共同制约轮替，先到后走的同灯点也需真实避让。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/formations/model/aircraft.ts",
+            "action": "add",
+            "reason": "保留飞机身份、电池与替补资产，灯点不能兼任实际机体。"
+          },
+          {
+            "path": "src/features/timeline/model/rotationPlan.ts",
+            "action": "add",
+            "reason": "联合充电、起降走廊、灯点履行和交接时刻。"
+          },
+          {
+            "path": "src/features/formations/ui/FleetPanel.tsx",
+            "action": "add",
+            "reason": "录入资产/充电条件和不可缺席灯点，比较轮替方案。"
+          },
+          {
+            "path": "src/features/paths/model/makePaths.ts",
+            "action": "modify",
+            "reason": "按实际进入退出的飞机生成不同活动路径，原编号一一到下图点不够。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "按真实在场身份检查交接、起降和静态灯点，原40固定索引不够。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "在同一时刻呈现空中亮点和地面占用，不能继续把槽位当飞机。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "248d1546ce04885defe18daaed91a00d9556df7abb305bbb7d8bdd446639820f",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-06",
+      "difficulty": "困难",
+      "goal": "想验证演出控制信道在空中能否按时送达",
+      "itemSha256": "44402ef56c140466f524bc71b0fd1ce9334f42868379f8371bb26d90feff794a",
+      "categoryEvidence": "新增完整能力。没有控制消息、空间信干比和时隙。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "想验证演出控制信道在空中能否按时送达。",
+        "attempt": "拖到中间时刻查看实际三维位置，再改速度上限为2",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有控制消息、空间信干比和时隙。",
+        "expected": "想验证演出控制信道在空中能否按时送达",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "下载同时保留控制计划及对应的有效飞行结果。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "为地面站和飞机输入发射方向、允许频段、每条控制消息大小及最迟生效时刻，多架接收机可因空间隔离复用同一时隙。",
+          "reason": "位置改变空间复用和隐藏干扰，控制消息时效又改变过期后的实际飞行轨迹与后续信道。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "下载同时保留控制计划及对应的有效飞行结果。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "为地面站和飞机输入发射方向、允许频段、每条控制消息大小及最迟生效时刻，多架接收机可因空间隔离复用同一时隙。",
+          "reasoning": "位置改变空间复用和隐藏干扰，控制消息时效又改变过期后的实际飞行轨迹与后续信道。",
+          "failureCase": "下载同时保留控制计划及对应的有效飞行结果。"
+        }
+      ],
+      "designDecision": {
+        "tension": "位置改变空间复用和隐藏干扰，控制消息时效又改变过期后的实际飞行轨迹与后续信道。",
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "simplestApproach": "共享总线轮流发送或固定带宽队列",
+        "remainingDecision": "位置改变空间复用和隐藏干扰，控制消息时效又改变过期后的实际飞行轨迹与后续信道。",
+        "options": [
+          {
+            "approach": "共享总线轮流发送或固定带宽队列",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导位置改变空间复用和隐藏干扰，控制消息时效又改变过期后的实际飞行轨迹与后续信道。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "为地面站和飞机输入发射方向、允许频段、每条控制消息大小及最迟生效时刻，多架接收机可因空间隔离复用同一时隙。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有控制消息、空间信干比和时隙将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "为地面站和飞机输入发射方向、允许频段、每条控制消息大小及最迟生效时刻，多架接收机可因空间隔离复用同一时隙。",
+          "steps": "为地面站和飞机输入发射方向、允许频段、每条控制消息大小及最迟生效时刻，多架接收机可因空间隔离复用同一时隙。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "位置改变空间复用和隐藏干扰，控制消息时效又改变过期后的实际飞行轨迹与后续信道。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/paths/model/controlLink.ts",
+          "action": "add",
+          "reason": "管理方向、频段及接收物理量，计算同槽干扰。"
+        },
+        {
+          "path": "src/features/timeline/model/transmissionPlan.ts",
+          "action": "add",
+          "reason": "联合安排时隙、空间复用和转发截止。"
+        },
+        {
+          "path": "src/features/paths/model/commandFlight.ts",
+          "action": "add",
+          "reason": "消息未到时继续执行旧指令，保留真实控制状态。"
+        },
+        {
+          "path": "src/features/timeline/ui/TransmissionPanel.tsx",
+          "action": "add",
+          "reason": "录入消息与信道条件并查看时隙/路由见证。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "切换到由实际生效指令驱动的位置。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "对迟到控制造成的真实轨迹判风险，不能仍核名义bezier。"
+        }
+      ],
+      "minimality": "同时发送的信干比由实际几何和其他发射共同决定，串行排队或独立链路判定都不能覆盖隐藏干扰与截止。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想验证演出控制信道在空中能否按时送达。为地面站和飞机输入发射方向、允许频段、每条控制消息大小及最迟生效时刻，多架接收机可因空间隔离复用同一时隙。",
+          "expected": "想验证演出控制信道在空中能否按时送达"
+        },
+        {
+          "kind": "boundary",
+          "steps": "下载同时保留控制计划及对应的有效飞行结果。",
+          "expected": "下载同时保留控制计划及对应的有效飞行结果。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有控制消息、空间信干比和时隙",
+          "位置改变空间复用和隐藏干扰，控制消息时效又改变过期后的实际飞行轨迹与后续信道。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-06",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          542,
+          534
+        ],
+        "designDecisionAnalysis": "同时发送的信干比由实际几何和其他发射共同决定，串行排队或独立链路判定都不能覆盖隐藏干扰与截止。",
+        "shortcutAnalysis": "同时发送的信干比由实际几何和其他发射共同决定，串行排队或独立链路判定都不能覆盖隐藏干扰与截止。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/paths/model/controlLink.ts",
+            "action": "add",
+            "reason": "管理方向、频段及接收物理量，计算同槽干扰。"
+          },
+          {
+            "path": "src/features/timeline/model/transmissionPlan.ts",
+            "action": "add",
+            "reason": "联合安排时隙、空间复用和转发截止。"
+          },
+          {
+            "path": "src/features/paths/model/commandFlight.ts",
+            "action": "add",
+            "reason": "消息未到时继续执行旧指令，保留真实控制状态。"
+          },
+          {
+            "path": "src/features/timeline/ui/TransmissionPanel.tsx",
+            "action": "add",
+            "reason": "录入消息与信道条件并查看时隙/路由见证。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "切换到由实际生效指令驱动的位置。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "对迟到控制造成的真实轨迹判风险，不能仍核名义bezier。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "44402ef56c140466f524bc71b0fd1ce9334f42868379f8371bb26d90feff794a",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-07",
+      "difficulty": "困难",
+      "goal": "我想看一组向观众发光的飞机转弯时会不会突然变暗",
+      "itemSha256": "a7148d6f3f7eb930e3d632a420f5beb1b87ad56089faefc3bd1f78f0f6c56b6e",
+      "categoryEvidence": "新增完整能力。当前颜色与姿态无关，无灯束光度。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "我想看一组向观众发光的飞机转弯时会不会突然变暗。",
+        "attempt": "增大最小间距，点风险条目定位时刻并切换俯视",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为当前颜色与姿态无关，无灯束光度。",
+        "expected": "我想看一组向观众发光的飞机转弯时会不会突然变暗",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "确认后的灯具、姿态和路径共同进入演出与下载。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。",
+          "failureCase": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "当前颜色与姿态无关，无灯束光度将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。",
+          "steps": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/formations/model/luminaires.ts",
+          "action": "add",
+          "reason": "保留安装方向、光度曲线、灯具可调角及功率。"
+        },
+        {
+          "path": "src/features/paths/model/flightAttitude.ts",
+          "action": "add",
+          "reason": "从执行加速/推力形成真实机体朝向，供光学而非显示假角度使用。"
+        },
+        {
+          "path": "src/features/paths/model/lightFlightSolver.ts",
+          "action": "add",
+          "reason": "比较改弯形与改安装角的共同亮度/间距可行域。"
+        },
+        {
+          "path": "src/features/formations/ui/LightMountPanel.tsx",
+          "action": "add",
+          "reason": "录入席位与灯具，确认候选并解释失亮时段。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "按真实光束方向和遮挡绘制座席接收亮度。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "路由原计划、被确认灯具与实际弯形，触发既有时间和风险更新。"
+        }
+      ],
+      "minimality": "飞行姿态控制与定向光度共同约束可读亮度，独立把灯转向观众不符合实际推力方向。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想看一组向观众发光的飞机转弯时会不会突然变暗。给机体灯具设置固定安装方向、可用光度曲线和机身遮挡，飞机姿态由正在执行的加速与推力决定。",
+          "expected": "我想看一组向观众发光的飞机转弯时会不会突然变暗"
+        },
+        {
+          "kind": "boundary",
+          "steps": "侧飞能跟上图案却可能把窄光束转离观众，硬把灯朝下又不符合当时悬停所需的姿态。",
+          "expected": "确认后的灯具、姿态和路径共同进入演出与下载。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "当前颜色与姿态无关，无灯束光度",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-07",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          596,
+          539
+        ],
+        "designDecisionAnalysis": "飞行姿态控制与定向光度共同约束可读亮度，独立把灯转向观众不符合实际推力方向。",
+        "shortcutAnalysis": "飞行姿态控制与定向光度共同约束可读亮度，独立把灯转向观众不符合实际推力方向。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/formations/model/luminaires.ts",
+            "action": "add",
+            "reason": "保留安装方向、光度曲线、灯具可调角及功率。"
+          },
+          {
+            "path": "src/features/paths/model/flightAttitude.ts",
+            "action": "add",
+            "reason": "从执行加速/推力形成真实机体朝向，供光学而非显示假角度使用。"
+          },
+          {
+            "path": "src/features/paths/model/lightFlightSolver.ts",
+            "action": "add",
+            "reason": "比较改弯形与改安装角的共同亮度/间距可行域。"
+          },
+          {
+            "path": "src/features/formations/ui/LightMountPanel.tsx",
+            "action": "add",
+            "reason": "录入席位与灯具，确认候选并解释失亮时段。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "按真实光束方向和遮挡绘制座席接收亮度。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "路由原计划、被确认灯具与实际弯形，触发既有时间和风险更新。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "a7148d6f3f7eb930e3d632a420f5beb1b87ad56089faefc3bd1f78f0f6c56b6e",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-08",
+      "difficulty": "困难",
+      "goal": "假设部分定位锚点被舞台挡住，我想用机间测距继续判断编队是否安全",
+      "itemSha256": "49cde6e71be993278beda696d39c8989f85c976477004824979c65c41262d60d",
+      "categoryEvidence": "新增完整能力。没有定位锚点、相对测距或相关误差。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "假设部分定位锚点被舞台挡住，我想用机间测距继续判断编队是否安全。",
+        "attempt": "下载40架三段曲线，核对时长、峰速和坐标",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有定位锚点、相对测距或相关误差。",
+        "expected": "假设部分定位锚点被舞台挡住，我想用机间测距继续判断编队是否安全",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "增加一次跨组测距后只收窄相应可能域，回放和下载保留原始测距及当时哪些安全结论成立。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "给锚点共用偏差、每次测距误差及可用时窗，允许一些飞机只有相对距离，没有独立绝对位置。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "增加一次跨组测距后只收窄相应可能域，回放和下载保留原始测距及当时哪些安全结论成立。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给锚点共用偏差、每次测距误差及可用时窗，允许一些飞机只有相对距离，没有独立绝对位置。",
+          "failureCase": "增加一次跨组测距后只收窄相应可能域，回放和下载保留原始测距及当时哪些安全结论成立。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "给锚点共用偏差、每次测距误差及可用时窗，允许一些飞机只有相对距离，没有独立绝对位置。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有定位锚点、相对测距或相关误差将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "给锚点共用偏差、每次测距误差及可用时窗，允许一些飞机只有相对距离，没有独立绝对位置。",
+          "steps": "给锚点共用偏差、每次测距误差及可用时窗，允许一些飞机只有相对距离，没有独立绝对位置。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/safety/model/ranging.ts",
+          "action": "add",
+          "reason": "保存锚点、共享误差、原始距离及其有效时窗。"
+        },
+        {
+          "path": "src/features/safety/lib/localizationBounds.ts",
+          "action": "add",
+          "reason": "求联合可行位置/刚体自由度与跨组距离上下界。"
+        },
+        {
+          "path": "src/features/safety/ui/RangingPanel.tsx",
+          "action": "add",
+          "reason": "操作增加测距、切换风险见证和比较未定方向。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "在原目标上显示同一可实现位置解释及测量支持域。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "区分名义轨迹间距、测距已证间距和未排除相遇，保留安全证据来源。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "按观测时窗/所选解释路由相对定位证据而不覆盖原计划。"
+        }
+      ],
+      "minimality": "联合距离图保留共同偏差与未观测刚体自由度，分别给绝对偏离和相对安全，不以独立球代替。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "假设部分定位锚点被舞台挡住，我想用机间测距继续判断编队是否安全。给锚点共用偏差、每次测距误差及可用时窗，允许一些飞机只有相对距离，没有独立绝对位置。",
+          "expected": "假设部分定位锚点被舞台挡住，我想用机间测距继续判断编队是否安全"
+        },
+        {
+          "kind": "boundary",
+          "steps": "增加一次跨组测距后只收窄相应可能域，回放和下载保留原始测距及当时哪些安全结论成立。",
+          "expected": "增加一次跨组测距后只收窄相应可能域，回放和下载保留原始测距及当时哪些安全结论成立。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有定位锚点、相对测距或相关误差",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-08",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          704,
+          45,
+          529
+        ],
+        "designDecisionAnalysis": "联合距离图保留共同偏差与未观测刚体自由度，分别给绝对偏离和相对安全，不以独立球代替。",
+        "shortcutAnalysis": "联合距离图保留共同偏差与未观测刚体自由度，分别给绝对偏离和相对安全，不以独立球代替。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/safety/model/ranging.ts",
+            "action": "add",
+            "reason": "保存锚点、共享误差、原始距离及其有效时窗。"
+          },
+          {
+            "path": "src/features/safety/lib/localizationBounds.ts",
+            "action": "add",
+            "reason": "求联合可行位置/刚体自由度与跨组距离上下界。"
+          },
+          {
+            "path": "src/features/safety/ui/RangingPanel.tsx",
+            "action": "add",
+            "reason": "操作增加测距、切换风险见证和比较未定方向。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "在原目标上显示同一可实现位置解释及测量支持域。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "区分名义轨迹间距、测距已证间距和未排除相遇，保留安全证据来源。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "按观测时窗/所选解释路由相对定位证据而不覆盖原计划。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "49cde6e71be993278beda696d39c8989f85c976477004824979c65c41262d60d",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-09",
+      "difficulty": "困难",
+      "goal": "想让几架飞机共同托起一块带灯的柔性幕",
+      "itemSha256": "f0ad66aa05dc1854e7c2c7bf6dadcb209ab96dbf526a148b897c996e6e5ea54b",
+      "categoryEvidence": "新增完整能力。没有幕面、吊线和耦合张力。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "想让几架飞机共同托起一块带灯的柔性幕。",
+        "attempt": "修改心形X位置，核对相邻曲线和抵达时间重算",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有幕面、吊线和耦合张力。",
+        "expected": "想让几架飞机共同托起一块带灯的柔性幕",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "确认后演出预览及下载共同保留幕形、张力和与它对应的飞行姿态。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "输入吊点、吊线长度范围、幕面质量与受风参数，飞机沿当前编排运动时，吊线张力和幕形会互相影响。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "进入松线或接触边界时给出时间范围和不可继续的原因。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "输入吊点、吊线长度范围、幕面质量与受风参数，飞机沿当前编排运动时，吊线张力和幕形会互相影响。",
+          "failureCase": "进入松线或接触边界时给出时间范围和不可继续的原因。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "输入吊点、吊线长度范围、幕面质量与受风参数，飞机沿当前编排运动时，吊线张力和幕形会互相影响。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有幕面、吊线和耦合张力将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "输入吊点、吊线长度范围、幕面质量与受风参数，飞机沿当前编排运动时，吊线张力和幕形会互相影响。",
+          "steps": "输入吊点、吊线长度范围、幕面质量与受风参数，飞机沿当前编排运动时，吊线张力和幕形会互相影响。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/formations/model/membrane.ts",
+          "action": "add",
+          "reason": "表达幕面质量、网格、灯纹、吊点与吊线长度。"
+        },
+        {
+          "path": "src/features/paths/lib/cableConstraints.ts",
+          "action": "add",
+          "reason": "处理只拉不压、松紧和接触边界的受力条件。"
+        },
+        {
+          "path": "src/features/paths/model/suspendedDynamics.ts",
+          "action": "add",
+          "reason": "共同演化机体与柔性幕，使张力反馈到实际位置/姿态。"
+        },
+        {
+          "path": "src/features/paths/ui/SuspendedPanel.tsx",
+          "action": "add",
+          "reason": "录入结构并比较高度/转弯候选的实际结果。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "读取带幕真实动力状态替换理想机位。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "绘制幕形、吊线、可读灯纹和对应机体姿态。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "核对幕面/线/机体真实间距和未解析事件区间。"
+        }
+      ],
+      "minimality": "只受拉吊线、柔性幕和机体的约束集在松紧/接触时改变，静态平均反力不能代替动态幕形与瞬态载荷。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想让几架飞机共同托起一块带灯的柔性幕。输入吊点、吊线长度范围、幕面质量与受风参数，飞机沿当前编排运动时，吊线张力和幕形会互相影响。",
+          "expected": "想让几架飞机共同托起一块带灯的柔性幕"
+        },
+        {
+          "kind": "boundary",
+          "steps": "进入松线或接触边界时给出时间范围和不可继续的原因。",
+          "expected": "确认后演出预览及下载共同保留幕形、张力和与它对应的飞行姿态。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有幕面、吊线和耦合张力",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-09",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          30,
+          549,
+          593
+        ],
+        "designDecisionAnalysis": "只受拉吊线、柔性幕和机体的约束集在松紧/接触时改变，静态平均反力不能代替动态幕形与瞬态载荷。",
+        "shortcutAnalysis": "只受拉吊线、柔性幕和机体的约束集在松紧/接触时改变，静态平均反力不能代替动态幕形与瞬态载荷。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/formations/model/membrane.ts",
+            "action": "add",
+            "reason": "表达幕面质量、网格、灯纹、吊点与吊线长度。"
+          },
+          {
+            "path": "src/features/paths/lib/cableConstraints.ts",
+            "action": "add",
+            "reason": "处理只拉不压、松紧和接触边界的受力条件。"
+          },
+          {
+            "path": "src/features/paths/model/suspendedDynamics.ts",
+            "action": "add",
+            "reason": "共同演化机体与柔性幕，使张力反馈到实际位置/姿态。"
+          },
+          {
+            "path": "src/features/paths/ui/SuspendedPanel.tsx",
+            "action": "add",
+            "reason": "录入结构并比较高度/转弯候选的实际结果。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "读取带幕真实动力状态替换理想机位。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "绘制幕形、吊线、可读灯纹和对应机体姿态。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "核对幕面/线/机体真实间距和未解析事件区间。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "f0ad66aa05dc1854e7c2c7bf6dadcb209ab96dbf526a148b897c996e6e5ea54b",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "gen-10",
+      "difficulty": "困难",
+      "goal": "在夜空里用有限彩烟画一条能随风展开的字形",
+      "itemSha256": "5eefa4fbc40daa7152d92e022fb08c909ab73ac0d5ed4c8ffb4cc58994c45f7d",
+      "categoryEvidence": "新增完整能力。没有烟团、尾流或物质消耗。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "在夜空里用有限彩烟画一条能随风展开的字形。",
+        "attempt": "拖到中间时刻查看实际三维位置，再改速度上限为2",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为没有烟团、尾流或物质消耗。",
+        "expected": "在夜空里用有限彩烟画一条能随风展开的字形",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "预览能倒查某团烟来自哪架、何时释放，取消尚未执行的烟段不能收回已放出的烟，下载保留真实物质去向和最终可读时段。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "在夜空里用有限彩烟画一条能随风展开的字形。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "预览能倒查某团烟来自哪架、何时释放，取消尚未执行的烟段不能收回已放出的烟，下载保留真实物质去向和最终可读时段。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "在夜空里用有限彩烟画一条能随风展开的字形。",
+          "failureCase": "预览能倒查某团烟来自哪架、何时释放，取消尚未执行的烟段不能收回已放出的烟，下载保留真实物质去向和最终可读时段。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "在夜空里用有限彩烟画一条能随风展开的字形。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "没有烟团、尾流或物质消耗将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "在夜空里用有限彩烟画一条能随风展开的字形。",
+          "steps": "在夜空里用有限彩烟画一条能随风展开的字形。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/timeline/model/smokeEvents.ts",
+          "action": "add",
+          "reason": "记录真实释放和已执行边界，取消只作用未发生段。"
+        },
+        {
+          "path": "src/features/paths/lib/smokeTransport.ts",
+          "action": "add",
+          "reason": "搬运烟质量/色料，计入机体尾流和耗散。"
+        },
+        {
+          "path": "src/features/preview/lib/smokeVisibility.ts",
+          "action": "add",
+          "reason": "从空间物质场判观众视角的颜色、孔洞和可读窗口。"
+        },
+        {
+          "path": "src/features/preview/ui/SmokePanel.tsx",
+          "action": "add",
+          "reason": "配置烟源/目标并回查任一团烟的来源。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "按真实烟场显示而非把路径画成彩线。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "让路径/释放编辑、回放时刻和确认结果共享同一物质历史。"
+        }
+      ],
+      "minimality": "有限烟物质按已执行释放和尾流推进，改未执行段不会重新生成已发烟，成字孔洞依赖同一真实时间状态。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "在夜空里用有限彩烟画一条能随风展开的字形。为烟源输入出烟速率、可耗总量和色料混合规则，已排路径上的飞机尾流也会带动附近烟团。",
+          "expected": "在夜空里用有限彩烟画一条能随风展开的字形"
+        },
+        {
+          "kind": "boundary",
+          "steps": "预览能倒查某团烟来自哪架、何时释放，取消尚未执行的烟段不能收回已放出的烟，下载保留真实物质去向和最终可读时段。",
+          "expected": "预览能倒查某团烟来自哪架、何时释放，取消尚未执行的烟段不能收回已放出的烟，下载保留真实物质去向和最终可读时段。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "没有烟团、尾流或物质消耗",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "gen-10",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "0-1代码生成",
+        "ruleA": "clear",
+        "nearestHistory": [
+          603,
+          659,
+          270
+        ],
+        "designDecisionAnalysis": "有限烟物质按已执行释放和尾流推进，改未执行段不会重新生成已发烟，成字孔洞依赖同一真实时间状态。",
+        "shortcutAnalysis": "有限烟物质按已执行释放和尾流推进，改未执行段不会重新生成已发烟，成字孔洞依赖同一真实时间状态。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/timeline/model/smokeEvents.ts",
+            "action": "add",
+            "reason": "记录真实释放和已执行边界，取消只作用未发生段。"
+          },
+          {
+            "path": "src/features/paths/lib/smokeTransport.ts",
+            "action": "add",
+            "reason": "搬运烟质量/色料，计入机体尾流和耗散。"
+          },
+          {
+            "path": "src/features/preview/lib/smokeVisibility.ts",
+            "action": "add",
+            "reason": "从空间物质场判观众视角的颜色、孔洞和可读窗口。"
+          },
+          {
+            "path": "src/features/preview/ui/SmokePanel.tsx",
+            "action": "add",
+            "reason": "配置烟源/目标并回查任一团烟的来源。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "按真实烟场显示而非把路径画成彩线。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "让路径/释放编辑、回放时刻和确认结果共享同一物质历史。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "5eefa4fbc40daa7152d92e022fb08c909ab73ac0d5ed4c8ffb4cc58994c45f7d",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-01",
+      "difficulty": "困难",
+      "goal": "目前每架飞机固定去下个图案的同编号点，希望能在整场转场里一起分配目标身份",
+      "itemSha256": "20c4b1db63c17c302480aefd8cc247ea08df1bfe8d6786f47c5c0f509933044f",
+      "categoryEvidence": "依托现有工作流的新能力。始终固定同编号，无多段身份分配。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "目前每架飞机固定去下个图案的同编号点，希望能在整场转场里一起分配目标身份。",
+        "attempt": "增大最小间距，点风险条目定位时刻并切换俯视",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为始终固定同编号，无多段身份分配。",
+        "expected": "目前每架飞机固定去下个图案的同编号点，希望能在整场转场里一起分配目标身份",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "无满足全部航程和间距的分配时指出冲突，确认后路径、时间轴及预览一起更新，下载可逐架追到每次实际占据的灯点。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。",
+          "failureCase": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "始终固定同编号，无多段身份分配将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。",
+          "steps": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/formations/model/aircraft.ts",
+          "action": "add",
+          "reason": "保存稳定机体身份和每架不同航程。"
+        },
+        {
+          "path": "src/features/formations/ui/IdentityPanel.tsx",
+          "action": "add",
+          "reason": "输入身份钉点和航程，确认并列候选的身份对应。"
+        },
+        {
+          "path": "src/features/paths/lib/assignTargets.ts",
+          "action": "add",
+          "reason": "求全场映射并累计未来航程，处理锁定与碰撞耦合。"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "action": "modify",
+          "reason": "按映射生成真实身份路径，原同编号目标不可继续固定。"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "action": "modify",
+          "reason": "按实际映射计算后续时刻、航程与方案变化。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "静止图形的冲突编号也要回到实际机体身份，不能只重排动态路径。"
+        }
+      ],
+      "minimality": "终稿加入异构航程和持续身份，逐段最小二分匹配不再是完整解；需跨阶段兼顾后续可达及真实碰撞。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "目前每架飞机固定去下个图案的同编号点，希望能在整场转场里一起分配目标身份。允许钉住几架承担特殊颜色的飞机，其他飞机各有不同剩余航程，后面两段还要经过共同的安全间距检查。",
+          "expected": "目前每架飞机固定去下个图案的同编号点，希望能在整场转场里一起分配目标身份"
+        },
+        {
+          "kind": "boundary",
+          "steps": "当前最近点匹配可能省下这一段，却把低电量机分到下一段最远的位置，逐段重排也可能改变已钉住的身份。",
+          "expected": "无满足全部航程和间距的分配时指出冲突，确认后路径、时间轴及预览一起更新，下载可逐架追到每次实际占据的灯点。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "始终固定同编号，无多段身份分配",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-01",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "nearestHistory": [
+          28,
+          533,
+          540
+        ],
+        "designDecisionAnalysis": "终稿加入异构航程和持续身份，逐段最小二分匹配不再是完整解；需跨阶段兼顾后续可达及真实碰撞。",
+        "shortcutAnalysis": "终稿加入异构航程和持续身份，逐段最小二分匹配不再是完整解；需跨阶段兼顾后续可达及真实碰撞。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/formations/model/aircraft.ts",
+            "action": "add",
+            "reason": "保存稳定机体身份和每架不同航程。"
+          },
+          {
+            "path": "src/features/formations/ui/IdentityPanel.tsx",
+            "action": "add",
+            "reason": "输入身份钉点和航程，确认并列候选的身份对应。"
+          },
+          {
+            "path": "src/features/paths/lib/assignTargets.ts",
+            "action": "add",
+            "reason": "求全场映射并累计未来航程，处理锁定与碰撞耦合。"
+          },
+          {
+            "path": "src/features/paths/model/makePaths.ts",
+            "action": "modify",
+            "reason": "按映射生成真实身份路径，原同编号目标不可继续固定。"
+          },
+          {
+            "path": "src/features/timeline/model/plan.ts",
+            "action": "modify",
+            "reason": "按实际映射计算后续时刻、航程与方案变化。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "静止图形的冲突编号也要回到实际机体身份，不能只重排动态路径。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "20c4b1db63c17c302480aefd8cc247ea08df1bfe8d6786f47c5c0f509933044f",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-02",
+      "difficulty": "困难",
+      "goal": "现有速度限制会延长转场时间，我还需要控制加速度与急动度，让两段曲线接起来真的能飞",
+      "itemSha256": "c4df9bfb6fdf9c12090cf79582e4fb12e73db85cd367747422d4ee1ca126fcab",
+      "categoryEvidence": "依托现有工作流的新能力。只限制速度，无加速度急动度和接头动力。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "现有速度限制会延长转场时间，我还需要控制加速度与急动度，让两段曲线接起来真的能飞。",
+        "attempt": "下载40架三段曲线，核对时长、峰速和坐标",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为只限制速度，无加速度急动度和接头动力。",
+        "expected": "现有速度限制会延长转场时间，我还需要控制加速度与急动度，让两段曲线接起来真的能飞",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "调整一个图形后更新相邻抵达与离开时刻，再用实际连续轨迹检查间距，回放和下载采用同一运动规律。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "把每段距离各除以速度会使接头突然换加速方向，单独平滑接头又可能越出已检查的安全空间。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "调整一个图形后更新相邻抵达与离开时刻，再用实际连续轨迹检查间距，回放和下载采用同一运动规律。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "把每段距离各除以速度会使接头突然换加速方向，单独平滑接头又可能越出已检查的安全空间。",
+          "failureCase": "调整一个图形后更新相邻抵达与离开时刻，再用实际连续轨迹检查间距，回放和下载采用同一运动规律。"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "options": [
+          {
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导undefined"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "把每段距离各除以速度会使接头突然换加速方向，单独平滑接头又可能越出已检查的安全空间。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "只限制速度，无加速度急动度和接头动力将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "把每段距离各除以速度会使接头突然换加速方向，单独平滑接头又可能越出已检查的安全空间。",
+          "steps": "把每段距离各除以速度会使接头突然换加速方向，单独平滑接头又可能越出已检查的安全空间。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/paths/model/motionLaw.ts",
+          "action": "add",
+          "reason": "表达继续运动、允许停顿和悬停节点及时间规律。"
+        },
+        {
+          "path": "src/features/paths/lib/retime.ts",
+          "action": "add",
+          "reason": "联合解曲线内时间参数与接头速度/加速度/急动度。"
+        },
+        {
+          "path": "src/features/paths/ui/PathPanel.tsx",
+          "action": "modify",
+          "reason": "录入高阶运动限制及节点动作合同。"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "action": "modify",
+          "reason": "用新规律的连续到达/离开时间替换共同匀参数速度。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "按实际运动律而非线性progress取位置。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "重核新时间与几何的实际连续间距，原同步progress不可复用。"
+        }
+      ],
+      "minimality": "统一慢放降低有限导数却不能消除不停接点的切向/加速跳变，几何平滑又受已确认安全空间限制。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有速度限制会延长转场时间，我还需要控制加速度与急动度，让两段曲线接起来真的能飞。给各机设置加速度、急动度和允许的停顿，部分图形规定经过时继续运动，另一些要求到位后稳定悬停。",
+          "expected": "现有速度限制会延长转场时间，我还需要控制加速度与急动度，让两段曲线接起来真的能飞"
+        },
+        {
+          "kind": "boundary",
+          "steps": "调整一个图形后更新相邻抵达与离开时刻，再用实际连续轨迹检查间距，回放和下载采用同一运动规律。",
+          "expected": "调整一个图形后更新相邻抵达与离开时刻，再用实际连续轨迹检查间距，回放和下载采用同一运动规律。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "只限制速度，无加速度急动度和接头动力",
+          null,
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-02",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "nearestHistory": [
+          87,
+          536,
+          95
+        ],
+        "designDecisionAnalysis": "统一慢放降低有限导数却不能消除不停接点的切向/加速跳变，几何平滑又受已确认安全空间限制。",
+        "shortcutAnalysis": "统一慢放降低有限导数却不能消除不停接点的切向/加速跳变，几何平滑又受已确认安全空间限制。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/paths/model/motionLaw.ts",
+            "action": "add",
+            "reason": "表达继续运动、允许停顿和悬停节点及时间规律。"
+          },
+          {
+            "path": "src/features/paths/lib/retime.ts",
+            "action": "add",
+            "reason": "联合解曲线内时间参数与接头速度/加速度/急动度。"
+          },
+          {
+            "path": "src/features/paths/ui/PathPanel.tsx",
+            "action": "modify",
+            "reason": "录入高阶运动限制及节点动作合同。"
+          },
+          {
+            "path": "src/features/timeline/model/plan.ts",
+            "action": "modify",
+            "reason": "用新规律的连续到达/离开时间替换共同匀参数速度。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "按实际运动律而非线性progress取位置。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "重核新时间与几何的实际连续间距，原同步progress不可复用。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "c4df9bfb6fdf9c12090cf79582e4fb12e73db85cd367747422d4ee1ca126fcab",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-03",
+      "difficulty": "困难",
+      "goal": "现有检查只比较灯点距离，我想让机身和旋翼在演出中真正占据空间",
+      "itemSha256": "9cc004212b63c24f83545560dd93b48ed82be1298ccf66582fc65d834e55e34c",
+      "categoryEvidence": "依托现有工作流的新能力。80段采样无可证距离界/未决区间。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "现有检查只比较灯点距离，我想让机身和旋翼在演出中真正占据空间。",
+        "attempt": "修改心形X位置，核对相邻曲线和抵达时间重算",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为80段采样无可证距离界/未决区间。",
+        "expected": "现有检查只比较灯点距离，我想让机身和旋翼在演出中真正占据空间",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "下载同时交付姿态轨迹、机体尺寸和对应检查证据，不能把未解析的旋转直接标成安全。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "为每架设机身长短轴、旋翼盘和安装偏移，姿态由曲线速度、加速度与已定偏航规则产生，跟踪误差也作用于实体包络。",
+          "reason": "三维姿态由曲线动力产生，旋翼与机体实体包络连续扫掠，误差边界及接触部件需与预览姿态保持一致。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "下载同时交付姿态轨迹、机体尺寸和对应检查证据，不能把未解析的旋转直接标成安全。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "为每架设机身长短轴、旋翼盘和安装偏移，姿态由曲线速度、加速度与已定偏航规则产生，跟踪误差也作用于实体包络。",
+          "reasoning": "三维姿态由曲线动力产生，旋翼与机体实体包络连续扫掠，误差边界及接触部件需与预览姿态保持一致。",
+          "failureCase": "下载同时交付姿态轨迹、机体尺寸和对应检查证据，不能把未解析的旋转直接标成安全。"
+        }
+      ],
+      "designDecision": {
+        "tension": "三维姿态由曲线动力产生，旋翼与机体实体包络连续扫掠，误差边界及接触部件需与预览姿态保持一致。",
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "simplestApproach": "中心曲线距离做闭式极值或区间细分",
+        "remainingDecision": "三维姿态由曲线动力产生，旋翼与机体实体包络连续扫掠，误差边界及接触部件需与预览姿态保持一致。",
+        "options": [
+          {
+            "approach": "中心曲线距离做闭式极值或区间细分",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导三维姿态由曲线动力产生，旋翼与机体实体包络连续扫掠，误差边界及接触部件需与预览姿态保持一致。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "为每架设机身长短轴、旋翼盘和安装偏移，姿态由曲线速度、加速度与已定偏航规则产生，跟踪误差也作用于实体包络。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "80段采样无可证距离界/未决区间将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "为每架设机身长短轴、旋翼盘和安装偏移，姿态由曲线速度、加速度与已定偏航规则产生，跟踪误差也作用于实体包络。",
+          "steps": "为每架设机身长短轴、旋翼盘和安装偏移，姿态由曲线速度、加速度与已定偏航规则产生，跟踪误差也作用于实体包络。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "三维姿态由曲线动力产生，旋翼与机体实体包络连续扫掠，误差边界及接触部件需与预览姿态保持一致。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "在safety内定义附姿态/部件的交叉结果，计算由路径导数和偏航规则生成的姿态、误差包络与扫掠接触。"
+        },
+        {
+          "path": "src/features/safety/ui/SafetyPanel.tsx",
+          "action": "modify",
+          "reason": "输入实际尺寸/偏航和误差，显示接触部件、区间与未知状态。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "保存尺寸/规则和选中结果，并把附姿态轨迹/证据的计划传既有预览和下载。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "增加点/机体切换及真实旋翼包络，原downloadPlan可原样序列化扩展字段。"
+        }
+      ],
+      "minimality": "当前新目标以已知机体几何和姿态扫掠检查旋翼接触，区别于拟合代理。四文件近路仍未排除，五文件必须保持pending。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有检查只比较灯点距离，我想让机身和旋翼在演出中真正占据空间。为每架设机身长短轴、旋翼盘和安装偏移，姿态由曲线速度、加速度与已定偏航规则产生，跟踪误差也作用于实体包络。",
+          "expected": "现有检查只比较灯点距离，我想让机身和旋翼在演出中真正占据空间"
+        },
+        {
+          "kind": "boundary",
+          "steps": "下载同时交付姿态轨迹、机体尺寸和对应检查证据，不能把未解析的旋转直接标成安全。",
+          "expected": "下载同时交付姿态轨迹、机体尺寸和对应检查证据，不能把未解析的旋转直接标成安全。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "80段采样无可证距离界/未决区间",
+          "三维姿态由曲线动力产生，旋翼与机体实体包络连续扫掠，误差边界及接触部件需与预览姿态保持一致。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-03",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "nearestHistory": [
+          753,
+          70,
+          87
+        ],
+        "designDecisionAnalysis": "当前新目标以已知机体几何和姿态扫掠检查旋翼接触，区别于拟合代理。四文件近路仍未排除，五文件必须保持pending。",
+        "shortcutAnalysis": "当前新目标以已知机体几何和姿态扫掠检查旋翼接触，区别于拟合代理。四文件近路仍未排除，五文件必须保持pending。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "在safety内定义附姿态/部件的交叉结果，计算由路径导数和偏航规则生成的姿态、误差包络与扫掠接触。"
+          },
+          {
+            "path": "src/features/safety/ui/SafetyPanel.tsx",
+            "action": "modify",
+            "reason": "输入实际尺寸/偏航和误差，显示接触部件、区间与未知状态。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "保存尺寸/规则和选中结果，并把附姿态轨迹/证据的计划传既有预览和下载。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "增加点/机体切换及真实旋翼包络，原downloadPlan可原样序列化扩展字段。"
+          }
+        ],
+        "fileNecessityVerdict": "pending",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "9cc004212b63c24f83545560dd93b48ed82be1298ccf66582fc65d834e55e34c",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-04",
+      "difficulty": "困难",
+      "goal": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里",
+      "itemSha256": "339c198965eeca21b43add9885cae63017be78c608ed702c0c2fa0e9d1aa840f",
+      "categoryEvidence": "依托现有工作流的新能力。显示理想曲线，无离散飞控动力跟随。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里。",
+        "attempt": "拖到中间时刻查看实际三维位置，再改速度上限为2",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为显示理想曲线，无离散飞控动力跟随。",
+        "expected": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "回放和下载同时保留理想计划与真正执行轨迹。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里。",
+          "reason": "受限一阶推力、离散反馈和指令延迟让增益减小偏差也可能失稳，需在参数和转场时间联合找可执行轨迹。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "回放和下载同时保留理想计划与真正执行轨迹。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里。",
+          "reasoning": "受限一阶推力、离散反馈和指令延迟让增益减小偏差也可能失稳，需在参数和转场时间联合找可执行轨迹。",
+          "failureCase": "回放和下载同时保留理想计划与真正执行轨迹。"
+        }
+      ],
+      "designDecision": {
+        "tension": "受限一阶推力、离散反馈和指令延迟让增益减小偏差也可能失稳，需在参数和转场时间联合找可执行轨迹。",
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "simplestApproach": "理想路径按时间重采样或增益一律调大",
+        "remainingDecision": "受限一阶推力、离散反馈和指令延迟让增益减小偏差也可能失稳，需在参数和转场时间联合找可执行轨迹。",
+        "options": [
+          {
+            "approach": "理想路径按时间重采样或增益一律调大",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导受限一阶推力、离散反馈和指令延迟让增益减小偏差也可能失稳，需在参数和转场时间联合找可执行轨迹。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "显示理想曲线，无离散飞控动力跟随将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里。",
+          "steps": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "受限一阶推力、离散反馈和指令延迟让增益减小偏差也可能失稳，需在参数和转场时间联合找可执行轨迹。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/paths/model/closedLoop.ts",
+          "action": "add",
+          "reason": "表达控制参数、采样缓冲、固定延迟和实际状态。"
+        },
+        {
+          "path": "src/features/paths/lib/controllerPlant.ts",
+          "action": "add",
+          "reason": "按公布动力规则求连续位置/推力与跟踪误差。"
+        },
+        {
+          "path": "src/features/timeline/ui/ControllerPanel.tsx",
+          "action": "add",
+          "reason": "比较增益和转场时间组合，定位失稳与误差越界。"
+        },
+        {
+          "path": "src/features/preview/model/positions.ts",
+          "action": "modify",
+          "reason": "同时提供理想/实际位置，原按bezier单路位置不足。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "对实际跟踪轨迹求机间距，不能沿用理想计划的风险。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "路由被选控制与实际轨迹，保持原理想计划并传给交付。"
+        }
+      ],
+      "minimality": "给定位置速度误差反馈和参考加速度，按采样延迟和有界一阶推力响应求真实轨迹；时间缩放不能修复不稳定增益。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里。采用位置与速度误差反馈叠加参考加速度，推力按有上限的一阶响应作用于质量。",
+          "expected": "时间轴现在播放理想曲线，我想同时预演离散飞控实际能跟到哪里"
+        },
+        {
+          "kind": "boundary",
+          "steps": "回放和下载同时保留理想计划与真正执行轨迹。",
+          "expected": "回放和下载同时保留理想计划与真正执行轨迹。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "显示理想曲线，无离散飞控动力跟随",
+          "受限一阶推力、离散反馈和指令延迟让增益减小偏差也可能失稳，需在参数和转场时间联合找可执行轨迹。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-04",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "nearestHistory": [
+          536,
+          689,
+          601
+        ],
+        "designDecisionAnalysis": "给定位置速度误差反馈和参考加速度，按采样延迟和有界一阶推力响应求真实轨迹；时间缩放不能修复不稳定增益。",
+        "shortcutAnalysis": "给定位置速度误差反馈和参考加速度，按采样延迟和有界一阶推力响应求真实轨迹；时间缩放不能修复不稳定增益。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/paths/model/closedLoop.ts",
+            "action": "add",
+            "reason": "表达控制参数、采样缓冲、固定延迟和实际状态。"
+          },
+          {
+            "path": "src/features/paths/lib/controllerPlant.ts",
+            "action": "add",
+            "reason": "按公布动力规则求连续位置/推力与跟踪误差。"
+          },
+          {
+            "path": "src/features/timeline/ui/ControllerPanel.tsx",
+            "action": "add",
+            "reason": "比较增益和转场时间组合，定位失稳与误差越界。"
+          },
+          {
+            "path": "src/features/preview/model/positions.ts",
+            "action": "modify",
+            "reason": "同时提供理想/实际位置，原按bezier单路位置不足。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "对实际跟踪轨迹求机间距，不能沿用理想计划的风险。"
+          },
+          {
+            "path": "src/app/Workspace.tsx",
+            "action": "modify",
+            "reason": "路由被选控制与实际轨迹，保持原理想计划并传给交付。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "339c198965eeca21b43add9885cae63017be78c608ed702c0c2fa0e9d1aa840f",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    },
+    {
+      "id": "feature-05",
+      "difficulty": "困难",
+      "goal": "现有预览用固定显示色区分飞机，我想用真实灯具完成尽量一致的观感",
+      "itemSha256": "3b0795da3675e30e84aebd81e5715064483b138ff67a2c0b98c5b6460764e44e",
+      "categoryEvidence": "依托现有工作流的新能力。仅ID显示色，无光谱色域和背景混色。与其他题独立，不带入参考解。",
+      "baselineGap": {
+        "quote": "现有预览用固定显示色区分飞机，我想用真实灯具完成尽量一致的观感。",
+        "attempt": "增大最小间距，点风险条目定位时刻并切换俯视",
+        "observed": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。 本题缺口为仅ID显示色，无光谱色域和背景混色。",
+        "expected": "现有预览用固定显示色区分飞机，我想用真实灯具完成尽量一致的观感",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "下载保留实际通道驱动、功率及可判读条件。",
+          "reason": "原始输入、计算证据和结果都要贯穿既有formations、paths、timeline、safety、preview相关工作流。具体必要路径见changes。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。",
+          "reason": "真实光谱驱动和背景下的空间混色随视距/尺度改变，同时受身份路径及功率约束。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。",
+          "reason": "需在正文边界操作后维持同一物理/时序证据，基线快照只能保存已有数据，不会处理新增过程。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。",
+          "reasoning": "真实光谱驱动和背景下的空间混色随视距/尺度改变，同时受身份路径及功率约束。",
+          "failureCase": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。"
+        }
+      ],
+      "designDecision": {
+        "tension": "真实光谱驱动和背景下的空间混色随视距/尺度改变，同时受身份路径及功率约束。",
+        "baselineReuse": "基线是理想运动模型，固定ID对应，三次曲线从静态图案到静态图案，按曲线峰速延长时间。碰撞检查80段采样，无障碍、风场、能量、执行误差或物理光度。",
+        "simplestApproach": "目标RGB逐通道截断或离散灯具颜色分配",
+        "remainingDecision": "真实光谱驱动和背景下的空间混色随视距/尺度改变，同时受身份路径及功率约束。",
+        "options": [
+          {
+            "approach": "目标RGB逐通道截断或离散灯具颜色分配",
+            "validWhen": "输入满足本题的简单、充分覆盖情形",
+            "cost": "在正文的耦合边界下仍须推导真实光谱驱动和背景下的空间混色随视距/尺度改变，同时受身份路径及功率约束。"
+          },
+          {
+            "approach": "保持真实输入和关联证据后联合求解",
+            "validWhen": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。",
+            "cost": "需要传播关联域、处理未决和验证输出，不能直接采用独立局部结论"
+          }
+        ],
+        "choice": "满足全部正文契约的任何可核验方案，具体取舍由实现者决定。",
+        "correctnessImpact": "仅ID显示色，无光谱色域和背景混色将影响用户可见结果与记录的一致性。",
+        "counterexample": {
+          "constraintQuote": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。",
+          "steps": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。",
+          "expected": "按正文返回可证结果及未定域",
+          "wrongResult": "由常规局部路线给出不被整组证据支持的确定结论",
+          "whyRoutineFixFails": "真实光谱驱动和背景下的空间混色随视距/尺度改变，同时受身份路径及功率约束。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type ShowPlan = { formations: Formation[]; legs: Leg[]; total: number; count: number };"
+        },
+        {
+          "path": "src/features/paths/model/makePaths.ts",
+          "quote": "export function makePaths(from: Vec3[], to: Vec3[], lift: number, bend: number): FlightPath[] {"
+        },
+        {
+          "path": "src/features/timeline/model/plan.ts",
+          "quote": "export function makePlan("
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "quote": "export function checkPlan(plan: ShowPlan, minimum: number) {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/formations/model/lampBatches.ts",
+          "action": "add",
+          "reason": "保存实际批次通道光谱、功率与衰减条件。"
+        },
+        {
+          "path": "src/features/formations/ui/ColorPanel.tsx",
+          "action": "add",
+          "reason": "录入背景判读目标和固定身份，比较共同可达色/亮度。"
+        },
+        {
+          "path": "src/features/paths/model/colorIdentityPlan.ts",
+          "action": "add",
+          "reason": "在身份锁和路径限制下分配实际灯批，不把灯点当可无代价交换的通道。"
+        },
+        {
+          "path": "src/features/preview/lib/colorMixing.ts",
+          "action": "add",
+          "reason": "按图案尺度、距离和背景计算实际光谱/视觉混合。"
+        },
+        {
+          "path": "src/features/preview/ui/ShowCanvas.tsx",
+          "action": "modify",
+          "reason": "用实际通道驱动映射替换永久显示hue并显示偏差。"
+        },
+        {
+          "path": "src/features/safety/model/check.ts",
+          "action": "modify",
+          "reason": "当灯具身份重新分配时保持图形静止风险的实际飞机身份，对应确认的路径限制。"
+        }
+      ],
+      "minimality": "独立灯点最近色不能预测背景和观看尺度下的空间混色，需要联合通道驱动、身份路径和实际可判读域。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有预览用固定显示色区分飞机，我想用真实灯具完成尽量一致的观感。输入每批灯的通道光谱、功率上限与衰减曲线，以及观众在两种已知背景光下对颜色的判读要求。",
+          "expected": "现有预览用固定显示色区分飞机，我想用真实灯具完成尽量一致的观感"
+        },
+        {
+          "kind": "boundary",
+          "steps": "无共同颜色范围时显示必须让步的色段，调整图形尺度后重新核对混色。",
+          "expected": "下载保留实际通道驱动、功率及可判读条件。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "仅ID显示色，无光谱色域和背景混色",
+          "真实光谱驱动和背景下的空间混色随视距/尺度改变，同时受身份路径及功率约束。",
+          "将输入与公开操作接入真实计算，构造正文正常和边界数据，验证预览/取样/回看/下载的对应结果"
+        ],
+        "efficientPathAnalysis": "可批量读取模块、批量编辑并复用已有坐标、时钟、公开入口及快照。需单独推导本题核心过程并做对应行为验收。文件数、步骤数与本次出题调用均不折算为解题调用。",
+        "estimate": null,
+        "runs": [],
+        "effectiveCalls": null,
+        "excludedCalls": null,
+        "rawTrace": null
+      },
+      "review": {
+        "id": "feature-05",
+        "difficultyGates": {
+          "H1": true,
+          "H2": true,
+          "H3": true
+        },
+        "actualDifficulty": "困难",
+        "semanticVerdict": "pass",
+        "simpleSolutionSuffices": false,
+        "baselineCapability": "absent",
+        "category": "Feature迭代",
+        "ruleA": "clear",
+        "nearestHistory": [
+          541,
+          561,
+          551
+        ],
+        "designDecisionAnalysis": "独立灯点最近色不能预测背景和观看尺度下的空间混色，需要联合通道驱动、身份路径和实际可判读域。",
+        "shortcutAnalysis": "独立灯点最近色不能预测背景和观看尺度下的空间混色，需要联合通道驱动、身份路径和实际可判读域。 详见 independent-review.md 对应小节的少文件路线与公开入口复用分析。",
+        "necessaryChanges": [
+          {
+            "path": "src/features/formations/model/lampBatches.ts",
+            "action": "add",
+            "reason": "保存实际批次通道光谱、功率与衰减条件。"
+          },
+          {
+            "path": "src/features/formations/ui/ColorPanel.tsx",
+            "action": "add",
+            "reason": "录入背景判读目标和固定身份，比较共同可达色/亮度。"
+          },
+          {
+            "path": "src/features/paths/model/colorIdentityPlan.ts",
+            "action": "add",
+            "reason": "在身份锁和路径限制下分配实际灯批，不把灯点当可无代价交换的通道。"
+          },
+          {
+            "path": "src/features/preview/lib/colorMixing.ts",
+            "action": "add",
+            "reason": "按图案尺度、距离和背景计算实际光谱/视觉混合。"
+          },
+          {
+            "path": "src/features/preview/ui/ShowCanvas.tsx",
+            "action": "modify",
+            "reason": "用实际通道驱动映射替换永久显示hue并显示偏差。"
+          },
+          {
+            "path": "src/features/safety/model/check.ts",
+            "action": "modify",
+            "reason": "当灯具身份重新分配时保持图形静止风险的实际飞机身份，对应确认的路径限制。"
+          }
+        ],
+        "fileNecessityVerdict": "supported_by_source_analysis",
+        "p6Verdict": "pending",
+        "p6Analysis": "没有完整隔离解题轨迹，仅有工作量预审，不填有效调用数或排除数。",
+        "bodySha256": "3b0795da3675e30e84aebd81e5715064483b138ff67a2c0b98c5b6460764e44e",
+        "verdict": "pending",
+        "report": "independent-review.md",
+        "reason": "见独立报告逐题语义及最小性判断。P6尚无实跑，整体不作通过。"
+      }
+    }
+  ]
+}

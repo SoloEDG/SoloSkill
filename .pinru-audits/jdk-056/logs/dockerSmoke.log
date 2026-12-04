@@ -1,0 +1,8 @@
+Command: docker compose ps; fetch home, asset and fallback
+NAME                        IMAGE                     COMMAND                  SERVICE     CREATED         STATUS         PORTS
+jdk-056-audit-workspace-1   jdk-056-audit-workspace   "/docker-entrypoint.…"   workspace   6 minutes ago   Up 6 minutes   127.0.0.1:8056->80/tcp
+
+http://127.0.0.1:8056 200
+/assets/index-Dt9qAmvM.js 200
+/smoke/deep-link 200
+Exit: 0

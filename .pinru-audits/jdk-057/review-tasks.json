@@ -1,0 +1,802 @@
+{
+  "reviewer": "/root/audit_057",
+  "projectSha256": "db968c587096959707bd07748f1667550d87c180cd3e1a343d8476ba61f745e1",
+  "promptSha256": "fba723b88b1a488afe0ddd4e81bf0bbc9e90b5184cb3a39b14bf3a5f57bf82e9",
+  "tasks": [
+    {
+      "id": "gen-01",
+      "itemSha256": "29d9f123a454f13b0935e0c3480ebacabd484edf64116be635f4d5ef9fcd6666",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案对原始通道的真实频宽和积分窗形成响应，扫描有限色散范围和可行发射事件/周期，在每个假设下共同预测全部窗的积分，保留满足误差的解。用留出频带核对，事件归属回链到原始窗。常规按通道中心做时移能处理通道很窄且脉冲不重叠的样本。保持完整通道响应的联合预测可以处理展宽，却要确定什么时间尺度还可辨、一个窗的通量是否被多个候选重复使用。题面中“中心对齐仍可能跨过两次脉冲”和“缺掉中间频段时两种色散与周期组合”共同排除了各通道独立对齐取峰。推导的关键是时间支持与候选事件的联合归属，不能通过给峰再加唯一 ID 解决。H1/H2/H3 有依据。",
+      "shortcutAnalysis": "必要业务落点包括原始时间频率输入契约、通道响应计算、跨频候选求解、候选/窗贡献视图，以及事件结算与保留范围的日志。只改 filterSpectrum 会丢弃观测时间支持，只改判断函数会拿隐藏真值代替可证判断。至少应涉及 shared/document.ts、tuning/lib/capture.ts、analysis/lib/dispersion.ts（新增）、analysis/ui/AnalysisPanel.tsx、log/lib/download.ts 等实质职责。历史 #391（781 行）前向到达分布不推星际色散；同批 F04 解决重复发射周期，G01 解决单次跨频传播支持，规则 A 未命中。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "原始通道边界、响应窗及候选贡献需要明确物理协议，现有Spectrum只有中心时刻和强度数组。"
+        },
+        {
+          "path": "src/features/tuning/ui/TuningPanel.tsx",
+          "action": "modify",
+          "reason": "录入通道宽度、积分窗、缺频及误差作为实际采集条件。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "按通道响应生成真实积分并保留缺测，现中点采样不能支持拖尾跨脉冲。"
+        },
+        {
+          "path": "src/features/analysis/lib/dispersion.ts",
+          "action": "add",
+          "reason": "联合求可行色散、发射归属与跨通道窗贡献。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "展示候选/留出频带核验且阻止未决事件被确定结算。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "固定采集条件和候选范围/缺测证据，现下载只知道旧观察类型。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-02",
+      "itemSha256": "16d7432e35220fb5f6d94268055e837a98e3e31d5e768b7923cb6553ec74381e",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案从站对复相关及坐标生成随地转的空间频率采样，校准源约束站相位，再在允许误差内恢复非负天区亮度的可行解释，以留出基线校验。直接脏图加通用去卷积对较完整且已定相位的阵列有效；可见度域联合拟合更能保留稀疏基线退化，但必须处理相位规范自由度和校准误差。缺基线与相位误差相遇时，挑一个最平滑图或一个最大峰图都不能证明双源可分。必须确定哪些位置/亮度在共同观测下成立和哪些只是旁瓣。H1/H2/H3 成立。",
+      "shortcutAnalysis": "必要职责落在站位/复相关输入、空间基线投影、校准与亮度求解、天区解释及站对证据导航、日志。五个实质路径可为 shared/document.ts、tuning/model/stations.ts（新增）、analysis/lib/interferometry.ts（新增）、scan/ui/SkyCanvas.tsx、log/lib/download.ts。现有 128 格强度求和不含相位；现有星图只显示指向，不含分析天图。#404（807 行）已知双缝前向条纹和 #712（1648 行）能谱反演无法验收空间相关、天图旁瓣及基线留出，G10 的谱线速度场也不同，规则 A 未命中。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "增加站对复数相关和校准读数，强度Observation不能承载物理相位。"
+        },
+        {
+          "path": "src/features/tuning/model/stations.ts",
+          "action": "add",
+          "reason": "管理站位、校准源和地转采样，区别原单天线receiver。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "根据真实站对与积分生成空间相关，而非逐站强度相加。"
+        },
+        {
+          "path": "src/features/analysis/lib/interferometry.ts",
+          "action": "add",
+          "reason": "在相位和缺基线条件下约束共同天图并预测留出基线。"
+        },
+        {
+          "path": "src/features/scan/ui/SkyCanvas.tsx",
+          "action": "modify",
+          "reason": "交互检查天图解释、可证位置和源旁瓣支持。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存每个候选参与站对、误差及校准证据。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-03",
+      "itemSha256": "b9667a9b47b663a07a875124dc82018878990c2971059a0e2fcc140e3111aa4f",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案依据有限周期、偏心率、视向速度和接收器漂移界，联合拟合全部频率区间，对尚未发生的时窗预测可观频带，真正补观后再缩可行族。短窗线性/多项式拟合仅适用于不外推轨道相位的情况；物理参数族可以外推，但观测频率中的接收漂移与天体多普勒共同造成退化。不能把本次最佳残差轨道独自投到未来，也不能把未检出都当零信号。H3 在联合保留物理族、覆盖门槛和未来预测中成立，而非简单“直线错了所以曲线难”。H1/H2 也成立。",
+      "shortcutAnalysis": "必要职责至少为 sources.ts 中轨道源模型、capture.ts 的观测响应、analysis/lib/orbits.ts（新增）的约束与未来预测、AnalysisPanel 的候选及补观入口、日志中的新旧解释依据。现有原观测和预算可直接复用，不再算难点。#682（1554 行）钟摆返程推断、#597（1283 行）掩星碎片运动都无法用旧主要验收验证频率曲率及下次调谐。F04 发射周期不等于 G03 轨道调制，规则 A 未命中。",
+      "necessaryChanges": [
+        {
+          "path": "src/features/tuning/model/sources.ts",
+          "action": "modify",
+          "reason": "将现线性drift源扩展为有限Kepler运动和可检出的真实窄带输出。"
+        },
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "为采集频率范围、接收漂移界和轨道证据定义状态。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "下一真实观测时段按所选轨道和接收频段生成实际检出/未检出。"
+        },
+        {
+          "path": "src/features/analysis/lib/orbits.ts",
+          "action": "add",
+          "reason": "求同时满足全部频率误差和覆盖的轨道族及未来频段。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "比较候选及实际消耗时段的补观核验。"
+        },
+        {
+          "path": "src/features/log/model/entries.ts",
+          "action": "modify",
+          "reason": "记录被排除的轨道与仍可行族及当次依据，原判定只有文字真值。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-04",
+      "itemSha256": "6ed47d8dd3e0552c579f483c3770a08e2debeb2ba94c7eeb6f382d8959e290c7",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案由真实带外/带内载波经过前置滤波与非线性前端，生成二三阶混频项及幅度，再经过后级滤波。联合变化增益/衰减/注入音时预测真实弱源和互调的共同峰变化，测试只有实际完成后才更新解释。直接前端多项式模拟可以重现混频，若先把强源后置删除再送前端会漏掉真实互调。选择安全测试也须考虑削强源时真源是否低于门槛，峰幅响应误差范围可令不同阶数/真源共峰仍未分离。参考策略可以保守列举前端响应区间或对多设置联合约束，关键在测试本身的信息性与真实动态范围。H1/H2/H3 成立。",
+      "shortcutAnalysis": "必要职责至少为接收器级序及响应模型、原始带外载波与测试注入、非线性级连计算、事件假说及测试交互、日志记真实设置。路径可映射 shared/document.ts、tuning/model/frontend.ts（新增）、tuning/lib/capture.ts、analysis/ui/AnalysisPanel.tsx、log/model/entries.ts。与 G05 多谱线红移不同，G04 识别接收链自产峰。#576 声压缩、#712 隐藏源谱反演及本批055复合电视亮色串扰也无法用同一主要场景验收载波互调，规则 A 未命中。旧掩星目标已经废弃。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "定义前后级设置、非线性响应范围与测试采集状态。"
+        },
+        {
+          "path": "src/features/tuning/model/frontend.ts",
+          "action": "add",
+          "reason": "真实前端的二三阶响应及原始带外载波模型。"
+        },
+        {
+          "path": "src/features/tuning/ui/TuningPanel.tsx",
+          "action": "modify",
+          "reason": "允许分别操作增益、衰减、前滤波和测试注入。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "先产生互调再后置过滤，保证带外强峰进入模拟前端。"
+        },
+        {
+          "path": "src/features/analysis/lib/intermodulation.ts",
+          "action": "add",
+          "reason": "比较源峰/互调的多设置联合解释和安全测试支持。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "显示各峰预测及真源低于检出阈值时的未决。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存每次实际级序设置与未排除解释。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-05",
+      "itemSha256": "bc164e4d5b8e550b61ce7de02a089553603a52e5a14967451c3d0bc0e0e93006",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案从跃迁线表生成各红移/分子组合对完整实际频带的预测，联同线强允许范围、遮挡干扰和检出上限求相容族。以观测窗口内的强度上界排候选，窗口外仅作未观测。单线查表或逐峰独立匹配会给每个峰选互斥的红移。有限模板联合拟合可行，但当一条观测同时为两种分子贡献、伴线又被遮挡时，分量归属和缺线排除必须共同决定，单纯补一条“缺线跳过”不能保住可证族。H1/H2/H3 成立。",
+      "shortcutAnalysis": "必要职责为跃迁线表输入、谱线响应及覆盖契约、混合与共同红移求解、候选/原谱回查、证据更新日志。可映射 tuning/model/lineCatalog.ts（新增）、shared/document.ts、analysis/lib/lineMatch.ts（新增）、analysis/ui/AnalysisPanel.tsx、log/lib/download.ts。#393（785 行）已知谱线前向分光、#577（1219 行）声峰称重及#712通用源谱反演都没有共同红移/分子线族及检出缺线验收，规则 A 未命中。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "声明线表、允许强度和真实频段检出上限，现Candidate只有单峰。"
+        },
+        {
+          "path": "src/features/tuning/model/lineCatalog.ts",
+          "action": "add",
+          "reason": "管理可编辑跃迁线表及同一分子的伴线关系。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "为新气体来源观测生成可追溯的线混合和遮挡，区别旧单高斯源。"
+        },
+        {
+          "path": "src/features/analysis/lib/lineMatch.ts",
+          "action": "add",
+          "reason": "联合匹配红移、分量和缺线/未观测差异。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "展示相容分子解释并回查过滤前原谱及补观约束。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存原判断、更新原因和混合/覆盖不足状态。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-06",
+      "itemSha256": "4be31290d2d4d2bce1c11f0f3a78609c7c3158f8ef85f14c6005c7a2819ea031",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最新修订明确最多三层、有限旋转深度、各分量本征偏振范围。最简单完整方案为每通道对复线偏振在真实波长带内积分，以有界多分量法拉第模型同时解释所有通道，并预测未观窄带。逐通道角度展开只在单一薄层、相邻角差足够小时成立；复量联合拟合可处理退偏，但层分量抵消和半圈别名必须保留共同的全频解释，不能将每个频段各自最优拼成一套物理层。若零偏振为旋转抵消而非源未偏振，两策略会给出不同可判读频域。H1/H2/H3 成立。初稿无层数界的缺口已消除。",
+      "shortcutAnalysis": "必要职责包括复偏振输入、带内传播与多层响应、候选求解/窄带预测、调谐/过滤证据回查、日志与成品。可映射 shared/document.ts、tuning/lib/polarization.ts（新增）、analysis/lib/faraday.ts（新增）、filtering/lib/filter.ts、analysis/ui/AnalysisPanel.tsx、log/lib/download.ts。#405（809 行）波片前向偏振、#710（1642 行）散射主轴、#687（1569 行）刻线复现均不验带宽退偏下的磁化传播，规则 A 未命中。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "把实采复线偏振、误差和真实带宽作为独立于显示过滤的采集契约。"
+        },
+        {
+          "path": "src/features/tuning/lib/polarization.ts",
+          "action": "add",
+          "reason": "带内积分最多三层有限旋转深度的复偏振响应。"
+        },
+        {
+          "path": "src/features/tuning/ui/TuningPanel.tsx",
+          "action": "modify",
+          "reason": "录入层数/本征偏振边界及可执行窄频补观。"
+        },
+        {
+          "path": "src/features/analysis/lib/faraday.ts",
+          "action": "add",
+          "reason": "构造全通道共同的可行旋转解释及留出预测。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "查看候选分支、退偏失真及剩余限制。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保留复数证据与真实积分宽度防止重过滤改写物理观测。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-07",
+      "itemSha256": "7bbdd66b579003d80fddab06ff3bc4131def8741cf2b302f1db82603bc3397f1",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案以完整扫描、站位置、地面遮挡及已知主旁瓣，构造天固源和地固源的统一前向强度；地源的一次允许幅度同时解释多个天区峰，再以可执行补扫检验。逐峰独立假设或按最亮主瓣判断均不能保住共享发射。全扫描共同拟合较稳，但地源时变功率允许域和扫描响应共同限制是否能拆成独立源，需要推导空间身份和时间幅度的联合支持。不能给每峰独立调功率来制造一份“共同”解释。H1/H2/H3 成立。",
+      "shortcutAnalysis": "必要职责为主/旁瓣和地固源输入、天固/地固坐标及遮挡响应、共享发射假说模型、天区解释/补扫入口、带全部关联扫描的日志。至少涉及 scan/model/sky.ts、tuning/model/sources.ts、tuning/lib/capture.ts、analysis/ui/AnalysisPanel.tsx、log/model/entries.ts，并需新增共同拟合计算。#284（567 行）声呐回波有限鱼身份、#583（1237 行）频带覆盖判标签不检验地转与旁瓣整次同源响应，规则 A 未命中。F01 是已知响应下分离混合测量，G07 是求来源身份。",
+      "necessaryChanges": [
+        {
+          "path": "src/features/scan/model/sky.ts",
+          "action": "modify",
+          "reason": "区别天固/地固方向及站点遮挡并与完整扫描位置对应。"
+        },
+        {
+          "path": "src/features/tuning/model/sources.ts",
+          "action": "modify",
+          "reason": "同一地源发射在不同旁瓣响应中共享幅度身份和允许变化。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "按原真实扫描生成主旁瓣和遮挡响应。"
+        },
+        {
+          "path": "src/features/analysis/lib/sidelobeIdentity.ts",
+          "action": "add",
+          "reason": "联合拟合共同地面解释及天体解释，排除逐峰独立调功率的伪解。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "比较共同解释并触发实际补扫。"
+        },
+        {
+          "path": "src/features/log/model/entries.ts",
+          "action": "modify",
+          "reason": "把关联扫描和被排除来源纳入可回查日志。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-08",
+      "itemSha256": "8ec3fb2115b99e36bacda6b6311782e6ba47a63f3a5c0f2ba3fa4d15a9d3155f",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案利用已校准源角尺度和屏的速度/距离范围，把共同时间误差与两方向基线放在同一个时空相关模型中，比较源自身变化与空间移动屏，留出基线检验。单对时间相关峰只约束基线投影和图样速度，不能擅自给全速度或距离。联合模型能补足独立空间方向，但必须传播源尺度、时钟和屏速度之间的相关退化，不能逐基线分别取最优峰再交叉。既有可定的正例又保留单基线未定方向，H1/H2/H3 有依据。",
+      "shortcutAnalysis": "必要职责为同时多站观测协议、散射屏与源变化响应、两方向相关及候选反演、事件/基线预测查看、真实补观及日志。路径可为 shared/document.ts、tuning/model/scattering.ts（新增）、tuning/lib/capture.ts、analysis/lib/scintillation.ts（新增）、analysis/ui/AnalysisPanel.tsx、log/lib/download.ts。#447（893 行）音段相似度、#705（1627 行）投影相关测发射度都不能验证同一散射屏对空间基线的预测，规则 A 未命中。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "存共同时间误差和多站同步曲线及真实空间基线。"
+        },
+        {
+          "path": "src/features/tuning/model/scattering.ts",
+          "action": "add",
+          "reason": "定义有界屏运动、源尺度与源本身变化的物理响应。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "实际产生两方向基线的同时采集与真实留出观测。"
+        },
+        {
+          "path": "src/features/analysis/lib/scintillation.ts",
+          "action": "add",
+          "reason": "共同拟合屏距、图样速度、时间误差和源变化。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "显示基线预测、未定方向和实际补观。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "下载原强度曲线、基线和仍相容的屏/源解释。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-09",
+      "itemSha256": "8f5ff347fa9e6907308d0801d1df5533c78058ce56f58879d632827f2e5727de",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案先用已知站位和校准天区建立几何延时，再联合多频相位、群时延及钟误差变化界搜索整周分支，最后以留出天区检验弱源的真实相干增益。相关最高峰可在简单单分支条件下定钟，多频联合量则能排掉部分峰；但空档周期号与跨天区几何校正共同决定哪些频段具有同一实际相位，不能每源各选最像的一套钟。正确性取决于规范约定、相位整数和跨源转移边界的推导，H1/H2/H3 成立。",
+      "shortcutAnalysis": "必要职责为站对复相位输入、几何时延及绝对时钟模型、整周/漂移约束计算、相干合成及增益查看、原始站对日志。路径可映射 shared/document.ts、tuning/lib/capture.ts、analysis/lib/clockSolve.ts（新增）、analysis/ui/AnalysisPanel.tsx、log/lib/download.ts。#52（103 行）赛场相对时钟、#709（1639 行）行扫描钟标定不产生多频群时延与跨源相干可用域。原 F03 同核版本已换成数字量化，现批内无重复。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "表达多频相位、群时延和站钟误差边界，旧功率谱无法代替。"
+        },
+        {
+          "path": "src/features/tuning/model/stations.ts",
+          "action": "add",
+          "reason": "站位及校准源的天区几何时延。"
+        },
+        {
+          "path": "src/features/analysis/lib/clockSolve.ts",
+          "action": "add",
+          "reason": "在跨频跨源共同约束内求整数周期号及漂移解释。"
+        },
+        {
+          "path": "src/features/analysis/lib/coherentSum.ts",
+          "action": "add",
+          "reason": "按每套可行时钟解释计算实际弱源相干可用频段与增益。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "留出源验证和切换解释的增益证据检查。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存原始站对相位、钟未定区间及所用解释。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "gen-10",
+      "itemSha256": "05c90b21b8ae5bd8dc1a1105be3bd1c2c74e38fa91d30866d47d0d5c0d7d6e12",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "0-1代码生成",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案按已知静止线、盘心、系统速度和允许倾角，生成盘上位置/视向速度，经真实波束及近侧遮挡积分到每个完整观测谱；保留与所有扫描口相容的径向旋转解释，再留出扫描验证。直接取峰值转速对窄波束近边缘盘可用，宽波束混入近/远侧和多半径后不再代表某个单点。直接对每扫描独立拟合两个峰也会让多个位置使用互不相容的倾角，必须共同决定几何、速度曲线和遮挡支持。H1/H2/H3 成立。",
+      "shortcutAnalysis": "必要职责包括扩展源的物理盘模型、波束跨源积分、完整谱形及半径速度求解、天区半径到谱的联查、日志/范围输出。路径至少涉及 tuning/model/sources.ts、scan/model/sky.ts、tuning/lib/capture.ts、analysis/lib/diskRotation.ts（新增）、analysis/ui/AnalysisPanel.tsx、log/lib/download.ts。#393已知线前向分光、#712能谱反演和G05线表红移没有位置—速度几何的主验收，规则 A 未命中。旧预算日程目标已废弃。",
+      "necessaryChanges": [
+        {
+          "path": "src/features/tuning/model/sources.ts",
+          "action": "modify",
+          "reason": "加入具有盘心、倾角与径向速度/遮挡的实际扩展气体盘。"
+        },
+        {
+          "path": "src/features/scan/model/sky.ts",
+          "action": "modify",
+          "reason": "将多个扫描口投到盘面半径和波束空间支持。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "按实际波束积分完整视向速度谱形。"
+        },
+        {
+          "path": "src/features/analysis/lib/diskRotation.ts",
+          "action": "add",
+          "reason": "共同约束倾角、遮挡及旋转曲线，预测留出扫描。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "点半径回查原谱、覆盖及可证/未决速度。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存曲线范围和实际扫描谱形而非单一峰转速。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "feature-01",
+      "itemSha256": "0ba28f4b92acff1a15eece8b6326af425939c75d9a4f4470d51744a70ddb9f35",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "Feature迭代",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案保留双路复测量，按有误差的目标/干扰方向响应求可分离的真实目标分量与残差范围；近奇异混合响应应拒绝虚假分离。直接固定相减适于参考端不含目标，约束去噪拟合适于响应可辨但需额外传播噪声。参考漏目标和响应近同使二者冲突，必须决定支持域及误差放大后哪些频段仍可结算候选，不能只限制权重数值。H1/H2/H3 成立。",
+      "shortcutAnalysis": "至少需要双路原观测类型、采集端校准与响应、filter.ts 的有界混合分离、事件候选读可信域、日志固定过滤版及原双路数据。路径 shared/document.ts、tuning/lib/capture.ts、filtering/lib/filter.ts、analysis/model/candidates.ts、log/lib/download.ts。#538（1094 行）产生物理扬声器反声，验真实座位声压；本题处理已接收的测量，验保真去噪及未分离范围。G07求未明来源位置，F01已知响应但求两路混合，规则 A 未命中。旧全局误报目标已废弃。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "保留双天线原复数测量、目标/干扰响应及误差。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "实采参考路并生成其漏入的天体信号和缓变干扰。"
+        },
+        {
+          "path": "src/features/filtering/lib/filter.ts",
+          "action": "modify",
+          "reason": "从真实双路求有界可分离信号及残差，不能简单相减。"
+        },
+        {
+          "path": "src/features/analysis/model/candidates.ts",
+          "action": "modify",
+          "reason": "事件候选采用同一去噪版本和不可分离可信域。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "比较保留脉冲和近奇异响应下的实际残留。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存原双路与滤波版本及校准证据。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "feature-02",
+      "itemSha256": "835e0a90692ba60e5a587bbd651dae8e701999729e03d56e694627a90477c9ba",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "Feature迭代",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "终稿加入了同一测量仪的有限倾斜误差，山脊一端抬高时另一端同时降低。最简单完整方案对每个可实现山脊、真实球面波束与地转时间轨迹计算联合积分，再传播共同倾斜误差，按指定精度和计算预算给出可证上下界。普通确定山脊下的球面积分只能处理几何确知的场景；独立区间裁剪可以快速给保守界，但逐时各取最坏山脊会把两端同时抬高的不可实现场景拼起来。在预算内，需要对共同几何参数和窄旁瓣暴露时段分配细分，区分已证范围和未决，扩大预算不能推翻此前的有效包络。闭环反例是同一次扫描先扫东端再扫西端，局部最坏抬高方向相反。H1/H2/H3 均有依据。",
+      "shortcutAnalysis": "基线已有 Gaussian 角增益，但不含有限主旁瓣、地平线、绝对时间或山脊相关误差。至少需要 shared/document.ts 保存采集核与误差、scan/model/sky.ts 提供站点/天区变换、tuning/lib/capture.ts 真实曝光积分、analysis/lib/beamBounds.ts（新增）推导可证权重、SkyCanvas 显示覆盖/未决域、log/lib/download.ts 固定当次证据。只在当前绘图层加遮罩不会改变实际采样强度；只改采样端又不能保存或解释未决。#347（693 行）记录观看覆盖、#179（357 行）处理拍摄期间遮挡，均不验带相关地平误差的积分包络。规则 A 未命中。早期单调共同加高版本的反例已淘汰。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "存绝对站点时间、共同倾斜误差及观测积分权重范围。"
+        },
+        {
+          "path": "src/features/scan/model/sky.ts",
+          "action": "modify",
+          "reason": "计算地转、有限波束和山脊两端关联的真实几何。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "以实际曝光轨迹和遮挡生成支持受限的采集，而非中心点Gaussian取样。"
+        },
+        {
+          "path": "src/features/analysis/lib/beamBounds.ts",
+          "action": "add",
+          "reason": "按共同山脊误差和预算推导可证积分包络及未决时段。"
+        },
+        {
+          "path": "src/features/scan/ui/SkyCanvas.tsx",
+          "action": "modify",
+          "reason": "显示有效覆盖、贡献和未决域与候选共享结果。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存采集核、共同几何与当次积分证据。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "feature-03",
+      "itemSha256": "c5d86700477f0bdbcf979bbf0a144eb747a0e4d3493d10cfa0fa01b4ff7b187c",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "Feature迭代",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "量化新目标与 G09 已清楚分开。最简单完整方案把已定电压的 IQ 样本按实际采样、量程、位数与已知抖动映射成可重演的量化数据，再以实际数字样本形成频谱、误差及弱脉冲可检出域。固定降低增益可保护强峰却让弱脉冲落在同一台阶，提高增益在不过载条件下有效却可能裁强源；后级陷波无法重建前端已经合并的电压样本。多设置和留出样本需联合判别可辨域，不能把理想波形的频谱当量化结果。H1/H2/H3 成立。",
+      "shortcutAnalysis": "必要职责为原始电压采集契约、量化和抖动计算、实际数字样本频谱/调谐、filter.ts 读取真实量化数据、analysis可证检出及日志。路径至少 shared/document.ts、tuning/ui/TuningPanel.tsx、tuning/lib/capture.ts、filtering/lib/filter.ts、analysis/ui/AnalysisPanel.tsx、log/lib/download.ts。#576声音压缩按对象辨认分字节、#696显示混叠都不能验收强窄带与弱脉冲的前端动态范围。与G04相比F03使用线性输入的有限数字量程，G04则是模拟非线性产生额外频率，规则 A 未命中。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "声明校准电压的IQ原样、采样率和实际数字样本及裁幅/量化信息。"
+        },
+        {
+          "path": "src/features/tuning/ui/TuningPanel.tsx",
+          "action": "modify",
+          "reason": "控制真实量程、增益、位数和抖动参数。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "以同一模拟输入完成真实采样量化并产生不可逆数字数据。"
+        },
+        {
+          "path": "src/features/filtering/lib/filter.ts",
+          "action": "modify",
+          "reason": "后级过滤仅处理量化后的数据，不能补回被裁幅或合阶的信息。"
+        },
+        {
+          "path": "src/features/analysis/lib/quantizationEvidence.ts",
+          "action": "add",
+          "reason": "比较数字误差、可辨弱脉冲范围与留出数据。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "展示真实数字样本和动态范围缺口。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保留实际量程/位数和无法恢复的观测结论。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "feature-04",
+      "itemSha256": "1a477bb7655c44fcc7b8fe8d900f3becbad2f1020ee817f01de052cd61bd8a88",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "Feature迭代",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "终稿从现成幅度数组的派生分析变成真实采集升级，要求可调曝光窗、积分起始相位和过滤器的时间响应。最简单完整方案先按实际窗对源脉冲积分，再施加真实滤波时间响应，联合多个实采窗口、漏检界和无检出条件推导同一批发射、周期及相位。窄脉冲分进两窗后又拖入下一窗，各行局部超阈值不能独立计为新发射。较短窗能分辨发射而在有限信噪下可能落到阈值以下，较长窗有能量优势却混合相邻候选，时间响应和窗相位需要作为共同前向证据比较。两种真实采样相位验证计数，排除了只从一次midpoint点值外加折叠显示的简单路线。最大连续漏检只作用已开窗无检出，未观测不伪造负证据。H1/H2/H3 均成立。",
+      "shortcutAnalysis": "原四文件候选不能产生正文要求的真实曝光积分和时间响应，也不能保证调谐后新观测与历史观测按各自采集核解释。实际必要改动至少为 shared/document.ts 记录采集窗与时间响应契约，TuningPanel 录入窗长及相位，capture.ts 对真实连续脉冲而非16个中点值积分，filtering/lib/filter.ts 施加时间响应且保留跨窗相关，analysis/lib/folding.ts（新增）联合归属发射及可行周期，AnalysisPanel 显示两种相位的实际贡献和反证，log/lib/download.ts 交付旧/新采集核与依据。只改UI外加求解器会把点采样伪装成积分；只在新求解器重新生成一套源又不改capture会让瀑布、预算原观测和下载走两份物理过程。这些都是具体端到端结果的必要修改，五文件最小性反例已消除。\n\n#309（617 行）节拍网格、#641（1423 行）离散自动机回归主要验收不同。G01新增有宽频色散响应的单次传播归属，本题是在既有脉冲工作流中改变真实采样核，区分一次发射的跨窗分散、滤波尾迹与重复发射周期，二者无法用同一验收重放。规则 A 未命中。旧“只做已有记录折叠”的待核实版本不适用于最终正文。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "真实采集窗、积分相位与时间响应必须进入不可变Observation以回看原条件。"
+        },
+        {
+          "path": "src/features/tuning/ui/TuningPanel.tsx",
+          "action": "modify",
+          "reason": "允许在实际观测前设置曝光窗长与起始相位。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "按曝光窗积分连续脉冲，原中点瞬时采样不能支持跨窗物理证据。"
+        },
+        {
+          "path": "src/features/filtering/lib/filter.ts",
+          "action": "modify",
+          "reason": "施加真实时间响应并保留同一次发射的跨行尾迹，原逐行频率平滑不足。"
+        },
+        {
+          "path": "src/features/analysis/lib/folding.ts",
+          "action": "add",
+          "reason": "联合采集核、滤波时间核、漏检和负证据推导发射归属及周期相位。"
+        },
+        {
+          "path": "src/features/analysis/ui/AnalysisPanel.tsx",
+          "action": "modify",
+          "reason": "显示两种真实积分相位下的计数/周期和原窗贡献。"
+        },
+        {
+          "path": "src/features/log/lib/download.ts",
+          "action": "modify",
+          "reason": "保存每次原观测核及周期证据，不能用当前采样参数解释历史读数。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    },
+    {
+      "id": "feature-05",
+      "itemSha256": "fb708546bd5bf24726e68a04944a8869ab0f639bc5c209ae75a8329b30490bb1",
+      "difficultyGates": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      },
+      "actualDifficulty": "困难",
+      "semanticVerdict": "pass",
+      "simpleSolutionSuffices": false,
+      "baselineCapability": "absent",
+      "category": "Feature迭代",
+      "ruleA": "clear",
+      "designDecisionAnalysis": "最简单完整方案将完整正/反扫响应、编码器误差与机械换向回差放入同一模型，已知点源校准可缩机械误差，再拟合目标可能有宽度/双峰的真实结构，留出反扫检验。全扫描联合校准可在参考源有效时得到可靠修正；若只有目标本身，按各峰对齐会把双峰当回差。用固定方向偏移处理干净单峰可行，换向暂态与源结构并存时则需要区分什么误差可迁移到天区位置，以及什么仍属于对象。H1/H2/H3 成立。",
+      "shortcutAnalysis": "至少要改观测文档的机械原值/方向，scan采集轨迹与校准源，tuning/capture 的完整扫描响应，analysis回差与目标结构求解，SkyCanvas 的修正坐标和LogPanel的旧证据回查。#759（1801 行）人体真实转向与惯导漂移涉及骨架角速度，无法验证正反扫空间源结构；#555（1149 行）照片纹理标定也不验机械滞后。旧F05预算复查目标已换，现批无重复。",
+      "necessaryChanges": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "保存扫描方向、原编码器值、共同回差边界及校准身份。"
+        },
+        {
+          "path": "src/features/scan/ui/ScanPanel.tsx",
+          "action": "modify",
+          "reason": "允许选择完整正反向扫描与点校准源。"
+        },
+        {
+          "path": "src/features/tuning/lib/capture.ts",
+          "action": "modify",
+          "reason": "产生带机械换向响应的完整扫描实际强度，旧定点采集没有回差过程。"
+        },
+        {
+          "path": "src/features/analysis/lib/backlash.ts",
+          "action": "add",
+          "reason": "共同估计可迁移机械误差和真实双峰空间结构。"
+        },
+        {
+          "path": "src/features/scan/ui/SkyCanvas.tsx",
+          "action": "modify",
+          "reason": "依据有据修正更新天区位置，并保留原编码器支持。"
+        },
+        {
+          "path": "src/features/log/ui/LogPanel.tsx",
+          "action": "modify",
+          "reason": "关联原始扫描与当时修正，真实观测耗时保持可查。"
+        }
+      ],
+      "fileMinimality": "supported-by-actual-module-boundaries",
+      "p6Verdict": "pending",
+      "p6Analysis": "无独立隔离解题轨迹，当前仅预审，不填写有效调用或排除数量。"
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+@@ src/shared/document.ts
+export type Field = number[];
+export type Landscape = {
+  size: number;
+  bed: Field;
+  water: Field;
+  sediment: Field;
+  plants: Field;
+  flow: Field;
+  time: number;
+  rainIn: number;
+  outWater: number;
+  outSediment: number;
+};
+export type Weather = { rain: number; evaporation: number };
+export type Experiment = { initial: Landscape; frames: Landscape[]; weather: Weather; name: string };
+export type Brush = 'raise' | 'lower' | 'plant' | 'clear';
+@@ src/shared/grid.ts
+export function neighbours(index: number, size: number) {
+  const x = index % size;
+  const y = Math.floor(index / size);
+  return [
+    x > 0 ? index - 1 : -1,
+    x < size - 1 ? index + 1 : -1,
+    y > 0 ? index - size : -1,
+    y < size - 1 ? index + size : -1,
+  ].filter(value => value >= 0);
+}
+export function total(values: number[]) {
+  return values.reduce((sum, value) => sum + value, 0);
+}
+export function copyLandscape<T>(value: T): T {
+  return structuredClone(value);
+}
+@@ src/features/terrain/model/initial.ts
+import type { Landscape } from '../../../shared/document';
+export function initialLandscape(size = 64): Landscape {
+  const bed = Array.from({ length: size * size }, (_, index) => {
+    const x = index % size / size;
+    const y = Math.floor(index / size) / size;
+    const ridge = 3.7 * Math.exp(-Math.pow((x - .27 - .10 * Math.sin(y * 8)) / .18, 2));
+    const hill = 2.6 * Math.exp(-((x - .71) ** 2 + (y - .31) ** 2) / .042);
+    return .18 + (1 - y) * 3.2 + ridge + hill + .09 * Math.sin(x * 67 + y * 31);
+  });
+  const zero = () => Array(size * size).fill(0) as number[];
+  return { size, bed, water: zero(), sediment: zero(), plants: zero(), flow: zero(), time: 0, rainIn: 0, outWater: 0, outSediment: 0 };
+}
+@@ src/features/terrain/model/sculpt.ts
+import type { Brush, Landscape } from '../../../shared/document';
+export function sculpt(state: Landscape, x: number, y: number, radius: number, strength: number, tool: Brush): Landscape {
+  const field = tool === 'raise' || tool === 'lower' ? [...state.bed] : [...state.plants];
+  for (let row = Math.max(0, Math.floor(y - radius)); row < Math.min(state.size, y + radius + 1); row++) {
+    for (let col = Math.max(0, Math.floor(x - radius)); col < Math.min(state.size, x + radius + 1); col++) {
+      const distance = Math.hypot(col - x, row - y);
+      if (distance > radius) continue;
+      const index = row * state.size + col;
+      const delta = strength * (1 - distance / radius);
+      if (tool === 'raise') field[index] += delta;
+      if (tool === 'lower') field[index] = Math.max(0, field[index] - delta);
+      if (tool === 'plant') field[index] = Math.min(1, field[index] + delta);
+      if (tool === 'clear') field[index] = Math.max(0, field[index] - delta);
+    }
+  }
+  return tool === 'raise' || tool === 'lower' ? { ...state, bed: field } : { ...state, plants: field };
+}
+@@ src/features/terrain/lib/drawLandscape.ts
+import type { Landscape } from '../../../shared/document';
+export function drawLandscape(canvas: HTMLCanvasElement, state: Landscape, layer: string) {
+  canvas.width = state.size * 8;
+  canvas.height = state.size * 8;
+  const context = canvas.getContext('2d')!;
+  const { size, bed, water, plants, flow } = state;
+  for (let index = 0; index < bed.length; index++) {
+    const x = index % size;
+    const y = Math.floor(index / size);
+    const east = bed[y * size + Math.min(size - 1, x + 1)];
+    const south = bed[Math.min(size - 1, y + 1) * size + x];
+    const shade = Math.max(.55, Math.min(1.3, 1 + (bed[index] - east) * .9 + (bed[index] - south) * .6));
+    const height = Math.min(1, bed[index] / 8);
+    let color = [151 + height * 63, 156 + height * 45, 119 + height * 49];
+    if (plants[index] > .03) color = color.map((value, channel) => value * (1 - plants[index] * .65) + [53, 113, 79][channel] * plants[index] * .65);
+    const wet = layer === 'flow' ? Math.min(.95, flow[index] * 9) : Math.min(.85, water[index] * 7);
+    color = color.map((value, channel) => value * (1 - wet) + [40, 119, 158][channel] * wet);
+    context.fillStyle = `rgb(${color.map(value => Math.round(value * shade)).join(',')})`;
+    context.fillRect(x * 8, y * 8, 8, 8);
+    if (Math.floor(bed[index] * 5) !== Math.floor(east * 5)) {
+      context.fillStyle = 'rgba(45,66,48,.18)';
+      context.fillRect(x * 8 + 7, y * 8, 1, 8);
+    }
+  }
+}
+@@ src/features/terrain/ui/TerrainCanvas.tsx
+import { useEffect, useRef } from 'react';
+import type { Landscape } from '../../../shared/document';
+import { drawLandscape } from '../lib/drawLandscape';
+export function TerrainCanvas({ state, layer, onPaint, label = '地形沙盘' }: {
+  state: Landscape; layer: string; onPaint?: (x: number, y: number) => void; label?: string;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => { drawLandscape(ref.current!, state, layer); }, [state, layer]);
+  return <canvas ref={ref} aria-label={label} className={onPaint ? 'paintable' : ''}
+    onPointerDown={event => {
+      if (!onPaint) return;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      const box = event.currentTarget.getBoundingClientRect();
+      onPaint((event.clientX - box.left) / box.width * state.size, (event.clientY - box.top) / box.height * state.size);
+    }}
+    onPointerMove={event => {
+      if (!onPaint || !event.buttons) return;
+      const box = event.currentTarget.getBoundingClientRect();
+      onPaint((event.clientX - box.left) / box.width * state.size, (event.clientY - box.top) / box.height * state.size);
+    }} />;
+}
+@@ src/features/terrain/ui/TerrainPanel.tsx
+import type { Brush } from '../../../shared/document';
+export function TerrainPanel({ tool, choose, radius, setRadius, reset }: {
+  tool: Brush; choose: (tool: Brush) => void; radius: number; setRadius: (value: number) => void; reset: () => void;
+}) {
+  return <section><h2>地形塑造</h2><div className="segmented">
+    <button aria-pressed={tool === 'raise'} onClick={() => choose('raise')}>抬高山脊</button>
+    <button aria-pressed={tool === 'lower'} onClick={() => choose('lower')}>开挖河槽</button>
+  </div><label>笔刷半径 <output>{radius} 格</output><input aria-label="笔刷半径" type="range" min="2" max="12" value={radius} onChange={event => setRadius(+event.target.value)} /></label>
+  <button className="subtle" onClick={reset}>恢复初始山谷</button></section>;
+}
+@@ src/features/terrain/index.ts
+export { initialLandscape } from './model/initial';
+export { sculpt } from './model/sculpt';
+export { TerrainCanvas } from './ui/TerrainCanvas';
+export { TerrainPanel } from './ui/TerrainPanel';
+@@ src/features/rainfall/model/rain.ts
+import type { Landscape, Weather } from '../../../shared/document';
+export function addRain(state: Landscape, weather: Weather, dt: number): Landscape {
+  const added = weather.rain * dt;
+  return {
+    ...state,
+    water: state.water.map(value => Math.max(0, value + added - weather.evaporation * dt)),
+    rainIn: state.rainIn + added * state.water.length,
+  };
+}
+@@ src/features/rainfall/lib/intensity.ts
+export function rainDescription(value: number) {
+  if (value < .005) return '停雨';
+  if (value < .04) return '小雨';
+  if (value < .09) return '中雨';
+  return '强降雨';
+}
+export function rainfallMillimeters(value: number) {
+  return Math.round(value * 300);
+}
+@@ src/features/rainfall/ui/RainfallPanel.tsx
+import type { Weather } from '../../../shared/document';
+import { rainDescription, rainfallMillimeters } from '../lib/intensity';
+export function RainfallPanel({ weather, update }: { weather: Weather; update: (weather: Weather) => void }) {
+  return <section><h2>降雨控制 <span>{rainDescription(weather.rain)}</span></h2>
+    <label>降雨强度 <output>{rainfallMillimeters(weather.rain)} mm/h</output><input aria-label="降雨强度" type="range" min="0" max=".16" step=".005" value={weather.rain} onChange={event => update({ ...weather, rain: +event.target.value })} /></label>
+    <label>蒸发速率 <output>{(weather.evaporation * 300).toFixed(1)}</output><input aria-label="蒸发速率" type="range" min="0" max=".012" step=".001" value={weather.evaporation} onChange={event => update({ ...weather, evaporation: +event.target.value })} /></label>
+  </section>;
+}
+@@ src/features/rainfall/index.ts
+export { addRain } from './model/rain';
+export { RainfallPanel } from './ui/RainfallPanel';
+@@ src/features/river/model/transport.ts
+import type { Landscape } from '../../../shared/document';
+import { neighbours } from '../../../shared/grid';
+export function transport(state: Landscape, dt: number): Landscape {
+  const water = [...state.water];
+  const sediment = [...state.sediment];
+  const flow = state.flow.map(value => value * .8);
+  let outWater = state.outWater;
+  let outSediment = state.outSediment;
+  for (let i = 0; i < water.length; i++) {
+    const head = state.bed[i] + state.water[i];
+    const candidates = neighbours(i, state.size).map(index => ({ index, drop: Math.max(0, head - state.bed[index] - state.water[index]) }));
+    const downhill = candidates.reduce((sum, edge) => sum + edge.drop, 0);
+    const boundary = i >= water.length - state.size;
+    const drain = boundary ? Math.min(state.water[i] * .45, state.water[i]) : 0;
+    const discharge = Math.min(state.water[i] - drain, downhill * dt * .32);
+    const concentration = state.water[i] > 0 ? state.sediment[i] / state.water[i] : 0;
+    for (const edge of candidates) {
+      const amount = downhill ? discharge * edge.drop / downhill : 0;
+      water[edge.index] += amount;
+      sediment[edge.index] += amount * concentration;
+    }
+    water[i] -= discharge + drain;
+    sediment[i] -= (discharge + drain) * concentration;
+    flow[i] += discharge;
+    outWater += drain;
+    outSediment += drain * concentration;
+  }
+  return { ...state, water, sediment, flow, outWater, outSediment };
+}
+@@ src/features/river/lib/erosion.ts
+import type { Landscape } from '../../../shared/document';
+export function erode(state: Landscape, resistance: number[], dt: number): Landscape {
+  const bed = [...state.bed];
+  const sediment = [...state.sediment];
+  for (let index = 0; index < bed.length; index++) {
+    const capacity = state.flow[index] * .8;
+    const difference = capacity - sediment[index];
+    if (difference > 0) {
+      const amount = Math.min(bed[index], difference * dt * .24 * resistance[index]);
+      bed[index] -= amount;
+      sediment[index] += amount;
+    } else {
+      const amount = Math.min(sediment[index], -difference * dt * .48);
+      bed[index] += amount;
+      sediment[index] -= amount;
+    }
+  }
+  return { ...state, bed, sediment };
+}
+@@ src/features/river/lib/budget.ts
+import type { Landscape } from '../../../shared/document';
+import { total } from '../../../shared/grid';
+export function landscapeBudget(state: Landscape, initial: Landscape) {
+  return {
+    water: total(state.water),
+    sediment: total(state.sediment),
+    erosion: total(initial.bed) - total(state.bed),
+    solidError: total(state.bed) + total(state.sediment) + state.outSediment - total(initial.bed) - total(initial.sediment),
+  };
+}
+@@ src/features/river/ui/RiverPanel.tsx
+import type { Landscape } from '../../../shared/document';
+import { landscapeBudget } from '../lib/budget';
+export function RiverPanel({ state, initial, layer, setLayer }: {
+  state: Landscape; initial: Landscape; layer: string; setLayer: (layer: string) => void;
+}) {
+  const budget = landscapeBudget(state, initial);
+  return <section><h2>河流演化</h2><div className="segmented">
+    <button aria-pressed={layer === 'water'} onClick={() => setLayer('water')}>积水</button>
+    <button aria-pressed={layer === 'flow'} onClick={() => setLayer('flow')}>流路</button>
+  </div><dl><div><dt>地表存水</dt><dd data-testid="water">{budget.water.toFixed(2)}</dd></div>
+    <div><dt>悬浮泥沙</dt><dd data-testid="sediment">{budget.sediment.toFixed(3)}</dd></div>
+    <div><dt>输出泥沙</dt><dd>{state.outSediment.toFixed(3)}</dd></div>
+    <div><dt>固体守恒残差</dt><dd data-testid="mass-error">{budget.solidError.toExponential(1)}</dd></div></dl></section>;
+}
+@@ src/features/river/index.ts
+export { transport } from './model/transport';
+export { erode } from './lib/erosion';
+export { RiverPanel } from './ui/RiverPanel';
+@@ src/features/vegetation/model/resistance.ts
+import type { Landscape } from '../../../shared/document';
+export function vegetationResistance(state: Landscape) {
+  return state.plants.map(cover => 1 - cover * .87);
+}
+@@ src/features/vegetation/lib/coverage.ts
+export function vegetationCoverage(plants: number[]) {
+  return plants.reduce((sum, value) => sum + value, 0) / plants.length;
+}
+@@ src/features/vegetation/ui/VegetationPanel.tsx
+import type { Brush, Landscape } from '../../../shared/document';
+import { vegetationCoverage } from '../lib/coverage';
+export function VegetationPanel({ state, tool, choose }: { state: Landscape; tool: Brush; choose: (tool: Brush) => void }) {
+  return <section><h2>植被配置 <span>{(vegetationCoverage(state.plants) * 100).toFixed(1)}%</span></h2>
+    <div className="segmented"><button aria-pressed={tool === 'plant'} onClick={() => choose('plant')}>种植草坡</button>
+      <button aria-pressed={tool === 'clear'} onClick={() => choose('clear')}>移除植被</button></div>
+    <p>覆盖越密，坡面的冲刷越慢。</p></section>;
+}
+@@ src/features/vegetation/index.ts
+export { vegetationResistance } from './model/resistance';
+export { VegetationPanel } from './ui/VegetationPanel';
+@@ src/features/replay/model/history.ts
+import type { Landscape } from '../../../shared/document';
+import { copyLandscape } from '../../../shared/grid';
+export function appendFrame(frames: Landscape[], state: Landscape) {
+  return [...frames, copyLandscape(state)].slice(-601);
+}
+export function replayFrame(frames: Landscape[], index: number) {
+  return frames[Math.max(0, Math.min(frames.length - 1, index))];
+}
+@@ src/features/replay/lib/exportRun.ts
+import type { Experiment } from '../../../shared/document';
+export function exportRun(run: Experiment) {
+  const blob = new Blob([JSON.stringify({ version: 1, ...run })], { type: 'application/json' });
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = 'erosion-experiment.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+@@ src/features/replay/ui/ReplayPanel.tsx
+import type { Experiment, Landscape } from '../../../shared/document';
+import { exportRun } from '../lib/exportRun';
+export function ReplayPanel({ frames, cursor, seek, saved, save, reset, compare }: {
+  frames: Landscape[]; cursor: number; seek: (index: number) => void; saved?: Experiment;
+  save: () => void; reset: () => void; compare: () => void;
+}) {
+  return <section className="replay-panel"><h2>过程回放 <span>{frames.length} 个时刻</span></h2>
+    <input aria-label="回放时刻" type="range" min="0" max={frames.length - 1} value={cursor} onChange={event => seek(+event.target.value)} />
+    <div className="actions"><button onClick={save}>保留本次结果</button><button onClick={reset}>同地形重新实验</button>
+      <button disabled={!saved} onClick={compare}>对比已保留实验</button>
+      <button disabled={!saved} onClick={() => saved && exportRun(saved)}>下载实验</button></div>
+  </section>;
+}
+@@ src/features/replay/index.ts
+export { appendFrame, replayFrame } from './model/history';
+export { ReplayPanel } from './ui/ReplayPanel';
+@@ src/app/useExperiment.ts
+import { useEffect, useRef, useState } from 'react';
+import type { Brush, Experiment, Landscape, Weather } from '../shared/document';
+import { copyLandscape } from '../shared/grid';
+import { initialLandscape, sculpt } from '../features/terrain';
+import { addRain } from '../features/rainfall';
+import { erode, transport } from '../features/river';
+import { vegetationResistance } from '../features/vegetation';
+import { appendFrame, replayFrame } from '../features/replay';
+export function useExperiment() {
+  const [initial, setInitial] = useState(initialLandscape);
+  const [frames, setFrames] = useState<Landscape[]>(() => [copyLandscape(initial)]);
+  const [cursor, setCursor] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [weather, setWeather] = useState<Weather>({ rain: .065, evaporation: .002 });
+  const [saved, setSaved] = useState<Experiment>();
+  const current = useRef(frames[0]);
+  function step() {
+    let next = addRain(current.current, weather, .4);
+    next = transport(next, .4);
+    next = erode(next, vegetationResistance(next), .4);
+    next = { ...next, time: next.time + .4 };
+    current.current = next;
+    setFrames(previous => {
+      const updated = appendFrame(previous, next);
+      setCursor(updated.length - 1);
+      return updated;
+    });
+  }
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(step, 90);
+    return () => clearInterval(timer);
+  }, [running, weather]);
+  function reset(base = initial) {
+    setRunning(false);
+    current.current = copyLandscape(base);
+    setFrames([copyLandscape(base)]);
+    setCursor(0);
+  }
+  function paint(x: number, y: number, radius: number, tool: Brush) {
+    if (running || current.current.time > 0) return;
+    const next = sculpt(current.current, x, y, radius, .25, tool);
+    current.current = next;
+    setInitial(copyLandscape(next));
+    setFrames([next]);
+  }
+  return {
+    initial, frames, cursor, running, weather, saved, state: replayFrame(frames, cursor),
+    toggle: () => setRunning(value => !value), step, setWeather, paint,
+    seek: (index: number) => { setRunning(false); setCursor(index); },
+    reset: () => reset(),
+    fresh: () => { const next = initialLandscape(); setInitial(next); reset(next); },
+    save: () => setSaved({ name: '实验 A', initial: copyLandscape(initial), frames: copyLandscape(frames), weather: { ...weather } }),
+  };
+}
+@@ src/app/Workspace.tsx
+import { useState } from 'react';
+import type { Brush } from '../shared/document';
+import { TerrainCanvas, TerrainPanel } from '../features/terrain';
+import { RainfallPanel } from '../features/rainfall';
+import { RiverPanel } from '../features/river';
+import { VegetationPanel } from '../features/vegetation';
+import { ReplayPanel } from '../features/replay';
+import { useExperiment } from './useExperiment';
+export function Workspace() {
+  const experiment = useExperiment();
+  const [tool, setTool] = useState<Brush>('raise');
+  const [radius, setRadius] = useState(5);
+  const [layer, setLayer] = useState('water');
+  const [compare, setCompare] = useState(false);
+  const { state, initial, frames, cursor, saved } = experiment;
+  const oldFrame = saved?.frames[Math.min(cursor, saved.frames.length - 1)];
+  return <div className="erosion-app">
+    <header><div><span className="eyebrow">LANDSCAPE LAB</span><h1>山河之间 <span>地貌侵蚀实验沙盘</span></h1></div>
+      <div className="actions"><button onClick={experiment.step} disabled={experiment.running || cursor !== frames.length - 1}>推进一步</button>
+        <button className="primary" disabled={cursor !== frames.length - 1} onClick={experiment.toggle}>{experiment.running ? '暂停演化' : '开始降雨'}</button></div></header>
+    <main className="erosion-layout"><aside>
+      <TerrainPanel tool={tool} choose={setTool} radius={radius} setRadius={setRadius} reset={experiment.fresh} />
+      <RainfallPanel weather={experiment.weather} update={experiment.setWeather} />
+      <VegetationPanel state={state} tool={tool} choose={setTool} />
+    </aside><div className="landscape-center"><div className="canvas-heading"><strong>上游山谷 / 实验 B</strong><span>t = {state.time.toFixed(1)} h</span></div>
+      <div className={compare && oldFrame ? 'comparison terrain-stage' : 'terrain-stage'}>
+        <figure><TerrainCanvas state={state} layer={layer} onPaint={state.time === 0 && !experiment.running ? (x, y) => experiment.paint(x, y, radius, tool) : undefined} /><figcaption>当前实验 · {state.time === 0 ? '拖动塑形或种植，准备好后开始降雨' : '蓝色为水流，深绿为植被'}</figcaption></figure>
+        {compare && oldFrame && <figure><TerrainCanvas state={oldFrame} layer={layer} label="保留实验沙盘" /><figcaption>实验 A · {oldFrame.time.toFixed(1)} h · 原降雨 {Math.round(saved!.weather.rain * 300)} mm/h</figcaption></figure>}
+      </div>
+      <ReplayPanel frames={frames} cursor={cursor} seek={experiment.seek} saved={saved} save={experiment.save} reset={experiment.reset} compare={() => setCompare(value => !value)} />
+    </div><aside><RiverPanel state={state} initial={initial} layer={layer} setLayer={setLayer} />
+      <section><h2>试验条件</h2><dl><div><dt>计算网格</dt><dd>64 × 64</dd></div><div><dt>边界</dt><dd>南侧自由出流</dd></div><div><dt>模式</dt><dd>水沙守恒教学模型</dd></div></dl></section>
+    </aside></main>
+  </div>;
+}
