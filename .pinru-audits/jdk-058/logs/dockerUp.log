@@ -1,0 +1,6 @@
+Command: docker compose -p jdk058-audit up -d --no-build
+ Container jdk058-audit-workspace-1 Recreate 
+ Container jdk058-audit-workspace-1 Recreated 
+ Container jdk058-audit-workspace-1 Starting 
+ Container jdk058-audit-workspace-1 Started 
+Exit: 0

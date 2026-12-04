@@ -1,0 +1,103 @@
+Command: docker compose -p jdk-060-audit build
+ Image jdk-060-audit-workspace Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 610B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 267B done
+#2 DONE 0.3s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/nginx:alpine
+#4 DONE 0.3s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.3s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 90B done
+#5 DONE 0.1s
+
+#6 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#6 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.2s done
+#6 DONE 0.3s
+
+#7 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#7 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.2s done
+#7 DONE 0.3s
+
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 80.07kB 0.0s done
+#9 DONE 0.2s
+
+#10 [build 3/6] COPY package*.json ./
+#10 DONE 0.2s
+
+#11 [build 4/6] RUN npm ci
+#11 ...
+
+#12 [stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#12 CACHED
+
+#11 [build 4/6] RUN npm ci
+#11 10.61 
+#11 10.61 added 21 packages, and audited 22 packages in 10s
+#11 10.61 
+#11 10.61 5 packages are looking for funding
+#11 10.61   run `npm fund` for details
+#11 10.61 
+#11 10.61 found 0 vulnerabilities
+#11 10.62 npm notice
+#11 10.62 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#11 10.62 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#11 10.62 npm notice To update run: npm install -g npm@12.2.3
+#11 10.62 npm notice
+#11 DONE 10.9s
+
+#13 [build 5/6] COPY . .
+#13 DONE 0.2s
+
+#14 [build 6/6] RUN npm run build
+#14 0.330 
+#14 0.330 > jdk-060@1.0.0 build
+#14 0.330 > vite build
+#14 0.330 
+#14 0.610 vite v7.3.8 building client environment for production...
+#14 0.679 transforming...
+#14 1.958 ✓ 1767 modules transformed.
+#14 2.053 rendering chunks...
+#14 2.058 computing gzip size...
+#14 2.065 dist/index.html                   0.49 kB │ gzip:  0.35 kB
+#14 2.065 dist/assets/index-BBr7o8KA.css    8.62 kB │ gzip:  2.88 kB
+#14 2.065 dist/assets/index-B2GnjmUK.js   243.14 kB │ gzip: 77.66 kB
+#14 2.065 ✓ built in 1.43s
+#14 DONE 2.1s
+
+#15 [stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#15 CACHED
+
+#16 [stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers 0.1s done
+#17 exporting manifest sha256:7712608eece740a94e6010c6b5dd4273332c1c252b60d39c49524b7156c2d7af
+#17 exporting manifest sha256:7712608eece740a94e6010c6b5dd4273332c1c252b60d39c49524b7156c2d7af 0.0s done
+#17 exporting config sha256:2e12dc3e2a4864ceb6ea339bd90e8496390032501a26273c0a63052f3e921013 0.0s done
+#17 exporting attestation manifest sha256:f26866bdfe4e7216a237e1944e0a8bd865616f9ca550b3692e7f0598da31a846 0.0s done
+#17 exporting manifest list sha256:2acaa7f4aa8462d3482e8bd45bfe69ab320c94cda6959db88b2effe4511081fb 0.0s done
+#17 naming to docker.io/library/jdk-060-audit-workspace:latest done
+#17 unpacking to docker.io/library/jdk-060-audit-workspace:latest 0.0s done
+#17 DONE 0.2s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image jdk-060-audit-workspace Built 
+Exit: 0

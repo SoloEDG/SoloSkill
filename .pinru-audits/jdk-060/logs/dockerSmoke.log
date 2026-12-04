@@ -1,0 +1,24 @@
+Command: docker compose -p jdk-060-audit up -d
+ Network jdk-060-audit_default Creating 
+ Network jdk-060-audit_default Creating 
+ Network jdk-060-audit_default Created 
+ Network jdk-060-audit_default Created 
+ Container jdk-060-audit-workspace-1 Creating 
+ Container jdk-060-audit-workspace-1 Created 
+ Container jdk-060-audit-workspace-1 Starting 
+ Container jdk-060-audit-workspace-1 Started 
+NAME                        IMAGE                     COMMAND                  SERVICE     CREATED                  STATUS                  PORTS
+jdk-060-audit-workspace-1   jdk-060-audit-workspace   "/docker-entrypoint.…"   workspace   Less than a second ago   Up Less than a second   127.0.0.1:8060->80/tcp
+127.0.0.1:8060
+HTTP base, script, and deep-route fallback
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Fri, 04 Dec 2026 08:33:38 GMT
+Content-Type: application/javascript
+Content-Length: 243140
+Last-Modified: Fri, 04 Dec 2026 08:32:11 GMT
+Connection: keep-alive
+ETag: "6b127a8b-3b5c4"
+Accept-Ranges: bytes
+
+Exit: 0

@@ -1,0 +1,9 @@
+Command: node browser.mjs http://127.0.0.1:8061
+URL http://127.0.0.1:8061
+photos → array → preview. First photo highlights the corner, sets both axes to -1 and switches displayed source pixels.
+array → preview. Fractional horizontal viewpoint changes reconstructed pixels without changing which original camera is nearest.
+focus → preview. Near preset and aperture separately change the raster. Point picking accepted a supported depth: 25
+preview → delivery. Download PNG dimensions and complete decoded pixel hash equal on-screen canvas.
+photos → array/focus/preview. Invalid one-photo import preserves the session, a fresh nine-photo set resets optical settings and produces the same initial pixels with the same inputs.
+375px mobile layout has no horizontal overflow. Screenshots logs/desktop.png, logs/mobile.png. Console/page errors: 0.
+Exit: 0

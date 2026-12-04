@@ -1,0 +1,2628 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "80d4faba73f40700aad24668648d250bc659d5099c52ef013106b2ab6f9f6a53",
+  "promptSha256": "1324eb8d57625bd13b8e389e171ed925dd479377c7a056dda29059517757ea70",
+  "status": "pending-p6-and-file-necessity",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "本批沿用上一批 10 道 0-1、5 道 Feature 规格"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk-059-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk-059-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose ps 并验证首页、入口脚本及路径回退",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs http://127.0.0.1:8059",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "所有交互和图片解码在 React 浏览器进程中，Canvas 负责真实像素，nginx 仅静态托管。",
+    "cohesion": "各 feature 只经公开入口来控制文档，app 负责跨模块命令和状态关联。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "facade": "保存固定几何及临时罩挡结构并定义选择列表",
+      "mapping": "维护表面 UV 矩形、尺寸界、强度，给现场计算实际 footprint",
+      "media": "读入本地图与程序化动态纹样并栅格化素材",
+      "timeline": "统一时钟、编辑各区域的提示与评估素材淡入时间、灯光",
+      "venue": "根据观察者相机以立面几何和层组合可见画面、安置模型对照操作"
+    },
+    "interactions": [
+      {
+        "from": "facade",
+        "to": "mapping",
+        "steps": "选择中厅高窗，把已有区域强度归零后复原",
+        "expected": "区域编辑选中 light-3，画布变暗，再恢复",
+        "observed": "日志记录原像素及遮暗的不同哈希，复原和原图一致",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "media",
+        "to": "timeline",
+        "steps": "添加高窗区域，选择回声圆谱并插入提示，同一时刻移除",
+        "expected": "轨道和画布同时少掉该素材贡献",
+        "observed": "播放头可正常走时，移除前后实画改变",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "timeline",
+        "to": "venue",
+        "steps": "同一机位切换灯光条件并寻到 17 秒",
+        "expected": "现场光和实际像素随时间轴及挡板重新绘制",
+        "observed": "画布哈希随挡板、观察方位及环境灯重绘",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "review": {
+    "author": "/root/projection_059",
+    "reviewer": "待独立复核",
+    "independent": false,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeCount": 782,
+    "afterCount": 797,
+    "beforeSha256": "92dd0415a45ba8f27fe7d3e1986ce26aac01c9b5c482134b89e2f12863638f82",
+    "afterSha256": "4ebd38916aa02e916c1b4332028423bd97c9c340b4309fa3891dba4870e43eb4",
+    "range": [
+      783,
+      797
+    ],
+    "archiveStatus": "pending-p6-and-file-necessity",
+    "semanticReview": "capacity.md",
+    "entries": [
+      {
+        "id": "gen-01",
+        "number": 783,
+        "line": 1881,
+        "category": "0-1代码生成",
+        "bodySha256": "2fda0bc50b96d7c5a9064cca990ae4a90eb193e910e23a360398507ac5ccfb8c"
+      },
+      {
+        "id": "gen-02",
+        "number": 784,
+        "line": 1884,
+        "category": "0-1代码生成",
+        "bodySha256": "877e0971f7424f6612838155854a47cf85030174dd71c084f8bf2cd7ce694eea"
+      },
+      {
+        "id": "gen-03",
+        "number": 785,
+        "line": 1887,
+        "category": "0-1代码生成",
+        "bodySha256": "24fd356263f6a3a24878288d22f9f5e4b4106fbb1bbc4d23d9b2cfb872409491"
+      },
+      {
+        "id": "gen-04",
+        "number": 786,
+        "line": 1890,
+        "category": "0-1代码生成",
+        "bodySha256": "290f5879adcb5e645e3632cb7da7c726f98d7fab2be13eebda59ac4030120a0d"
+      },
+      {
+        "id": "gen-05",
+        "number": 787,
+        "line": 1893,
+        "category": "0-1代码生成",
+        "bodySha256": "81eba15b7500028e01b3327ac3ea2ddd6e9d6122196a5566dcd5ed06d96819ee"
+      },
+      {
+        "id": "gen-06",
+        "number": 788,
+        "line": 1896,
+        "category": "0-1代码生成",
+        "bodySha256": "287090be723a176fe87fde34da15081f9ab47dafd5aaf79b5796bb18606d4d41"
+      },
+      {
+        "id": "gen-07",
+        "number": 789,
+        "line": 1899,
+        "category": "0-1代码生成",
+        "bodySha256": "1368e8f6afda27330e3af24daad74f696b52d7f7bc8170188ea206a20b0360b1"
+      },
+      {
+        "id": "gen-08",
+        "number": 790,
+        "line": 1902,
+        "category": "0-1代码生成",
+        "bodySha256": "9b924f5d4f8be41c5df281efdd77c026f26f1a49fd6c0fe50975055d80129445"
+      },
+      {
+        "id": "gen-09",
+        "number": 791,
+        "line": 1905,
+        "category": "0-1代码生成",
+        "bodySha256": "2cd4cbe78e4c5c6b16ebb0bd1b33db649b1e0e3095104056a80865c65237db55"
+      },
+      {
+        "id": "gen-10",
+        "number": 792,
+        "line": 1908,
+        "category": "0-1代码生成",
+        "bodySha256": "b6d7b88a2243f978b0f3deb393afa459d268934776ec2c38ce6941c6fc4b3194"
+      },
+      {
+        "id": "feature-01",
+        "number": 793,
+        "line": 1911,
+        "category": "Feature迭代",
+        "bodySha256": "7854bf50105787ff5ac471a2bb91d631214cf171abec0ac55cd4785fef671f8d"
+      },
+      {
+        "id": "feature-02",
+        "number": 794,
+        "line": 1914,
+        "category": "Feature迭代",
+        "bodySha256": "0081c6cc82eda6b889e3517160da75a4f5f05741251f47f9485cf1f3577b83a6"
+      },
+      {
+        "id": "feature-03",
+        "number": 795,
+        "line": 1917,
+        "category": "Feature迭代",
+        "bodySha256": "19eee380264154e8ddfa6c6926c3330496b1224198857aed4ff00d0ad671fa82"
+      },
+      {
+        "id": "feature-04",
+        "number": 796,
+        "line": 1920,
+        "category": "Feature迭代",
+        "bodySha256": "115375c2d76421fe19fbeca41b4e8feb9e4dd0470a8987b385edbc0262f73c2e"
+      },
+      {
+        "id": "feature-05",
+        "number": 797,
+        "line": 1923,
+        "category": "Feature迭代",
+        "bodySha256": "6eecbce24094c4c10bca2cb61b43cbef32076a7a96d8c4e24750f9f5d727f80e"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "difficulty": "困难",
+      "goal": "保住关键笔画的滤片热排练",
+      "itemSha256": "2fda0bc50b96d7c5a9064cca990ae4a90eb193e910e23a360398507ac5ccfb8c",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "给剧场一台会在连续放映时变色的滤片做一场热排练。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 保住关键笔画的滤片热排练 的证据和可验证输出",
+        "expected": "预测分色随状态的温差，并比较提示在窗口的可行性",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "参数只有范围时保留可证通过、可能失败和确定失败的场次。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两段吃下同样光能，先打强光再等候与均匀打光会在关键笔画亮起时处于不同颜色状态。",
+          "reason": "滤片热状态只随生命历程推进，细笔画通过须同时满足颜色和亮度"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "把同一滤片在短强光、长弱光和刚冷却后的表现并排显示，比较满足标识色差和亮度要求的调光与等待方案。",
+          "reason": "短强长弱等能量 会检验 按片热传导和迟滞外推"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两段吃下同样光能，先打强光再等候与均匀打光会在关键笔画亮起时处于不同颜色状态。",
+          "reasoning": "滤片热状态只随生命历程推进，细笔画通过须同时满足颜色和亮度",
+          "failureCase": "短强长弱等能量：总剂量将两场归为一样"
+        }
+      ],
+      "designDecision": {
+        "tension": "滤片热状态只随生命历程推进，细笔画通过须同时满足颜色和亮度",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 保住关键笔画的滤片热排练 的局部修正并复用区域绘制",
+        "remainingDecision": "按片热传导和迟滞外推",
+        "choice": "按片热传导和迟滞外推",
+        "correctnessImpact": "预测分色随状态的温差，并比较提示在窗口的可行性",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "按片热传导和迟滞外推",
+            "validWhen": "短强长弱等能量 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "短强长弱等能量",
+          "expected": "预测分色随状态的温差，并比较提示在窗口的可行性",
+          "wrongResult": "总剂量将两场归为一样",
+          "constraintQuote": "两段吃下同样光能，先打强光再等候与均匀打光会在关键笔画亮起时处于不同颜色状态。",
+          "whyRoutineFixFails": "滤片热状态只随生命历程推进，细笔画通过须同时满足颜色和亮度。单一守卫不能构造 预测分色随状态的温差，并比较提示在窗口的可行性 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/venue/lib/thermalTuning.ts",
+          "action": "add",
+          "reason": "光学热态的历史传播、迟滞与保小字的控制求证，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/venue/model/material.ts",
+          "action": "add",
+          "reason": "滤片档案和可换件状态，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 保住关键笔画的滤片热排练 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 保住关键笔画的滤片热排练 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 保住关键笔画的滤片热排练 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 预测分色随状态的温差，并比较提示在窗口的可行性 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 保住关键笔画的滤片热排练",
+          "expected": "预测分色随状态的温差，并比较提示在窗口的可行性"
+        },
+        {
+          "kind": "boundary",
+          "steps": "短强长弱等能量",
+          "expected": "预测分色随状态的温差，并比较提示在窗口的可行性，防止 总剂量将两场归为一样"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "滤片档案和可换件状态",
+          "光学热态的历史传播、迟滞与保小字的控制求证",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 预测分色随状态的温差，并比较提示在窗口的可行性"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 按片热传导和迟滞外推，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 550,
+            "line": 1134
+          },
+          {
+            "global": 553,
+            "line": 1143
+          }
+        ],
+        "difference": "长期材料维护和日照热负荷不求提示期间可逆热滤色",
+        "sameBatch": "gen-10",
+        "separation": "留光历史影响新字，此题验开灯时滤色"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-02",
+      "difficulty": "困难",
+      "goal": "为快速扫视寻可播放的分色子帧",
+      "itemSha256": "877e0971f7424f6612838155854a47cf85030174dd71c084f8bf2cd7ce694eea",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "我想在剧场里重演只有观众快速扫视才看得见的分色拖尾。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 为快速扫视寻可播放的分色子帧 的证据和可验证输出",
+        "expected": "分色时序满足拖尾与总颜色亮度约束",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "换播放方案后，时间轴能显示能真实输出的子帧序列，观众视图保留其经过的遮挡；在色差、亮度和拖尾容限不能同时满足时指出哪些符号及相位打架。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "忽略颜色先后时两段在静视中可以一模一样，扫过立柱时却可能只在门边看见某一条色带。",
+          "reason": "仅静视同色不足，扫视角路径和真实子帧分别限制每色积分"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "让我圈出必须保持颜色的符号和允许的拖尾长度，在同一提示的不同扫视方向和起始相位下核对实际拖尾。",
+          "reason": "交换绿蓝子帧后扫过立柱 会检验 以解析遮挡时间窗对各色可行子帧积分"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "忽略颜色先后时两段在静视中可以一模一样，扫过立柱时却可能只在门边看见某一条色带。",
+          "reasoning": "仅静视同色不足，扫视角路径和真实子帧分别限制每色积分",
+          "failureCase": "交换绿蓝子帧后扫过立柱：全帧相加看不到彩边"
+        }
+      ],
+      "designDecision": {
+        "tension": "仅静视同色不足，扫视角路径和真实子帧分别限制每色积分",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 为快速扫视寻可播放的分色子帧 的局部修正并复用区域绘制",
+        "remainingDecision": "以解析遮挡时间窗对各色可行子帧积分",
+        "choice": "以解析遮挡时间窗对各色可行子帧积分",
+        "correctnessImpact": "分色时序满足拖尾与总颜色亮度约束",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "以解析遮挡时间窗对各色可行子帧积分",
+            "validWhen": "交换绿蓝子帧后扫过立柱 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "交换绿蓝子帧后扫过立柱",
+          "expected": "分色时序满足拖尾与总颜色亮度约束",
+          "wrongResult": "全帧相加看不到彩边",
+          "constraintQuote": "忽略颜色先后时两段在静视中可以一模一样，扫过立柱时却可能只在门边看见某一条色带。",
+          "whyRoutineFixFails": "仅静视同色不足，扫视角路径和真实子帧分别限制每色积分。单一守卫不能构造 分色时序满足拖尾与总颜色亮度约束 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/media/lib/colorBreakup.ts",
+          "action": "add",
+          "reason": "共同计算各色曝光窗和跨柱扫视的色差，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/media/model/subframes.ts",
+          "action": "add",
+          "reason": "可播放的分色子帧和设备能量档，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 为快速扫视寻可播放的分色子帧 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 为快速扫视寻可播放的分色子帧 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 为快速扫视寻可播放的分色子帧 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 分色时序满足拖尾与总颜色亮度约束 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 为快速扫视寻可播放的分色子帧",
+          "expected": "分色时序满足拖尾与总颜色亮度约束"
+        },
+        {
+          "kind": "boundary",
+          "steps": "交换绿蓝子帧后扫过立柱",
+          "expected": "分色时序满足拖尾与总颜色亮度约束，防止 全帧相加看不到彩边"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "可播放的分色子帧和设备能量档",
+          "共同计算各色曝光窗和跨柱扫视的色差",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 分色时序满足拖尾与总颜色亮度约束"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 以解析遮挡时间窗对各色可行子帧积分，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 686,
+            "line": 1566
+          },
+          {
+            "global": 544,
+            "line": 1112
+          }
+        ],
+        "difference": "左/右眼深度翻转和相机曝光分层均不同于同眼扫视彩边",
+        "sameBatch": "feature-02",
+        "separation": "声画题涉及物理声路到场与可听事件身份"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-03",
+      "difficulty": "困难",
+      "goal": "编排多路光闸使漏光黑场真实成立",
+      "itemSha256": "24fd356263f6a3a24878288d22f9f5e4b4106fbb1bbc4d23d9b2cfb872409491",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "黑场时想让重叠投射到门洞的实际漏光低到可接受，并保住前后提示里必须露出的细边。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 编排多路光闸使漏光黑场真实成立 的证据和可验证输出",
+        "expected": "按同一时刻检查可见漏光和下一提示边缘恢复",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "时间轴可逐段检查哪台仍在漏光、哪里补不回亮度，并能回放下一个提示提前和延后的两组场次，输出同一次排练的光闸动作与无法同时满足的区域。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "叠在一起的两张纯黑图也可能相当亮，一起关闸又可能让紧接着的开场标识只露半截。",
+          "reason": "重叠黑电平叠加与动作延迟使还原亮边和黑场相争"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "让各台实际覆盖结合立面的孔洞和柱遮挡计算，比较调整画面分配与提前关闸的可行方案。",
+          "reason": "黑场缩短后将开场边沿移至临界时间 会检验 联合求不同机器实际光闸区间与非负贡献量"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "叠在一起的两张纯黑图也可能相当亮，一起关闸又可能让紧接着的开场标识只露半截。",
+          "reasoning": "重叠黑电平叠加与动作延迟使还原亮边和黑场相争",
+          "failureCase": "黑场缩短后将开场边沿移至临界时间：画面染黑或同时闭闸误导"
+        }
+      ],
+      "designDecision": {
+        "tension": "重叠黑电平叠加与动作延迟使还原亮边和黑场相争",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 编排多路光闸使漏光黑场真实成立 的局部修正并复用区域绘制",
+        "remainingDecision": "联合求不同机器实际光闸区间与非负贡献量",
+        "choice": "联合求不同机器实际光闸区间与非负贡献量",
+        "correctnessImpact": "按同一时刻检查可见漏光和下一提示边缘恢复",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "联合求不同机器实际光闸区间与非负贡献量",
+            "validWhen": "黑场缩短后将开场边沿移至临界时间 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "黑场缩短后将开场边沿移至临界时间",
+          "expected": "按同一时刻检查可见漏光和下一提示边缘恢复",
+          "wrongResult": "画面染黑或同时闭闸误导",
+          "constraintQuote": "叠在一起的两张纯黑图也可能相当亮，一起关闸又可能让紧接着的开场标识只露半截。",
+          "whyRoutineFixFails": "重叠黑电平叠加与动作延迟使还原亮边和黑场相争。单一守卫不能构造 按同一时刻检查可见漏光和下一提示边缘恢复 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/venue/lib/blackout.ts",
+          "action": "add",
+          "reason": "计算各覆盖区实际漏光，并求与开幕相容的光闸动作，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/venue/model/projectors.ts",
+          "action": "add",
+          "reason": "多机的实际覆盖、增益和光闸状态，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 编排多路光闸使漏光黑场真实成立 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 编排多路光闸使漏光黑场真实成立 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 编排多路光闸使漏光黑场真实成立 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 按同一时刻检查可见漏光和下一提示边缘恢复 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 编排多路光闸使漏光黑场真实成立",
+          "expected": "按同一时刻检查可见漏光和下一提示边缘恢复"
+        },
+        {
+          "kind": "boundary",
+          "steps": "黑场缩短后将开场边沿移至临界时间",
+          "expected": "按同一时刻检查可见漏光和下一提示边缘恢复，防止 画面染黑或同时闭闸误导"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "多机的实际覆盖、增益和光闸状态",
+          "计算各覆盖区实际漏光，并求与开幕相容的光闸动作",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 按同一时刻检查可见漏光和下一提示边缘恢复"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 联合求不同机器实际光闸区间与非负贡献量，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 319,
+            "line": 637
+          },
+          {
+            "global": 560,
+            "line": 1164
+          }
+        ],
+        "difference": "拼缝柔边与实体遮彩光没有主动光闸黑电平和时序",
+        "sameBatch": "gen-05",
+        "separation": "本题输出合法开关时序，另题归因间歇性限流"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-04",
+      "difficulty": "困难",
+      "goal": "从实拍短片验证演出版本、表面和连续时段",
+      "itemSha256": "290f5879adcb5e645e3632cb7da7c726f98d7fab2be13eebda59ac4030120a0d",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "演出交付后我会收到手持手机拍下的短片，希望从片里核对它属于哪一版排练及哪个实际放映时段。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 从实拍短片验证演出版本、表面和连续时段 的证据和可验证输出",
+        "expected": "局部证据不充分时保留多个候选和不连续段",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "改版后应能用旧版本档案认回旧片，同时标出实拍证据不足而无法确定的片段。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "验证时提供换机位、掉帧和中途停止再录的样片。",
+          "reason": "局部码可同时成立，但证据需共享版本、表面和时间连续性"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两个片段都能读出正确的局部记号，拼在一起也可能要报告两个不连续区段，不能把同一旧提示重播当作正式时段接续。",
+          "reason": "对真实相邻片段及非相邻拼接做同样验证 会检验 时空锚点与候选版本的联合序列验真"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "验证时提供换机位、掉帧和中途停止再录的样片。",
+          "reasoning": "局部码可同时成立，但证据需共享版本、表面和时间连续性",
+          "failureCase": "对真实相邻片段及非相邻拼接做同样验证：拼接的多个合法码被认成同一连续场次"
+        }
+      ],
+      "designDecision": {
+        "tension": "局部码可同时成立，但证据需共享版本、表面和时间连续性",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 从实拍短片验证演出版本、表面和连续时段 的局部修正并复用区域绘制",
+        "remainingDecision": "时空锚点与候选版本的联合序列验真",
+        "choice": "时空锚点与候选版本的联合序列验真",
+        "correctnessImpact": "局部证据不充分时保留多个候选和不连续段",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "时空锚点与候选版本的联合序列验真",
+            "validWhen": "对真实相邻片段及非相邻拼接做同样验证 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "对真实相邻片段及非相邻拼接做同样验证",
+          "expected": "局部证据不充分时保留多个候选和不连续段",
+          "wrongResult": "拼接的多个合法码被认成同一连续场次",
+          "constraintQuote": "验证时提供换机位、掉帧和中途停止再录的样片。",
+          "whyRoutineFixFails": "局部码可同时成立，但证据需共享版本、表面和时间连续性。单一守卫不能构造 局部证据不充分时保留多个候选和不连续段 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/media/lib/rehearsalEvidence.ts",
+          "action": "add",
+          "reason": "墙面锚点与片段的时空校验求证，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/media/model/markedRehearsal.ts",
+          "action": "add",
+          "reason": "演出版次和视频身份标记记录，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 从实拍短片验证演出版本、表面和连续时段 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 从实拍短片验证演出版本、表面和连续时段 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 从实拍短片验证演出版本、表面和连续时段 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 局部证据不充分时保留多个候选和不连续段 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 从实拍短片验证演出版本、表面和连续时段",
+          "expected": "局部证据不充分时保留多个候选和不连续段"
+        },
+        {
+          "kind": "boundary",
+          "steps": "对真实相邻片段及非相邻拼接做同样验证",
+          "expected": "局部证据不充分时保留多个候选和不连续段，防止 拼接的多个合法码被认成同一连续场次"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "演出版次和视频身份标记记录",
+          "墙面锚点与片段的时空校验求证",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 局部证据不充分时保留多个候选和不连续段"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 时空锚点与候选版本的联合序列验真，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 340,
+            "line": 679
+          },
+          {
+            "global": 758,
+            "line": 1798
+          }
+        ],
+        "difference": "导览时钟同步及动作片段检索都不在照片证据里核验身份和连续性",
+        "sameBatch": "gen-09",
+        "separation": "扫片帮助识别台架定位间隙，非验证版本"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-05",
+      "difficulty": "困难",
+      "goal": "主动设计短排练区分候选接线和保护记忆",
+      "itemSha256": "81eba15b7500028e01b3327ac3ea2ddd6e9d6122196a5566dcd5ed06d96819ee",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "想用可重演的排练诊断两路投影为何偶尔同时变暗。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 主动设计短排练区分候选接线和保护记忆 的证据和可验证输出",
+        "expected": "固定总能量下不同激励仍可将曾混淆的接线和灯光分开",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "只凭一段整体亮度下降时不能断定具体哪一路出了问题。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两路各自单独点亮都正常，同时工作才会掉光。",
+          "reason": "分区测光与自动灯同变，共路保护又有恢复记忆"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "那一段也可能碰到自动调灯，且前一次触发会拖低下一次响应。",
+          "reason": "对比共亮和变更点亮间距的留出重播 会检验 区分能力指导选激励、留出检验和未决归因"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两路各自单独点亮都正常，同时工作才会掉光。",
+          "reasoning": "分区测光与自动灯同变，共路保护又有恢复记忆",
+          "failureCase": "对比共亮和变更点亮间距的留出重播：单场亮度下跌一律归为限流"
+        }
+      ],
+      "designDecision": {
+        "tension": "分区测光与自动灯同变，共路保护又有恢复记忆",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 主动设计短排练区分候选接线和保护记忆 的局部修正并复用区域绘制",
+        "remainingDecision": "区分能力指导选激励、留出检验和未决归因",
+        "choice": "区分能力指导选激励、留出检验和未决归因",
+        "correctnessImpact": "固定总能量下不同激励仍可将曾混淆的接线和灯光分开",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "区分能力指导选激励、留出检验和未决归因",
+            "validWhen": "对比共亮和变更点亮间距的留出重播 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "对比共亮和变更点亮间距的留出重播",
+          "expected": "固定总能量下不同激励仍可将曾混淆的接线和灯光分开",
+          "wrongResult": "单场亮度下跌一律归为限流",
+          "constraintQuote": "两路各自单独点亮都正常，同时工作才会掉光。",
+          "whyRoutineFixFails": "分区测光与自动灯同变，共路保护又有恢复记忆。单一守卫不能构造 固定总能量下不同激励仍可将曾混淆的接线和灯光分开 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/timeline/lib/diagnoseSupply.ts",
+          "action": "add",
+          "reason": "选择可区分的激励并比较留出测光，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/timeline/model/fixtures.ts",
+          "action": "add",
+          "reason": "接线状态与保护恢复范围，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 主动设计短排练区分候选接线和保护记忆 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 主动设计短排练区分候选接线和保护记忆 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 主动设计短排练区分候选接线和保护记忆 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 固定总能量下不同激励仍可将曾混淆的接线和灯光分开 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 主动设计短排练区分候选接线和保护记忆",
+          "expected": "固定总能量下不同激励仍可将曾混淆的接线和灯光分开"
+        },
+        {
+          "kind": "boundary",
+          "steps": "对比共亮和变更点亮间距的留出重播",
+          "expected": "固定总能量下不同激励仍可将曾混淆的接线和灯光分开，防止 单场亮度下跌一律归为限流"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "接线状态与保护恢复范围",
+          "选择可区分的激励并比较留出测光",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 固定总能量下不同激励仍可将曾混淆的接线和灯光分开"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 区分能力指导选激励、留出检验和未决归因，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 527,
+            "line": 1061
+          }
+        ],
+        "difference": "旧题安排供电可行启动，本题判断既成的瞬态故障来源",
+        "sameBatch": "gen-03",
+        "separation": "光闸是已知动作调度，本题是未知结构诊断"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-06",
+      "difficulty": "困难",
+      "goal": "验证在漂移水幕与后墙上实际成立的字形",
+      "itemSha256": "287090be723a176fe87fde34da15081f9ab47dafd5aaf79b5796bb18606d4d41",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "我想试着把开场字投在舞台外的透明水幕上，风向转过之后也能判断哪一段笔画会空掉。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 验证在漂移水幕与后墙上实际成立的字形 的证据和可验证输出",
+        "expected": "同一实际时刻出现可恢复纹线或物理缺水的不可恢复区",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "回看片段应显示同一时刻的喷头、遮挡和观察结果，能指出建议方案遇到逆风阵时最先断的是哪根笔画。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "落下的水滴会漂移、分散和重叠，调节喷头后已经在空中的水仍按原路径落下。",
+          "reason": "历史在途水量和光学穿透使喷头即刻响应与透射项不同"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请允许比较启动时序和素材移动，在水量上限内核对实际可见字形及无法仅靠图像补回的空区。",
+          "reason": "开幕中途逆风且停止部分喷头 会检验 保有落滴与照光历史，单场合算幕与背面贡献"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "落下的水滴会漂移、分散和重叠，调节喷头后已经在空中的水仍按原路径落下。",
+          "reasoning": "历史在途水量和光学穿透使喷头即刻响应与透射项不同",
+          "failureCase": "开幕中途逆风且停止部分喷头：停泵即清空水幕并将后墙裁黑"
+        }
+      ],
+      "designDecision": {
+        "tension": "历史在途水量和光学穿透使喷头即刻响应与透射项不同",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 验证在漂移水幕与后墙上实际成立的字形 的局部修正并复用区域绘制",
+        "remainingDecision": "保有落滴与照光历史，单场合算幕与背面贡献",
+        "choice": "保有落滴与照光历史，单场合算幕与背面贡献",
+        "correctnessImpact": "同一实际时刻出现可恢复纹线或物理缺水的不可恢复区",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "保有落滴与照光历史，单场合算幕与背面贡献",
+            "validWhen": "开幕中途逆风且停止部分喷头 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "开幕中途逆风且停止部分喷头",
+          "expected": "同一实际时刻出现可恢复纹线或物理缺水的不可恢复区",
+          "wrongResult": "停泵即清空水幕并将后墙裁黑",
+          "constraintQuote": "落下的水滴会漂移、分散和重叠，调节喷头后已经在空中的水仍按原路径落下。",
+          "whyRoutineFixFails": "历史在途水量和光学穿透使喷头即刻响应与透射项不同。单一守卫不能构造 同一实际时刻出现可恢复纹线或物理缺水的不可恢复区 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/venue/lib/waterCurtain.ts",
+          "action": "add",
+          "reason": "在途滴群推进，合算幕面前后透射，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/venue/model/waterSources.ts",
+          "action": "add",
+          "reason": "喷头状态与风变化的带时刻输入，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 验证在漂移水幕与后墙上实际成立的字形 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 验证在漂移水幕与后墙上实际成立的字形 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 验证在漂移水幕与后墙上实际成立的字形 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 同一实际时刻出现可恢复纹线或物理缺水的不可恢复区 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 验证在漂移水幕与后墙上实际成立的字形",
+          "expected": "同一实际时刻出现可恢复纹线或物理缺水的不可恢复区"
+        },
+        {
+          "kind": "boundary",
+          "steps": "开幕中途逆风且停止部分喷头",
+          "expected": "同一实际时刻出现可恢复纹线或物理缺水的不可恢复区，防止 停泵即清空水幕并将后墙裁黑"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "喷头状态与风变化的带时刻输入",
+          "在途滴群推进，合算幕面前后透射",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 同一实际时刻出现可恢复纹线或物理缺水的不可恢复区"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 保有落滴与照光历史，单场合算幕与背面贡献，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 685,
+            "line": 1563
+          },
+          {
+            "global": 560,
+            "line": 1164
+          }
+        ],
+        "difference": "水膜受载和实体遮色不含在途幕水对前后媒介的光量传递和成字",
+        "sameBatch": "gen-08",
+        "separation": "张紧布幕是一张带应变的连续曲面"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-07",
+      "difficulty": "困难",
+      "goal": "给机械翻页构造可执行的连续跨页附着画",
+      "itemSha256": "1368e8f6afda27330e3af24daad74f696b52d7f7bc8170188ea206a20b0360b1",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "给门楣装一排会翻面的招牌，让投影沿正在翻动的正反页连续写出一个字。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 给机械翻页构造可执行的连续跨页附着画 的证据和可验证输出",
+        "expected": "把碰撞、背向、遮光作为不同可观察失败",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "选中的方案要能逐时刻回看真实招牌位置和提示进度，改一片宽度后重新检查此前的安全段。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两片的起终点互不碰并不保证中途不会擦过，两片看起来不重叠也可能被自己的转轴挡住纹样。",
+          "reason": "动态碰撞、背向、光路遮挡分别让同一关键笔画中断"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请比较可行转动顺序与路径，并在指定观看范围核对每个转角的附着画面何时仍能看成同一笔。",
+          "reason": "两片安全端点交换中途的动作顺序 会检验 按铰轴可达态组成受约束过场，并核实连续可见"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两片的起终点互不碰并不保证中途不会擦过，两片看起来不重叠也可能被自己的转轴挡住纹样。",
+          "reasoning": "动态碰撞、背向、光路遮挡分别让同一关键笔画中断",
+          "failureCase": "两片安全端点交换中途的动作顺序：末位姿安全导致把中途全标为安全及连续"
+        }
+      ],
+      "designDecision": {
+        "tension": "动态碰撞、背向、光路遮挡分别让同一关键笔画中断",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 给机械翻页构造可执行的连续跨页附着画 的局部修正并复用区域绘制",
+        "remainingDecision": "按铰轴可达态组成受约束过场，并核实连续可见",
+        "choice": "按铰轴可达态组成受约束过场，并核实连续可见",
+        "correctnessImpact": "把碰撞、背向、遮光作为不同可观察失败",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "按铰轴可达态组成受约束过场，并核实连续可见",
+            "validWhen": "两片安全端点交换中途的动作顺序 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "两片安全端点交换中途的动作顺序",
+          "expected": "把碰撞、背向、遮光作为不同可观察失败",
+          "wrongResult": "末位姿安全导致把中途全标为安全及连续",
+          "constraintQuote": "两片的起终点互不碰并不保证中途不会擦过，两片看起来不重叠也可能被自己的转轴挡住纹样。",
+          "whyRoutineFixFails": "动态碰撞、背向、光路遮挡分别让同一关键笔画中断。单一守卫不能构造 把碰撞、背向、遮光作为不同可观察失败 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/facade/lib/hingePassage.ts",
+          "action": "add",
+          "reason": "铰轴运动及动态连续碰撞、遮挡和可达性，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/facade/model/signBoards.ts",
+          "action": "add",
+          "reason": "立面各活动招牌的实体和允许铰轴范围，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 给机械翻页构造可执行的连续跨页附着画 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 给机械翻页构造可执行的连续跨页附着画 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 给机械翻页构造可执行的连续跨页附着画 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 把碰撞、背向、遮光作为不同可观察失败 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 给机械翻页构造可执行的连续跨页附着画",
+          "expected": "把碰撞、背向、遮光作为不同可观察失败"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两片安全端点交换中途的动作顺序",
+          "expected": "把碰撞、背向、遮光作为不同可观察失败，防止 末位姿安全导致把中途全标为安全及连续"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "立面各活动招牌的实体和允许铰轴范围",
+          "铰轴运动及动态连续碰撞、遮挡和可达性",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 把碰撞、背向、遮光作为不同可观察失败"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 按铰轴可达态组成受约束过场，并核实连续可见，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 303,
+            "line": 605
+          },
+          {
+            "global": 697,
+            "line": 1599
+          }
+        ],
+        "difference": "折形过渡与局部偏振释放的旧结果均没有投影附着图在多片交错路径上的连续性",
+        "sameBatch": "feature-05",
+        "separation": "本题运动表面承载固定素材笔画，迭代题移动亮点沿静态立面"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-08",
+      "difficulty": "困难",
+      "goal": "把线宽控制、幕面应变及实视光效共同验证",
+      "itemSha256": "9b924f5d4f8be41c5df281efdd77c026f26f1a49fd6c0fe50975055d80129445",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "想检验一段字投到张紧布幕以后，观众看到的线宽能否相同，又不会把布拉超过应变上限。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 把线宽控制、幕面应变及实视光效共同验证 的证据和可验证输出",
+        "expected": "局部不成立时能说清应变、夹点或遮挡的首个冲突",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "罩幕最窄处没有解时，显示是夹点、应变还是表面遮挡在约束，预览应仍显示原来已确认的布面及试排导致的差异。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "投影像素等宽不能保证斜拉后的实物等宽，靠亮度弥补又可能在褶皱背面产生一条亮度错边。",
+          "reason": "应变满足范围与可视端点线上宽不是同空间度量"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "让布的形状、局部应变、投影和席位视图使用同一状态，把能够匹配线宽的张力与变形范围同真实可播放的区域一起比较。",
+          "reason": "用同夹点比较两种材料并锁定最窄褶皱的两端 会检验 全局约束下复算实际幕面、权重和观察，保留两种可行备选"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "投影像素等宽不能保证斜拉后的实物等宽，靠亮度弥补又可能在褶皱背面产生一条亮度错边。",
+          "reasoning": "应变满足范围与可视端点线上宽不是同空间度量",
+          "failureCase": "用同夹点比较两种材料并锁定最窄褶皱的两端：UV 中等宽却因拉伸或局部自遮挡丢线"
+        }
+      ],
+      "designDecision": {
+        "tension": "应变满足范围与可视端点线上宽不是同空间度量",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 把线宽控制、幕面应变及实视光效共同验证 的局部修正并复用区域绘制",
+        "remainingDecision": "全局约束下复算实际幕面、权重和观察，保留两种可行备选",
+        "choice": "全局约束下复算实际幕面、权重和观察，保留两种可行备选",
+        "correctnessImpact": "局部不成立时能说清应变、夹点或遮挡的首个冲突",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "全局约束下复算实际幕面、权重和观察，保留两种可行备选",
+            "validWhen": "用同夹点比较两种材料并锁定最窄褶皱的两端 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "用同夹点比较两种材料并锁定最窄褶皱的两端",
+          "expected": "局部不成立时能说清应变、夹点或遮挡的首个冲突",
+          "wrongResult": "UV 中等宽却因拉伸或局部自遮挡丢线",
+          "constraintQuote": "投影像素等宽不能保证斜拉后的实物等宽，靠亮度弥补又可能在褶皱背面产生一条亮度错边。",
+          "whyRoutineFixFails": "应变满足范围与可视端点线上宽不是同空间度量。单一守卫不能构造 局部不成立时能说清应变、夹点或遮挡的首个冲突 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/facade/lib/clothShape.ts",
+          "action": "add",
+          "reason": "张力应变、表面真实宽度与约束的全局求解，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/facade/model/fabricRig.ts",
+          "action": "add",
+          "reason": "布面材料及固定夹点，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 把线宽控制、幕面应变及实视光效共同验证 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 把线宽控制、幕面应变及实视光效共同验证 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 把线宽控制、幕面应变及实视光效共同验证 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 局部不成立时能说清应变、夹点或遮挡的首个冲突 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 把线宽控制、幕面应变及实视光效共同验证",
+          "expected": "局部不成立时能说清应变、夹点或遮挡的首个冲突"
+        },
+        {
+          "kind": "boundary",
+          "steps": "用同夹点比较两种材料并锁定最窄褶皱的两端",
+          "expected": "局部不成立时能说清应变、夹点或遮挡的首个冲突，防止 UV 中等宽却因拉伸或局部自遮挡丢线"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "布面材料及固定夹点",
+          "张力应变、表面真实宽度与约束的全局求解",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 局部不成立时能说清应变、夹点或遮挡的首个冲突"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 全局约束下复算实际幕面、权重和观察，保留两种可行备选，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 694,
+            "line": 1590
+          },
+          {
+            "global": 552,
+            "line": 1140
+          }
+        ],
+        "difference": "双稳态滤片读符与窗框安装尺寸都不处理按布面实体坐标保留笔宽",
+        "sameBatch": "gen-06",
+        "separation": "本题材料形变、应变和各向笔宽，水幕题关注在途体积及透射"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-09",
+      "difficulty": "困难",
+      "goal": "从带时刻的扫片认证有方向的定位区并预演稳定停留",
+      "itemSha256": "2cd4cbe78e4c5c6b16ebb0bd1b33db649b1e0e3095104056a80865c65237db55",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "有一台投影机扫过灯塔形侧墙时，进入某个转向挡位会跳过一条窄纹，回扫的跳点也不一样。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 从带时刻的扫片认证有方向的定位区并预演稳定停留 的证据和可验证输出",
+        "expected": "把真实落点、未测和不存在的范围分别显示",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "可切到未参与拟合的回扫片核对实际落点，观察结果要对应台架方向及当时用的区域边界。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "正向读数拟合得好不能保证同一位置可从反向到达，不能把跳过的投影范围硬插值成可达。",
+          "reason": "切换挡位落点集合不连通且方向有记忆"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请从这组标点推断可用的定位区、方向相关的间隙与仍未知的位置，据此找出能把关键纹样投到墙面并稳定保留的排练动作。",
+          "reason": "正向拟合窄纹后用反向回扫留出片核对 会检验 按可达位置支路拟合和留出验证，约束动作达稳"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "正向读数拟合得好不能保证同一位置可从反向到达，不能把跳过的投影范围硬插值成可达。",
+          "reasoning": "切换挡位落点集合不连通且方向有记忆",
+          "failureCase": "正向拟合窄纹后用反向回扫留出片核对：跨跳位拟出连续却无法实到的区间"
+        }
+      ],
+      "designDecision": {
+        "tension": "切换挡位落点集合不连通且方向有记忆",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 从带时刻的扫片认证有方向的定位区并预演稳定停留 的局部修正并复用区域绘制",
+        "remainingDecision": "按可达位置支路拟合和留出验证，约束动作达稳",
+        "choice": "按可达位置支路拟合和留出验证，约束动作达稳",
+        "correctnessImpact": "把真实落点、未测和不存在的范围分别显示",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "按可达位置支路拟合和留出验证，约束动作达稳",
+            "validWhen": "正向拟合窄纹后用反向回扫留出片核对 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "正向拟合窄纹后用反向回扫留出片核对",
+          "expected": "把真实落点、未测和不存在的范围分别显示",
+          "wrongResult": "跨跳位拟出连续却无法实到的区间",
+          "constraintQuote": "正向读数拟合得好不能保证同一位置可从反向到达，不能把跳过的投影范围硬插值成可达。",
+          "whyRoutineFixFails": "切换挡位落点集合不连通且方向有记忆。单一守卫不能构造 把真实落点、未测和不存在的范围分别显示 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/mapping/lib/scannerCalibration.ts",
+          "action": "add",
+          "reason": "拟合方向支路和定位区间后以留出片计算现场误差，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/mapping/model/scans.ts",
+          "action": "add",
+          "reason": "带时刻的正反扫标定证据和可达位置记录，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 从带时刻的扫片认证有方向的定位区并预演稳定停留 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 从带时刻的扫片认证有方向的定位区并预演稳定停留 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 从带时刻的扫片认证有方向的定位区并预演稳定停留 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 把真实落点、未测和不存在的范围分别显示 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 从带时刻的扫片认证有方向的定位区并预演稳定停留",
+          "expected": "把真实落点、未测和不存在的范围分别显示"
+        },
+        {
+          "kind": "boundary",
+          "steps": "正向拟合窄纹后用反向回扫留出片核对",
+          "expected": "把真实落点、未测和不存在的范围分别显示，防止 跨跳位拟出连续却无法实到的区间"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "带时刻的正反扫标定证据和可达位置记录",
+          "拟合方向支路和定位区间后以留出片计算现场误差",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 把真实落点、未测和不存在的范围分别显示"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 按可达位置支路拟合和留出验证，约束动作达稳，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 692,
+            "line": 1584
+          },
+          {
+            "global": 697,
+            "line": 1599
+          }
+        ],
+        "difference": "旧题探索机关回差和局部偏振因果，终点不是从图片推断有方向的定位校准",
+        "sameBatch": "feature-01",
+        "separation": "镜头的连续几何行程已知，迭代题只求实际取景"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-10",
+      "difficulty": "困难",
+      "goal": "检查方向相关残光与新字混读，确定可复用时刻",
+      "itemSha256": "b6d7b88a2243f978b0f3deb393afa459d268934776ec2c38ce6941c6fc4b3194",
+      "categoryEvidence": "新建完整学科工作流，现有素材、统一时钟和场地几何仅为接入数据。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "剧场有一块会留光的舞台布，上午先亮过一轮文字，紧接着拿它写另一条。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 检查方向相关残光与新字混读，确定可复用时刻 的证据和可验证输出",
+        "expected": "能区分两段等剂量的不同复用窗口",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "查看某场次应能回到它继承的真实照射历史，把清理布面及它的生效时刻带进下一次演练。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "某一条余光单独看低于限值，跨两片布的两段残影对齐以后可能和新字合出另一个能读的字。",
+          "reason": "残光卷积保持位置、方向及历史，跨幕缝多条低值残光会拼成假笔画"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "展示各段留光贡献和最长可复用时段，比较改变提示顺序、留空间隔及区域投射强度。",
+          "reason": "以同总照度不同入射方向并排复播 会检验 以历史预演和跨面符号连通约束一起选时段"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "某一条余光单独看低于限值，跨两片布的两段残影对齐以后可能和新字合出另一个能读的字。",
+          "reasoning": "残光卷积保持位置、方向及历史，跨幕缝多条低值残光会拼成假笔画",
+          "failureCase": "以同总照度不同入射方向并排复播：每处单独低于阈值，将新字错误放行"
+        }
+      ],
+      "designDecision": {
+        "tension": "残光卷积保持位置、方向及历史，跨幕缝多条低值残光会拼成假笔画",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 检查方向相关残光与新字混读，确定可复用时刻 的局部修正并复用区域绘制",
+        "remainingDecision": "以历史预演和跨面符号连通约束一起选时段",
+        "choice": "以历史预演和跨面符号连通约束一起选时段",
+        "correctnessImpact": "能区分两段等剂量的不同复用窗口",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "以历史预演和跨面符号连通约束一起选时段",
+            "validWhen": "以同总照度不同入射方向并排复播 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "以同总照度不同入射方向并排复播",
+          "expected": "能区分两段等剂量的不同复用窗口",
+          "wrongResult": "每处单独低于阈值，将新字错误放行",
+          "constraintQuote": "某一条余光单独看低于限值，跨两片布的两段残影对齐以后可能和新字合出另一个能读的字。",
+          "whyRoutineFixFails": "残光卷积保持位置、方向及历史，跨幕缝多条低值残光会拼成假笔画。单一守卫不能构造 能区分两段等剂量的不同复用窗口 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/timeline/lib/afterglow.ts",
+          "action": "add",
+          "reason": "对朝向入射历史卷积并查跨缝连通的错字，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/timeline/model/residualLight.ts",
+          "action": "add",
+          "reason": "幕布余光响应和清除事件，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 检查方向相关残光与新字混读，确定可复用时刻 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 检查方向相关残光与新字混读，确定可复用时刻 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 检查方向相关残光与新字混读，确定可复用时刻 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 能区分两段等剂量的不同复用窗口 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 检查方向相关残光与新字混读，确定可复用时刻",
+          "expected": "能区分两段等剂量的不同复用窗口"
+        },
+        {
+          "kind": "boundary",
+          "steps": "以同总照度不同入射方向并排复播",
+          "expected": "能区分两段等剂量的不同复用窗口，防止 每处单独低于阈值，将新字错误放行"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "幕布余光响应和清除事件",
+          "对朝向入射历史卷积并查跨缝连通的错字",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 能区分两段等剂量的不同复用窗口"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 以历史预演和跨面符号连通约束一起选时段，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 550,
+            "line": 1134
+          },
+          {
+            "global": 611,
+            "line": 1329
+          }
+        ],
+        "difference": "老化维护、纸批剂量校准均无连贯余辉与新旧字混读",
+        "sameBatch": "gen-01",
+        "separation": "温度改变当前光色，本题先前光子响应残叠到新图"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-01",
+      "difficulty": "困难",
+      "goal": "在现有投影区域内做可执行连续变焦",
+      "itemSha256": "7854bf50105787ff5ac471a2bb91d631214cf171abec0ac55cd4785fef671f8d",
+      "categoryEvidence": "扩充既有贴合、指示时间或现场预演的数据流，核心验收必须由当前场次实际数据产生。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "现在投影区域只跟随立面做静态贴合。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 在现有投影区域内做可执行连续变焦 的证据和可验证输出",
+        "expected": "输出承认短裁缺的可执行轨迹与失约区间",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "移动已有区域后重新核验提示而且能回放旧方案中的位置；实际镜头在窗缘先碰到限制时，预演应显示真实裁缺而不是自动补齐。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "主墙中的图案先被拉近，后续柱旁的另一处又要很早露出，中间会有一小段两边不能同时保全。",
+          "reason": "焦段、速度和稳定时间耦合不同时间窗的构图可达性"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "逐时刻选误差最小的焦距会要求实际镜头瞬间跳动，单取整个时段的交集会压掉可能使用的转场。",
+          "reason": "窗边两处受保护纹样在一处变焦重叠时序发生冲突 会检验 随时间构造全程可达域和带限镜头轨迹"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "主墙中的图案先被拉近，后续柱旁的另一处又要很早露出，中间会有一小段两边不能同时保全。",
+          "reasoning": "焦段、速度和稳定时间耦合不同时间窗的构图可达性",
+          "failureCase": "窗边两处受保护纹样在一处变焦重叠时序发生冲突：逐帧构图全合格但镜头无法瞬跳"
+        }
+      ],
+      "designDecision": {
+        "tension": "焦段、速度和稳定时间耦合不同时间窗的构图可达性",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 在现有投影区域内做可执行连续变焦 的局部修正并复用区域绘制",
+        "remainingDecision": "随时间构造全程可达域和带限镜头轨迹",
+        "choice": "随时间构造全程可达域和带限镜头轨迹",
+        "correctnessImpact": "输出承认短裁缺的可执行轨迹与失约区间",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "随时间构造全程可达域和带限镜头轨迹",
+            "validWhen": "窗边两处受保护纹样在一处变焦重叠时序发生冲突 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "窗边两处受保护纹样在一处变焦重叠时序发生冲突",
+          "expected": "输出承认短裁缺的可执行轨迹与失约区间",
+          "wrongResult": "逐帧构图全合格但镜头无法瞬跳",
+          "constraintQuote": "主墙中的图案先被拉近，后续柱旁的另一处又要很早露出，中间会有一小段两边不能同时保全。",
+          "whyRoutineFixFails": "焦段、速度和稳定时间耦合不同时间窗的构图可达性。单一守卫不能构造 输出承认短裁缺的可执行轨迹与失约区间 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/mapping/lib/lensTravel.ts",
+          "action": "add",
+          "reason": "求可执行焦距偏移和全时段可达构图，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/mapping/model/lens.ts",
+          "action": "add",
+          "reason": "镜头行程与必须保住的窗边区域，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 在现有投影区域内做可执行连续变焦 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 在现有投影区域内做可执行连续变焦 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 在现有投影区域内做可执行连续变焦 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 输出承认短裁缺的可执行轨迹与失约区间 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 在现有投影区域内做可执行连续变焦",
+          "expected": "输出承认短裁缺的可执行轨迹与失约区间"
+        },
+        {
+          "kind": "boundary",
+          "steps": "窗边两处受保护纹样在一处变焦重叠时序发生冲突",
+          "expected": "输出承认短裁缺的可执行轨迹与失约区间，防止 逐帧构图全合格但镜头无法瞬跳"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "镜头行程与必须保住的窗边区域",
+          "求可执行焦距偏移和全时段可达构图",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 输出承认短裁缺的可执行轨迹与失约区间"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 随时间构造全程可达域和带限镜头轨迹，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 539,
+            "line": 1097
+          },
+          {
+            "global": 767,
+            "line": 1825
+          }
+        ],
+        "difference": "立体影片守视差和动捕手腕约束不生成实体镜头下表面裁剪",
+        "sameBatch": "gen-09",
+        "separation": "本题使用已知镜头能力找取景轨迹"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-02",
+      "difficulty": "困难",
+      "goal": "给现有提示安排在多个席位被同一记鼓点同步感知",
+      "itemSha256": "0081c6cc82eda6b889e3517160da75a4f5f05741251f47f9485cf1f3577b83a6",
+      "categoryEvidence": "扩充既有贴合、指示时间或现场预演的数据流，核心验收必须由当前场次实际数据产生。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "给现有演出时间轴加入一次声画到场排练。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 给现有提示安排在多个席位被同一记鼓点同步感知 的证据和可验证输出",
+        "expected": "同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "在需固定的音乐提示和实测听觉容差之间无解时，指出第一次听错的是本次鼓点还是上一声回响，并在换掉挡板后重验。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "最近的扬声器可能被立柱挡住，最先到的微弱反射不一定能作为听见的节拍。",
+          "reason": "哪条先到的声路足够可闻与跨鼓点回声混叠共同改变可感知的声画对应"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两个鼓点单独都能对上画面，放在同一段时另一路回声却可能被误听成下一下。",
+          "reason": "两个鼓点穿过两个扬声器，撤障前后对比 会检验 针对实际座位建时变脉冲响应，联合分配发声和可动视觉提示并校验跨鼓残留"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "最近的扬声器可能被立柱挡住，最先到的微弱反射不一定能作为听见的节拍。",
+          "reasoning": "哪条先到的声路足够可闻与跨鼓点回声混叠共同改变可感知的声画对应",
+          "failureCase": "两个鼓点穿过两个扬声器，撤障前后对比：按最近扬声器平移整轨，让已有反射被解释成下一鼓点"
+        }
+      ],
+      "designDecision": {
+        "tension": "哪条先到的声路足够可闻与跨鼓点回声混叠共同改变可感知的声画对应",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 给现有提示安排在多个席位被同一记鼓点同步感知 的局部修正并复用区域绘制",
+        "remainingDecision": "针对实际座位建时变脉冲响应，联合分配发声和可动视觉提示并校验跨鼓残留",
+        "choice": "针对实际座位建时变脉冲响应，联合分配发声和可动视觉提示并校验跨鼓残留",
+        "correctnessImpact": "同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "针对实际座位建时变脉冲响应，联合分配发声和可动视觉提示并校验跨鼓残留",
+            "validWhen": "两个鼓点穿过两个扬声器，撤障前后对比 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "两个鼓点穿过两个扬声器，撤障前后对比",
+          "expected": "同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败",
+          "wrongResult": "按最近扬声器平移整轨，让已有反射被解释成下一鼓点",
+          "constraintQuote": "最近的扬声器可能被立柱挡住，最先到的微弱反射不一定能作为听见的节拍。",
+          "whyRoutineFixFails": "哪条先到的声路足够可闻与跨鼓点回声混叠共同改变可感知的声画对应。单一守卫不能构造 同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/venue/lib/soundArrival.ts",
+          "action": "add",
+          "reason": "联合计算席位声路、鼓点身份和合法提示提前量，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/venue/model/acousticMeasurements.ts",
+          "action": "add",
+          "reason": "记录扬声器、席位实测脉冲和响应范围，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 给现有提示安排在多个席位被同一记鼓点同步感知 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 给现有提示安排在多个席位被同一记鼓点同步感知 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 给现有提示安排在多个席位被同一记鼓点同步感知 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 给现有提示安排在多个席位被同一记鼓点同步感知",
+          "expected": "同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两个鼓点穿过两个扬声器，撤障前后对比",
+          "expected": "同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败，防止 按最近扬声器平移整轨，让已有反射被解释成下一鼓点"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "记录扬声器、席位实测脉冲和响应范围",
+          "联合计算席位声路、鼓点身份和合法提示提前量",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 同时听到正确的鼓点并看到与它绑定的提示，或者明确哪个合法时窗首个失败"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 针对实际座位建时变脉冲响应，联合分配发声和可动视觉提示并校验跨鼓残留，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 538,
+            "line": 1094
+          },
+          {
+            "global": 168,
+            "line": 335
+          }
+        ],
+        "difference": "主动反噪保座席响度和水下刺激行为均不处理多个席位的真实可闻同步及鼓点身份绑定",
+        "sameBatch": "gen-02",
+        "separation": "扫视只比较视觉色子帧，声画题核对声路与可见提示的跨模态时钟"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-03",
+      "difficulty": "困难",
+      "goal": "证实给定场次哪些出口图案能在所有共用材料解释中保住",
+      "itemSha256": "19eee380264154e8ddfa6c6926c3330496b1224198857aed4ff00d0ad671fa82",
+      "categoryEvidence": "扩充既有贴合、指示时间或现场预演的数据流，核心验收必须由当前场次实际数据产生。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "希望现场模拟可以核对重要出口图案在整个灯光变化期间是否可读。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 证实给定场次哪些出口图案能在所有共用材料解释中保住 的证据和可验证输出",
+        "expected": "导出证据足够和不足的播出区间并回查",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "几组读数只能靠不同材料参数才能合理解释时，应指出不能作为同一场校准直接混用。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "逐帧各挑一个最坏反射率得出的连续变暗时段可能根本不存在，只用平均值又会忽略细线在背光时被吞掉。",
+          "reason": "同一灯与表面误差跨时空相关，饱和读数只给单向约束"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "允许给定多个观察区并圈出图案的笔画，在同一次放映中给出肯定丢失、肯定保住和仍待实测的时段。",
+          "reason": "依次调整挡板与升灯，补一份失败区域附近测光 会检验 约束传播或联合可行集合追踪，给关键读数的干预价值"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "逐帧各挑一个最坏反射率得出的连续变暗时段可能根本不存在，只用平均值又会忽略细线在背光时被吞掉。",
+          "reasoning": "同一灯与表面误差跨时空相关，饱和读数只给单向约束",
+          "failureCase": "依次调整挡板与升灯，补一份失败区域附近测光：逐帧独立最坏在时间上拼出无法共存的暗期"
+        }
+      ],
+      "designDecision": {
+        "tension": "同一灯与表面误差跨时空相关，饱和读数只给单向约束",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 证实给定场次哪些出口图案能在所有共用材料解释中保住 的局部修正并复用区域绘制",
+        "remainingDecision": "约束传播或联合可行集合追踪，给关键读数的干预价值",
+        "choice": "约束传播或联合可行集合追踪，给关键读数的干预价值",
+        "correctnessImpact": "导出证据足够和不足的播出区间并回查",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "约束传播或联合可行集合追踪，给关键读数的干预价值",
+            "validWhen": "依次调整挡板与升灯，补一份失败区域附近测光 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "依次调整挡板与升灯，补一份失败区域附近测光",
+          "expected": "导出证据足够和不足的播出区间并回查",
+          "wrongResult": "逐帧独立最坏在时间上拼出无法共存的暗期",
+          "constraintQuote": "逐帧各挑一个最坏反射率得出的连续变暗时段可能根本不存在，只用平均值又会忽略细线在背光时被吞掉。",
+          "whyRoutineFixFails": "同一灯与表面误差跨时空相关，饱和读数只给单向约束。单一守卫不能构造 导出证据足够和不足的播出区间并回查 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/venue/lib/contrastCertificate.ts",
+          "action": "add",
+          "reason": "计算共享证据下的可见界与新增测点价值，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/venue/model/photometry.ts",
+          "action": "add",
+          "reason": "材料反射参数的实验记录和共用误差，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 证实给定场次哪些出口图案能在所有共用材料解释中保住 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 证实给定场次哪些出口图案能在所有共用材料解释中保住 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 证实给定场次哪些出口图案能在所有共用材料解释中保住 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 导出证据足够和不足的播出区间并回查 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 证实给定场次哪些出口图案能在所有共用材料解释中保住",
+          "expected": "导出证据足够和不足的播出区间并回查"
+        },
+        {
+          "kind": "boundary",
+          "steps": "依次调整挡板与升灯，补一份失败区域附近测光",
+          "expected": "导出证据足够和不足的播出区间并回查，防止 逐帧独立最坏在时间上拼出无法共存的暗期"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "材料反射参数的实验记录和共用误差",
+          "计算共享证据下的可见界与新增测点价值",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 导出证据足够和不足的播出区间并回查"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 约束传播或联合可行集合追踪，给关键读数的干预价值，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 565,
+            "line": 1179
+          },
+          {
+            "global": 551,
+            "line": 1137
+          }
+        ],
+        "difference": "房间色差对比和配色保真没有一场持续区间的共有参数证书",
+        "sameBatch": "feature-04",
+        "separation": "此题认证现状，串色题需要重分配实际通道输出"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-04",
+      "difficulty": "困难",
+      "goal": "在真实材料通道矩阵下抑制相邻区域串色",
+      "itemSha256": "115375c2d76421fe19fbeca41b4e8feb9e4dd0470a8987b385edbc0262f73c2e",
+      "categoryEvidence": "扩充既有贴合、指示时间或现场预演的数据流，核心验收必须由当前场次实际数据产生。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "现有素材贴到相邻的窗和立柱后，各区亮度只由自己的提示决定。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 在真实材料通道矩阵下抑制相邻区域串色 的证据和可验证输出",
+        "expected": "两种点亮可相互比较，留出检测能缩减未定范围",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "任何区域出现投影硬件不可达的颜色应显示偏差出处和相邻区域损失，不能把预设目标色当作看见的色。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "某一通道按它自己的目标推亮后，旁边另一块也亮起来，光斑擦过柱边时贡献还会挪到另一个窗口。",
+          "reason": "光谱对向、路径变化和时间闪变使两区目标并非独立滤镜"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请比较交错点亮与多路同时点亮的现场效果，在提示播放时联合满足颜色、可接受闪变和暗区亮度。",
+          "reason": "光斑跨柱时提高一条蓝色通道 会检验 联合求非负分配与可播放交替时序，标出标定失效空间"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "某一通道按它自己的目标推亮后，旁边另一块也亮起来，光斑擦过柱边时贡献还会挪到另一个窗口。",
+          "reasoning": "光谱对向、路径变化和时间闪变使两区目标并非独立滤镜",
+          "failureCase": "光斑跨柱时提高一条蓝色通道：调准主图会将邻区错误抬亮"
+        }
+      ],
+      "designDecision": {
+        "tension": "光谱对向、路径变化和时间闪变使两区目标并非独立滤镜",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 在真实材料通道矩阵下抑制相邻区域串色 的局部修正并复用区域绘制",
+        "remainingDecision": "联合求非负分配与可播放交替时序，标出标定失效空间",
+        "choice": "联合求非负分配与可播放交替时序，标出标定失效空间",
+        "correctnessImpact": "两种点亮可相互比较，留出检测能缩减未定范围",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "联合求非负分配与可播放交替时序，标出标定失效空间",
+            "validWhen": "光斑跨柱时提高一条蓝色通道 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "光斑跨柱时提高一条蓝色通道",
+          "expected": "两种点亮可相互比较，留出检测能缩减未定范围",
+          "wrongResult": "调准主图会将邻区错误抬亮",
+          "constraintQuote": "某一通道按它自己的目标推亮后，旁边另一块也亮起来，光斑擦过柱边时贡献还会挪到另一个窗口。",
+          "whyRoutineFixFails": "光谱对向、路径变化和时间闪变使两区目标并非独立滤镜。单一守卫不能构造 两种点亮可相互比较，留出检测能缩减未定范围 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/media/lib/crosstalkSchedule.ts",
+          "action": "add",
+          "reason": "求空间串色和非负通道播放的可行时序，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/media/model/materialChannels.ts",
+          "action": "add",
+          "reason": "有位置的光谱串扰矩阵与标定范围，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 在真实材料通道矩阵下抑制相邻区域串色 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 在真实材料通道矩阵下抑制相邻区域串色 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 在真实材料通道矩阵下抑制相邻区域串色 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 两种点亮可相互比较，留出检测能缩减未定范围 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 在真实材料通道矩阵下抑制相邻区域串色",
+          "expected": "两种点亮可相互比较，留出检测能缩减未定范围"
+        },
+        {
+          "kind": "boundary",
+          "steps": "光斑跨柱时提高一条蓝色通道",
+          "expected": "两种点亮可相互比较，留出检测能缩减未定范围，防止 调准主图会将邻区错误抬亮"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "有位置的光谱串扰矩阵与标定范围",
+          "求空间串色和非负通道播放的可行时序",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 两种点亮可相互比较，留出检测能缩减未定范围"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 联合求非负分配与可播放交替时序，标出标定失效空间，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 393,
+            "line": 785
+          },
+          {
+            "global": 319,
+            "line": 637
+          }
+        ],
+        "difference": "分光实验和双投影拼缝不求节目中的可执行色彩和串光范围",
+        "sameBatch": "feature-03",
+        "separation": "本题求具体替代的控制输出，而不是仅核验读数"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-05",
+      "difficulty": "困难",
+      "goal": "给立面线条提示建立受可见路径和黑场约束的实播轨迹",
+      "itemSha256": "6eecbce24094c4c10bca2cb61b43cbef32076a7a96d8c4e24750f9f5d727f80e",
+      "categoryEvidence": "扩充既有贴合、指示时间或现场预演的数据流，核心验收必须由当前场次实际数据产生。可在同一冻结基线独立实现。",
+      "baselineGap": {
+        "quote": "给现有立柱和窄窗添加一种能沿墙面限定路径点亮的线条提示。",
+        "attempt": "使用 baseline-gaps.md 对应入口，核对区域、时间或现场面板并逐步尝试题面关键步骤",
+        "observed": "基线仅具备瞬时面片合成，无 给立面线条提示建立受可见路径和黑场约束的实播轨迹 的证据和可验证输出",
+        "expected": "时间轴和预览能核对共同绕行及第一个无解位置",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "在移动已有区域或改变灯光时，预演与时间轴使用同一条真实轨迹，保留不同合法绕行及受限时的首个冲突位置。",
+          "reason": "领域计算必须能以同一输入和实际提示时刻回到现场或素材证据，不能只给一份独立数值"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "绕开挡板有一条眼前很短的走法，但到楼面外侧后它会在另一席位上跳过一笔；允许等到更早的合法时段走长路，但舞台黑场后不能补画已经跳过的点。",
+          "reason": "视域换序和速度造成几何最短解无法在播放窗达到需求"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请找出在给定黑场和物理速度下可实播的路径与时段，显示哪些席位见到的路径连续、哪些在投影遮挡处断开。",
+          "reason": "挡住短路径并提前一段可用放映窗 会检验 时间扩展的可见图和速度约束同时搜索"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "绕开挡板有一条眼前很短的走法，但到楼面外侧后它会在另一席位上跳过一笔；允许等到更早的合法时段走长路，但舞台黑场后不能补画已经跳过的点。",
+          "reasoning": "视域换序和速度造成几何最短解无法在播放窗达到需求",
+          "failureCase": "挡住短路径并提前一段可用放映窗：逐席选短路或黑场后补画都出现跳笔"
+        }
+      ],
+      "designDecision": {
+        "tension": "视域换序和速度造成几何最短解无法在播放窗达到需求",
+        "baselineReuse": "可复用当前幕面、UV、共享播放时钟、素材采样和实景预览",
+        "simplestApproach": "先保留既有每次 seek 后对当前提示即时采样的惯例，在合适处加入 给立面线条提示建立受可见路径和黑场约束的实播轨迹 的局部修正并复用区域绘制",
+        "remainingDecision": "时间扩展的可见图和速度约束同时搜索",
+        "choice": "时间扩展的可见图和速度约束同时搜索",
+        "correctnessImpact": "时间轴和预览能核对共同绕行及第一个无解位置",
+        "options": [
+          {
+            "approach": "在当前提示和局部表面上建立快速近似并保守标注失效",
+            "validWhen": "独立误差和当前时刻足以判断同一个输出",
+            "cost": "错误地越过受限时刻或串区时须回退为未决"
+          },
+          {
+            "approach": "时间扩展的可见图和速度约束同时搜索",
+            "validWhen": "挡住短路径并提前一段可用放映窗 的观测或可播放约束跨层生效",
+            "cost": "须保留共同状态和实测输入，联合验证遇到受限数据时还要显示失败证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "挡住短路径并提前一段可用放映窗",
+          "expected": "时间轴和预览能核对共同绕行及第一个无解位置",
+          "wrongResult": "逐席选短路或黑场后补画都出现跳笔",
+          "constraintQuote": "绕开挡板有一条眼前很短的走法，但到楼面外侧后它会在另一席位上跳过一笔；允许等到更早的合法时段走长路，但舞台黑场后不能补画已经跳过的点。",
+          "whyRoutineFixFails": "视域换序和速度造成几何最短解无法在播放窗达到需求。单一守卫不能构造 时间轴和预览能核对共同绕行及第一个无解位置 的共同证据。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "quote": "export function layersAt"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "quote": "const faces=camera.order(surfaces);"
+        },
+        {
+          "path": "src/features/facade/model/building.ts",
+          "quote": "export function visibleStructure"
+        },
+        {
+          "path": "src/features/mapping/lib/footprint.ts",
+          "quote": "export function regionFootprint"
+        },
+        {
+          "path": "src/features/media/model/library.ts",
+          "quote": "export async function loadArtwork"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/mapping/lib/visibleTravel.ts",
+          "action": "add",
+          "reason": "搜索避挡、限速且在黑场间可播放的连贯路径，无法由线性插值或当前帧叠加提供"
+        },
+        {
+          "path": "src/features/mapping/model/strokes.ts",
+          "action": "add",
+          "reason": "线条控制点及允许路径范围，需要记录输入的来源和版本才能重演"
+        },
+        {
+          "path": "src/features/timeline/lib/evaluate.ts",
+          "action": "modify",
+          "reason": "在真正的节目时间上接入 给立面线条提示建立受可见路径和黑场约束的实播轨迹 所需要的资料，避免寻帧和播放采用不同的状态"
+        },
+        {
+          "path": "src/features/venue/lib/paintScene.ts",
+          "action": "modify",
+          "reason": "将 给立面线条提示建立受可见路径和黑场约束的实播轨迹 的结果映射成立面上可观察的像素和故障位置"
+        },
+        {
+          "path": "src/app/useShow.ts",
+          "action": "modify",
+          "reason": "把 给立面线条提示建立受可见路径和黑场约束的实播轨迹 的领域输入、提示进度和复核位置接入同一节目状态"
+        }
+      ],
+      "minimality": "先尝试单改渲染或事件模型。现有时钟和面片可复用，但得不到 时间轴和预览能核对共同绕行及第一个无解位置 所需的输入、求解、真实时序和画面证据；表内是计划，能否合并由独立复核确认。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用完整的对照数据运行 给立面线条提示建立受可见路径和黑场约束的实播轨迹",
+          "expected": "时间轴和预览能核对共同绕行及第一个无解位置"
+        },
+        {
+          "kind": "boundary",
+          "steps": "挡住短路径并提前一段可用放映窗",
+          "expected": "时间轴和预览能核对共同绕行及第一个无解位置，防止 逐席选短路或黑场后补画都出现跳笔"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "线条控制点及允许路径范围",
+          "搜索避挡、限速且在黑场间可播放的连贯路径",
+          "把结果接入真实演出画面和证据导航",
+          "用正常对照与边界回放验证 时间轴和预览能核对共同绕行及第一个无解位置"
+        ],
+        "efficientPathAnalysis": "可一次批读、批改并复用现有画布、立面、时钟。剩余重工作在 时间扩展的可见图和速度约束同时搜索，调用数受实现和批量能力影响。",
+        "estimate": null,
+        "runs": []
+      },
+      "deduplication": {
+        "historical": [
+          {
+            "global": 688,
+            "line": 1572
+          },
+          {
+            "global": 767,
+            "line": 1825
+          }
+        ],
+        "difference": "遮片显示分层符号和手部演出走位有不同空间结果，本题是共用立面亮点的座位连续可见",
+        "sameBatch": "gen-07",
+        "separation": "翻页轨迹变的是幕面，路线提示将点移动在固定幕面上"
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Command: npm run build
+
+> jdk-061-lightfield-lab@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 56 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       0.50 kB │ gzip:  0.36 kB
+dist/assets/lab.worker-B046Jor_.js    1.84 kB
+dist/assets/index-BxDoelo2.css        7.49 kB │ gzip:  2.49 kB
+dist/assets/index-D9uLxmVW.js       238.40 kB │ gzip: 75.59 kB
+✓ built in 534ms
+Exit: 0

@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium } from '/Users/cool/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+const url=process.argv[2]??'http://127.0.0.1:8058';
+const home=await fetch(url), text=await home.text();
+assert.ok(home.ok);
+const asset=text.match(/src="(\/assets\/[^"]+)"/)?.[1];
+assert.ok(asset && (await fetch(url+asset)).ok);
+assert.equal(await (await fetch(url+'/smoke/deep-link')).text(),text);
+console.log('HTTP home/asset/fallback passed', asset);
+const browser=await chromium.launch({channel:'chrome'});
+try {
+const p=await browser.newPage({viewport:{width:1440,height:980},acceptDownloads:true});
+const errors=[];
+p.on('pageerror',e=>errors.push(e.message));
+await p.goto(url);
+await p.getByRole('heading',{name:/潮痕/}).waitFor();
+const chart=p.getByRole('img',{name:'海底地形与潜航器位置'}).or(p.locator('canvas[aria-label="海底地形与潜航器位置"]'));
+async function sail(x,y) {
+  const box=await chart.boundingBox();
+  await p.mouse.click(box.x+box.width*x/960,box.y+box.height*y/560);
+  await p.getByRole('button',{name:'停止航行'}).waitFor({state:'hidden'});
+}
+async function readLog() {
+  const waiting=p.waitForEvent('download');
+  await p.getByRole('button',{name:'下载任务日志'}).click();
+  return JSON.parse(await readFile(await (await waiting).path(),'utf8'));
+}
+const fog=()=>p.locator('.fog-label').textContent().then(x=>+x.match(/\d+/)[0]);
+await p.screenshot({path:new URL('./logs/desktop.png',import.meta.url).pathname,fullPage:true});
+const initialFog=await fog();
+await p.getByRole('button',{name:/发射扫描/}).click();
+assert.match(await p.locator('.event-list li').first().innerText(),/温度扫描/);
+assert.equal(await p.locator('.gauges strong').first().textContent(),'98%');
+const radiusInitial=Number((await p.locator('.sensor-data small').innerText()).match(/\d+/)[0]);
+await sail(270,443);
+await sail(526,444);
+await sail(650,310);
+await sail(698,230);
+assert.ok(await fog()<initialFog-30);
+const hull=Number((await p.locator('.gauges strong').last().textContent()).replace('%',''));
+assert.ok(hull<99);
+await p.getByRole('button',{name:/发射扫描/}).click();
+const radiusHot=Number((await p.locator('.sensor-data small').innerText()).match(/\d+/)[0]);
+assert.ok(radiusHot<radiusInitial);
+console.log('地形→操控→传感器', {initialFog,hull,hotFog:await fog(),radiusInitial,radiusHot});
+await p.getByRole('button',{name:'规划返航'}).click();
+assert.match(await p.getByRole('status').innerText(),/仅依据地形/);
+const before=await p.getByRole('status').innerText();
+const preRoute=(await readLog()).route;
+await p.getByRole('button',{name:/封存当前位置样本/}).click();
+assert.equal(await p.getByText('活跃喷口',{exact:true}).count(),1);
+assert.match(await p.locator('.event-list li').first().innerText(),/封存.*活跃喷口/);
+assert.equal(await p.getByRole('button',{name:'沿规划线路返航'}).count(),0);
+await p.getByRole('button',{name:'规划返航'}).click();
+const after=await p.getByRole('status').innerText();
+assert.match(after,/已纳入样本风险/);
+assert.equal(preRoute.hasEvidence,false);
+assert.equal((await readLog()).route.hasEvidence,true);
+console.log('扫描→坐标→采样→返航', {before,after});
+await p.screenshot({path:new URL('./logs/survey.png',import.meta.url).pathname,fullPage:true});
+await p.getByRole('button',{name:'沿规划线路返航'}).click();
+await p.getByText('已安全返回').waitFor({timeout:20000});
+const log=await readLog();
+assert.equal(log.outcome,'returned');
+assert.equal(log.samples.length,1);
+assert.equal(log.readings.length,2);
+assert.ok(log.events.some(e=>e.type==='route'));
+assert.ok(log.events.some(e=>e.type==='dock'));
+console.log('返航→日志→导出', log.events.map(e=>e.type).join(','));
+await p.setViewportSize({width:375,height:800});
+await p.reload();
+assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=375));
+await p.screenshot({path:new URL('./logs/mobile.png',import.meta.url).pathname,fullPage:true});
+assert.deepEqual(errors,[]);
+console.log('375 px 无横向溢出，页面运行错误 0');
+} finally { await browser.close(); }

@@ -1,0 +1,65 @@
+{
+  "before": {
+    "count": 767,
+    "sha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b"
+  },
+  "after": {
+    "count": 827,
+    "sha256": "39068b3e2f5f94e143b93a3dfed27ffb7f9a072b5329739d4297dfa36d4d1e4b"
+  },
+  "newEntries": 60,
+  "projects": [
+    {
+      "appended": 15,
+      "total": 782,
+      "project": "jdk-058",
+      "promptSha256": "e5237c4e5092c3c9fe575d2a8c1da5f78130be4bda7571d4789a78810a7123ad",
+      "bankSha256": "92dd0415a45ba8f27fe7d3e1986ce26aac01c9b5c482134b89e2f12863638f82",
+      "beforeSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+      "range": [
+        768,
+        782
+      ],
+      "status": "pending-p6-and-file-necessity"
+    },
+    {
+      "appended": 15,
+      "total": 797,
+      "project": "jdk-059",
+      "promptSha256": "1324eb8d57625bd13b8e389e171ed925dd479377c7a056dda29059517757ea70",
+      "bankSha256": "4ebd38916aa02e916c1b4332028423bd97c9c340b4309fa3891dba4870e43eb4",
+      "beforeSha256": "92dd0415a45ba8f27fe7d3e1986ce26aac01c9b5c482134b89e2f12863638f82",
+      "range": [
+        783,
+        797
+      ],
+      "status": "pending-p6-and-file-necessity"
+    },
+    {
+      "appended": 15,
+      "total": 812,
+      "project": "jdk-060",
+      "promptSha256": "fb11d1f2a17119dc2a1926d95f6cf9bb03c8a7fdd2127140e80c98a9b6eac5e9",
+      "bankSha256": "b4291e6677e59867248d16ca7c1338f935952ca0edd09ed7a42f7a7ebe0b6c28",
+      "beforeSha256": "4ebd38916aa02e916c1b4332028423bd97c9c340b4309fa3891dba4870e43eb4",
+      "range": [
+        798,
+        812
+      ],
+      "status": "pending-p6-and-file-necessity"
+    },
+    {
+      "appended": 15,
+      "total": 827,
+      "project": "jdk-061",
+      "promptSha256": "e0be89d81f55d70185bd70bbf87e0c9f2d0b6b5b2995c2a25df842b41907118a",
+      "bankSha256": "39068b3e2f5f94e143b93a3dfed27ffb7f9a072b5329739d4297dfa36d4d1e4b",
+      "beforeSha256": "b4291e6677e59867248d16ca7c1338f935952ca0edd09ed7a42f7a7ebe0b6c28",
+      "range": [
+        813,
+        827
+      ],
+      "status": "pending-p6-and-file-necessity"
+    }
+  ]
+}

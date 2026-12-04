@@ -1,0 +1,13 @@
+{
+  "appended": 15,
+  "total": 782,
+  "project": "jdk-058",
+  "promptSha256": "e5237c4e5092c3c9fe575d2a8c1da5f78130be4bda7571d4789a78810a7123ad",
+  "bankSha256": "92dd0415a45ba8f27fe7d3e1986ce26aac01c9b5c482134b89e2f12863638f82",
+  "beforeSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+  "range": [
+    768,
+    782
+  ],
+  "status": "pending-p6-and-file-necessity"
+}

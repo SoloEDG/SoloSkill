@@ -1,0 +1,2434 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "be497870a0a8fcb513aa8a05c8f29e1570e350084c9043740bff8448e205ecde",
+  "promptSha256": "e5237c4e5092c3c9fe575d2a8c1da5f78130be4bda7571d4789a78810a7123ad",
+  "status": "pending-p6-and-file-necessity",
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk058-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk058-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose -p jdk058-audit ps",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs http://127.0.0.1:8058",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "cohesion": "地形拥有地图场和渲染，潜航推进消费地形，扫描和样本分别读取水场。应用层把采集写入任务文档。返航根据地形和已有样本，不从 UI 反读状态。各模块仅通过 index.ts 提供公开入口。",
+    "pureFrontend": "Canvas 在浏览器绘制。React 状态保存任务，下载通过 Blob。nginx 只提供静态文件。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "terrain": "海床、海流、可见距离与地图",
+      "pilot": "推力、航向、能耗、艇体和碰撞",
+      "sensors": "温度及化学扫描、雷达方向和读数",
+      "samples": "随当前位置取水、样本判读及封存",
+      "mission": "样本风险参与的返航路径、日志及下载"
+    },
+    "interactions": [
+      {
+        "from": "terrain",
+        "to": "pilot",
+        "steps": "驶近温泉",
+        "expected": "水流、视距和抢滩损耗进入真实航行",
+        "observed": "目视 163→62 m，艇体余量 95%",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "pilot",
+        "to": "sensors",
+        "steps": "在母船和热泉边分别扫描",
+        "expected": "不同艇位产生不同扫描范围",
+        "observed": "温度扫描范围 127→48 m",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "sensors",
+        "to": "samples",
+        "steps": "依据温化扫描在热泉附近封存",
+        "expected": "新瓶使用当前艇位并判活跃喷口",
+        "observed": "活跃喷口写入封存清单和任务事件",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "samples",
+        "to": "mission",
+        "steps": "采样前后重规划、沿路线返航并下载",
+        "expected": "路线证据变化且日志带回样品",
+        "observed": "采样前只依地形，采样后纳入风险，导出结果 returned",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿用上一批的 10 道 0-1 和 5 道 Feature 题"
+  },
+  "review": {
+    "author": "/root",
+    "reviewer": "/root/typeset_060",
+    "independent": true,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "goal": "反求可证喷口隆起体积",
+      "difficulty": "困难",
+      "itemSha256": "88bee813c06bf31cd45cbc099f232f40b7cfc0bb9443f61a91c9bcee947bdb2b",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。海底深度沿坐标固定，任务日志只存访问轨迹",
+      "baselineGap": {
+        "quote": "我想用重复下潜的高度测线估计喷口下隆起的体积。",
+        "attempt": "重复经过同一坐标，查看海底深度",
+        "observed": "海底深度沿坐标固定，任务日志只存访问轨迹",
+        "expected": "反求可证喷口隆起体积",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两次测线有交叉、也有被岩壁挡住的空区。",
+          "reason": "交叉线只覆盖北半区时，不能把南区无数据当零隆起；两种可行参考校准的隆起体积给出上下界"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "下载须保留参考点和仍可成立的解释。",
+          "reason": "terrain测线与渲染、pilot沿航位观测高度、sensors漂移与校准、samples参考点时空证据、mission补测实验归档"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两次测线有交叉、也有被岩壁挡住的空区。",
+          "reason": "全局漂移、潮压形状和测线缺口共同制约每个可行地形面"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两次测线有交叉、也有被岩壁挡住的空区。",
+          "reasoning": "全局漂移、潮压形状和测线缺口共同制约每个可行地形面",
+          "failureCase": "交叉线只覆盖北半区时，不能把南区无数据当零隆起；两种可行参考校准的隆起体积给出上下界"
+        }
+      ],
+      "designDecision": {
+        "tension": "全局漂移、潮压形状和测线缺口共同制约每个可行地形面",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "交叉线只覆盖北半区时，不能把南区无数据当零隆起；两种可行参考校准的隆起体积给出上下界",
+        "baselineReuse": "海底深度沿坐标固定，任务日志只存访问轨迹",
+        "simplestApproach": "有全域重叠及同潮条件时高度差积分",
+        "remainingDecision": "全局漂移、潮压形状和测线缺口共同制约每个可行地形面",
+        "options": [
+          {
+            "approach": "有全域重叠及同潮条件时高度差积分",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "交叉线只覆盖北半区时，不能把南区无数据当零隆起；两种可行参考校准的隆起体积给出上下界"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "全局漂移、潮压形状和测线缺口共同制约每个可行地形面"
+          }
+        ],
+        "counterexample": {
+          "steps": "两次测线有交叉、也有被岩壁挡住的空区。",
+          "expected": "反求可证喷口隆起体积",
+          "wrongResult": "交叉线只覆盖北半区时，不能把南区无数据当零隆起；两种可行参考校准的隆起体积给出上下界",
+          "constraintQuote": "两次测线有交叉、也有被岩壁挡住的空区。",
+          "whyRoutineFixFails": "全局漂移、潮压形状和测线缺口共同制约每个可行地形面"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/surveyTracks.ts",
+          "action": "add",
+          "reason": "terrain测线与渲染"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "action": "modify",
+          "reason": "pilot沿航位观测高度"
+        },
+        {
+          "path": "src/features/sensors/lib/heightCalibration.ts",
+          "action": "add",
+          "reason": "sensors漂移与校准"
+        },
+        {
+          "path": "src/features/samples/model/rockReferences.ts",
+          "action": "add",
+          "reason": "samples参考点时空证据"
+        },
+        {
+          "path": "src/features/mission/model/events.ts",
+          "action": "modify",
+          "reason": "mission补测实验归档"
+        }
+      ],
+      "minimality": "所列路径是分工候选。全局漂移、潮压形状和测线缺口共同制约每个可行地形面。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想用重复下潜的高度测线估计喷口下隆起的体积。",
+          "expected": "反求可证喷口隆起体积"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两次测线有交叉、也有被岩壁挡住的空区。",
+          "expected": "满足共同约束并排除错误结果：交叉线只覆盖北半区时，不能把南区无数据当零隆起；两种可行参考校准的隆起体积给出上下界"
+        }
+      ],
+      "duplicates": {
+        "history": "#613 从阴影估计试片离纸高度；本题核验带同潮约束的跨轮次体积",
+        "line": 1335,
+        "batch": "058/gen-09 复原喷发年代；本题复原今天的体积"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain测线与渲染",
+          "pilot沿航位观测高度",
+          "sensors漂移与校准",
+          "samples参考点时空证据",
+          "mission补测实验归档"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。全局漂移、潮压形状和测线缺口共同制约每个可行地形面。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-02",
+      "goal": "给压缩浮囊信标分配可证回收等待区",
+      "difficulty": "困难",
+      "itemSha256": "0daa271adb71a5f92199b835348cf9d975d903abd59d140f6edf06a55de03bca",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。只有操作中的潜航器，地图是水平航区，无法布设自主升沉物体",
+      "baselineGap": {
+        "quote": "请加入水下回收信标。",
+        "attempt": "巡航后查看推进位置和返航航线",
+        "observed": "只有操作中的潜航器，地图是水平航区，无法布设自主升沉物体",
+        "expected": "给压缩浮囊信标分配可证回收等待区",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "软浮囊随压力压缩，海水密度和横流在几个深度层之间变化。",
+          "reason": "两个分别可回收的信标可能同一次水流下重叠在同一整备窗，也可能依次出水来得及换区"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "重新测一处密度后要更新尚未释放的方案，已放出的信标仍按真实释放条件推进。",
+          "reason": "terrain垂向层与海脊、pilot释放不随艇移动的物体、sensors记录水层上下界、mission求解脱离与漂移、mission按出水顺序调度回收窗口"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "软浮囊随压力压缩，海水密度和横流在几个深度层之间变化。",
+          "reason": "不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "软浮囊随压力压缩，海水密度和横流在几个深度层之间变化。",
+          "reasoning": "不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略",
+          "failureCase": "两个分别可回收的信标可能同一次水流下重叠在同一整备窗，也可能依次出水来得及换区"
+        }
+      ],
+      "designDecision": {
+        "tension": "不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "两个分别可回收的信标可能同一次水流下重叠在同一整备窗，也可能依次出水来得及换区",
+        "baselineReuse": "只有操作中的潜航器，地图是水平航区，无法布设自主升沉物体",
+        "simplestApproach": "固定分层内积分上升运动",
+        "remainingDecision": "不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略",
+        "options": [
+          {
+            "approach": "固定分层内积分上升运动",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "两个分别可回收的信标可能同一次水流下重叠在同一整备窗，也可能依次出水来得及换区"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略"
+          }
+        ],
+        "counterexample": {
+          "steps": "软浮囊随压力压缩，海水密度和横流在几个深度层之间变化。",
+          "expected": "给压缩浮囊信标分配可证回收等待区",
+          "wrongResult": "两个分别可回收的信标可能同一次水流下重叠在同一整备窗，也可能依次出水来得及换区",
+          "constraintQuote": "软浮囊随压力压缩，海水密度和横流在几个深度层之间变化。",
+          "whyRoutineFixFails": "不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/waterLayers.ts",
+          "action": "add",
+          "reason": "terrain垂向层与海脊"
+        },
+        {
+          "path": "src/features/pilot/ui/Helm.tsx",
+          "action": "modify",
+          "reason": "pilot释放不随艇移动的物体"
+        },
+        {
+          "path": "src/features/sensors/model/layerObservations.ts",
+          "action": "add",
+          "reason": "sensors记录水层上下界"
+        },
+        {
+          "path": "src/features/mission/lib/beaconRise.ts",
+          "action": "add",
+          "reason": "mission求解脱离与漂移"
+        },
+        {
+          "path": "src/features/mission/ui/MissionPanel.tsx",
+          "action": "modify",
+          "reason": "mission按出水顺序调度回收窗口"
+        }
+      ],
+      "minimality": "所列路径是分工候选。不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "请加入水下回收信标。",
+          "expected": "给压缩浮囊信标分配可证回收等待区"
+        },
+        {
+          "kind": "boundary",
+          "steps": "软浮囊随压力压缩，海水密度和横流在几个深度层之间变化。",
+          "expected": "满足共同约束并排除错误结果：两个分别可回收的信标可能同一次水流下重叠在同一整备窗，也可能依次出水来得及换区"
+        }
+      ],
+      "duplicates": {
+        "history": "#45 锚定浮标与船道宽度，本题验证不系缆升沉体的脱离顺序与回收位置",
+        "line": 89,
+        "batch": "058/gen-05 艇靠脐带拖回；本题信标自由上浮"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain垂向层与海脊",
+          "pilot释放不随艇移动的物体",
+          "sensors记录水层上下界",
+          "mission求解脱离与漂移",
+          "mission按出水顺序调度回收窗口"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。不可逆脱离改变升沉，同一层流约束同时绑定两只信标，母船按实际先后和整备耗时执行反馈策略。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-03",
+      "goal": "在结壳改变敏感面时复原历史信号",
+      "difficulty": "困难",
+      "itemSha256": "8e6bfdaae4006e36a3fa9da0d645507136feb6254ebfd168c2156b4ce8418455",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。读数是即时水场，改变标签不会改变历史测量响应",
+      "baselineGap": {
+        "quote": "我要安排一场下潜中的校准实验，区分探头表面结壳导致的漂移和真实温化梯度。",
+        "attempt": "沿航线反复扫描并在相同类别采样",
+        "observed": "读数是即时水场，改变标签不会改变历史测量响应",
+        "expected": "在结壳改变敏感面时复原历史信号",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两条扫描路线有相同终点读数时，沿途穿过一团热水和全程平缓但探头漂移应有不同的可证结论。",
+          "reason": "用相同末端的两个历史过程，光看终值会同时校成真实羽流"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "回看和下载保留各次校准前后的状态及对应样本，后测的标液不能直接覆盖旧读数。",
+          "reason": "terrain标液暴露场、sensors双面历史响应、sensors联合求解未知量、samples封存瓶校准参照、mission沿采样钟回看"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两条扫描路线有相同终点读数时，沿途穿过一团热水和全程平缓但探头漂移应有不同的可证结论。",
+          "reason": "标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两条扫描路线有相同终点读数时，沿途穿过一团热水和全程平缓但探头漂移应有不同的可证结论。",
+          "reasoning": "标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次",
+          "failureCase": "用相同末端的两个历史过程，光看终值会同时校成真实羽流"
+        }
+      ],
+      "designDecision": {
+        "tension": "标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "用相同末端的两个历史过程，光看终值会同时校成真实羽流",
+        "baselineReuse": "读数是即时水场，改变标签不会改变历史测量响应",
+        "simplestApproach": "按空白点拟合线性偏移",
+        "remainingDecision": "标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次",
+        "options": [
+          {
+            "approach": "按空白点拟合线性偏移",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "用相同末端的两个历史过程，光看终值会同时校成真实羽流"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次"
+          }
+        ],
+        "counterexample": {
+          "steps": "两条扫描路线有相同终点读数时，沿途穿过一团热水和全程平缓但探头漂移应有不同的可证结论。",
+          "expected": "在结壳改变敏感面时复原历史信号",
+          "wrongResult": "用相同末端的两个历史过程，光看终值会同时校成真实羽流",
+          "constraintQuote": "两条扫描路线有相同终点读数时，沿途穿过一团热水和全程平缓但探头漂移应有不同的可证结论。",
+          "whyRoutineFixFails": "标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/calibrationBaths.ts",
+          "action": "add",
+          "reason": "terrain标液暴露场"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "action": "modify",
+          "reason": "sensors双面历史响应"
+        },
+        {
+          "path": "src/features/sensors/lib/surfaceCalibration.ts",
+          "action": "add",
+          "reason": "sensors联合求解未知量"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "action": "modify",
+          "reason": "samples封存瓶校准参照"
+        },
+        {
+          "path": "src/features/mission/model/events.ts",
+          "action": "modify",
+          "reason": "mission沿采样钟回看"
+        }
+      ],
+      "minimality": "所列路径是分工候选。标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我要安排一场下潜中的校准实验，区分探头表面结壳导致的漂移和真实温化梯度。",
+          "expected": "在结壳改变敏感面时复原历史信号"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两条扫描路线有相同终点读数时，沿途穿过一团热水和全程平缓但探头漂移应有不同的可证结论。",
+          "expected": "满足共同约束并排除错误结果：用相同末端的两个历史过程，光看终值会同时校成真实羽流"
+        }
+      ],
+      "duplicates": {
+        "history": "#759 用姿态参考和惯导消除漂移；本题标液会改变两个敏感面的以后响应",
+        "line": 1801,
+        "batch": "058/feature-01 处理探头管内残液与真实峰；本题估计传感器表面不可逆变化"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain标液暴露场",
+          "sensors双面历史响应",
+          "sensors联合求解未知量",
+          "samples封存瓶校准参照",
+          "mission沿采样钟回看"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。标液会改变结壳进程，迟滞和增益共享隐状态，采样时间仅约束当次。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-04",
+      "goal": "从反向压力实验中定位海床入渗区",
+      "difficulty": "困难",
+      "itemSha256": "90a4f86367ec84ab756e626909fca2d3d868b9af4342d9c4625b7482cdaf4cb2",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。没有盐释放、地下运输、非静态体积分配",
+      "baselineGap": {
+        "quote": "海床有两种不同的水流通路，我想用少量无害示踪盐和双取水口区分近处短路回流与穿过海床后才重新冒出的流体。",
+        "attempt": "沿同一岩脊在两点做化学扫描",
+        "observed": "没有盐释放、地下运输、非静态体积分配",
+        "expected": "从反向压力实验中定位海床入渗区",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两类通路可能给出一致的首峰时差，但尾部重访、两个点的累计回收量、以及海床压力差的方向要能同时解释。",
+          "reason": "将流出海域的盐仍算在两处窗口中会使近路解释看似成立"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "已流出海域的盐也纳入质量收支，窗内峰值相同但总量不足的通路应被排除，任务记录需能回到对应释放和采样时段。",
+          "reason": "terrain地下通路边界、terrain输运质量收支、sensors双口历史采样、samples反压留出证据、mission显示可替代源与归档"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两类通路可能给出一致的首峰时差，但尾部重访、两个点的累计回收量、以及海床压力差的方向要能同时解释。",
+          "reason": "两通路首波相同，要让尾部回返及总量满足同一海床透水模型"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两类通路可能给出一致的首峰时差，但尾部重访、两个点的累计回收量、以及海床压力差的方向要能同时解释。",
+          "reasoning": "两通路首波相同，要让尾部回返及总量满足同一海床透水模型",
+          "failureCase": "将流出海域的盐仍算在两处窗口中会使近路解释看似成立"
+        }
+      ],
+      "designDecision": {
+        "tension": "两通路首波相同，要让尾部回返及总量满足同一海床透水模型",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "将流出海域的盐仍算在两处窗口中会使近路解释看似成立",
+        "baselineReuse": "没有盐释放、地下运输、非静态体积分配",
+        "simplestApproach": "双点浓度峰互相关",
+        "remainingDecision": "两通路首波相同，要让尾部回返及总量满足同一海床透水模型",
+        "options": [
+          {
+            "approach": "双点浓度峰互相关",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "将流出海域的盐仍算在两处窗口中会使近路解释看似成立"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "两通路首波相同，要让尾部回返及总量满足同一海床透水模型"
+          }
+        ],
+        "counterexample": {
+          "steps": "两类通路可能给出一致的首峰时差，但尾部重访、两个点的累计回收量、以及海床压力差的方向要能同时解释。",
+          "expected": "从反向压力实验中定位海床入渗区",
+          "wrongResult": "将流出海域的盐仍算在两处窗口中会使近路解释看似成立",
+          "constraintQuote": "两类通路可能给出一致的首峰时差，但尾部重访、两个点的累计回收量、以及海床压力差的方向要能同时解释。",
+          "whyRoutineFixFails": "两通路首波相同，要让尾部回返及总量满足同一海床透水模型"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/permeability.ts",
+          "action": "add",
+          "reason": "terrain地下通路边界"
+        },
+        {
+          "path": "src/features/terrain/lib/saltTransport.ts",
+          "action": "add",
+          "reason": "terrain输运质量收支"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "action": "modify",
+          "reason": "sensors双口历史采样"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "action": "modify",
+          "reason": "samples反压留出证据"
+        },
+        {
+          "path": "src/features/mission/ui/MissionPanel.tsx",
+          "action": "modify",
+          "reason": "mission显示可替代源与归档"
+        }
+      ],
+      "minimality": "所列路径是分工候选。两通路首波相同，要让尾部回返及总量满足同一海床透水模型。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "海床有两种不同的水流通路，我想用少量无害示踪盐和双取水口区分近处短路回流与穿过海床后才重新冒出的流体。",
+          "expected": "从反向压力实验中定位海床入渗区"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两类通路可能给出一致的首峰时差，但尾部重访、两个点的累计回收量、以及海床压力差的方向要能同时解释。",
+          "expected": "满足共同约束并排除错误结果：将流出海域的盐仍算在两处窗口中会使近路解释看似成立"
+        }
+      ],
+      "duplicates": {
+        "history": "#676 浇水判断器物开裂会不会漏；本题推断海床入渗域并从反压复核两路径",
+        "line": 1532,
+        "batch": "058/gen-07 直接安排可用样本体积，本题反推地下通路"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain地下通路边界",
+          "terrain输运质量收支",
+          "sensors双口历史采样",
+          "samples反压留出证据",
+          "mission显示可替代源与归档"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。两通路首波相同，要让尾部回返及总量满足同一海床透水模型。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-05",
+      "goal": "控制贴绕脐带将断电艇拖回",
+      "difficulty": "困难",
+      "itemSha256": "d309cc7727db9aad1191f58c0081e528f3d1ef490c88df67cd1433fec94a762e",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。当前路线只记录自由航点，没有线缆形态或母船锚点编辑",
+      "baselineGap": {
+        "quote": "给母船和潜航器之间加一条可收放的拖曳脐带，让我能在水下断电时把艇拖回。",
+        "attempt": "岸绕岩角后点返航，查看艇到母船的线",
+        "observed": "当前路线只记录自由航点，没有线缆形态或母船锚点编辑",
+        "expected": "控制贴绕脐带将断电艇拖回",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "收短直线距离有时反而加大岩角处张力，靠近岩角和绕回原侧的路线虽然终点相同，却可能有完全不同的收缆历史。",
+          "reason": "较短投影长度仍可在张力上限前封死回撤"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "中途切换母船锚点或放缆速度时要保留已经形成的贴绕，显示何处因缆长、张力或水流而不可继续，任务日志可回看首次受阻的位置。",
+          "reason": "terrain维护接触轮廓、pilot收放艇缆状态、pilot分支接触求解、mission回撤路线与限制、terrain画真实受力路线"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "收短直线距离有时反而加大岩角处张力，靠近岩角和绕回原侧的路线虽然终点相同，却可能有完全不同的收缆历史。",
+          "reason": "需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "收短直线距离有时反而加大岩角处张力，靠近岩角和绕回原侧的路线虽然终点相同，却可能有完全不同的收缆历史。",
+          "reasoning": "需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态",
+          "failureCase": "较短投影长度仍可在张力上限前封死回撤"
+        }
+      ],
+      "designDecision": {
+        "tension": "需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "较短投影长度仍可在张力上限前封死回撤",
+        "baselineReuse": "当前路线只记录自由航点，没有线缆形态或母船锚点编辑",
+        "simplestApproach": "按艇船欧氏距离上限控制",
+        "remainingDecision": "需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态",
+        "options": [
+          {
+            "approach": "按艇船欧氏距离上限控制",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "较短投影长度仍可在张力上限前封死回撤"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态"
+          }
+        ],
+        "counterexample": {
+          "steps": "收短直线距离有时反而加大岩角处张力，靠近岩角和绕回原侧的路线虽然终点相同，却可能有完全不同的收缆历史。",
+          "expected": "控制贴绕脐带将断电艇拖回",
+          "wrongResult": "较短投影长度仍可在张力上限前封死回撤",
+          "constraintQuote": "收短直线距离有时反而加大岩角处张力，靠近岩角和绕回原侧的路线虽然终点相同，却可能有完全不同的收缆历史。",
+          "whyRoutineFixFails": "需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/rockContact.ts",
+          "action": "add",
+          "reason": "terrain维护接触轮廓"
+        },
+        {
+          "path": "src/features/pilot/model/umbilical.ts",
+          "action": "add",
+          "reason": "pilot收放艇缆状态"
+        },
+        {
+          "path": "src/features/pilot/lib/cableForces.ts",
+          "action": "add",
+          "reason": "pilot分支接触求解"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "action": "modify",
+          "reason": "mission回撤路线与限制"
+        },
+        {
+          "path": "src/features/terrain/lib/drawChart.ts",
+          "action": "modify",
+          "reason": "terrain画真实受力路线"
+        }
+      ],
+      "minimality": "所列路径是分工候选。需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "给母船和潜航器之间加一条可收放的拖曳脐带，让我能在水下断电时把艇拖回。",
+          "expected": "控制贴绕脐带将断电艇拖回"
+        },
+        {
+          "kind": "boundary",
+          "steps": "收短直线距离有时反而加大岩角处张力，靠近岩角和绕回原侧的路线虽然终点相同，却可能有完全不同的收缆历史。",
+          "expected": "满足共同约束并排除错误结果：较短投影长度仍可在张力上限前封死回撤"
+        }
+      ],
+      "duplicates": {
+        "history": "#45 锚链选型维持标间通道；本题处理拖曳软缆障碍缠绕及解缠序列",
+        "line": 89,
+        "batch": "058/gen-02 同需母船回收，但释放信标无拖带和可逆接触"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain维护接触轮廓",
+          "pilot收放艇缆状态",
+          "pilot分支接触求解",
+          "mission回撤路线与限制",
+          "terrain画真实受力路线"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。需判断同一终点不同缠绕历史下力学可行及反向恢复，收缆顺序依赖接触状态。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-06",
+      "goal": "从海底证据挑可稳定采样的三脚座部署时段",
+      "difficulty": "困难",
+      "itemSha256": "8d581dd41757d8413d4b610a4f38cae2f53c8e754640b46dc73bd7d10db7eb07",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。海底障碍只有通行标志，样瓶只有温度与溶质",
+      "baselineGap": {
+        "quote": "我想核对在热泉斜坡上布设的三个取样底座是否能撑过一次水流周期。",
+        "attempt": "浏览地形、航行到斜坡并采样",
+        "observed": "海底障碍只有通行标志，样瓶只有温度与溶质",
+        "expected": "从海底证据挑可稳定采样的三脚座部署时段",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两处具有相同平均坡度和最大流速的站点，可能因一只脚落在软泥或周期变向后先抬脚而有不同的稳定窗口。",
+          "reason": "相同平均坡度下，只有一只脚落软泥的朝向在半周期后丢失稳定性"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "测量不足时显示证据允许的部署时段范围。",
+          "reason": "terrain读泥层和剖面、pilot布设时间与朝向、samples泥样对应站点和深度、mission算侧翻沉陷证据、terrain绘时间窗、支脚"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两处具有相同平均坡度和最大流速的站点，可能因一只脚落在软泥或周期变向后先抬脚而有不同的稳定窗口。",
+          "reason": "接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两处具有相同平均坡度和最大流速的站点，可能因一只脚落在软泥或周期变向后先抬脚而有不同的稳定窗口。",
+          "reasoning": "接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳",
+          "failureCase": "相同平均坡度下，只有一只脚落软泥的朝向在半周期后丢失稳定性"
+        }
+      ],
+      "designDecision": {
+        "tension": "接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "相同平均坡度下，只有一只脚落软泥的朝向在半周期后丢失稳定性",
+        "baselineReuse": "海底障碍只有通行标志，样瓶只有温度与溶质",
+        "simplestApproach": "按坡度和峰值流速选址",
+        "remainingDecision": "接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳",
+        "options": [
+          {
+            "approach": "按坡度和峰值流速选址",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "相同平均坡度下，只有一只脚落软泥的朝向在半周期后丢失稳定性"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳"
+          }
+        ],
+        "counterexample": {
+          "steps": "两处具有相同平均坡度和最大流速的站点，可能因一只脚落在软泥或周期变向后先抬脚而有不同的稳定窗口。",
+          "expected": "从海底证据挑可稳定采样的三脚座部署时段",
+          "wrongResult": "相同平均坡度下，只有一只脚落软泥的朝向在半周期后丢失稳定性",
+          "constraintQuote": "两处具有相同平均坡度和最大流速的站点，可能因一只脚落在软泥或周期变向后先抬脚而有不同的稳定窗口。",
+          "whyRoutineFixFails": "接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/mudSupport.ts",
+          "action": "add",
+          "reason": "terrain读泥层和剖面"
+        },
+        {
+          "path": "src/features/pilot/ui/Helm.tsx",
+          "action": "modify",
+          "reason": "pilot布设时间与朝向"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "action": "modify",
+          "reason": "samples泥样对应站点和深度"
+        },
+        {
+          "path": "src/features/mission/lib/footingStability.ts",
+          "action": "add",
+          "reason": "mission算侧翻沉陷证据"
+        },
+        {
+          "path": "src/features/terrain/lib/drawChart.ts",
+          "action": "modify",
+          "reason": "terrain绘时间窗、支脚"
+        }
+      ],
+      "minimality": "所列路径是分工候选。接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想核对在热泉斜坡上布设的三个取样底座是否能撑过一次水流周期。",
+          "expected": "从海底证据挑可稳定采样的三脚座部署时段"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两处具有相同平均坡度和最大流速的站点，可能因一只脚落在软泥或周期变向后先抬脚而有不同的稳定窗口。",
+          "expected": "满足共同约束并排除错误结果：相同平均坡度下，只有一只脚落软泥的朝向在半周期后丢失稳定性"
+        }
+      ],
+      "duplicates": {
+        "history": "#40 根据脚点移动约束帮助角色换脚；本题用海流与泥层验证实体底座多脚支持历史",
+        "line": 79,
+        "batch": "058/feature-03 验本艇回收；本题验布设的静置底座"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain读泥层和剖面",
+          "pilot布设时间与朝向",
+          "samples泥样对应站点和深度",
+          "mission算侧翻沉陷证据",
+          "terrain绘时间窗、支脚"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。接触支撑切换会启动滑移或沉陷，必须积分并比较谁先向上失稳。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-07",
+      "goal": "保证两处取样不重复分配同一释放批次",
+      "difficulty": "困难",
+      "itemSha256": "a72e7870eb4f668823902e6cf8ca035057112211ca74c8e7f5c61ddee0edd0cc",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。样本互相独立，只记录当点属性",
+      "baselineGap": {
+        "quote": "为分叉水道加入一次跟踪同一水团并在两处截取的任务。",
+        "attempt": "沿两条路线取样并导出",
+        "observed": "样本互相独立，只记录当点属性",
+        "expected": "保证两处取样不重复分配同一释放批次",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "上游多开一秒取样会改变分叉的水头和几个回流环的分流，既可能提前把支路里的水带到下游，也可能截走下游原本需要的批次。",
+          "reason": "上游增加一秒可能让下游少取得可用成分，重叠窗口不能分别取最大值相加"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用一组有汇合回流的数据核对两次采样不会重复认领同一份释放量，标签和任务记录要给出取得量、未确认来源与出界量。",
+          "reason": "terrain分叉与量守恒、sensors显示可达批次、samples按瓶分配、samples输出来源和不确定区间、mission记录流程与窗口"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "上游多开一秒取样会改变分叉的水头和几个回流环的分流，既可能提前把支路里的水带到下游，也可能截走下游原本需要的批次。",
+          "reason": "回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "上游多开一秒取样会改变分叉的水头和几个回流环的分流，既可能提前把支路里的水带到下游，也可能截走下游原本需要的批次。",
+          "reasoning": "回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择",
+          "failureCase": "上游增加一秒可能让下游少取得可用成分，重叠窗口不能分别取最大值相加"
+        }
+      ],
+      "designDecision": {
+        "tension": "回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "上游增加一秒可能让下游少取得可用成分，重叠窗口不能分别取最大值相加",
+        "baselineReuse": "样本互相独立，只记录当点属性",
+        "simplestApproach": "按平均流速平移两个取样窗口",
+        "remainingDecision": "回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择",
+        "options": [
+          {
+            "approach": "按平均流速平移两个取样窗口",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "上游增加一秒可能让下游少取得可用成分，重叠窗口不能分别取最大值相加"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择"
+          }
+        ],
+        "counterexample": {
+          "steps": "上游多开一秒取样会改变分叉的水头和几个回流环的分流，既可能提前把支路里的水带到下游，也可能截走下游原本需要的批次。",
+          "expected": "保证两处取样不重复分配同一释放批次",
+          "wrongResult": "上游增加一秒可能让下游少取得可用成分，重叠窗口不能分别取最大值相加",
+          "constraintQuote": "上游多开一秒取样会改变分叉的水头和几个回流环的分流，既可能提前把支路里的水带到下游，也可能截走下游原本需要的批次。",
+          "whyRoutineFixFails": "回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/lib/parcelTransport.ts",
+          "action": "add",
+          "reason": "terrain分叉与量守恒"
+        },
+        {
+          "path": "src/features/sensors/ui/SensorPanel.tsx",
+          "action": "modify",
+          "reason": "sensors显示可达批次"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "action": "modify",
+          "reason": "samples按瓶分配"
+        },
+        {
+          "path": "src/features/samples/lib/allocateParcels.ts",
+          "action": "add",
+          "reason": "samples输出来源和不确定区间"
+        },
+        {
+          "path": "src/features/mission/model/events.ts",
+          "action": "modify",
+          "reason": "mission记录流程与窗口"
+        }
+      ],
+      "minimality": "所列路径是分工候选。回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "为分叉水道加入一次跟踪同一水团并在两处截取的任务。",
+          "expected": "保证两处取样不重复分配同一释放批次"
+        },
+        {
+          "kind": "boundary",
+          "steps": "上游多开一秒取样会改变分叉的水头和几个回流环的分流，既可能提前把支路里的水带到下游，也可能截走下游原本需要的批次。",
+          "expected": "满足共同约束并排除错误结果：上游增加一秒可能让下游少取得可用成分，重叠窗口不能分别取最大值相加"
+        }
+      ],
+      "duplicates": {
+        "history": "#583 音频频带定长取样辅助挑战；本题核验两个瓶同时夺取同一释放量",
+        "line": 1237,
+        "batch": "058/gen-04 用示踪推断渗流，本题在既知水道求真实截取量"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain分叉与量守恒",
+          "sensors显示可达批次",
+          "samples按瓶分配",
+          "samples输出来源和不确定区间",
+          "mission记录流程与窗口"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。回流共用库存物质，而且上游收集开度改变水头与下游到达时刻，两个窗口需要联立输运和操作选择。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-08",
+      "goal": "辨别推进尾迹与自然浑浊造成的测量污染",
+      "difficulty": "困难",
+      "itemSha256": "40f6fab70eea7fa4e00fcef5efab8038e881830d2d190444ee251dba9c88eaa6",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。历史只影响位置、艇体、电量，当前水场不受推进污染",
+      "baselineGap": {
+        "quote": "我要在浑浊海区取样时判断潜航器自身的推进尾迹污染了多少读数。",
+        "attempt": "高低推力走到同一测点并扫描、封存",
+        "observed": "历史只影响位置、艇体、电量，当前水场不受推进污染",
+        "expected": "辨别推进尾迹与自然浑浊造成的测量污染",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请允许玩家放置一只不开推进器的参考探头，比较原地等待、背流接近和高推力快速到达三种测量。",
+          "reason": "艇从暂时清澈的一侧进入仍会被较早尾迹回卷污染"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "采样验收用同样的末端位置、不同驶入历史检查读数和封存标记，并能用日志回看造成偏差的那一次推进。",
+          "reason": "terrain叠加回流尾迹、pilot输出动作轨迹剂量、sensors无推进参考探头、samples污染标记及证据、mission历史追因"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请允许玩家放置一只不开推进器的参考探头，比较原地等待、背流接近和高推力快速到达三种测量。",
+          "reason": "推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请允许玩家放置一只不开推进器的参考探头，比较原地等待、背流接近和高推力快速到达三种测量。",
+          "reasoning": "推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证",
+          "failureCase": "艇从暂时清澈的一侧进入仍会被较早尾迹回卷污染"
+        }
+      ],
+      "designDecision": {
+        "tension": "推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "艇从暂时清澈的一侧进入仍会被较早尾迹回卷污染",
+        "baselineReuse": "历史只影响位置、艇体、电量，当前水场不受推进污染",
+        "simplestApproach": "按最近一次推进残留半径标样本",
+        "remainingDecision": "推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证",
+        "options": [
+          {
+            "approach": "按最近一次推进残留半径标样本",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "艇从暂时清澈的一侧进入仍会被较早尾迹回卷污染"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证"
+          }
+        ],
+        "counterexample": {
+          "steps": "请允许玩家放置一只不开推进器的参考探头，比较原地等待、背流接近和高推力快速到达三种测量。",
+          "expected": "辨别推进尾迹与自然浑浊造成的测量污染",
+          "wrongResult": "艇从暂时清澈的一侧进入仍会被较早尾迹回卷污染",
+          "constraintQuote": "请允许玩家放置一只不开推进器的参考探头，比较原地等待、背流接近和高推力快速到达三种测量。",
+          "whyRoutineFixFails": "推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/vehicleWake.ts",
+          "action": "add",
+          "reason": "terrain叠加回流尾迹"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "action": "modify",
+          "reason": "pilot输出动作轨迹剂量"
+        },
+        {
+          "path": "src/features/sensors/model/referenceProbe.ts",
+          "action": "add",
+          "reason": "sensors无推进参考探头"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "action": "modify",
+          "reason": "samples污染标记及证据"
+        },
+        {
+          "path": "src/features/mission/ui/MissionPanel.tsx",
+          "action": "modify",
+          "reason": "mission历史追因"
+        }
+      ],
+      "minimality": "所列路径是分工候选。推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我要在浑浊海区取样时判断潜航器自身的推进尾迹污染了多少读数。",
+          "expected": "辨别推进尾迹与自然浑浊造成的测量污染"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请允许玩家放置一只不开推进器的参考探头，比较原地等待、背流接近和高推力快速到达三种测量。",
+          "expected": "满足共同约束并排除错误结果：艇从暂时清澈的一侧进入仍会被较早尾迹回卷污染"
+        }
+      ],
+      "duplicates": {
+        "history": "#603 按航天器喷流沉积保护太阳翼；本题分离海水里由艇自身生成的测量偏差",
+        "line": 1301,
+        "batch": "058/feature-01 假峰在取水管内；本题尾迹存在于航道水体"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain叠加回流尾迹",
+          "pilot输出动作轨迹剂量",
+          "sensors无推进参考探头",
+          "samples污染标记及证据",
+          "mission历史追因"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。推进尾迹经过地形回流，有时污染未来扫描，两位置相同的自然背景须借助异地参考同时可证。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-09",
+      "goal": "在若干有缺层的沉积芯中关联同一次喷发",
+      "difficulty": "困难",
+      "itemSha256": "eac42832d982147c42ce6397a277a99e7f9234fe3a4d572c6b06999fcc51843a",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。四个水样的当点读数，无带深度层序的实物或年代证据",
+      "baselineGap": {
+        "quote": "请加入采集多条海底沉积芯的任务，我要在不同地点追踪同一喷发留下的夹层。",
+        "attempt": "多点封存和检查任务日志",
+        "observed": "四个水样的当点读数，无带深度层序的实物或年代证据",
+        "expected": "在若干有缺层的沉积芯中关联同一次喷发",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "一根芯里几条相似黑带容易由不同喷发形成，两地还能出现不同缺层，简单对齐颜色峰会得出冲突的时间顺序。",
+          "reason": "两对黑带单独吻合，合并后时间顺序交叉；补芯可推翻其中之一"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "补采一条短芯时，已有解释要按真实新增信息被保留或排除，归档一并保存原始深度和推断后的年代区间。",
+          "reason": "terrain采芯位置和分层证据、samples多层芯的材料编辑、samples跨芯共同事件模型、mission补采证据迭代、terrain地图上查看原深度的跨芯对照"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "一根芯里几条相似黑带容易由不同喷发形成，两地还能出现不同缺层，简单对齐颜色峰会得出冲突的时间顺序。",
+          "reason": "需在共同时间偏序下解释压密、缺层与相似的重复标记"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "一根芯里几条相似黑带容易由不同喷发形成，两地还能出现不同缺层，简单对齐颜色峰会得出冲突的时间顺序。",
+          "reasoning": "需在共同时间偏序下解释压密、缺层与相似的重复标记",
+          "failureCase": "两对黑带单独吻合，合并后时间顺序交叉；补芯可推翻其中之一"
+        }
+      ],
+      "designDecision": {
+        "tension": "需在共同时间偏序下解释压密、缺层与相似的重复标记",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "两对黑带单独吻合，合并后时间顺序交叉；补芯可推翻其中之一",
+        "baselineReuse": "四个水样的当点读数，无带深度层序的实物或年代证据",
+        "simplestApproach": "按颜色峰逐条配对",
+        "remainingDecision": "需在共同时间偏序下解释压密、缺层与相似的重复标记",
+        "options": [
+          {
+            "approach": "按颜色峰逐条配对",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "两对黑带单独吻合，合并后时间顺序交叉；补芯可推翻其中之一"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "需在共同时间偏序下解释压密、缺层与相似的重复标记"
+          }
+        ],
+        "counterexample": {
+          "steps": "一根芯里几条相似黑带容易由不同喷发形成，两地还能出现不同缺层，简单对齐颜色峰会得出冲突的时间顺序。",
+          "expected": "在若干有缺层的沉积芯中关联同一次喷发",
+          "wrongResult": "两对黑带单独吻合，合并后时间顺序交叉；补芯可推翻其中之一",
+          "constraintQuote": "一根芯里几条相似黑带容易由不同喷发形成，两地还能出现不同缺层，简单对齐颜色峰会得出冲突的时间顺序。",
+          "whyRoutineFixFails": "需在共同时间偏序下解释压密、缺层与相似的重复标记"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/coreSites.ts",
+          "action": "add",
+          "reason": "terrain采芯位置和分层证据"
+        },
+        {
+          "path": "src/features/samples/model/cores.ts",
+          "action": "add",
+          "reason": "samples多层芯的材料编辑"
+        },
+        {
+          "path": "src/features/samples/lib/correlateEruptions.ts",
+          "action": "add",
+          "reason": "samples跨芯共同事件模型"
+        },
+        {
+          "path": "src/features/mission/model/events.ts",
+          "action": "modify",
+          "reason": "mission补采证据迭代"
+        },
+        {
+          "path": "src/features/terrain/lib/drawChart.ts",
+          "action": "modify",
+          "reason": "terrain地图上查看原深度的跨芯对照"
+        }
+      ],
+      "minimality": "所列路径是分工候选。需在共同时间偏序下解释压密、缺层与相似的重复标记。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "请加入采集多条海底沉积芯的任务，我要在不同地点追踪同一喷发留下的夹层。",
+          "expected": "在若干有缺层的沉积芯中关联同一次喷发"
+        },
+        {
+          "kind": "boundary",
+          "steps": "一根芯里几条相似黑带容易由不同喷发形成，两地还能出现不同缺层，简单对齐颜色峰会得出冲突的时间顺序。",
+          "expected": "满足共同约束并排除错误结果：两对黑带单独吻合，合并后时间顺序交叉；补芯可推翻其中之一"
+        }
+      ],
+      "duplicates": {
+        "history": "#449 对齐同一事件的多个声音关联；本题证实稀疏年代和冲刷造成的缺层顺序",
+        "line": 897,
+        "batch": "058/gen-01 从今年高度差估算体积；本题跨芯关联古事件"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain采芯位置和分层证据",
+          "samples多层芯的材料编辑",
+          "samples跨芯共同事件模型",
+          "mission补采证据迭代",
+          "terrain地图上查看原深度的跨芯对照"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。需在共同时间偏序下解释压密、缺层与相似的重复标记。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-10",
+      "goal": "预报汽泡遮断和能采样的持续浸润区",
+      "difficulty": "困难",
+      "itemSha256": "98e550824892d91b6da974972c8877ee237ed399791b0b5034c9f759c3cce147",
+      "categoryEvidence": "新增独立的可操作业务环节，与既有地形、航行或测量数据共享事实。按当前温度、化学即时分类，无压力、相态、可浸润时段",
+      "baselineGap": {
+        "quote": "我想绘出喷口附近温压变化导致的液态和含汽区分界，判断探头在哪儿会因汽泡短暂失去液体接触。",
+        "attempt": "到喷口扫温并直接封瓶",
+        "observed": "按当前温度、化学即时分类，无压力、相态、可浸润时段",
+        "expected": "预报汽泡遮断和能采样的持续浸润区",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "相同温度可能对应两个相态，临界处跨过饱和线后的成核延迟也可能使升温和降温结果不同。",
+          "reason": "两次过阈值后只有充分等待的一次产生汽泡，短时缺接触会改有效采样"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "采样模块按实际持续浸润的时段评价瓶子是否可用，回看和下载要能区分压力未知、汽泡遮断和能确认的相态转换。",
+          "reason": "terrain表示温压分界、sensors热压散射时钟、sensors相变推断和延迟、samples液体接触验收、mission规划复测与归档"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "相同温度可能对应两个相态，临界处跨过饱和线后的成核延迟也可能使升温和降温结果不同。",
+          "reason": "压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "相同温度可能对应两个相态，临界处跨过饱和线后的成核延迟也可能使升温和降温结果不同。",
+          "reasoning": "压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移",
+          "failureCase": "两次过阈值后只有充分等待的一次产生汽泡，短时缺接触会改有效采样"
+        }
+      ],
+      "designDecision": {
+        "tension": "压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "两次过阈值后只有充分等待的一次产生汽泡，短时缺接触会改有效采样",
+        "baselineReuse": "按当前温度、化学即时分类，无压力、相态、可浸润时段",
+        "simplestApproach": "以温度阈值分类相态",
+        "remainingDecision": "压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移",
+        "options": [
+          {
+            "approach": "以温度阈值分类相态",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "两次过阈值后只有充分等待的一次产生汽泡，短时缺接触会改有效采样"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移"
+          }
+        ],
+        "counterexample": {
+          "steps": "相同温度可能对应两个相态，临界处跨过饱和线后的成核延迟也可能使升温和降温结果不同。",
+          "expected": "预报汽泡遮断和能采样的持续浸润区",
+          "wrongResult": "两次过阈值后只有充分等待的一次产生汽泡，短时缺接触会改有效采样",
+          "constraintQuote": "相同温度可能对应两个相态，临界处跨过饱和线后的成核延迟也可能使升温和降温结果不同。",
+          "whyRoutineFixFails": "压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/phaseField.ts",
+          "action": "add",
+          "reason": "terrain表示温压分界"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "action": "modify",
+          "reason": "sensors热压散射时钟"
+        },
+        {
+          "path": "src/features/sensors/lib/phaseEvidence.ts",
+          "action": "add",
+          "reason": "sensors相变推断和延迟"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "action": "modify",
+          "reason": "samples液体接触验收"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "action": "modify",
+          "reason": "mission规划复测与归档"
+        }
+      ],
+      "minimality": "所列路径是分工候选。压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想绘出喷口附近温压变化导致的液态和含汽区分界，判断探头在哪儿会因汽泡短暂失去液体接触。",
+          "expected": "预报汽泡遮断和能采样的持续浸润区"
+        },
+        {
+          "kind": "boundary",
+          "steps": "相同温度可能对应两个相态，临界处跨过饱和线后的成核延迟也可能使升温和降温结果不同。",
+          "expected": "满足共同约束并排除错误结果：两次过阈值后只有充分等待的一次产生汽泡，短时缺接触会改有效采样"
+        }
+      ],
+      "duplicates": {
+        "history": "#601 按热容量决定喷口降额与实际飞行；本题应证实周围水汽接触对封瓶的影响",
+        "line": 1295,
+        "batch": "058/gen-03 传感面结壳漂移；本题物质相态及失去液体接触"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain表示温压分界",
+          "sensors热压散射时钟",
+          "sensors相变推断和延迟",
+          "samples液体接触验收",
+          "mission规划复测与归档"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。压力共同改变饱和温度，仪器迟滞与成核迟滞不可合并为一个固定时移。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-01",
+      "goal": "从现有扫描中分离拖尾和窄羽流",
+      "difficulty": "困难",
+      "itemSha256": "3decfbc6a13268ffa5b1dc822a4ec9c187e9e7fede69d209b85386e3f35ce240",
+      "categoryEvidence": "现有操作是新能力的实际入口，并影响它原有的业务结果。上次读数按实际位置和时刻显示区间，现有路线按瓶样估风险",
+      "baselineGap": {
+        "quote": "我会用现有温度和化学扫描决定在哪儿取样，再把样本用在返航规划上。",
+        "attempt": "改温化通道，重复扫描和封存后重新规划",
+        "observed": "上次读数按实际位置和时刻显示区间，现有路线按瓶样估风险",
+        "expected": "从现有扫描中分离拖尾和窄羽流",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "探头内会保留上一次吸入的水，保留比例受刚才流量和温度影响。",
+          "reason": "两段峰高差不多，峰后的温水冲洗只有一个解释仍成立"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "结果要能打开原扫描、反冲过程和待确认样本，日志保留这次校核如何改变路线证据。",
+          "reason": "terrain回流和真实水场、sensors残液测量史、sensors冲洗校核与剩余歧义、samples给待测瓶关联证据、mission使用证据重绘返航"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "探头内会保留上一次吸入的水，保留比例受刚才流量和温度影响。",
+          "reason": "残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "探头内会保留上一次吸入的水，保留比例受刚才流量和温度影响。",
+          "reasoning": "残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开",
+          "failureCase": "两段峰高差不多，峰后的温水冲洗只有一个解释仍成立"
+        }
+      ],
+      "designDecision": {
+        "tension": "残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "两段峰高差不多，峰后的温水冲洗只有一个解释仍成立",
+        "baselineReuse": "上次读数按实际位置和时刻显示区间，现有路线按瓶样估风险",
+        "simplestApproach": "对已存扫描序列整体平移",
+        "remainingDecision": "残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开",
+        "options": [
+          {
+            "approach": "对已存扫描序列整体平移",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "两段峰高差不多，峰后的温水冲洗只有一个解释仍成立"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开"
+          }
+        ],
+        "counterexample": {
+          "steps": "探头内会保留上一次吸入的水，保留比例受刚才流量和温度影响。",
+          "expected": "从现有扫描中分离拖尾和窄羽流",
+          "wrongResult": "两段峰高差不多，峰后的温水冲洗只有一个解释仍成立",
+          "constraintQuote": "探头内会保留上一次吸入的水，保留比例受刚才流量和温度影响。",
+          "whyRoutineFixFails": "残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "action": "modify",
+          "reason": "terrain回流和真实水场"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "action": "modify",
+          "reason": "sensors残液测量史"
+        },
+        {
+          "path": "src/features/sensors/lib/purgeEvidence.ts",
+          "action": "add",
+          "reason": "sensors冲洗校核与剩余歧义"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "action": "modify",
+          "reason": "samples给待测瓶关联证据"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "action": "modify",
+          "reason": "mission使用证据重绘返航"
+        }
+      ],
+      "minimality": "所列路径是分工候选。残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我会用现有温度和化学扫描决定在哪儿取样，再把样本用在返航规划上。",
+          "expected": "从现有扫描中分离拖尾和窄羽流"
+        },
+        {
+          "kind": "boundary",
+          "steps": "探头内会保留上一次吸入的水，保留比例受刚才流量和温度影响。",
+          "expected": "满足共同约束并排除错误结果：两段峰高差不多，峰后的温水冲洗只有一个解释仍成立"
+        }
+      ],
+      "duplicates": {
+        "history": "#617 用针孔多次曝光估计可辨边界，本题用反冲辨别流体测量的历史污染",
+        "line": 1347,
+        "batch": "058/gen-03 分布式双探头结壳校准；本题管内液体拖尾窄峰"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain回流和真实水场",
+          "sensors残液测量史",
+          "sensors冲洗校核与剩余歧义",
+          "samples给待测瓶关联证据",
+          "mission使用证据重绘返航"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。残液动态依赖刚才流量温度，有限反冲位置决定真假峰能否分开。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-02",
+      "goal": "用现有瓶序安排限量清水下的洁净分装",
+      "difficulty": "困难",
+      "itemSha256": "230e1c32361a665513cf69a0be18c05e5fa764ba08e69b203b6850ca8c04c563",
+      "categoryEvidence": "现有操作是新能力的实际入口，并影响它原有的业务结果。采集只扣电和空瓶，换瓶无阀门与残液，封存后采样分数固定",
+      "baselineGap": {
+        "quote": "希望在现有封存流程加入可切换取水管路的洁净分装。",
+        "attempt": "用完四瓶，检查路线和日志",
+        "observed": "采集只扣电和空瓶，换瓶无阀门与残液，封存后采样分数固定",
+        "expected": "用现有瓶序安排限量清水下的洁净分装",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "不同水样混合后温度和电导的仪表读数不能用等比例平均反推，冲洗用水又要从同一限量清水中扣除。",
+          "reason": "共管已干净但旁路高浓度残留再进入，独立验瓶会错判"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "返航报告应能区分缺少洁净证据和确定超差，临时改一瓶时已封存各瓶的证据保持原样。",
+          "reason": "shared封瓶水路状态、app切阀换序与保存、samples连通与冲刷模型、samples封装组分区间、mission汇总超差及可携带量"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "不同水样混合后温度和电导的仪表读数不能用等比例平均反推，冲洗用水又要从同一限量清水中扣除。",
+          "reason": "不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "不同水样混合后温度和电导的仪表读数不能用等比例平均反推，冲洗用水又要从同一限量清水中扣除。",
+          "reasoning": "不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次",
+          "failureCase": "共管已干净但旁路高浓度残留再进入，独立验瓶会错判"
+        }
+      ],
+      "designDecision": {
+        "tension": "不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "共管已干净但旁路高浓度残留再进入，独立验瓶会错判",
+        "baselineReuse": "采集只扣电和空瓶，换瓶无阀门与残液，封存后采样分数固定",
+        "simplestApproach": "每瓶按固定量冲洗",
+        "remainingDecision": "不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次",
+        "options": [
+          {
+            "approach": "每瓶按固定量冲洗",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "共管已干净但旁路高浓度残留再进入，独立验瓶会错判"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次"
+          }
+        ],
+        "counterexample": {
+          "steps": "不同水样混合后温度和电导的仪表读数不能用等比例平均反推，冲洗用水又要从同一限量清水中扣除。",
+          "expected": "用现有瓶序安排限量清水下的洁净分装",
+          "wrongResult": "共管已干净但旁路高浓度残留再进入，独立验瓶会错判",
+          "constraintQuote": "不同水样混合后温度和电导的仪表读数不能用等比例平均反推，冲洗用水又要从同一限量清水中扣除。",
+          "whyRoutineFixFails": "不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/document.ts",
+          "quote": "export type Dive"
+        },
+        {
+          "path": "src/app/useDive.ts",
+          "quote": "export function useDive"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "shared封瓶水路状态"
+        },
+        {
+          "path": "src/app/useDive.ts",
+          "action": "modify",
+          "reason": "app切阀换序与保存"
+        },
+        {
+          "path": "src/features/samples/model/valveNetwork.ts",
+          "action": "add",
+          "reason": "samples连通与冲刷模型"
+        },
+        {
+          "path": "src/features/samples/lib/mixtureBounds.ts",
+          "action": "add",
+          "reason": "samples封装组分区间"
+        },
+        {
+          "path": "src/features/mission/ui/MissionPanel.tsx",
+          "action": "modify",
+          "reason": "mission汇总超差及可携带量"
+        }
+      ],
+      "minimality": "所列路径是分工候选。不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "希望在现有封存流程加入可切换取水管路的洁净分装。",
+          "expected": "用现有瓶序安排限量清水下的洁净分装"
+        },
+        {
+          "kind": "boundary",
+          "steps": "不同水样混合后温度和电导的仪表读数不能用等比例平均反推，冲洗用水又要从同一限量清水中扣除。",
+          "expected": "满足共同约束并排除错误结果：共管已干净但旁路高浓度残留再进入，独立验瓶会错判"
+        }
+      ],
+      "duplicates": {
+        "history": "#625 同槽冲洗相互影响；本题残液藏在未冲到的分支、影响不同瓶的真实组成",
+        "line": 1371,
+        "batch": "058/gen-07 争取同一自然水团；本题分装水路残留与洁净度"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "shared封瓶水路状态",
+          "app切阀换序与保存",
+          "samples连通与冲刷模型",
+          "samples封装组分区间",
+          "mission汇总超差及可携带量"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。不同分支残液状态及仪表非线性决定洁净证据，清水只能分配一次。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-03",
+      "goal": "让现有回航路线显示共同约束下的电量和艇体余量",
+      "difficulty": "困难",
+      "itemSha256": "4ff8de2f6789571da7591758ad8e4da9e4fb28c38964216b27a8803a599b8816",
+      "categoryEvidence": "现有操作是新能力的实际入口，并影响它原有的业务结果。同一网格风险加权后用固定保守速度估电量，不输出相关情形和失败证据",
+      "baselineGap": {
+        "quote": "希望现在的返航规划能给出整段路线的可回收电量余量。",
+        "attempt": "在热泉封瓶并走一条自动返航路线",
+        "observed": "同一网格风险加权后用固定保守速度估电量，不输出相关情形和失败证据",
+        "expected": "让现有回航路线显示共同约束下的电量和艇体余量",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请比较两条绕行路线在哪些允许情形下能同时满足电量、艇体和回收期限，并指出若无法保证，造成失败的是哪组可以同时成立的读数。",
+          "reason": "两段需要同一流向取反才能各达最差，不存在的组合不能判无解"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "实航遇到新观测后可以重新评估还没走的路线，日志要能核对已实际消耗的电量和规划当时采用的约束。",
+          "reason": "terrain共同水层表达、pilot转向动力与消耗、sensors和样本联立流场证据、mission比较完整情形、terrain路线分段风险图"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请比较两条绕行路线在哪些允许情形下能同时满足电量、艇体和回收期限，并指出若无法保证，造成失败的是哪组可以同时成立的读数。",
+          "reason": "共同水层的相关性和换向速度迫使在可实现的整条情况上验约束"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请比较两条绕行路线在哪些允许情形下能同时满足电量、艇体和回收期限，并指出若无法保证，造成失败的是哪组可以同时成立的读数。",
+          "reasoning": "共同水层的相关性和换向速度迫使在可实现的整条情况上验约束",
+          "failureCase": "两段需要同一流向取反才能各达最差，不存在的组合不能判无解"
+        }
+      ],
+      "designDecision": {
+        "tension": "共同水层的相关性和换向速度迫使在可实现的整条情况上验约束",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "两段需要同一流向取反才能各达最差，不存在的组合不能判无解",
+        "baselineReuse": "同一网格风险加权后用固定保守速度估电量，不输出相关情形和失败证据",
+        "simplestApproach": "逐格最大水流下走最短距离",
+        "remainingDecision": "共同水层的相关性和换向速度迫使在可实现的整条情况上验约束",
+        "options": [
+          {
+            "approach": "逐格最大水流下走最短距离",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "两段需要同一流向取反才能各达最差，不存在的组合不能判无解"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "共同水层的相关性和换向速度迫使在可实现的整条情况上验约束"
+          }
+        ],
+        "counterexample": {
+          "steps": "请比较两条绕行路线在哪些允许情形下能同时满足电量、艇体和回收期限，并指出若无法保证，造成失败的是哪组可以同时成立的读数。",
+          "expected": "让现有回航路线显示共同约束下的电量和艇体余量",
+          "wrongResult": "两段需要同一流向取反才能各达最差，不存在的组合不能判无解",
+          "constraintQuote": "请比较两条绕行路线在哪些允许情形下能同时满足电量、艇体和回收期限，并指出若无法保证，造成失败的是哪组可以同时成立的读数。",
+          "whyRoutineFixFails": "共同水层的相关性和换向速度迫使在可实现的整条情况上验约束"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "action": "modify",
+          "reason": "terrain共同水层表达"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "action": "modify",
+          "reason": "pilot转向动力与消耗"
+        },
+        {
+          "path": "src/features/sensors/lib/currentEvidence.ts",
+          "action": "add",
+          "reason": "sensors和样本联立流场证据"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "action": "modify",
+          "reason": "mission比较完整情形"
+        },
+        {
+          "path": "src/features/terrain/lib/drawChart.ts",
+          "action": "modify",
+          "reason": "terrain路线分段风险图"
+        }
+      ],
+      "minimality": "所列路径是分工候选。共同水层的相关性和换向速度迫使在可实现的整条情况上验约束。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "希望现在的返航规划能给出整段路线的可回收电量余量。",
+          "expected": "让现有回航路线显示共同约束下的电量和艇体余量"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请比较两条绕行路线在哪些允许情形下能同时满足电量、艇体和回收期限，并指出若无法保证，造成失败的是哪组可以同时成立的读数。",
+          "expected": "满足共同约束并排除错误结果：两段需要同一流向取反才能各达最差，不存在的组合不能判无解"
+        }
+      ],
+      "duplicates": {
+        "history": "#51 阵风时找何时调整配重，本题推断样本约束下可同时成立的水流并认证返航",
+        "line": 101,
+        "batch": "058/gen-05 验证缆线能否回撤；本题是可充足供电的自由航线"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain共同水层表达",
+          "pilot转向动力与消耗",
+          "sensors和样本联立流场证据",
+          "mission比较完整情形",
+          "terrain路线分段风险图"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。共同水层的相关性和换向速度迫使在可实现的整条情况上验约束。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-04",
+      "goal": "更新扫描流程以证实声学岩脊开口",
+      "difficulty": "困难",
+      "itemSha256": "268245539bdf6452dbf243f8debfa0507d1adbfdb444c8158f62dfcb3502f8ab",
+      "categoryEvidence": "现有操作是新能力的实际入口，并影响它原有的业务结果。扫描即时读值，格网阻塞固定，不用声波和反射证据",
+      "baselineGap": {
+        "quote": "现有扫描圈以发射位置为中心，我要在转弯中用声学回波确认一段岩脊有没有真实缺口。",
+        "attempt": "靠近斜坡发温度和化学扫描",
+        "observed": "扫描即时读值，格网阻塞固定，不用声波和反射证据",
+        "expected": "更新扫描流程以证实声学岩脊开口",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "跃层可让两个不同岩壁解释出同一组到达时间，光学能见度恢复前，不能直接把无回波当成通道。",
+          "reason": "开口边缘的两个同到时路径都合理时，仅凭一轮不能将航区改成畅通"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "找到更可信的开口后才更新路线约束，日志能点回每次发射、接收及作为证据的那段航迹。",
+          "reason": "terrain条件化阻塞格、pilot保存发射接收之间位姿、sensors声线到达与疑解、sensors回波和温化覆盖的历史归因、mission使旧采样建议按证据撤回并变更路线"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "跃层可让两个不同岩壁解释出同一组到达时间，光学能见度恢复前，不能直接把无回波当成通道。",
+          "reason": "艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "跃层可让两个不同岩壁解释出同一组到达时间，光学能见度恢复前，不能直接把无回波当成通道。",
+          "reasoning": "艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡",
+          "failureCase": "开口边缘的两个同到时路径都合理时，仅凭一轮不能将航区改成畅通"
+        }
+      ],
+      "designDecision": {
+        "tension": "艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "开口边缘的两个同到时路径都合理时，仅凭一轮不能将航区改成畅通",
+        "baselineReuse": "扫描即时读值，格网阻塞固定，不用声波和反射证据",
+        "simplestApproach": "按瞬时艇位投平均声速半径",
+        "remainingDecision": "艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡",
+        "options": [
+          {
+            "approach": "按瞬时艇位投平均声速半径",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "开口边缘的两个同到时路径都合理时，仅凭一轮不能将航区改成畅通"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡"
+          }
+        ],
+        "counterexample": {
+          "steps": "跃层可让两个不同岩壁解释出同一组到达时间，光学能见度恢复前，不能直接把无回波当成通道。",
+          "expected": "更新扫描流程以证实声学岩脊开口",
+          "wrongResult": "开口边缘的两个同到时路径都合理时，仅凭一轮不能将航区改成畅通",
+          "constraintQuote": "跃层可让两个不同岩壁解释出同一组到达时间，光学能见度恢复前，不能直接把无回波当成通道。",
+          "whyRoutineFixFails": "艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "quote": "export function waterAt"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/terrain/model/field.ts",
+          "action": "modify",
+          "reason": "terrain条件化阻塞格"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "action": "modify",
+          "reason": "pilot保存发射接收之间位姿"
+        },
+        {
+          "path": "src/features/sensors/lib/acousticPaths.ts",
+          "action": "add",
+          "reason": "sensors声线到达与疑解"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "action": "modify",
+          "reason": "sensors回波和温化覆盖的历史归因"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "action": "modify",
+          "reason": "mission使旧采样建议按证据撤回并变更路线"
+        }
+      ],
+      "minimality": "所列路径是分工候选。艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有扫描圈以发射位置为中心，我要在转弯中用声学回波确认一段岩脊有没有真实缺口。",
+          "expected": "更新扫描流程以证实声学岩脊开口"
+        },
+        {
+          "kind": "boundary",
+          "steps": "跃层可让两个不同岩壁解释出同一组到达时间，光学能见度恢复前，不能直接把无回波当成通道。",
+          "expected": "满足共同约束并排除错误结果：开口边缘的两个同到时路径都合理时，仅凭一轮不能将航区改成畅通"
+        }
+      ],
+      "duplicates": {
+        "history": "#184 扇扫发现隐藏会移动的有限鱼群，本题凭折射多径证实固定岩脊能否通航",
+        "line": 367,
+        "batch": "058/gen-04 用示踪追地下水路；本题在海图证实自由水中实际地形开口"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "terrain条件化阻塞格",
+          "pilot保存发射接收之间位姿",
+          "sensors声线到达与疑解",
+          "sensors回波和温化覆盖的历史归因",
+          "mission使旧采样建议按证据撤回并变更路线"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。艇移动与水层弯曲允许多射线路径，相同无回波可能是遮挡。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-05",
+      "goal": "用已有日志复算换检测方案后的结论",
+      "difficulty": "困难",
+      "itemSha256": "43735f3e21d5f97bbc0243b1bc0ef262cee851bfba969f44cac4785a5219bc91",
+      "categoryEvidence": "现有操作是新能力的实际入口，并影响它原有的业务结果。导出的是单次静态快照，重开没有事件化仿真",
+      "baselineGap": {
+        "quote": "我已经能下载单次任务日志，想在返航复盘里问一个具体的问题。",
+        "attempt": "下载日志、重开并用另一套顺序驶离锚点",
+        "observed": "导出的是单次静态快照，重开没有事件化仿真",
+        "expected": "用已有日志复算换检测方案后的结论",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请保留原航次作为参照，从选定事件处以当时实际艇位、电量和设备状况重新算后续，同一条计划航迹在新方案耗电或耗时增加时可能再也走不到。",
+          "reason": "新耗电方案在预定采样前失去抵达机会，不生成按原轨迹虚构的瓶样"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "连续变更某个分支后，任务日志和海图仍可核对两条实际走过的路线、共同样本的可比条件和首个失去可比性的事件。",
+          "reason": "app从事件状态驱动独立运行、pilot动作可重放动力、sensors扫描程序和采样差异、samples同源数据量测可比、mission分支证据和首分歧"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请保留原航次作为参照，从选定事件处以当时实际艇位、电量和设备状况重新算后续，同一条计划航迹在新方案耗电或耗时增加时可能再也走不到。",
+          "reason": "反事实动作会改变全局状态，因资源或时钟不足到不了原位置"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请保留原航次作为参照，从选定事件处以当时实际艇位、电量和设备状况重新算后续，同一条计划航迹在新方案耗电或耗时增加时可能再也走不到。",
+          "reasoning": "反事实动作会改变全局状态，因资源或时钟不足到不了原位置",
+          "failureCase": "新耗电方案在预定采样前失去抵达机会，不生成按原轨迹虚构的瓶样"
+        }
+      ],
+      "designDecision": {
+        "tension": "反事实动作会改变全局状态，因资源或时钟不足到不了原位置",
+        "choice": "按证据域和业务边界验证可行解释",
+        "correctnessImpact": "新耗电方案在预定采样前失去抵达机会，不生成按原轨迹虚构的瓶样",
+        "baselineReuse": "导出的是单次静态快照，重开没有事件化仿真",
+        "simplestApproach": "拷贝原时间轴改事件标签",
+        "remainingDecision": "反事实动作会改变全局状态，因资源或时钟不足到不了原位置",
+        "options": [
+          {
+            "approach": "拷贝原时间轴改事件标签",
+            "validWhen": "观测完整且不存在题面所述跨记录或历史耦合的子场景",
+            "cost": "新耗电方案在预定采样前失去抵达机会，不生成按原轨迹虚构的瓶样"
+          },
+          {
+            "approach": "按同一次可行历史保留状态和证据约束，再计算观测量范围",
+            "validWhen": "存在共用未知量、历史遮蔽或有限资源",
+            "cost": "反事实动作会改变全局状态，因资源或时钟不足到不了原位置"
+          }
+        ],
+        "counterexample": {
+          "steps": "请保留原航次作为参照，从选定事件处以当时实际艇位、电量和设备状况重新算后续，同一条计划航迹在新方案耗电或耗时增加时可能再也走不到。",
+          "expected": "用已有日志复算换检测方案后的结论",
+          "wrongResult": "新耗电方案在预定采样前失去抵达机会，不生成按原轨迹虚构的瓶样",
+          "constraintQuote": "请保留原航次作为参照，从选定事件处以当时实际艇位、电量和设备状况重新算后续，同一条计划航迹在新方案耗电或耗时增加时可能再也走不到。",
+          "whyRoutineFixFails": "反事实动作会改变全局状态，因资源或时钟不足到不了原位置"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useDive.ts",
+          "quote": "export function useDive"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "quote": "export function maneuver"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "quote": "export function newReading"
+        },
+        {
+          "path": "src/features/samples/model/bottles.ts",
+          "quote": "export function collect"
+        },
+        {
+          "path": "src/features/mission/lib/chartRoute.ts",
+          "quote": "export function planRoute"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/app/useDive.ts",
+          "action": "modify",
+          "reason": "app从事件状态驱动独立运行"
+        },
+        {
+          "path": "src/features/pilot/lib/helm.ts",
+          "action": "modify",
+          "reason": "pilot动作可重放动力"
+        },
+        {
+          "path": "src/features/sensors/model/readings.ts",
+          "action": "modify",
+          "reason": "sensors扫描程序和采样差异"
+        },
+        {
+          "path": "src/features/samples/lib/compareSamples.ts",
+          "action": "add",
+          "reason": "samples同源数据量测可比"
+        },
+        {
+          "path": "src/features/mission/ui/MissionPanel.tsx",
+          "action": "modify",
+          "reason": "mission分支证据和首分歧"
+        }
+      ],
+      "minimality": "所列路径是分工候选。反事实动作会改变全局状态，因资源或时钟不足到不了原位置。允许将同类工作合并并沿用旧日志、地图、采样入口，独立复核还需证明无法用少于五个文件交付全部验收结果。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我已经能下载单次任务日志，想在返航复盘里问一个具体的问题。",
+          "expected": "用已有日志复算换检测方案后的结论"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请保留原航次作为参照，从选定事件处以当时实际艇位、电量和设备状况重新算后续，同一条计划航迹在新方案耗电或耗时增加时可能再也走不到。",
+          "expected": "满足共同约束并排除错误结果：新耗电方案在预定采样前失去抵达机会，不生成按原轨迹虚构的瓶样"
+        }
+      ],
+      "duplicates": {
+        "history": "#342 共享真实路线供朋友回看，本题替代测量动作改变能否抵达和诊断",
+        "line": 683,
+        "batch": "058/feature-03 规划未来保证性；本题重跑已有任务并判定反事实证据"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "app从事件状态驱动独立运行",
+          "pilot动作可重放动力",
+          "sensors扫描程序和采样差异",
+          "samples同源数据量测可比",
+          "mission分支证据和首分歧"
+        ],
+        "efficientPathAnalysis": "先批量读取相关模块，复用任务时钟、地形画布、推进和下载。反事实动作会改变全局状态，因资源或时钟不足到不了原位置。仍须对普通路径与反例做模型及交互验证。有效调用数取决于独立完整轨迹。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "report": "independent-review.md"
+      }
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeCount": 767,
+    "afterCount": 782,
+    "beforeSha256": "ccd1faba88de55b17d4b6c22a277203b305c08d7d252a200587922a649d9644b",
+    "afterSha256": "92dd0415a45ba8f27fe7d3e1986ce26aac01c9b5c482134b89e2f12863638f82",
+    "range": [
+      768,
+      782
+    ],
+    "archiveStatus": "pending-p6-and-file-necessity",
+    "semanticReview": "capacity.md",
+    "entries": [
+      {
+        "id": "gen-01",
+        "number": 768,
+        "line": 1832,
+        "category": "0-1代码生成",
+        "bodySha256": "88bee813c06bf31cd45cbc099f232f40b7cfc0bb9443f61a91c9bcee947bdb2b"
+      },
+      {
+        "id": "gen-02",
+        "number": 769,
+        "line": 1835,
+        "category": "0-1代码生成",
+        "bodySha256": "0daa271adb71a5f92199b835348cf9d975d903abd59d140f6edf06a55de03bca"
+      },
+      {
+        "id": "gen-03",
+        "number": 770,
+        "line": 1838,
+        "category": "0-1代码生成",
+        "bodySha256": "8e6bfdaae4006e36a3fa9da0d645507136feb6254ebfd168c2156b4ce8418455"
+      },
+      {
+        "id": "gen-04",
+        "number": 771,
+        "line": 1841,
+        "category": "0-1代码生成",
+        "bodySha256": "90a4f86367ec84ab756e626909fca2d3d868b9af4342d9c4625b7482cdaf4cb2"
+      },
+      {
+        "id": "gen-05",
+        "number": 772,
+        "line": 1844,
+        "category": "0-1代码生成",
+        "bodySha256": "d309cc7727db9aad1191f58c0081e528f3d1ef490c88df67cd1433fec94a762e"
+      },
+      {
+        "id": "gen-06",
+        "number": 773,
+        "line": 1847,
+        "category": "0-1代码生成",
+        "bodySha256": "8d581dd41757d8413d4b610a4f38cae2f53c8e754640b46dc73bd7d10db7eb07"
+      },
+      {
+        "id": "gen-07",
+        "number": 774,
+        "line": 1850,
+        "category": "0-1代码生成",
+        "bodySha256": "a72e7870eb4f668823902e6cf8ca035057112211ca74c8e7f5c61ddee0edd0cc"
+      },
+      {
+        "id": "gen-08",
+        "number": 775,
+        "line": 1853,
+        "category": "0-1代码生成",
+        "bodySha256": "40f6fab70eea7fa4e00fcef5efab8038e881830d2d190444ee251dba9c88eaa6"
+      },
+      {
+        "id": "gen-09",
+        "number": 776,
+        "line": 1856,
+        "category": "0-1代码生成",
+        "bodySha256": "eac42832d982147c42ce6397a277a99e7f9234fe3a4d572c6b06999fcc51843a"
+      },
+      {
+        "id": "gen-10",
+        "number": 777,
+        "line": 1859,
+        "category": "0-1代码生成",
+        "bodySha256": "98e550824892d91b6da974972c8877ee237ed399791b0b5034c9f759c3cce147"
+      },
+      {
+        "id": "feature-01",
+        "number": 778,
+        "line": 1862,
+        "category": "Feature迭代",
+        "bodySha256": "3decfbc6a13268ffa5b1dc822a4ec9c187e9e7fede69d209b85386e3f35ce240"
+      },
+      {
+        "id": "feature-02",
+        "number": 779,
+        "line": 1865,
+        "category": "Feature迭代",
+        "bodySha256": "230e1c32361a665513cf69a0be18c05e5fa764ba08e69b203b6850ca8c04c563"
+      },
+      {
+        "id": "feature-03",
+        "number": 780,
+        "line": 1868,
+        "category": "Feature迭代",
+        "bodySha256": "4ff8de2f6789571da7591758ad8e4da9e4fb28c38964216b27a8803a599b8816"
+      },
+      {
+        "id": "feature-04",
+        "number": 781,
+        "line": 1871,
+        "category": "Feature迭代",
+        "bodySha256": "268245539bdf6452dbf243f8debfa0507d1adbfdb444c8158f62dfcb3502f8ab"
+      },
+      {
+        "id": "feature-05",
+        "number": 782,
+        "line": 1874,
+        "category": "Feature迭代",
+        "bodySha256": "43735f3e21d5f97bbc0243b1bc0ef262cee851bfba969f44cac4785a5219bc91"
+      }
+    ]
+  }
+}

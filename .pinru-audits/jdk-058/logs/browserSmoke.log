@@ -1,0 +1,13 @@
+Command: node browser.mjs http://127.0.0.1:8058
+HTTP home/asset/fallback passed /assets/index-DMvGMxHv.js
+地形→操控→传感器 {
+  initialFog: 163,
+  hull: 95,
+  hotFog: 62,
+  radiusInitial: 127,
+  radiusHot: 48
+}
+扫描→坐标→采样→返航 { before: '仅依据地形 · 预估 31% 电量', after: '已纳入样本风险 · 预估 31% 电量' }
+返航→日志→导出 dock,route,sample,route,scan,scan,dive
+375 px 无横向溢出，页面运行错误 0
+Exit: 0

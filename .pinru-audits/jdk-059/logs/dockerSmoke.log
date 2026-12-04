@@ -1,0 +1,8 @@
+Command: docker compose ps and curl home, asset, fallback
+NAME                        IMAGE                     COMMAND                  SERVICE     CREATED         STATUS         PORTS
+jdk-059-audit-workspace-1   jdk-059-audit-workspace   "/docker-entrypoint.…"   workspace   4 minutes ago   Up 4 minutes   127.0.0.1:8059->80/tcp
+
+http://127.0.0.1:8059 首页成功
+/assets/index-ubb0-fFc.js 入口脚本 248596 字节
+/rehearsal/stage 成功回退到 SPA
+Exit: 0

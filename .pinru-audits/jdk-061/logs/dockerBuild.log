@@ -1,0 +1,82 @@
+Command: docker compose -p jdk061-audit build
+ Image jdk061-audit-studio Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 596B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 256B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.2s
+
+#4 [internal] load metadata for docker.io/library/nginx:alpine
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 63B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#7 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 4.19kB done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY package*.json ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [build 4/6] RUN npm ci
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN npm run build
+#13 0.330 
+#13 0.330 > jdk-061-lightfield-lab@1.0.0 build
+#13 0.330 > vite build
+#13 0.330 
+#13 0.454 vite v7.3.8 building client environment for production...
+#13 0.515 transforming...
+#13 0.907 ✓ 56 modules transformed.
+#13 0.984 rendering chunks...
+#13 0.987 computing gzip size...
+#13 0.993 dist/index.html                       0.50 kB │ gzip:  0.36 kB
+#13 0.993 dist/assets/lab.worker-B046Jor_.js    1.84 kB
+#13 0.993 dist/assets/index-BxDoelo2.css        7.49 kB │ gzip:  2.49 kB
+#13 0.993 dist/assets/index-D9uLxmVW.js       238.40 kB │ gzip: 75.59 kB
+#13 0.993 ✓ built in 522ms
+#13 DONE 1.0s
+
+#14 [stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#14 CACHED
+
+#15 [stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:87d22f9b917d2c2eb2e8a7a9440329b6714c366414f560fc2599d6a14412dd9c
+#16 exporting manifest sha256:87d22f9b917d2c2eb2e8a7a9440329b6714c366414f560fc2599d6a14412dd9c 0.0s done
+#16 exporting config sha256:d823d2252de6f4e39669a03711dd39eb4a367226b6e7b999f606cccdf2790d36 done
+#16 exporting attestation manifest sha256:1fafd807162668c2517c91dbeda002e9e23504fdf85ed932a2083521f8676dd7 0.0s done
+#16 exporting manifest list sha256:bd0d5f8ad01396df0d0d36058b5f77ccecb407ed51b271a2183ce35039fb97b2 0.0s done
+#16 naming to docker.io/library/jdk061-audit-studio:latest done
+#16 unpacking to docker.io/library/jdk061-audit-studio:latest 0.0s done
+#16 DONE 0.2s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image jdk061-audit-studio Built 
+Exit: 0

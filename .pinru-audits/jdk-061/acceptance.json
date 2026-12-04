@@ -1,0 +1,2543 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "1f9863e050aa44352aab94cba6bff0390cf058d0725f266e9962f249155b19cb",
+  "promptSha256": "e0be89d81f55d70185bd70bbf87e0c9f2d0b6b5b2995c2a25df842b41907118a",
+  "status": "pending-p6-and-file-necessity",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿上一批 10 个 0-1 代码生成、5 个 Feature 迭代的规格。"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk061-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk061-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose -p jdk061-audit up -d; docker compose ps/port; request HTML, JS, WebP, fallback",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs http://127.0.0.1:8061",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "review": {
+    "author": "/root/lightfield_061",
+    "reviewer": "/root",
+    "verdict": "pending",
+    "independent": false,
+    "log": "independent-review.md"
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "capacityLog": "capacity.md",
+    "pureFrontend": "所有解码、画布渲染和档案下载在浏览器发生。Worker 只计算固定文件的合成。Docker nginx 静态托管。",
+    "cohesion": "模块经公开入口被工作区挂载，先读共享源照片和设置，再处理孔径、证据和导出。preview 累积单一像素结果，delivery 不重新合成。",
+    "responsibilities": {
+      "photos": "浏览器解码同尺寸照片，组织样例、画格身份和浏览选照",
+      "array": "记录固定相机坐标、连续虚拟机位、原照片和滑杆之间的联动",
+      "focus": "设置焦平面、局部跨照片匹配与支持度判断",
+      "preview": "离轴取样、孔径归一、线性光合成与当前画布确认",
+      "delivery": "冻结当前可用画布对应的像素、异步编码和客户端下载"
+    },
+    "interactions": [
+      {
+        "from": "photos",
+        "to": "array",
+        "steps": "切入当前原照后，从胶片选第一张",
+        "expected": "阵列移动到 (-1,-1)，预览显示第一张原照片。",
+        "observed": "节点、双滑杆与像素哈希满足预期。",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "array",
+        "to": "preview",
+        "steps": "回中央预览，水平滑杆设 0.35",
+        "expected": "预览像素变化，最近原始相机仍是中央第五张。",
+        "observed": "新的重聚焦像素校验值和中心版本不同，原照选中第五张。",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "focus",
+        "to": "preview",
+        "steps": "改近景、放大光圈、回中心再对红球选焦",
+        "expected": "预设和光圈分别改变渲染，点选通过跨视图纹理改变焦深。",
+        "observed": "三项更改均通过，支持的焦面为 25。",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "preview",
+        "to": "delivery",
+        "steps": "下载 640 × 400 PNG，并把下载成片重新解码",
+        "expected": "当前预览和下载的全帧像素一致。",
+        "observed": "尺寸与全像素校验值相同。",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "铁栏后的可证壁画照片",
+      "categoryEvidence": "新能力：原照可侧看，但重聚焦对全部可用射线直接混合，中央栏杆不会移除也无背景证据图。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "隔着铁栏拍到一幅壁画，我想从这组原照中得到不含栏杆的壁画照片。",
+        "attempt": "选近焦、远焦，移动视角并切回原照",
+        "observed": "原照可侧看，但重聚焦对全部可用射线直接混合，中央栏杆不会移除也无背景证据图",
+        "expected": "已见背景连续还原，不可见为缺证，前景证据单列",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用两段同色线在中央位置相接的图验证，其中一段随近栏杆改变位置时，下载里应保留壁画的真线并列出缺证。",
+          "reason": "栏杆与背景描记及其所附原照片进入处理层，接到将已验证分层像素用于当前视点合成而非标准平均，经交付壁画像素、争议和缺证三个可见结果交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "找不到足够原照支持的像素请留空，拍到两段互不相容的背景时给出争议范围。",
+          "reason": "侧照片既露墙面又露出同色栏杆凹槽，最稳定颜色并不证明背景归属"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "让我在几个机位上圈出栏杆和壁画的已知纹样，允许两根栏杆贴得很近、减到最小光圈时仍挡住中央机位。",
+          "reason": "背景与栏杆每路可见性、争议纹样及射线证据。验证场景：用栏杆与壁画颜色相同的一条接线，且一处完全不可见。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "找不到足够原照支持的像素请留空，拍到两段互不相容的背景时给出争议范围。",
+          "reasoning": "侧照片既露墙面又露出同色栏杆凹槽，最稳定颜色并不证明背景归属",
+          "failureCase": "用栏杆与壁画颜色相同的一条接线，且一处完全不可见"
+        }
+      ],
+      "designDecision": {
+        "tension": "侧照片既露墙面又露出同色栏杆凹槽，最稳定颜色并不证明背景归属",
+        "baselineReuse": "原照可侧看，但重聚焦对全部可用射线直接混合，中央栏杆不会移除也无背景证据图",
+        "simplestApproach": "分平面重聚焦然后取中位数",
+        "remainingDecision": "背景与栏杆每路可见性、争议纹样及射线证据",
+        "options": [
+          {
+            "approach": "分平面重聚焦然后取中位数",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "侧照片既露墙面又露出同色栏杆凹槽，最稳定颜色并不证明背景归属"
+          },
+          {
+            "approach": "背景与栏杆每路可见性、争议纹样及射线证据",
+            "validWhen": "用栏杆与壁画颜色相同的一条接线，且一处完全不可见",
+            "cost": "需要在在成片中检查背景证据并回看原机位、掩膜中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "背景与栏杆每路可见性、争议纹样及射线证据",
+        "correctnessImpact": "已见背景连续还原，不可见为缺证，前景证据单列",
+        "counterexample": {
+          "steps": "用栏杆与壁画颜色相同的一条接线，且一处完全不可见",
+          "expected": "已见背景连续还原，不可见为缺证，前景证据单列",
+          "wrongResult": "侧照片既露墙面又露出同色栏杆凹槽，最稳定颜色并不证明背景归属",
+          "constraintQuote": "找不到足够原照支持的像素请留空，拍到两段互不相容的背景时给出争议范围。",
+          "whyRoutineFixFails": "分平面重聚焦然后取中位数按输入情况核对一处时仍产生以下错误：侧照片既露墙面又露出同色栏杆凹槽，最稳定颜色并不证明背景归属。须重做背景与栏杆每路可见性、争议纹样及射线证据。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "栏杆与背景描记及其所附原照片"
+        },
+        {
+          "path": "src/features/preview/lib/backgroundEvidence.ts",
+          "action": "add",
+          "reason": "背景与栏杆每路可见性、争议纹样及射线证据"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "将已验证分层像素用于当前视点合成而非标准平均"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "在成片中检查背景证据并回看原机位、掩膜"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "交付壁画像素、争议和缺证三个可见结果"
+        }
+      ],
+      "minimality": "尝试直接复用 分平面重聚焦然后取中位数 和现有标准导出功能，结果遇到 侧照片既露墙面又露出同色栏杆凹槽，最稳定颜色并不证明背景归属。需要真正协同 栏杆与背景描记及其所附原照片、背景与栏杆每路可见性、争议纹样及射线证据、将已验证分层像素用于当前视点合成而非标准平均、在成片中检查背景证据并回看原机位、掩膜、交付壁画像素、争议和缺证三个可见结果；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "选近焦、远焦，移动视角并切回原照时加上本题新功能批准的源数据和标记",
+          "expected": "已见背景连续还原，不可见为缺证，前景证据单列"
+        },
+        {
+          "kind": "boundary",
+          "steps": "用栏杆与壁画颜色相同的一条接线，且一处完全不可见",
+          "expected": "已见背景连续还原，不可见为缺证，前景证据单列"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "栏杆与背景描记及其所附原照片"
+          },
+          {
+            "path": "src/features/preview/lib/backgroundEvidence.ts",
+            "description": "背景与栏杆每路可见性、争议纹样及射线证据"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "将已验证分层像素用于当前视点合成而非标准平均"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "在成片中检查背景证据并回看原机位、掩膜"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "交付壁画像素、争议和缺证三个可见结果"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 用栏杆与壁画颜色相同的一条接线，且一处完全不可见。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-02",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "分离橱窗的透射与反射成分",
+      "categoryEvidence": "新能力：只能显示一张原照或混合成片，一张照片没有光学分量图。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "橱窗里有货品说明，玻璃又把街对面的灯牌映在同一行字上。",
+        "attempt": "切换原照并选焦邻近平面",
+        "observed": "只能显示一张原照或混合成片，一张照片没有光学分量图",
+        "expected": "留出角预报合照，无法唯一分层的像素共同保留歧义",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "点错差能分别查到街景和物品证据，下载可分别读取两层及共享歧义图。",
+          "reason": "反射强度范围及独立留出斜照进入处理层，接到以不同两层参数供预览选择、诊断和对照，经分别导出透射、反射及歧义图交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "玻璃上的真实油彩也可能同时带镜面高光。",
+          "reason": "玻璃真实油彩会随着透射或者表面固定，同时叠加有角度变化的高光"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "我想得到可单独查看的透射图和反射图，利用平移机位造成的两种视差，并允许为反光强弱和拍摄噪声填可测范围。",
+          "reason": "对两层切换视差和非负亮度，预测留出斜照。验证场景：架设柜内实字、挡住同一笔的街景反字和一段玻璃颜料。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "玻璃上的真实油彩也可能同时带镜面高光。",
+          "reasoning": "玻璃真实油彩会随着透射或者表面固定，同时叠加有角度变化的高光",
+          "failureCase": "架设柜内实字、挡住同一笔的街景反字和一段玻璃颜料"
+        }
+      ],
+      "designDecision": {
+        "tension": "玻璃真实油彩会随着透射或者表面固定，同时叠加有角度变化的高光",
+        "baselineReuse": "只能显示一张原照或混合成片，一张照片没有光学分量图",
+        "simplestApproach": "两次不同焦平面叠片并分解",
+        "remainingDecision": "对两层切换视差和非负亮度，预测留出斜照",
+        "options": [
+          {
+            "approach": "两次不同焦平面叠片并分解",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "玻璃真实油彩会随着透射或者表面固定，同时叠加有角度变化的高光"
+          },
+          {
+            "approach": "对两层切换视差和非负亮度，预测留出斜照",
+            "validWhen": "架设柜内实字、挡住同一笔的街景反字和一段玻璃颜料",
+            "cost": "需要在在同一下部模式显示所选像素来自哪层、哪些可换约束中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "对两层切换视差和非负亮度，预测留出斜照",
+        "correctnessImpact": "留出角预报合照，无法唯一分层的像素共同保留歧义",
+        "counterexample": {
+          "steps": "架设柜内实字、挡住同一笔的街景反字和一段玻璃颜料",
+          "expected": "留出角预报合照，无法唯一分层的像素共同保留歧义",
+          "wrongResult": "玻璃真实油彩会随着透射或者表面固定，同时叠加有角度变化的高光",
+          "constraintQuote": "玻璃上的真实油彩也可能同时带镜面高光。",
+          "whyRoutineFixFails": "两次不同焦平面叠片并分解按输入情况核对一处时仍产生以下错误：玻璃真实油彩会随着透射或者表面固定，同时叠加有角度变化的高光。须重做对两层切换视差和非负亮度，预测留出斜照。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "反射强度范围及独立留出斜照"
+        },
+        {
+          "path": "src/features/preview/lib/separateGlass.ts",
+          "action": "add",
+          "reason": "对两层切换视差和非负亮度，预测留出斜照"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "以不同两层参数供预览选择、诊断和对照"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "在同一下部模式显示所选像素来自哪层、哪些可换约束"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "分别导出透射、反射及歧义图"
+        }
+      ],
+      "minimality": "尝试直接复用 两次不同焦平面叠片并分解 和现有标准导出功能，结果遇到 玻璃真实油彩会随着透射或者表面固定，同时叠加有角度变化的高光。需要真正协同 反射强度范围及独立留出斜照、对两层切换视差和非负亮度，预测留出斜照、以不同两层参数供预览选择、诊断和对照、在同一下部模式显示所选像素来自哪层、哪些可换约束、分别导出透射、反射及歧义图；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "切换原照并选焦邻近平面时加上本题新功能批准的源数据和标记",
+          "expected": "留出角预报合照，无法唯一分层的像素共同保留歧义"
+        },
+        {
+          "kind": "boundary",
+          "steps": "架设柜内实字、挡住同一笔的街景反字和一段玻璃颜料",
+          "expected": "留出角预报合照，无法唯一分层的像素共同保留歧义"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "反射强度范围及独立留出斜照"
+          },
+          {
+            "path": "src/features/preview/lib/separateGlass.ts",
+            "description": "对两层切换视差和非负亮度，预测留出斜照"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "以不同两层参数供预览选择、诊断和对照"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "在同一下部模式显示所选像素来自哪层、哪些可换约束"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "分别导出透射、反射及歧义图"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 架设柜内实字、挡住同一笔的街景反字和一段玻璃颜料。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-03",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "测量发生图像交叉的两根金属丝的实体最近间隔",
+      "categoryEvidence": "新能力：焦面为相对视差且只有一个点，没有实际间距、图上轮廓对应或共存解释。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "两根弯金属丝在正面照片里交叉，我想量出它们沿一小段到底相隔多远，哪一处可能相接。",
+        "attempt": "左右机位查看同一点再画面选焦",
+        "observed": "焦面为相对视差且只有一个点，没有实际间距、图上轮廓对应或共存解释",
+        "expected": "对每组全链相容轮廓求可能最近实体间隔和见证，单次按距离跳配不算",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用正面相交且侧面给出相反深度顺序的样片检验单次跳配。",
+          "reason": "相机物理间距和多角轮廓标注进入处理层，接到让结果从物理剖面映射回本来相交的机位和轮廓，经导出见证位置和仍相容解释交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请同时给出最近间隔的物理长度范围和导致最小间隔的两个真实线段，并指出更换哪处描记会改变相接结论。",
+          "reason": "遮挡后两丝交换相对屏幕位置，两个各自局部匹配都过，却可以给不同最近距离"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请录入阵列的实际间距和各张照片里可辨的短轮廓，允许同一根线在第三张被挡住后又露面。",
+          "reason": "跨机位轮廓可行匹配、遮挡和真实三维最近距离。验证场景：用正面相交和侧面改变排序的两丝，在中间机位遮住其中一丝。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请同时给出最近间隔的物理长度范围和导致最小间隔的两个真实线段，并指出更换哪处描记会改变相接结论。",
+          "reasoning": "遮挡后两丝交换相对屏幕位置，两个各自局部匹配都过，却可以给不同最近距离",
+          "failureCase": "用正面相交和侧面改变排序的两丝，在中间机位遮住其中一丝"
+        }
+      ],
+      "designDecision": {
+        "tension": "遮挡后两丝交换相对屏幕位置，两个各自局部匹配都过，却可以给不同最近距离",
+        "baselineReuse": "焦面为相对视差且只有一个点，没有实际间距、图上轮廓对应或共存解释",
+        "simplestApproach": "各相邻角度按最短投影距离匹配后做三角化",
+        "remainingDecision": "跨机位轮廓可行匹配、遮挡和真实三维最近距离",
+        "options": [
+          {
+            "approach": "各相邻角度按最短投影距离匹配后做三角化",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "遮挡后两丝交换相对屏幕位置，两个各自局部匹配都过，却可以给不同最近距离"
+          },
+          {
+            "approach": "跨机位轮廓可行匹配、遮挡和真实三维最近距离",
+            "validWhen": "用正面相交和侧面改变排序的两丝，在中间机位遮住其中一丝",
+            "cost": "需要在候选线段、物理长度和冲突区间交互显示中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "跨机位轮廓可行匹配、遮挡和真实三维最近距离",
+        "correctnessImpact": "对每组全链相容轮廓求可能最近实体间隔和见证，单次按距离跳配不算",
+        "counterexample": {
+          "steps": "用正面相交和侧面改变排序的两丝，在中间机位遮住其中一丝",
+          "expected": "对每组全链相容轮廓求可能最近实体间隔和见证，单次按距离跳配不算",
+          "wrongResult": "遮挡后两丝交换相对屏幕位置，两个各自局部匹配都过，却可以给不同最近距离",
+          "constraintQuote": "请同时给出最近间隔的物理长度范围和导致最小间隔的两个真实线段，并指出更换哪处描记会改变相接结论。",
+          "whyRoutineFixFails": "各相邻角度按最短投影距离匹配后做三角化按输入情况核对一处时仍产生以下错误：遮挡后两丝交换相对屏幕位置，两个各自局部匹配都过，却可以给不同最近距离。须重做跨机位轮廓可行匹配、遮挡和真实三维最近距离。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "相机物理间距和多角轮廓标注"
+        },
+        {
+          "path": "src/features/preview/lib/wireGap.ts",
+          "action": "add",
+          "reason": "跨机位轮廓可行匹配、遮挡和真实三维最近距离"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "让结果从物理剖面映射回本来相交的机位和轮廓"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "候选线段、物理长度和冲突区间交互显示"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "导出见证位置和仍相容解释"
+        }
+      ],
+      "minimality": "尝试直接复用 各相邻角度按最短投影距离匹配后做三角化 和现有标准导出功能，结果遇到 遮挡后两丝交换相对屏幕位置，两个各自局部匹配都过，却可以给不同最近距离。需要真正协同 相机物理间距和多角轮廓标注、跨机位轮廓可行匹配、遮挡和真实三维最近距离、让结果从物理剖面映射回本来相交的机位和轮廓、候选线段、物理长度和冲突区间交互显示、导出见证位置和仍相容解释；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "左右机位查看同一点再画面选焦时加上本题新功能批准的源数据和标记",
+          "expected": "对每组全链相容轮廓求可能最近实体间隔和见证，单次按距离跳配不算"
+        },
+        {
+          "kind": "boundary",
+          "steps": "用正面相交和侧面改变排序的两丝，在中间机位遮住其中一丝",
+          "expected": "对每组全链相容轮廓求可能最近实体间隔和见证，单次按距离跳配不算"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "相机物理间距和多角轮廓标注"
+          },
+          {
+            "path": "src/features/preview/lib/wireGap.ts",
+            "description": "跨机位轮廓可行匹配、遮挡和真实三维最近距离"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "让结果从物理剖面映射回本来相交的机位和轮廓"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "候选线段、物理长度和冲突区间交互显示"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "导出见证位置和仍相容解释"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 用正面相交和侧面改变排序的两丝，在中间机位遮住其中一丝。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-04",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "给出导轨条件下最省补拍时间的执行单",
+      "categoryEvidence": "新能力：相机面板只改变现有阵列视角，不存在未来机位、路段耗时、目标覆盖承诺。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "拍完一轮阵列后发现首饰的几处镂空始终看不清，我想得到可实际执行的补拍顺序。",
+        "attempt": "点击各角机位并依次点选目标",
+        "observed": "相机面板只改变现有阵列视角，不存在未来机位、路段耗时、目标覆盖承诺",
+        "expected": "给出在实际可达顺序和时间内可保证澄清的目标，反馈实拍后改余下计划",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/array/model/position.ts",
+          "quote": "return views.reduce"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "录入一张实际补拍后重算余下路线，并在执行单保留已核验、错过以及仍需判断的照片。",
+          "reason": "导轨分段、移动操作耗时和实拍更新进入处理层，接到在阵列查看未来机位和导轨可达性而不是已有原照节点，经输出可执行机位与核验、错过、待判断状态交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "机械路径有一处只能从同侧进入，逐个区域先选最清楚的机位可能错过能共同完成的顺序。",
+          "reason": "两条视线对同一遮挡依赖相同证据，而且单向导轨规定只有特定先后顺序可完成多目标"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "输入剩余拍摄时间、导轨上允许通过的区段、从当前位置移动和对准的耗时，并标记必须看清的镂空区域。",
+          "reason": "共用遮挡假设及多目标依赖的最省时间搜索。验证场景：安排两处镂空都能经侧拍看见但中间长段不能反向走。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "机械路径有一处只能从同侧进入，逐个区域先选最清楚的机位可能错过能共同完成的顺序。",
+          "reasoning": "两条视线对同一遮挡依赖相同证据，而且单向导轨规定只有特定先后顺序可完成多目标",
+          "failureCase": "安排两处镂空都能经侧拍看见但中间长段不能反向走"
+        }
+      ],
+      "designDecision": {
+        "tension": "两条视线对同一遮挡依赖相同证据，而且单向导轨规定只有特定先后顺序可完成多目标",
+        "baselineReuse": "相机面板只改变现有阵列视角，不存在未来机位、路段耗时、目标覆盖承诺",
+        "simplestApproach": "按单机位信息增益除以当前路程成本选下一站",
+        "remainingDecision": "共用遮挡假设及多目标依赖的最省时间搜索",
+        "options": [
+          {
+            "approach": "按单机位信息增益除以当前路程成本选下一站",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "两条视线对同一遮挡依赖相同证据，而且单向导轨规定只有特定先后顺序可完成多目标"
+          },
+          {
+            "approach": "共用遮挡假设及多目标依赖的最省时间搜索",
+            "validWhen": "安排两处镂空都能经侧拍看见但中间长段不能反向走",
+            "cost": "需要在摄影目标执行单显示当前证据和计划重排中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "共用遮挡假设及多目标依赖的最省时间搜索",
+        "correctnessImpact": "给出在实际可达顺序和时间内可保证澄清的目标，反馈实拍后改余下计划",
+        "counterexample": {
+          "steps": "安排两处镂空都能经侧拍看见但中间长段不能反向走",
+          "expected": "给出在实际可达顺序和时间内可保证澄清的目标，反馈实拍后改余下计划",
+          "wrongResult": "两条视线对同一遮挡依赖相同证据，而且单向导轨规定只有特定先后顺序可完成多目标",
+          "constraintQuote": "机械路径有一处只能从同侧进入，逐个区域先选最清楚的机位可能错过能共同完成的顺序。",
+          "whyRoutineFixFails": "按单机位信息增益除以当前路程成本选下一站按输入情况核对一处时仍产生以下错误：两条视线对同一遮挡依赖相同证据，而且单向导轨规定只有特定先后顺序可完成多目标。须重做共用遮挡假设及多目标依赖的最省时间搜索。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "导轨分段、移动操作耗时和实拍更新"
+        },
+        {
+          "path": "src/features/preview/lib/planReacquisition.ts",
+          "action": "add",
+          "reason": "共用遮挡假设及多目标依赖的最省时间搜索"
+        },
+        {
+          "path": "src/features/array/ui/ArrayPanel.tsx",
+          "action": "modify",
+          "reason": "在阵列查看未来机位和导轨可达性而不是已有原照节点"
+        },
+        {
+          "path": "src/features/photos/ui/Filmstrip.tsx",
+          "action": "modify",
+          "reason": "摄影目标执行单显示当前证据和计划重排"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "输出可执行机位与核验、错过、待判断状态"
+        }
+      ],
+      "minimality": "尝试直接复用 按单机位信息增益除以当前路程成本选下一站 和现有标准导出功能，结果遇到 两条视线对同一遮挡依赖相同证据，而且单向导轨规定只有特定先后顺序可完成多目标。需要真正协同 导轨分段、移动操作耗时和实拍更新、共用遮挡假设及多目标依赖的最省时间搜索、在阵列查看未来机位和导轨可达性而不是已有原照节点、摄影目标执行单显示当前证据和计划重排、输出可执行机位与核验、错过、待判断状态；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "点击各角机位并依次点选目标时加上本题新功能批准的源数据和标记",
+          "expected": "给出在实际可达顺序和时间内可保证澄清的目标，反馈实拍后改余下计划"
+        },
+        {
+          "kind": "boundary",
+          "steps": "安排两处镂空都能经侧拍看见但中间长段不能反向走",
+          "expected": "给出在实际可达顺序和时间内可保证澄清的目标，反馈实拍后改余下计划"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "导轨分段、移动操作耗时和实拍更新"
+          },
+          {
+            "path": "src/features/preview/lib/planReacquisition.ts",
+            "description": "共用遮挡假设及多目标依赖的最省时间搜索"
+          },
+          {
+            "path": "src/features/array/ui/ArrayPanel.tsx",
+            "description": "在阵列查看未来机位和导轨可达性而不是已有原照节点"
+          },
+          {
+            "path": "src/features/photos/ui/Filmstrip.tsx",
+            "description": "摄影目标执行单显示当前证据和计划重排"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "输出可执行机位与核验、错过、待判断状态"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 安排两处镂空都能经侧拍看见但中间长段不能反向走。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-05",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "从两个已知距离的棋盘反推出凸纹透明片改变光路的方向",
+      "categoryEvidence": "新能力：现有合成对每路光线使用一个全图平移量，无法解释局部折射或棋盘参照。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "一个带凸纹的透明片使后面的棋盘格在各个机位向不同方向偏折，想测出哪段凸纹确实把光弯去了哪里。",
+        "attempt": "切换各侧原照并改变当前焦平面",
+        "observed": "现有合成对每路光线使用一个全图平移量，无法解释局部折射或棋盘参照",
+        "expected": "联合判定可证偏折、纹样对应分支、失去视域和第三距离的回投误差",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用另一个间距的照片对照反推棋盘交点，报告从每个失败位置回到各入射方向的原照。",
+          "reason": "无凸纹棋盘参照和多种已知距离原照片进入处理层，接到在现有像面追踪某折射矢量来自不同机位的角证据，经输出可证偏折、遮挡、阵列外和歧义域交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "板外缘的遮挡也可能使棋盘缺一格。",
+          "reason": "有限采样内折射出画与边缘挡住都会少一个交点，一种间距上的位移无法区分两个错格对应"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "录入取下透明片时拍的棋盘参考，以及透明片与棋盘两种已知间距的实拍。",
+          "reason": "候选折射矢量、遮挡归因、第三间距验证。验证场景：同一凸纹用两个棋盘距离，各给一个缺格。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "板外缘的遮挡也可能使棋盘缺一格。",
+          "reasoning": "有限采样内折射出画与边缘挡住都会少一个交点，一种间距上的位移无法区分两个错格对应",
+          "failureCase": "同一凸纹用两个棋盘距离，各给一个缺格"
+        }
+      ],
+      "designDecision": {
+        "tension": "有限采样内折射出画与边缘挡住都会少一个交点，一种间距上的位移无法区分两个错格对应",
+        "baselineReuse": "现有合成对每路光线使用一个全图平移量，无法解释局部折射或棋盘参照",
+        "simplestApproach": "对照取下透明片前后逐张做格点光流",
+        "remainingDecision": "候选折射矢量、遮挡归因、第三间距验证",
+        "options": [
+          {
+            "approach": "对照取下透明片前后逐张做格点光流",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "有限采样内折射出画与边缘挡住都会少一个交点，一种间距上的位移无法区分两个错格对应"
+          },
+          {
+            "approach": "候选折射矢量、遮挡归因、第三间距验证",
+            "validWhen": "同一凸纹用两个棋盘距离，各给一个缺格",
+            "cost": "需要在图层对比第三间距预测和实现偏折中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "候选折射矢量、遮挡归因、第三间距验证",
+        "correctnessImpact": "联合判定可证偏折、纹样对应分支、失去视域和第三距离的回投误差",
+        "counterexample": {
+          "steps": "同一凸纹用两个棋盘距离，各给一个缺格",
+          "expected": "联合判定可证偏折、纹样对应分支、失去视域和第三距离的回投误差",
+          "wrongResult": "有限采样内折射出画与边缘挡住都会少一个交点，一种间距上的位移无法区分两个错格对应",
+          "constraintQuote": "板外缘的遮挡也可能使棋盘缺一格。",
+          "whyRoutineFixFails": "对照取下透明片前后逐张做格点光流按输入情况核对一处时仍产生以下错误：有限采样内折射出画与边缘挡住都会少一个交点，一种间距上的位移无法区分两个错格对应。须重做候选折射矢量、遮挡归因、第三间距验证。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "无凸纹棋盘参照和多种已知距离原照片"
+        },
+        {
+          "path": "src/features/preview/lib/inferDeflection.ts",
+          "action": "add",
+          "reason": "候选折射矢量、遮挡归因、第三间距验证"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "在现有像面追踪某折射矢量来自不同机位的角证据"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "图层对比第三间距预测和实现偏折"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "输出可证偏折、遮挡、阵列外和歧义域"
+        }
+      ],
+      "minimality": "尝试直接复用 对照取下透明片前后逐张做格点光流 和现有标准导出功能，结果遇到 有限采样内折射出画与边缘挡住都会少一个交点，一种间距上的位移无法区分两个错格对应。需要真正协同 无凸纹棋盘参照和多种已知距离原照片、候选折射矢量、遮挡归因、第三间距验证、在现有像面追踪某折射矢量来自不同机位的角证据、图层对比第三间距预测和实现偏折、输出可证偏折、遮挡、阵列外和歧义域；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "切换各侧原照并改变当前焦平面时加上本题新功能批准的源数据和标记",
+          "expected": "联合判定可证偏折、纹样对应分支、失去视域和第三距离的回投误差"
+        },
+        {
+          "kind": "boundary",
+          "steps": "同一凸纹用两个棋盘距离，各给一个缺格",
+          "expected": "联合判定可证偏折、纹样对应分支、失去视域和第三距离的回投误差"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "无凸纹棋盘参照和多种已知距离原照片"
+          },
+          {
+            "path": "src/features/preview/lib/inferDeflection.ts",
+            "description": "候选折射矢量、遮挡归因、第三间距验证"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "在现有像面追踪某折射矢量来自不同机位的角证据"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "图层对比第三间距预测和实现偏折"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "输出可证偏折、遮挡、阵列外和歧义域"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 同一凸纹用两个棋盘距离，各给一个缺格。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-06",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "在文件预算内可靠地离线传递可调焦光场",
+      "categoryEvidence": "新能力：每次保存一张画面，重新打开文件无法生成其他角度或焦点。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "我要把一组光场做成离线展示文件，文件有字节上限，打开后仍能滑动视角和调焦。",
+        "attempt": "下载 PNG 后拖动焦点与视角",
+        "observed": "每次保存一张画面，重新打开文件无法生成其他角度或焦点",
+        "expected": "预算内仍能观察验证，失败档位指向丢失的射线与细节",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请在实际打包前提供在预算内可交付的角域和误差，打开真实打包文件后对照原组，保留失败的角区以及它们依赖的帧，不能用原始素材偷偷补齐。",
+          "reason": "待打包角域、目标画面尺寸、保护细线和可用预算进入处理层，接到打开独立字节流后重载各机位采样而非读取原照，经构建自描述文件并提供固定预算的失败处理交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "借用相邻照片的残差时，正好在栏杆后露出的标牌也不能继承前一机位的遮挡。",
+          "reason": "只在一个角域才能看到的细线被各机位损失放大，角成像结果不满足误差，另一角仍多余分配"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "圈出必须保住的前景细线和后景标牌，在给定的几个角区、焦平面和下载尺寸内限定允许误差。",
+          "reason": "重投影残差、遮挡断开时的编码选择和可用角范围。验证场景：给总包限制、两处受保护纹样和多个焦距，断开现场原照后打开实际包。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "借用相邻照片的残差时，正好在栏杆后露出的标牌也不能继承前一机位的遮挡。",
+          "reasoning": "只在一个角域才能看到的细线被各机位损失放大，角成像结果不满足误差，另一角仍多余分配",
+          "failureCase": "给总包限制、两处受保护纹样和多个焦距，断开现场原照后打开实际包"
+        }
+      ],
+      "designDecision": {
+        "tension": "只在一个角域才能看到的细线被各机位损失放大，角成像结果不满足误差，另一角仍多余分配",
+        "baselineReuse": "每次保存一张画面，重新打开文件无法生成其他角度或焦点",
+        "simplestApproach": "每个原照独立按同质量压缩后与播放器打包",
+        "remainingDecision": "重投影残差、遮挡断开时的编码选择和可用角范围",
+        "options": [
+          {
+            "approach": "每个原照独立按同质量压缩后与播放器打包",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "只在一个角域才能看到的细线被各机位损失放大，角成像结果不满足误差，另一角仍多余分配"
+          },
+          {
+            "approach": "重投影残差、遮挡断开时的编码选择和可用角范围",
+            "validWhen": "给总包限制、两处受保护纹样和多个焦距，断开现场原照后打开实际包",
+            "cost": "需要在宽聚焦/最难视点的真实文件验证及失败角域交互中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "重投影残差、遮挡断开时的编码选择和可用角范围",
+        "correctnessImpact": "预算内仍能观察验证，失败档位指向丢失的射线与细节",
+        "counterexample": {
+          "steps": "给总包限制、两处受保护纹样和多个焦距，断开现场原照后打开实际包",
+          "expected": "预算内仍能观察验证，失败档位指向丢失的射线与细节",
+          "wrongResult": "只在一个角域才能看到的细线被各机位损失放大，角成像结果不满足误差，另一角仍多余分配",
+          "constraintQuote": "借用相邻照片的残差时，正好在栏杆后露出的标牌也不能继承前一机位的遮挡。",
+          "whyRoutineFixFails": "每个原照独立按同质量压缩后与播放器打包按输入情况核对一处时仍产生以下错误：只在一个角域才能看到的细线被各机位损失放大，角成像结果不满足误差，另一角仍多余分配。须重做重投影残差、遮挡断开时的编码选择和可用角范围。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "待打包角域、目标画面尺寸、保护细线和可用预算"
+        },
+        {
+          "path": "src/features/preview/lib/allocatePacket.ts",
+          "action": "add",
+          "reason": "重投影残差、遮挡断开时的编码选择和可用角范围"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "打开独立字节流后重载各机位采样而非读取原照"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "宽聚焦/最难视点的真实文件验证及失败角域交互"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "构建自描述文件并提供固定预算的失败处理"
+        }
+      ],
+      "minimality": "尝试直接复用 每个原照独立按同质量压缩后与播放器打包 和现有标准导出功能，结果遇到 只在一个角域才能看到的细线被各机位损失放大，角成像结果不满足误差，另一角仍多余分配。需要真正协同 待打包角域、目标画面尺寸、保护细线和可用预算、重投影残差、遮挡断开时的编码选择和可用角范围、打开独立字节流后重载各机位采样而非读取原照、宽聚焦/最难视点的真实文件验证及失败角域交互、构建自描述文件并提供固定预算的失败处理；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "下载 PNG 后拖动焦点与视角时加上本题新功能批准的源数据和标记",
+          "expected": "预算内仍能观察验证，失败档位指向丢失的射线与细节"
+        },
+        {
+          "kind": "boundary",
+          "steps": "给总包限制、两处受保护纹样和多个焦距，断开现场原照后打开实际包",
+          "expected": "预算内仍能观察验证，失败档位指向丢失的射线与细节"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "待打包角域、目标画面尺寸、保护细线和可用预算"
+          },
+          {
+            "path": "src/features/preview/lib/allocatePacket.ts",
+            "description": "重投影残差、遮挡断开时的编码选择和可用角范围"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "打开独立字节流后重载各机位采样而非读取原照"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "宽聚焦/最难视点的真实文件验证及失败角域交互"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "构建自描述文件并提供固定预算的失败处理"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 给总包限制、两处受保护纹样和多个焦距，断开现场原照后打开实际包。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-07",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "利用实拍遮光参考校正通道串扰",
+      "categoryEvidence": "新能力：解码与采样仅独立组织各张图，没有多组遮光测量或通道混合关系。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "同一阵列导出的照片上偶尔有旁边镜头的淡影，我想从实拍里校正采集板串扰。",
+        "attempt": "导入一组照片，逐个切换原照和重聚焦",
+        "observed": "解码与采样仅独立组织各张图，没有多组遮光测量或通道混合关系",
+        "expected": "能证实的串扰移除，严重歧义不改变原始亮线并能解释该通道",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请用一张留出的遮光实拍验证可逆性，预览和下载可比较校正前后同一像素，并能说明估计改变了哪些主镜头已经观测到的内容。",
+          "reason": "逐路遮光参考和全开源组，管理保留验证进入处理层，接到把证实校正后的机位数据带入现有角度合成，经保存同一像素前后和不能更改的证据域交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "某镜头的参考受过曝后只知道混入的上下界，两种校正都符合暗场时，效果图中需要保留无法证实的原照位置。",
+          "reason": "过曝参考只给上界和下界，病态反演的误差可把可见照相机位移误删"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "用逐路遮光的参考组测量相邻镜头间的混入比例和误差，再导入一次所有镜头同时曝光的阵列。",
+          "reason": "系数区间、可逆性、病态区域和校正证据。验证场景：一张机器遮光到过曝且一段实际反光细线偏移，验证留出机位。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "某镜头的参考受过曝后只知道混入的上下界，两种校正都符合暗场时，效果图中需要保留无法证实的原照位置。",
+          "reasoning": "过曝参考只给上界和下界，病态反演的误差可把可见照相机位移误删",
+          "failureCase": "一张机器遮光到过曝且一段实际反光细线偏移，验证留出机位"
+        }
+      ],
+      "designDecision": {
+        "tension": "过曝参考只给上界和下界，病态反演的误差可把可见照相机位移误删",
+        "baselineReuse": "解码与采样仅独立组织各张图，没有多组遮光测量或通道混合关系",
+        "simplestApproach": "对测得系数一次求逆后使用校正原照",
+        "remainingDecision": "系数区间、可逆性、病态区域和校正证据",
+        "options": [
+          {
+            "approach": "对测得系数一次求逆后使用校正原照",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "过曝参考只给上界和下界，病态反演的误差可把可见照相机位移误删"
+          },
+          {
+            "approach": "系数区间、可逆性、病态区域和校正证据",
+            "validWhen": "一张机器遮光到过曝且一段实际反光细线偏移，验证留出机位",
+            "cost": "需要在分别核对原照片与校正像素并导航遮光证据中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "系数区间、可逆性、病态区域和校正证据",
+        "correctnessImpact": "能证实的串扰移除，严重歧义不改变原始亮线并能解释该通道",
+        "counterexample": {
+          "steps": "一张机器遮光到过曝且一段实际反光细线偏移，验证留出机位",
+          "expected": "能证实的串扰移除，严重歧义不改变原始亮线并能解释该通道",
+          "wrongResult": "过曝参考只给上界和下界，病态反演的误差可把可见照相机位移误删",
+          "constraintQuote": "某镜头的参考受过曝后只知道混入的上下界，两种校正都符合暗场时，效果图中需要保留无法证实的原照位置。",
+          "whyRoutineFixFails": "对测得系数一次求逆后使用校正原照按输入情况核对一处时仍产生以下错误：过曝参考只给上界和下界，病态反演的误差可把可见照相机位移误删。须重做系数区间、可逆性、病态区域和校正证据。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "逐路遮光参考和全开源组，管理保留验证"
+        },
+        {
+          "path": "src/features/preview/lib/unmixSensors.ts",
+          "action": "add",
+          "reason": "系数区间、可逆性、病态区域和校正证据"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "把证实校正后的机位数据带入现有角度合成"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "分别核对原照片与校正像素并导航遮光证据"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "保存同一像素前后和不能更改的证据域"
+        }
+      ],
+      "minimality": "尝试直接复用 对测得系数一次求逆后使用校正原照 和现有标准导出功能，结果遇到 过曝参考只给上界和下界，病态反演的误差可把可见照相机位移误删。需要真正协同 逐路遮光参考和全开源组，管理保留验证、系数区间、可逆性、病态区域和校正证据、把证实校正后的机位数据带入现有角度合成、分别核对原照片与校正像素并导航遮光证据、保存同一像素前后和不能更改的证据域；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "导入一组照片，逐个切换原照和重聚焦时加上本题新功能批准的源数据和标记",
+          "expected": "能证实的串扰移除，严重歧义不改变原始亮线并能解释该通道"
+        },
+        {
+          "kind": "boundary",
+          "steps": "一张机器遮光到过曝且一段实际反光细线偏移，验证留出机位",
+          "expected": "能证实的串扰移除，严重歧义不改变原始亮线并能解释该通道"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "逐路遮光参考和全开源组，管理保留验证"
+          },
+          {
+            "path": "src/features/preview/lib/unmixSensors.ts",
+            "description": "系数区间、可逆性、病态区域和校正证据"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "把证实校正后的机位数据带入现有角度合成"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "分别核对原照片与校正像素并导航遮光证据"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "保存同一像素前后和不能更改的证据域"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 一张机器遮光到过曝且一段实际反光细线偏移，验证留出机位。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-08",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "设计能区分偏航与焦距误差的可制造折角标定靶",
+      "categoryEvidence": "新能力：组织的坐标只有固定行列，没有物理尺寸、视场与标定靶设计。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "准备给九机位做一块能重复装夹的折角标定靶。",
+        "attempt": "用已知尺寸的示例原照改变阵列视角",
+        "observed": "组织的坐标只有固定行列，没有物理尺寸、视场与标定靶设计",
+        "expected": "制造尺寸可落地，明确何处仍可独立测焦距及姿态，何处只有相对量",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/array/model/position.ts",
+          "quote": "return views.reduce"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用一张没参与设计的试拍核对各点落位，下载带实际尺寸的可印板图和各机位的可核验证据。",
+          "reason": "装夹、可打印范围、机位视域和留出试拍进入处理层，接到以真实相机参数和缺点场景预览元件可见性，经导出两块实尺寸板图和可查机位证据交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "逐机位选看得最多的点会把它们挤在同一条折缝附近，单独看三组同数量的点却可能支持完全不同的设备参数。",
+          "reason": "缺角位置使剩下的可见点都贴近折角线，镜头焦距与偏航同时变化仍可拟合"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "输入可打印板的外形、装夹槽深、最低点距与圆点识别精度，给各机位标出常被支架挡住的范围。",
+          "reason": "设计空间搜索、缺点可辨识性和装夹公差。验证场景：将角机位的第二板设成不可见，检查装夹偏差下的试拍。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "逐机位选看得最多的点会把它们挤在同一条折缝附近，单独看三组同数量的点却可能支持完全不同的设备参数。",
+          "reasoning": "缺角位置使剩下的可见点都贴近折角线，镜头焦距与偏航同时变化仍可拟合",
+          "failureCase": "将角机位的第二板设成不可见，检查装夹偏差下的试拍"
+        }
+      ],
+      "designDecision": {
+        "tension": "缺角位置使剩下的可见点都贴近折角线，镜头焦距与偏航同时变化仍可拟合",
+        "baselineReuse": "组织的坐标只有固定行列，没有物理尺寸、视场与标定靶设计",
+        "simplestApproach": "给两板密铺等距点后为各机位选最多可见点",
+        "remainingDecision": "设计空间搜索、缺点可辨识性和装夹公差",
+        "options": [
+          {
+            "approach": "给两板密铺等距点后为各机位选最多可见点",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "缺角位置使剩下的可见点都贴近折角线，镜头焦距与偏航同时变化仍可拟合"
+          },
+          {
+            "approach": "设计空间搜索、缺点可辨识性和装夹公差",
+            "validWhen": "将角机位的第二板设成不可见，检查装夹偏差下的试拍",
+            "cost": "需要在折角板点位、约束、失败角和试拍落点叠加中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "设计空间搜索、缺点可辨识性和装夹公差",
+        "correctnessImpact": "制造尺寸可落地，明确何处仍可独立测焦距及姿态，何处只有相对量",
+        "counterexample": {
+          "steps": "将角机位的第二板设成不可见，检查装夹偏差下的试拍",
+          "expected": "制造尺寸可落地，明确何处仍可独立测焦距及姿态，何处只有相对量",
+          "wrongResult": "缺角位置使剩下的可见点都贴近折角线，镜头焦距与偏航同时变化仍可拟合",
+          "constraintQuote": "逐机位选看得最多的点会把它们挤在同一条折缝附近，单独看三组同数量的点却可能支持完全不同的设备参数。",
+          "whyRoutineFixFails": "给两板密铺等距点后为各机位选最多可见点按输入情况核对一处时仍产生以下错误：缺角位置使剩下的可见点都贴近折角线，镜头焦距与偏航同时变化仍可拟合。须重做设计空间搜索、缺点可辨识性和装夹公差。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/array/model/position.ts",
+          "action": "modify",
+          "reason": "装夹、可打印范围、机位视域和留出试拍"
+        },
+        {
+          "path": "src/features/preview/lib/targetGeometry.ts",
+          "action": "add",
+          "reason": "设计空间搜索、缺点可辨识性和装夹公差"
+        },
+        {
+          "path": "src/features/array/ui/ArrayPanel.tsx",
+          "action": "modify",
+          "reason": "以真实相机参数和缺点场景预览元件可见性"
+        },
+        {
+          "path": "src/features/photos/ui/Filmstrip.tsx",
+          "action": "modify",
+          "reason": "折角板点位、约束、失败角和试拍落点叠加"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "导出两块实尺寸板图和可查机位证据"
+        }
+      ],
+      "minimality": "尝试直接复用 给两板密铺等距点后为各机位选最多可见点 和现有标准导出功能，结果遇到 缺角位置使剩下的可见点都贴近折角线，镜头焦距与偏航同时变化仍可拟合。需要真正协同 装夹、可打印范围、机位视域和留出试拍、设计空间搜索、缺点可辨识性和装夹公差、以真实相机参数和缺点场景预览元件可见性、折角板点位、约束、失败角和试拍落点叠加、导出两块实尺寸板图和可查机位证据；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用已知尺寸的示例原照改变阵列视角时加上本题新功能批准的源数据和标记",
+          "expected": "制造尺寸可落地，明确何处仍可独立测焦距及姿态，何处只有相对量"
+        },
+        {
+          "kind": "boundary",
+          "steps": "将角机位的第二板设成不可见，检查装夹偏差下的试拍",
+          "expected": "制造尺寸可落地，明确何处仍可独立测焦距及姿态，何处只有相对量"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/array/model/position.ts",
+            "description": "装夹、可打印范围、机位视域和留出试拍"
+          },
+          {
+            "path": "src/features/preview/lib/targetGeometry.ts",
+            "description": "设计空间搜索、缺点可辨识性和装夹公差"
+          },
+          {
+            "path": "src/features/array/ui/ArrayPanel.tsx",
+            "description": "以真实相机参数和缺点场景预览元件可见性"
+          },
+          {
+            "path": "src/features/photos/ui/Filmstrip.tsx",
+            "description": "折角板点位、约束、失败角和试拍落点叠加"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "导出两块实尺寸板图和可查机位证据"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 将角机位的第二板设成不可见，检查装夹偏差下的试拍。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-09",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "生成连续可执行的移焦和侧移镜头",
+      "categoryEvidence": "新能力：可以用过渡设置逐一观察，没有正式时长、轨迹合同或视频序列。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "我想用一组已经拍好的静物照片做一段连续的移焦镜头。",
+        "attempt": "手动切近中远预设并拖视角",
+        "observed": "可以用过渡设置逐一观察，没有正式时长、轨迹合同或视频序列",
+        "expected": "找出能执行的轨迹或最先冲突时段，并让回放和导出时间码一致",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "播放和逐帧拖动用同一条实际光场轨迹，下载帧及时间标记用于检查目标刚露出时是否已经在焦。",
+          "reason": "场景目标次序、清晰时长、机位和焦点速度锚点进入处理层，接到把实际轨迹交付给现有画面重聚焦而非仅滑杆，经编码轨迹实际帧与受保护标识时码交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "若一侧短路先看到标牌却要急转，另一侧能慢移却快到达焦点极限，给出可执行的组合与无法满足的镜头约束。",
+          "reason": "间距允许但书牌区域被挡时，独立最顺曲线可能全程错过必须清楚的时段"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "给几个实物标志指定必须出现的先后顺序和至少清晰可见的时长，限制实际视角移动和焦点速度，并锁定片头、片尾构图。",
+          "reason": "联合可见性、焦距和实际机位的连续路径搜索。验证场景：把横移轨迹夹在两个对焦距离约束、三处标记顺序之间。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "若一侧短路先看到标牌却要急转，另一侧能慢移却快到达焦点极限，给出可执行的组合与无法满足的镜头约束。",
+          "reasoning": "间距允许但书牌区域被挡时，独立最顺曲线可能全程错过必须清楚的时段",
+          "failureCase": "把横移轨迹夹在两个对焦距离约束、三处标记顺序之间"
+        }
+      ],
+      "designDecision": {
+        "tension": "间距允许但书牌区域被挡时，独立最顺曲线可能全程错过必须清楚的时段",
+        "baselineReuse": "可以用过渡设置逐一观察，没有正式时长、轨迹合同或视频序列",
+        "simplestApproach": "分别在视角和焦点上做三次样条插值",
+        "remainingDecision": "联合可见性、焦距和实际机位的连续路径搜索",
+        "options": [
+          {
+            "approach": "分别在视角和焦点上做三次样条插值",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "间距允许但书牌区域被挡时，独立最顺曲线可能全程错过必须清楚的时段"
+          },
+          {
+            "approach": "联合可见性、焦距和实际机位的连续路径搜索",
+            "validWhen": "把横移轨迹夹在两个对焦距离约束、三处标记顺序之间",
+            "cost": "需要在时间轴放映、逐帧拖动和首个冲突诊断中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "联合可见性、焦距和实际机位的连续路径搜索",
+        "correctnessImpact": "找出能执行的轨迹或最先冲突时段，并让回放和导出时间码一致",
+        "counterexample": {
+          "steps": "把横移轨迹夹在两个对焦距离约束、三处标记顺序之间",
+          "expected": "找出能执行的轨迹或最先冲突时段，并让回放和导出时间码一致",
+          "wrongResult": "间距允许但书牌区域被挡时，独立最顺曲线可能全程错过必须清楚的时段",
+          "constraintQuote": "若一侧短路先看到标牌却要急转，另一侧能慢移却快到达焦点极限，给出可执行的组合与无法满足的镜头约束。",
+          "whyRoutineFixFails": "分别在视角和焦点上做三次样条插值按输入情况核对一处时仍产生以下错误：间距允许但书牌区域被挡时，独立最顺曲线可能全程错过必须清楚的时段。须重做联合可见性、焦距和实际机位的连续路径搜索。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/focus/model/plane.ts",
+          "action": "modify",
+          "reason": "场景目标次序、清晰时长、机位和焦点速度锚点"
+        },
+        {
+          "path": "src/features/preview/lib/solveCameraPath.ts",
+          "action": "add",
+          "reason": "联合可见性、焦距和实际机位的连续路径搜索"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "把实际轨迹交付给现有画面重聚焦而非仅滑杆"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "时间轴放映、逐帧拖动和首个冲突诊断"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "编码轨迹实际帧与受保护标识时码"
+        }
+      ],
+      "minimality": "尝试直接复用 分别在视角和焦点上做三次样条插值 和现有标准导出功能，结果遇到 间距允许但书牌区域被挡时，独立最顺曲线可能全程错过必须清楚的时段。需要真正协同 场景目标次序、清晰时长、机位和焦点速度锚点、联合可见性、焦距和实际机位的连续路径搜索、把实际轨迹交付给现有画面重聚焦而非仅滑杆、时间轴放映、逐帧拖动和首个冲突诊断、编码轨迹实际帧与受保护标识时码；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "手动切近中远预设并拖视角时加上本题新功能批准的源数据和标记",
+          "expected": "找出能执行的轨迹或最先冲突时段，并让回放和导出时间码一致"
+        },
+        {
+          "kind": "boundary",
+          "steps": "把横移轨迹夹在两个对焦距离约束、三处标记顺序之间",
+          "expected": "找出能执行的轨迹或最先冲突时段，并让回放和导出时间码一致"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/focus/model/plane.ts",
+            "description": "场景目标次序、清晰时长、机位和焦点速度锚点"
+          },
+          {
+            "path": "src/features/preview/lib/solveCameraPath.ts",
+            "description": "联合可见性、焦距和实际机位的连续路径搜索"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "把实际轨迹交付给现有画面重聚焦而非仅滑杆"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "时间轴放映、逐帧拖动和首个冲突诊断"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "编码轨迹实际帧与受保护标识时码"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 把横移轨迹夹在两个对焦距离约束、三处标记顺序之间。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-10",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "在光场中放置真正改变射线路径的透明虚拟物",
+      "categoryEvidence": "新能力：只会重建原有对象，没有虚拟实体、真实前后遮挡或折射射线支持。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "我想在拍好的静物上加一个轮廓已知的透明玻璃杯，给定摆放位置、厚度和折射率，并关心从不同机位看到的真实背景。",
+        "attempt": "切换焦面、观察角和大光圈",
+        "observed": "只会重建原有对象，没有虚拟实体、真实前后遮挡或折射射线支持",
+        "expected": "真实杯影与近物遮挡同时满足且缺光处独立标出，重新对焦后证据可追",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "下载保留杯壁和已有场景的遮挡结果、不可重建区域及检查用的源机位。",
+          "reason": "虚拟杯位置、有效材质、厚度与已有遮挡证据进入处理层，接到新增射线采样而非只复用线性移位，经保存可证颜色、缺证及分层遮挡交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请让虚拟摆台可看不同焦面、杯壁路径和原有遮挡的先后，并使用特定侧面和不同孔径的留出案例说明哪处真的有光线支持。",
+          "reason": "杯口被已有近物遮住，同时某些折射后的方向跨到相机阵列之外，颜色并无支持"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "背景纹样被杯缘折射到另一束光线，如果那束光没被原相机阵列记录，杯子应该显示缺证，而不是挪用同一机位的近似颜色。",
+          "reason": "折射路径、角采样支持与真实近物遮挡检验。验证场景：在前近物与细纹之间插入杯，移动到阵列边界。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请让虚拟摆台可看不同焦面、杯壁路径和原有遮挡的先后，并使用特定侧面和不同孔径的留出案例说明哪处真的有光线支持。",
+          "reasoning": "杯口被已有近物遮住，同时某些折射后的方向跨到相机阵列之外，颜色并无支持",
+          "failureCase": "在前近物与细纹之间插入杯，移动到阵列边界"
+        }
+      ],
+      "designDecision": {
+        "tension": "杯口被已有近物遮住，同时某些折射后的方向跨到相机阵列之外，颜色并无支持",
+        "baselineReuse": "只会重建原有对象，没有虚拟实体、真实前后遮挡或折射射线支持",
+        "simplestApproach": "透明杯网格做屏幕空间折射后以背景颜色近似",
+        "remainingDecision": "折射路径、角采样支持与真实近物遮挡检验",
+        "options": [
+          {
+            "approach": "透明杯网格做屏幕空间折射后以背景颜色近似",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "杯口被已有近物遮住，同时某些折射后的方向跨到相机阵列之外，颜色并无支持"
+          },
+          {
+            "approach": "折射路径、角采样支持与真实近物遮挡检验",
+            "validWhen": "在前近物与细纹之间插入杯，移动到阵列边界",
+            "cost": "需要在杯口光线与阵列出界的见证交互中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "折射路径、角采样支持与真实近物遮挡检验",
+        "correctnessImpact": "真实杯影与近物遮挡同时满足且缺光处独立标出，重新对焦后证据可追",
+        "counterexample": {
+          "steps": "在前近物与细纹之间插入杯，移动到阵列边界",
+          "expected": "真实杯影与近物遮挡同时满足且缺光处独立标出，重新对焦后证据可追",
+          "wrongResult": "杯口被已有近物遮住，同时某些折射后的方向跨到相机阵列之外，颜色并无支持",
+          "constraintQuote": "请让虚拟摆台可看不同焦面、杯壁路径和原有遮挡的先后，并使用特定侧面和不同孔径的留出案例说明哪处真的有光线支持。",
+          "whyRoutineFixFails": "透明杯网格做屏幕空间折射后以背景颜色近似按输入情况核对一处时仍产生以下错误：杯口被已有近物遮住，同时某些折射后的方向跨到相机阵列之外，颜色并无支持。须重做折射路径、角采样支持与真实近物遮挡检验。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/focus/model/plane.ts",
+          "action": "modify",
+          "reason": "虚拟杯位置、有效材质、厚度与已有遮挡证据"
+        },
+        {
+          "path": "src/features/preview/lib/traceCup.ts",
+          "action": "add",
+          "reason": "折射路径、角采样支持与真实近物遮挡检验"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "新增射线采样而非只复用线性移位"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "杯口光线与阵列出界的见证交互"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "保存可证颜色、缺证及分层遮挡"
+        }
+      ],
+      "minimality": "尝试直接复用 透明杯网格做屏幕空间折射后以背景颜色近似 和现有标准导出功能，结果遇到 杯口被已有近物遮住，同时某些折射后的方向跨到相机阵列之外，颜色并无支持。需要真正协同 虚拟杯位置、有效材质、厚度与已有遮挡证据、折射路径、角采样支持与真实近物遮挡检验、新增射线采样而非只复用线性移位、杯口光线与阵列出界的见证交互、保存可证颜色、缺证及分层遮挡；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "切换焦面、观察角和大光圈时加上本题新功能批准的源数据和标记",
+          "expected": "真实杯影与近物遮挡同时满足且缺光处独立标出，重新对焦后证据可追"
+        },
+        {
+          "kind": "boundary",
+          "steps": "在前近物与细纹之间插入杯，移动到阵列边界",
+          "expected": "真实杯影与近物遮挡同时满足且缺光处独立标出，重新对焦后证据可追"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/focus/model/plane.ts",
+            "description": "虚拟杯位置、有效材质、厚度与已有遮挡证据"
+          },
+          {
+            "path": "src/features/preview/lib/traceCup.ts",
+            "description": "折射路径、角采样支持与真实近物遮挡检验"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "新增射线采样而非只复用线性移位"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "杯口光线与阵列出界的见证交互"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "保存可证颜色、缺证及分层遮挡"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 在前近物与细纹之间插入杯，移动到阵列边界。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-01",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "在现有光圈中获得有物理通光权重的异形焦外效果",
+      "categoryEvidence": "沿现有工作流新增结果：孔径权重是正态距离函数，仅有一个标量且覆盖按有效样本归一。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "虚拟光圈现在只调大小，我想用异形叶片控制焦外亮点。",
+        "attempt": "改变光圈大小和虚拟机位",
+        "observed": "孔径权重是正态距离函数，仅有一个标量且覆盖按有效样本归一",
+        "expected": "经证实角格的实际单位透光与形状一同影响画面，留档能复现",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/preview/model/useComposite.ts",
+          "quote": "const active = worker.current"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "图像导出取与当前预览相同的有效形状和单位透光。",
+          "reason": "异形叶片、装配角、漏光和光圈参数类型进入处理层，接到将面积与实际通光用于像素积分和快照，经导出可追溯透光与同正式曝光交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "一张处于边界上的相机不能在微调后突然把整片光的权重吞掉，实际透光还要随裁开的面积下降。",
+          "reason": "异形斜边穿过一个样本格时，二值权重产生跳跃，归一又抵消真实变暗"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "允许输入叶片边界、旋角和叶片外漏光，并给定装配偏移范围。",
+          "reason": "部分裁开的角采样格面积/透光权重。验证场景：两点光源置于不同深度，轻微旋转装配偏差并平移观察点。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "一张处于边界上的相机不能在微调后突然把整片光的权重吞掉，实际透光还要随裁开的面积下降。",
+          "reasoning": "异形斜边穿过一个样本格时，二值权重产生跳跃，归一又抵消真实变暗",
+          "failureCase": "两点光源置于不同深度，轻微旋转装配偏差并平移观察点"
+        }
+      ],
+      "designDecision": {
+        "tension": "异形斜边穿过一个样本格时，二值权重产生跳跃，归一又抵消真实变暗",
+        "baselineReuse": "孔径权重是正态距离函数，仅有一个标量且覆盖按有效样本归一",
+        "simplestApproach": "按相机中心是否在多边形内作采样权重",
+        "remainingDecision": "部分裁开的角采样格面积/透光权重",
+        "options": [
+          {
+            "approach": "按相机中心是否在多边形内作采样权重",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "异形斜边穿过一个样本格时，二值权重产生跳跃，归一又抵消真实变暗"
+          },
+          {
+            "approach": "部分裁开的角采样格面积/透光权重",
+            "validWhen": "两点光源置于不同深度，轻微旋转装配偏差并平移观察点",
+            "cost": "需要在现有光圈控制可编辑边界且报告角格覆盖中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "部分裁开的角采样格面积/透光权重",
+        "correctnessImpact": "经证实角格的实际单位透光与形状一同影响画面，留档能复现",
+        "counterexample": {
+          "steps": "两点光源置于不同深度，轻微旋转装配偏差并平移观察点",
+          "expected": "经证实角格的实际单位透光与形状一同影响画面，留档能复现",
+          "wrongResult": "异形斜边穿过一个样本格时，二值权重产生跳跃，归一又抵消真实变暗",
+          "constraintQuote": "一张处于边界上的相机不能在微调后突然把整片光的权重吞掉，实际透光还要随裁开的面积下降。",
+          "whyRoutineFixFails": "按相机中心是否在多边形内作采样权重按输入情况核对一处时仍产生以下错误：异形斜边穿过一个样本格时，二值权重产生跳跃，归一又抵消真实变暗。须重做部分裁开的角采样格面积/透光权重。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/preview/model/settings.ts",
+          "action": "modify",
+          "reason": "异形叶片、装配角、漏光和光圈参数类型"
+        },
+        {
+          "path": "src/features/preview/lib/pupilCells.ts",
+          "action": "add",
+          "reason": "部分裁开的角采样格面积/透光权重"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "将面积与实际通光用于像素积分和快照"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "现有光圈控制可编辑边界且报告角格覆盖"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "导出可追溯透光与同正式曝光"
+        }
+      ],
+      "minimality": "尝试直接复用 按相机中心是否在多边形内作采样权重 和现有标准导出功能，结果遇到 异形斜边穿过一个样本格时，二值权重产生跳跃，归一又抵消真实变暗。需要真正协同 异形叶片、装配角、漏光和光圈参数类型、部分裁开的角采样格面积/透光权重、将面积与实际通光用于像素积分和快照、现有光圈控制可编辑边界且报告角格覆盖、导出可追溯透光与同正式曝光；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "改变光圈大小和虚拟机位时加上本题新功能批准的源数据和标记",
+          "expected": "经证实角格的实际单位透光与形状一同影响画面，留档能复现"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两点光源置于不同深度，轻微旋转装配偏差并平移观察点",
+          "expected": "经证实角格的实际单位透光与形状一同影响画面，留档能复现"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/preview/model/settings.ts",
+            "description": "异形叶片、装配角、漏光和光圈参数类型"
+          },
+          {
+            "path": "src/features/preview/lib/pupilCells.ts",
+            "description": "部分裁开的角采样格面积/透光权重"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "将面积与实际通光用于像素积分和快照"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "现有光圈控制可编辑边界且报告角格覆盖"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "导出可追溯透光与同正式曝光"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 两点光源置于不同深度，轻微旋转装配偏差并平移观察点。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-02",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "用现有选焦为斜放书页求有可验证清晰范围的焦域",
+      "categoryEvidence": "沿现有工作流新增结果：每次只留下最新点估计和一个焦面，合成无局部焦深变化。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "在画面选焦时我想点出一张斜摆书页和书脊两边的文字，让它们尽量一起清楚。",
+        "attempt": "选中书页附近多点与不同深度手动对焦",
+        "observed": "每次只留下最新点估计和一个焦面，合成无局部焦深变化",
+        "expected": "分离遮挡与物理分面，交付实际可同时清晰的空间位置",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/focus/lib/estimate.ts",
+          "quote": "export function pickFocus"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/app/useLab.ts",
+          "quote": "setPlane(defaultPlane)"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "点一个冲突可以核对原照和多角支持，改一个点之后让预览与下载使用重新确认的焦面。",
+          "reason": "同一会话中多点身份与邻域清晰度进入处理层，接到把局部代表焦面带入现有逐像素重聚焦，经现有 PNG 路径采用确认的区域版本交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请报告什么范围能同时满足、何处必须牺牲，以及一页分段与勉强拟合全页各是什么结果。",
+          "reason": "孤立错误对应与真实跨页曲面同时存在，单平面平均会使至少一段请求的字失焦"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "保留现有对焦滑杆，并让这些点带上各自的可支持深度范围和至少要清晰的像素邻域。",
+          "reason": "多个支持深度约束、平面/分段方案和失焦冲突。验证场景：书脊一侧遮挡，用户点三个近似同面的字与一个对侧字。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请报告什么范围能同时满足、何处必须牺牲，以及一页分段与勉强拟合全页各是什么结果。",
+          "reasoning": "孤立错误对应与真实跨页曲面同时存在，单平面平均会使至少一段请求的字失焦",
+          "failureCase": "书脊一侧遮挡，用户点三个近似同面的字与一个对侧字"
+        }
+      ],
+      "designDecision": {
+        "tension": "孤立错误对应与真实跨页曲面同时存在，单平面平均会使至少一段请求的字失焦",
+        "baselineReuse": "每次只留下最新点估计和一个焦面，合成无局部焦深变化",
+        "simplestApproach": "对多点最佳深度拟合平面并对异常点降权",
+        "remainingDecision": "多个支持深度约束、平面/分段方案和失焦冲突",
+        "options": [
+          {
+            "approach": "对多点最佳深度拟合平面并对异常点降权",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "孤立错误对应与真实跨页曲面同时存在，单平面平均会使至少一段请求的字失焦"
+          },
+          {
+            "approach": "多个支持深度约束、平面/分段方案和失焦冲突",
+            "validWhen": "书脊一侧遮挡，用户点三个近似同面的字与一个对侧字",
+            "cost": "需要在画面选点保留来源与平面关联中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "多个支持深度约束、平面/分段方案和失焦冲突",
+        "correctnessImpact": "分离遮挡与物理分面，交付实际可同时清晰的空间位置",
+        "counterexample": {
+          "steps": "书脊一侧遮挡，用户点三个近似同面的字与一个对侧字",
+          "expected": "分离遮挡与物理分面，交付实际可同时清晰的空间位置",
+          "wrongResult": "孤立错误对应与真实跨页曲面同时存在，单平面平均会使至少一段请求的字失焦",
+          "constraintQuote": "请报告什么范围能同时满足、何处必须牺牲，以及一页分段与勉强拟合全页各是什么结果。",
+          "whyRoutineFixFails": "对多点最佳深度拟合平面并对异常点降权按输入情况核对一处时仍产生以下错误：孤立错误对应与真实跨页曲面同时存在，单平面平均会使至少一段请求的字失焦。须重做多个支持深度约束、平面/分段方案和失焦冲突。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/focus/model/plane.ts",
+          "action": "modify",
+          "reason": "同一会话中多点身份与邻域清晰度"
+        },
+        {
+          "path": "src/features/preview/lib/fitFocalSurface.ts",
+          "action": "add",
+          "reason": "多个支持深度约束、平面/分段方案和失焦冲突"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "把局部代表焦面带入现有逐像素重聚焦"
+        },
+        {
+          "path": "src/features/focus/ui/FocusPanel.tsx",
+          "action": "modify",
+          "reason": "画面选点保留来源与平面关联"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "现有 PNG 路径采用确认的区域版本"
+        }
+      ],
+      "minimality": "尝试直接复用 对多点最佳深度拟合平面并对异常点降权 和现有标准导出功能，结果遇到 孤立错误对应与真实跨页曲面同时存在，单平面平均会使至少一段请求的字失焦。需要真正协同 同一会话中多点身份与邻域清晰度、多个支持深度约束、平面/分段方案和失焦冲突、把局部代表焦面带入现有逐像素重聚焦、画面选点保留来源与平面关联、现有 PNG 路径采用确认的区域版本；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "选中书页附近多点与不同深度手动对焦时加上本题新功能批准的源数据和标记",
+          "expected": "分离遮挡与物理分面，交付实际可同时清晰的空间位置"
+        },
+        {
+          "kind": "boundary",
+          "steps": "书脊一侧遮挡，用户点三个近似同面的字与一个对侧字",
+          "expected": "分离遮挡与物理分面，交付实际可同时清晰的空间位置"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/focus/model/plane.ts",
+            "description": "同一会话中多点身份与邻域清晰度"
+          },
+          {
+            "path": "src/features/preview/lib/fitFocalSurface.ts",
+            "description": "多个支持深度约束、平面/分段方案和失焦冲突"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "把局部代表焦面带入现有逐像素重聚焦"
+          },
+          {
+            "path": "src/features/focus/ui/FocusPanel.tsx",
+            "description": "画面选点保留来源与平面关联"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "现有 PNG 路径采用确认的区域版本"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 书脊一侧遮挡，用户点三个近似同面的字与一个对侧字。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-03",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "在内存上限和异区域误差下渐进合成现有景深画面",
+      "categoryEvidence": "沿现有工作流新增结果：输入上限九张，本地安排 Worker 完整重建一次，只有全幅结果或等待状态，没有分块进度或上限。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "现有景深预览要能处理几百张预校正的高分辨率照片。",
+        "attempt": "导入满九张后调视角和光圈，下载当前图",
+        "observed": "输入上限九张，本地安排 Worker 完整重建一次，只有全幅结果或等待状态，没有分块进度或上限",
+        "expected": "保留具体设置和可继承的证据，尚无计算数据的块不能进正式导出",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "给两处竞争资源的细节逐级收紧误差，最后导出应能验证仅使用了相同设置下已达到要求的区块，预算确实不够时明确显示无法交付的范围。",
+          "reason": "百路源图跨异步预算的尺寸记录、可控分块输入进入处理层，接到合成线程按设置版本发布瓦片，并复用仍有效证据，经输出前核验所有区块是否来自同设置且满足各区域预算交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请显示每个区域当前结果的像素界、尚未计算的部分和内存被用在何处，提供能在可行预算内更新更细结果的调度。",
+          "reason": "视角改变会改每块需要访问的机位和误差，已有证据的有效性不由矩形区域一刀切决定"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "我会给浏览器可用内存和某些区域允许的像素误差，操作中仍需要能随时改变焦点和视角。",
+          "reason": "角视图重取、误差累积证据及收敛优先级。验证场景：竞争两个高优先纹样并在合成中移视角。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请显示每个区域当前结果的像素界、尚未计算的部分和内存被用在何处，提供能在可行预算内更新更细结果的调度。",
+          "reasoning": "视角改变会改每块需要访问的机位和误差，已有证据的有效性不由矩形区域一刀切决定",
+          "failureCase": "竞争两个高优先纹样并在合成中移视角"
+        }
+      ],
+      "designDecision": {
+        "tension": "视角改变会改每块需要访问的机位和误差，已有证据的有效性不由矩形区域一刀切决定",
+        "baselineReuse": "输入上限九张，本地安排 Worker 完整重建一次，只有全幅结果或等待状态，没有分块进度或上限",
+        "simplestApproach": "固定分块与限额缓存，先中心后四角",
+        "remainingDecision": "角视图重取、误差累积证据及收敛优先级",
+        "options": [
+          {
+            "approach": "固定分块与限额缓存，先中心后四角",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "视角改变会改每块需要访问的机位和误差，已有证据的有效性不由矩形区域一刀切决定"
+          },
+          {
+            "approach": "角视图重取、误差累积证据及收敛优先级",
+            "validWhen": "竞争两个高优先纹样并在合成中移视角",
+            "cost": "需要在已有画面显示区块界、内存和不满足条件的区域中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "角视图重取、误差累积证据及收敛优先级",
+        "correctnessImpact": "保留具体设置和可继承的证据，尚无计算数据的块不能进正式导出",
+        "counterexample": {
+          "steps": "竞争两个高优先纹样并在合成中移视角",
+          "expected": "保留具体设置和可继承的证据，尚无计算数据的块不能进正式导出",
+          "wrongResult": "视角改变会改每块需要访问的机位和误差，已有证据的有效性不由矩形区域一刀切决定",
+          "constraintQuote": "请显示每个区域当前结果的像素界、尚未计算的部分和内存被用在何处，提供能在可行预算内更新更细结果的调度。",
+          "whyRoutineFixFails": "固定分块与限额缓存，先中心后四角按输入情况核对一处时仍产生以下错误：视角改变会改每块需要访问的机位和误差，已有证据的有效性不由矩形区域一刀切决定。须重做角视图重取、误差累积证据及收敛优先级。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "百路源图跨异步预算的尺寸记录、可控分块输入"
+        },
+        {
+          "path": "src/features/preview/lib/scheduleTiles.ts",
+          "action": "add",
+          "reason": "角视图重取、误差累积证据及收敛优先级"
+        },
+        {
+          "path": "src/features/preview/model/useComposite.ts",
+          "action": "modify",
+          "reason": "合成线程按设置版本发布瓦片，并复用仍有效证据"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "已有画面显示区块界、内存和不满足条件的区域"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "输出前核验所有区块是否来自同设置且满足各区域预算"
+        }
+      ],
+      "minimality": "尝试直接复用 固定分块与限额缓存，先中心后四角 和现有标准导出功能，结果遇到 视角改变会改每块需要访问的机位和误差，已有证据的有效性不由矩形区域一刀切决定。需要真正协同 百路源图跨异步预算的尺寸记录、可控分块输入、角视图重取、误差累积证据及收敛优先级、合成线程按设置版本发布瓦片，并复用仍有效证据、已有画面显示区块界、内存和不满足条件的区域、输出前核验所有区块是否来自同设置且满足各区域预算；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "导入满九张后调视角和光圈，下载当前图时加上本题新功能批准的源数据和标记",
+          "expected": "保留具体设置和可继承的证据，尚无计算数据的块不能进正式导出"
+        },
+        {
+          "kind": "boundary",
+          "steps": "竞争两个高优先纹样并在合成中移视角",
+          "expected": "保留具体设置和可继承的证据，尚无计算数据的块不能进正式导出"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "百路源图跨异步预算的尺寸记录、可控分块输入"
+          },
+          {
+            "path": "src/features/preview/lib/scheduleTiles.ts",
+            "description": "角视图重取、误差累积证据及收敛优先级"
+          },
+          {
+            "path": "src/features/preview/model/useComposite.ts",
+            "description": "合成线程按设置版本发布瓦片，并复用仍有效证据"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "已有画面显示区块界、内存和不满足条件的区域"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "输出前核验所有区块是否来自同设置且满足各区域预算"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 竞争两个高优先纹样并在合成中移视角。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-04",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "把已选焦点可靠迁移到另一组补拍的同一个物理点",
+      "categoryEvidence": "沿现有工作流新增结果：导入成功直接清掉 pick 和光学设置；没有两组共存模型或实物身份。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "我在现有预览点了一处焦点，换一组补拍照片时，希望还能找到同一个物理点。",
+        "attempt": "选择焦点后重新导入相同九张命名照片",
+        "observed": "导入成功直接清掉 pick 和光学设置；没有两组共存模型或实物身份",
+        "expected": "保持原组光学设置可复算，新组仅在可证唯一身份成立时迁移",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/focus/lib/estimate.ts",
+          "quote": "export function pickFocus"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/app/useLab.ts",
+          "quote": "setPlane(defaultPlane)"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "无法唯一识别时可比较两处预览及各自的照片，补读证据后只更新相关点，原组的焦面和下载可复算。",
+          "reason": "双原照组与保留旧时间的对应点记录进入处理层，接到将候选深度或被确认后的新焦面用于原来的合成链，经保留原/新转移前后的复算条件交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请把位置变换、光线没拍到和实物改变分别表示，只在证据确能确定同一个点时迁移焦面。",
+          "reason": "重复纹样同平面投影坐标一致，补拍阵列缺角后只有一处有被挡/露出证据"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "在已有九张图中允许标出两处参考物和这一点的原照证据，补拍组可略偏、减少一个角或换过裁框。",
+          "reason": "同一物理点的可行裁切、机位、深度和身份关系。验证场景：两组用不同裁框，一个角机位不可用，侧角能确认后入一条证据。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请把位置变换、光线没拍到和实物改变分别表示，只在证据确能确定同一个点时迁移焦面。",
+          "reasoning": "重复纹样同平面投影坐标一致，补拍阵列缺角后只有一处有被挡/露出证据",
+          "failureCase": "两组用不同裁框，一个角机位不可用，侧角能确认后入一条证据"
+        }
+      ],
+      "designDecision": {
+        "tension": "重复纹样同平面投影坐标一致，补拍阵列缺角后只有一处有被挡/露出证据",
+        "baselineReuse": "导入成功直接清掉 pick 和光学设置；没有两组共存模型或实物身份",
+        "simplestApproach": "注册裁剪平面后映射原选取位置和旧焦值",
+        "remainingDecision": "同一物理点的可行裁切、机位、深度和身份关系",
+        "options": [
+          {
+            "approach": "注册裁剪平面后映射原选取位置和旧焦值",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "重复纹样同平面投影坐标一致，补拍阵列缺角后只有一处有被挡/露出证据"
+          },
+          {
+            "approach": "同一物理点的可行裁切、机位、深度和身份关系",
+            "validWhen": "两组用不同裁框，一个角机位不可用，侧角能确认后入一条证据",
+            "cost": "需要在选焦交互比较两组及两个候选原照/遮挡证据中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "同一物理点的可行裁切、机位、深度和身份关系",
+        "correctnessImpact": "保持原组光学设置可复算，新组仅在可证唯一身份成立时迁移",
+        "counterexample": {
+          "steps": "两组用不同裁框，一个角机位不可用，侧角能确认后入一条证据",
+          "expected": "保持原组光学设置可复算，新组仅在可证唯一身份成立时迁移",
+          "wrongResult": "重复纹样同平面投影坐标一致，补拍阵列缺角后只有一处有被挡/露出证据",
+          "constraintQuote": "请把位置变换、光线没拍到和实物改变分别表示，只在证据确能确定同一个点时迁移焦面。",
+          "whyRoutineFixFails": "注册裁剪平面后映射原选取位置和旧焦值按输入情况核对一处时仍产生以下错误：重复纹样同平面投影坐标一致，补拍阵列缺角后只有一处有被挡/露出证据。须重做同一物理点的可行裁切、机位、深度和身份关系。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "action": "modify",
+          "reason": "双原照组与保留旧时间的对应点记录"
+        },
+        {
+          "path": "src/features/preview/lib/recoverFocusIdentity.ts",
+          "action": "add",
+          "reason": "同一物理点的可行裁切、机位、深度和身份关系"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "将候选深度或被确认后的新焦面用于原来的合成链"
+        },
+        {
+          "path": "src/features/focus/ui/FocusPanel.tsx",
+          "action": "modify",
+          "reason": "选焦交互比较两组及两个候选原照/遮挡证据"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "保留原/新转移前后的复算条件"
+        }
+      ],
+      "minimality": "尝试直接复用 注册裁剪平面后映射原选取位置和旧焦值 和现有标准导出功能，结果遇到 重复纹样同平面投影坐标一致，补拍阵列缺角后只有一处有被挡/露出证据。需要真正协同 双原照组与保留旧时间的对应点记录、同一物理点的可行裁切、机位、深度和身份关系、将候选深度或被确认后的新焦面用于原来的合成链、选焦交互比较两组及两个候选原照/遮挡证据、保留原/新转移前后的复算条件；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "选择焦点后重新导入相同九张命名照片时加上本题新功能批准的源数据和标记",
+          "expected": "保持原组光学设置可复算，新组仅在可证唯一身份成立时迁移"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两组用不同裁框，一个角机位不可用，侧角能确认后入一条证据",
+          "expected": "保持原组光学设置可复算，新组仅在可证唯一身份成立时迁移"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/photos/model/collections.ts",
+            "description": "双原照组与保留旧时间的对应点记录"
+          },
+          {
+            "path": "src/features/preview/lib/recoverFocusIdentity.ts",
+            "description": "同一物理点的可行裁切、机位、深度和身份关系"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "将候选深度或被确认后的新焦面用于原来的合成链"
+          },
+          {
+            "path": "src/features/focus/ui/FocusPanel.tsx",
+            "description": "选焦交互比较两组及两个候选原照/遮挡证据"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "保留原/新转移前后的复算条件"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 两组用不同裁框，一个角机位不可用，侧角能确认后入一条证据。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-05",
+      "draftLabel": "困难",
+      "difficulty": "困难",
+      "goal": "生成可在微透镜板下按角解码的实尺寸方向照片",
+      "categoryEvidence": "沿现有工作流新增结果：两条流程只给同尺寸普通 PNG，无物理印刷尺寸或角度解码。本题只依赖冻结项目。",
+      "baselineGap": {
+        "quote": "让图像导出能制作一张实际可在微透镜板下观看的方向照片。",
+        "attempt": "选焦并导出画面、回原照并下载",
+        "observed": "两条流程只给同尺寸普通 PNG，无物理印刷尺寸或角度解码",
+        "expected": "证据显示能读的片段、和错位造成的前后重影边，导出实际可印尺寸",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/photos/model/collections.ts",
+          "quote": "if (files.length !== slots.length)"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "quote": "const spread = 0.055 + aperture * aperture * 0.74"
+        },
+        {
+          "path": "src/features/delivery/lib/encode.ts",
+          "quote": "canvas.toBlob(blob"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请预演点阵对透镜偏移的容忍度和各角区可读宽度，用只取某一物理观察方向的解码对照查看结果，再输出真实印刷尺寸及有可证支持的观察角。",
+          "reason": "物理板位参数、输出角、预算与现有选焦设置进入处理层，接到基于同一焦面向真实光束方向重采样原照，经交付实尺寸带物理图样和机位角/视域报告交付。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "把现成画面简单轮换填格也会在近景与远景的视差跳变处产生串影。",
+          "reason": "斜转透镜格与打印点在多个方向同时跨格，单向误差的最优值会破坏另一视角的真实边缘"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "输入印刷分辨率、透镜间距和转角、期望视线角区，仍由当前焦面和取景设置指定主体。",
+          "reason": "联动实体透镜、印点、错位和角度串扰界。验证场景：两处视差跳变，打印机固定 DPI 且透镜允许小量装配偏移。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "把现成画面简单轮换填格也会在近景与远景的视差跳变处产生串影。",
+          "reasoning": "斜转透镜格与打印点在多个方向同时跨格，单向误差的最优值会破坏另一视角的真实边缘",
+          "failureCase": "两处视差跳变，打印机固定 DPI 且透镜允许小量装配偏移"
+        }
+      ],
+      "designDecision": {
+        "tension": "斜转透镜格与打印点在多个方向同时跨格，单向误差的最优值会破坏另一视角的真实边缘",
+        "baselineReuse": "两条流程只给同尺寸普通 PNG，无物理印刷尺寸或角度解码",
+        "simplestApproach": "等宽分割打印像素并为固定视角轮流填入颜色",
+        "remainingDecision": "联动实体透镜、印点、错位和角度串扰界",
+        "options": [
+          {
+            "approach": "等宽分割打印像素并为固定视角轮流填入颜色",
+            "validWhen": "输入证据单一且采用正常预览/交付流程可得到一致结果时",
+            "cost": "斜转透镜格与打印点在多个方向同时跨格，单向误差的最优值会破坏另一视角的真实边缘"
+          },
+          {
+            "approach": "联动实体透镜、印点、错位和角度串扰界",
+            "validWhen": "两处视差跳变，打印机固定 DPI 且透镜允许小量装配偏移",
+            "cost": "需要在能够选择物理观看角与偏移分别解码中保留失败与未决证据，不能只递送最终像素。"
+          }
+        ],
+        "choice": "联动实体透镜、印点、错位和角度串扰界",
+        "correctnessImpact": "证据显示能读的片段、和错位造成的前后重影边，导出实际可印尺寸",
+        "counterexample": {
+          "steps": "两处视差跳变，打印机固定 DPI 且透镜允许小量装配偏移",
+          "expected": "证据显示能读的片段、和错位造成的前后重影边，导出实际可印尺寸",
+          "wrongResult": "斜转透镜格与打印点在多个方向同时跨格，单向误差的最优值会破坏另一视角的真实边缘",
+          "constraintQuote": "把现成画面简单轮换填格也会在近景与远景的视差跳变处产生串影。",
+          "whyRoutineFixFails": "等宽分割打印像素并为固定视角轮流填入颜色按输入情况核对一处时仍产生以下错误：斜转透镜格与打印点在多个方向同时跨格，单向误差的最优值会破坏另一视角的真实边缘。须重做联动实体透镜、印点、错位和角度串扰界。"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/preview/model/settings.ts",
+          "action": "modify",
+          "reason": "物理板位参数、输出角、预算与现有选焦设置"
+        },
+        {
+          "path": "src/features/preview/lib/decodePrintAngles.ts",
+          "action": "add",
+          "reason": "联动实体透镜、印点、错位和角度串扰界"
+        },
+        {
+          "path": "src/features/preview/lib/integrate.ts",
+          "action": "modify",
+          "reason": "基于同一焦面向真实光束方向重采样原照"
+        },
+        {
+          "path": "src/features/preview/ui/PreviewPane.tsx",
+          "action": "modify",
+          "reason": "能够选择物理观看角与偏移分别解码"
+        },
+        {
+          "path": "src/features/delivery/model/snapshot.ts",
+          "action": "modify",
+          "reason": "交付实尺寸带物理图样和机位角/视域报告"
+        }
+      ],
+      "minimality": "尝试直接复用 等宽分割打印像素并为固定视角轮流填入颜色 和现有标准导出功能，结果遇到 斜转透镜格与打印点在多个方向同时跨格，单向误差的最优值会破坏另一视角的真实边缘。需要真正协同 物理板位参数、输出角、预算与现有选焦设置、联动实体透镜、印点、错位和角度串扰界、基于同一焦面向真实光束方向重采样原照、能够选择物理观看角与偏移分别解码、交付实尺寸带物理图样和机位角/视域报告；纯入口转导出和样式均未计算。文件难以合并与否尚需独立核对。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "选焦并导出画面、回原照并下载时加上本题新功能批准的源数据和标记",
+          "expected": "证据显示能读的片段、和错位造成的前后重影边，导出实际可印尺寸"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两处视差跳变，打印机固定 DPI 且透镜允许小量装配偏移",
+          "expected": "证据显示能读的片段、和错位造成的前后重影边，导出实际可印尺寸"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          {
+            "path": "src/features/preview/model/settings.ts",
+            "description": "物理板位参数、输出角、预算与现有选焦设置"
+          },
+          {
+            "path": "src/features/preview/lib/decodePrintAngles.ts",
+            "description": "联动实体透镜、印点、错位和角度串扰界"
+          },
+          {
+            "path": "src/features/preview/lib/integrate.ts",
+            "description": "基于同一焦面向真实光束方向重采样原照"
+          },
+          {
+            "path": "src/features/preview/ui/PreviewPane.tsx",
+            "description": "能够选择物理观看角与偏移分别解码"
+          },
+          {
+            "path": "src/features/delivery/model/snapshot.ts",
+            "description": "交付实尺寸带物理图样和机位角/视域报告"
+          }
+        ],
+        "efficientPathAnalysis": "批量读取全部相关业务入口并沿现有画布/Worker一次性实现共享边界后，仍需验证 两处视差跳变，打印机固定 DPI 且透镜允许小量装配偏移。合并日志或脚本可能降低有效调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending",
+        "simpleSolutionSuffices": null,
+        "report": "independent-review.md"
+      }
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeCount": 812,
+    "afterCount": 827,
+    "beforeSha256": "b4291e6677e59867248d16ca7c1338f935952ca0edd09ed7a42f7a7ebe0b6c28",
+    "afterSha256": "39068b3e2f5f94e143b93a3dfed27ffb7f9a072b5329739d4297dfa36d4d1e4b",
+    "range": [
+      813,
+      827
+    ],
+    "archiveStatus": "pending-p6-and-file-necessity",
+    "semanticReview": "capacity.md",
+    "entries": [
+      {
+        "id": "gen-01",
+        "number": 813,
+        "line": 1979,
+        "category": "0-1代码生成",
+        "bodySha256": "59450dc078dc7cf0bc8aa3a0c7dd5dea4d6bf48f57701a9551218b16d2069369"
+      },
+      {
+        "id": "gen-02",
+        "number": 814,
+        "line": 1982,
+        "category": "0-1代码生成",
+        "bodySha256": "3511553905309b34eeb7fe89f13b5f9e23c0a32ef26f335cebb33439d48da38c"
+      },
+      {
+        "id": "gen-03",
+        "number": 815,
+        "line": 1985,
+        "category": "0-1代码生成",
+        "bodySha256": "32407e50dcdf4c3755dacf87f49e1a1b0b9b1a936cfcccbb3a0c6c778c89ea73"
+      },
+      {
+        "id": "gen-04",
+        "number": 816,
+        "line": 1988,
+        "category": "0-1代码生成",
+        "bodySha256": "be55d0aa386b8e332a9455065eeca5fa3d57c3ccf1afe79569a83c33946d74c4"
+      },
+      {
+        "id": "gen-05",
+        "number": 817,
+        "line": 1991,
+        "category": "0-1代码生成",
+        "bodySha256": "4032ed8bb9aaa796c05ea295551f44168b088051c3544622a852de710aae069b"
+      },
+      {
+        "id": "gen-06",
+        "number": 818,
+        "line": 1994,
+        "category": "0-1代码生成",
+        "bodySha256": "0f2725e387f90464d8421000bab810066ce31e031fd87f104bc2bb9cf26691b3"
+      },
+      {
+        "id": "gen-07",
+        "number": 819,
+        "line": 1997,
+        "category": "0-1代码生成",
+        "bodySha256": "004edf57f4302077f0106251a5a104d31b3fdde00715a6a4a621ffdb883c4026"
+      },
+      {
+        "id": "gen-08",
+        "number": 820,
+        "line": 2000,
+        "category": "0-1代码生成",
+        "bodySha256": "9adf280e1a9782fa15c56e223a6033a61aaf54d82796e4e5fcf32e49acfc278a"
+      },
+      {
+        "id": "gen-09",
+        "number": 821,
+        "line": 2003,
+        "category": "0-1代码生成",
+        "bodySha256": "1efd91b0827a3dc7970f2b7eba71543d212e521f0b633937918073e9f58d926c"
+      },
+      {
+        "id": "gen-10",
+        "number": 822,
+        "line": 2006,
+        "category": "0-1代码生成",
+        "bodySha256": "f90c9c5965631d7a4a195e886d687e7b084581f759c8c64dd9341ca9137c6751"
+      },
+      {
+        "id": "feature-01",
+        "number": 823,
+        "line": 2009,
+        "category": "Feature迭代",
+        "bodySha256": "8b9fb3523d9d590e9d6529fafa5a12d51aa2abe88758f16808eafb1520949dd6"
+      },
+      {
+        "id": "feature-02",
+        "number": 824,
+        "line": 2012,
+        "category": "Feature迭代",
+        "bodySha256": "16987c0f5f92868f06a3911483a8ce4e18b4761f56c8f2378c59974863f85ea8"
+      },
+      {
+        "id": "feature-03",
+        "number": 825,
+        "line": 2015,
+        "category": "Feature迭代",
+        "bodySha256": "da4db28ee8280620e3d45671dea53a637437741e2e1ed8b6523f293abb2e7a81"
+      },
+      {
+        "id": "feature-04",
+        "number": 826,
+        "line": 2018,
+        "category": "Feature迭代",
+        "bodySha256": "2defd96adfa9764159c5376edacadfa944d1d73c17202cad9f179b09e71c2229"
+      },
+      {
+        "id": "feature-05",
+        "number": 827,
+        "line": 2021,
+        "category": "Feature迭代",
+        "bodySha256": "2fc286927a089df7f08a66900944a0fd4eeab8663b67ae2568e0a570504a5766"
+      }
+    ]
+  }
+}

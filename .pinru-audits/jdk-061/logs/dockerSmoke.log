@@ -1,0 +1,6 @@
+Command: docker compose ps/port; request HTML, JS, WebP, fallback
+NAME                    IMAGE                 COMMAND                  SERVICE   CREATED         STATUS         PORTS
+jdk061-audit-studio-1   jdk061-audit-studio   "/docker-entrypoint.…"   studio    7 minutes ago   Up 7 minutes   127.0.0.1:8061->80/tcp
+127.0.0.1:8061
+HTTP 200 /assets/index-D9uLxmVW.js 200 /study/view-4.webp 200 /test/fallback 200
+Exit: 0

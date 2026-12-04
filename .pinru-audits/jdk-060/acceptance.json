@@ -1,0 +1,2498 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "c8445e43e01f6dda9d337c56b28fc5bc1bd809f0afa5d17b077cfccaf97b27e6",
+  "promptSha256": "fb11d1f2a17119dc2a1926d95f6cf9bb03c8a7fdd2127140e80c98a9b6eac5e9",
+  "status": "pending-p6-and-file-necessity",
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk-060-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk-060-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose up/ps/port and HTTP asset/fallback checks",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs http://127.0.0.1:8060",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿用前批交付题量，本轮每项目 10 生成、5 迭代"
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "排版镜像、字块和验印都在客户端执行，馆藏通过 localStorage 实现。Nginx 仅托管 Vite 构建产物。",
+    "cohesion": "功能通过公开入口挂载。共享层只有文档及命令，运行时由 app 路由跨模块数据。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "inventory": "分配唯一实物字块、库存和已在版状态",
+      "layout": "把实物占有及方向转换为可逆版位操作",
+      "press": "压力分级、镜像成印、纸面展示与试压",
+      "clues": "按实际印痕的清晰、方向、位置和内容判谜",
+      "progress": "开关、过关样张收藏及本地重载"
+    },
+    "interactions": [
+      {
+        "from": "inventory",
+        "to": "layout",
+        "steps": "选落和雨分别填入第三、第四版位",
+        "expected": "已入版实体不可重复取走",
+        "observed": "库存由10枚降至8枚且两块禁用",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "layout",
+        "to": "press",
+        "steps": "交换第2、3位再压印，恢复顺序后顺转第2位",
+        "expected": "纸面按镜像顺序看到反向字形",
+        "observed": "纸面出现雨开落门，恢复后第3字为 270°",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "press",
+        "to": "clues",
+        "steps": "把同一短句分别按压力0、100、60压印",
+        "expected": "浅墨、洇墨被拒，合格接触通过",
+        "observed": "日志记录浅/洇失败，60通过",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "clues",
+        "to": "progress",
+        "steps": "首关验印成功后拆版，重用门字走完后续关卡并刷新",
+        "expected": "进度因实印解锁，馆藏可找回",
+        "observed": "三次验印成功，刷新后样张可读",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "review": {
+    "author": "/root/typeset_060",
+    "reviewer": null,
+    "independent": false,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeCount": 797,
+    "afterCount": 812,
+    "beforeSha256": "4ebd38916aa02e916c1b4332028423bd97c9c340b4309fa3891dba4870e43eb4",
+    "afterSha256": "b4291e6677e59867248d16ca7c1338f935952ca0edd09ed7a42f7a7ebe0b6c28",
+    "range": [
+      798,
+      812
+    ],
+    "archiveStatus": "pending-p6-and-file-necessity",
+    "semanticReview": "capacity.md",
+    "entries": [
+      {
+        "id": "gen-01",
+        "number": 798,
+        "line": 1930,
+        "category": "0-1代码生成",
+        "bodySha256": "1a0414adc4bfd9eb3e097038a6db7966cf7b3888ba5c8503e38013e110a3472b"
+      },
+      {
+        "id": "gen-02",
+        "number": 799,
+        "line": 1933,
+        "category": "0-1代码生成",
+        "bodySha256": "70cfd8a92fbd666aff8da044422f50e134e36017fe2589b31f12c1501b7030c2"
+      },
+      {
+        "id": "gen-03",
+        "number": 800,
+        "line": 1936,
+        "category": "0-1代码生成",
+        "bodySha256": "1e4b7c576a898e46833cb5e3e99025a28c51974bccab70fe6e7ca541cb5284b1"
+      },
+      {
+        "id": "gen-04",
+        "number": 801,
+        "line": 1939,
+        "category": "0-1代码生成",
+        "bodySha256": "a69548e8464a86baa634b7d39921f6d49e29fafa6c30ea65f27de0acc3acdaae"
+      },
+      {
+        "id": "gen-05",
+        "number": 802,
+        "line": 1942,
+        "category": "0-1代码生成",
+        "bodySha256": "3287220e73996cb009b847229cbd75ae1b60ea4ed4de2cea45755a508f9b4b32"
+      },
+      {
+        "id": "gen-06",
+        "number": 803,
+        "line": 1945,
+        "category": "0-1代码生成",
+        "bodySha256": "91deea0431e37fdb7a5f061dbe8d4ffa3ad6e334a15bdf42c41f67b531ed9558"
+      },
+      {
+        "id": "gen-07",
+        "number": 804,
+        "line": 1948,
+        "category": "0-1代码生成",
+        "bodySha256": "fddc5eae97037b3663ec6d8c679c261d12d8ab5694b53b1436da2a4e70ecb2c1"
+      },
+      {
+        "id": "gen-08",
+        "number": 805,
+        "line": 1951,
+        "category": "0-1代码生成",
+        "bodySha256": "d84da1d4f761d7ef79e5afe0c9c86a3cd70f89c2d290a5d5a4619f592e4027c1"
+      },
+      {
+        "id": "gen-09",
+        "number": 806,
+        "line": 1954,
+        "category": "0-1代码生成",
+        "bodySha256": "2ee9ca166beb455eb136b0d0727ea99c6dcae53cd24d740c15d3524990af7ce8"
+      },
+      {
+        "id": "gen-10",
+        "number": 807,
+        "line": 1957,
+        "category": "0-1代码生成",
+        "bodySha256": "df515e080063549c8a7ce133a71757649a41e01aad06d373e10b902ccc580486"
+      },
+      {
+        "id": "feature-01",
+        "number": 808,
+        "line": 1960,
+        "category": "Feature迭代",
+        "bodySha256": "ded58656c3448356796387c2d1c9f2db5a41650524887832e433fff76b783bd9"
+      },
+      {
+        "id": "feature-02",
+        "number": 809,
+        "line": 1963,
+        "category": "Feature迭代",
+        "bodySha256": "79e8cedba68099c9fcaa81dc843d8c1a0227ec07fce3c374815fc22f9613491b"
+      },
+      {
+        "id": "feature-03",
+        "number": 810,
+        "line": 1966,
+        "category": "Feature迭代",
+        "bodySha256": "c3a62cf6a2d8a84b74cb936853bd77d92af90fc6343a55c912b252f68e09bdbf"
+      },
+      {
+        "id": "feature-04",
+        "number": 811,
+        "line": 1969,
+        "category": "Feature迭代",
+        "bodySha256": "e2bf124604fd91dc636f14a5a6c5de61800a298681dfcf65198ffc6a641088bf"
+      },
+      {
+        "id": "feature-05",
+        "number": 812,
+        "line": 1972,
+        "category": "Feature迭代",
+        "bodySha256": "fd060cf19738ac9e88f9ea936ae32bd41c537f2bff94891966873758aadd6b7c"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "goal": "按蜡封占位和染污状态实际兑现多品种契约",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "1a0414adc4bfd9eb3e097038a6db7966cf7b3888ba5c8503e38013e110a3472b",
+      "categoryEvidence": "基线外的完整功能。拆版立即将全部字归为可用，换墨只切整色，没有订单、机器或墨滚状态。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "印坊接到三种要在同一天交卷的契约，希望有个能排班并实际开印的交单台。",
+        "attempt": "拆版换墨再进入下一关",
+        "observed": "拆版立即将全部字归为可用，换墨只切整色，没有订单、机器或墨滚状态",
+        "expected": "兑现可行的样张和冲突，锁封实物不回箱且黑印不被串色",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "我会输入机器、洗墨台、备用字和配额，想对照不同方案实际逐批印，验印后的用字、沾色和剩余配额要能逐张查。",
+          "reason": "记录可锁版或被污染的实际字块。支持多副版的共存，锁于蜡封的版不可拆。以真实可用版和滚面状态执行一次印次。逐批确认配额及已验订单历史。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "另一批的朱砂会顺着同一只墨滚沾到后续的黑字，在洗墨台上处理又会占去几段开印时间。",
+          "reason": "保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两份能在同样时刻交清的方案可能要留住不同的实物字块，到晚单来时只能继续其中一种。",
+          "reason": "头样验印后封到申时，另单同一枚字，前一批使用了朱砂，剩余只一枚替字。兑现可行的样张和冲突，锁封实物不回箱且黑印不被串色。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两份能在同样时刻交清的方案可能要留住不同的实物字块，到晚单来时只能继续其中一种。",
+          "reasoning": "保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图",
+          "failureCase": "头样验印后封到申时，另单同一枚字，前一批使用了朱砂，剩余只一枚替字。排序表显示准时，执行时却从蜡封版取字或打印到染污滚子"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。拆版立即将全部字归为可用，换墨只切整色，没有订单、机器或墨滚状态",
+        "simplestApproach": "以交期最早优先并为机器和洗墨台分别设队列",
+        "remainingDecision": "保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图",
+        "tension": "头样验印后封到申时，另单同一枚字，前一批使用了朱砂，剩余只一枚替字。保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图",
+        "choice": "保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图",
+        "correctnessImpact": "兑现可行的样张和冲突，锁封实物不回箱且黑印不被串色",
+        "options": [
+          {
+            "approach": "以交期最早优先并为机器和洗墨台分别设队列",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "排序表显示准时，执行时却从蜡封版取字或打印到染污滚子"
+          },
+          {
+            "approach": "保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图",
+            "validWhen": "题面复现 头样验印后封到申时，另单同一枚字，前一批使用了朱砂，剩余只一枚替字 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "头样验印后封到申时，另单同一枚字，前一批使用了朱砂，剩余只一枚替字",
+          "expected": "兑现可行的样张和冲突，锁封实物不回箱且黑印不被串色",
+          "wrongResult": "排序表显示准时，执行时却从蜡封版取字或打印到染污滚子",
+          "constraintQuote": "另一批的朱砂会顺着同一只墨滚沾到后续的黑字，在洗墨台上处理又会占去几段开印时间。",
+          "whyRoutineFixFails": "保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图。局部检查时会产生的错误为 排序表显示准时，执行时却从蜡封版取字或打印到染污滚子。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "记录可锁版或被污染的实际字块",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "支持多副版的共存，锁于蜡封的版不可拆",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "以真实可用版和滚面状态执行一次印次",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/model/milestones.ts",
+          "reason": "逐批确认配额及已验订单历史",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/inventory/lib/orderPlanner.ts",
+          "reason": "结合工序租用及未来锁位得出可执行路线",
+          "action": "add"
+        },
+        {
+          "path": "src/features/progress/ui/OrderDesk.tsx",
+          "reason": "录入机器和未开订单，展示最早失败证据",
+          "action": "add"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "记录可锁版或被污染的实际字块",
+          "支持多副版的共存，锁于蜡封的版不可拆",
+          "以真实可用版和滚面状态执行一次印次",
+          "逐批确认配额及已验订单历史",
+          "结合工序租用及未来锁位得出可执行路线",
+          "录入机器和未开订单，展示最早失败证据"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。保留订单后还可使用的实物版和沾色状态，联合推导时间可行的转换图。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "同交期有两种排法，先保留不与后单共用的封版加洗墨能按时交卷",
+          "expected": "兑现可行的样张和冲突，锁封实物不回箱且黑印不被串色"
+        },
+        {
+          "kind": "boundary",
+          "steps": "头样验印后封到申时，另单同一枚字，前一批使用了朱砂，剩余只一枚替字",
+          "expected": "兑现可行的样张和冲突，锁封实物不回箱且黑印不被串色"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-02",
+      "goal": "通过主动选择有限试印识别匿名备用块",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "70cfd8a92fbd666aff8da044422f50e134e36017fe2589b31f12c1501b7030c2",
+      "categoryEvidence": "基线外的完整功能。每个标识预先指定唯一字形，缺墨只有纸张整体压力级别。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "收到一匣没有标签的旧活字，我想用有限的打样纸判断哪些块可以作为已有版位里的备用字。",
+        "attempt": "取一印字后旋转不同角度，观察纸面和库存",
+        "observed": "每个标识预先指定唯一字形，缺墨只有纸张整体压力级别",
+        "expected": "共享的身份不能重复，补测能缩至真实可互换位置",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请根据当前证据提议下一张有用的组合，用试印和用户标记持续缩小整匣可能的对应关系。",
+          "reason": "将待确认库存和可立即入版库存隔开。组合测试同时排多个待测实体与指定遮区。记录原方向和重合笔划的实际观测。以已确证备用身份及拟用版位验印。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "同一枚身份若已经由一处确证，另一处不能再借用它。",
+          "reason": "维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "每张测试纸可压多块，但相互碰到的笔画会遮住能分辨身份的差别。",
+          "reason": "两枚缺同一弯角，第三枚身份确认；上张纸同时遮住了两处最能分辨的部分。共享的身份不能重复，补测能缩至真实可互换位置。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "每张测试纸可压多块，但相互碰到的笔画会遮住能分辨身份的差别。",
+          "reasoning": "维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印",
+          "failureCase": "两枚缺同一弯角，第三枚身份确认；上张纸同时遮住了两处最能分辨的部分。最接近图形的同一已确认身份被认领两次，装版后缺一关键笔"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。每个标识预先指定唯一字形，缺墨只有纸张整体压力级别",
+        "simplestApproach": "逐块按一次局部笔画相近度确认身份",
+        "remainingDecision": "维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印",
+        "tension": "两枚缺同一弯角，第三枚身份确认；上张纸同时遮住了两处最能分辨的部分。维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印",
+        "choice": "维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印",
+        "correctnessImpact": "共享的身份不能重复，补测能缩至真实可互换位置",
+        "options": [
+          {
+            "approach": "逐块按一次局部笔画相近度确认身份",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "最接近图形的同一已确认身份被认领两次，装版后缺一关键笔"
+          },
+          {
+            "approach": "维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印",
+            "validWhen": "题面复现 两枚缺同一弯角，第三枚身份确认；上张纸同时遮住了两处最能分辨的部分 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "两枚缺同一弯角，第三枚身份确认；上张纸同时遮住了两处最能分辨的部分",
+          "expected": "共享的身份不能重复，补测能缩至真实可互换位置",
+          "wrongResult": "最接近图形的同一已确认身份被认领两次，装版后缺一关键笔",
+          "constraintQuote": "同一枚身份若已经由一处确证，另一处不能再借用它。",
+          "whyRoutineFixFails": "维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印。局部检查时会产生的错误为 最接近图形的同一已确认身份被认领两次，装版后缺一关键笔。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "将待确认库存和可立即入版库存隔开",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "组合测试同时排多个待测实体与指定遮区",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "记录原方向和重合笔划的实际观测",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "以已确证备用身份及拟用版位验印",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/inventory/lib/identifySorts.ts",
+          "reason": "联合候选及选择区分度试验",
+          "action": "add"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "保存可复验的原纸和候选快照",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "将待确认库存和可立即入版库存隔开",
+          "组合测试同时排多个待测实体与指定遮区",
+          "记录原方向和重合笔划的实际观测",
+          "以已确证备用身份及拟用版位验印",
+          "联合候选及选择区分度试验",
+          "保存可复验的原纸和候选快照"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。维护跨纸观察和不能重复认领的约束，针对拟用版位选信息增益高的试印。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "在无遮蔽位置改方向再试，收窄其中一块唯一候选后才能用于验印",
+          "expected": "共享的身份不能重复，补测能缩至真实可互换位置"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两枚缺同一弯角，第三枚身份确认；上张纸同时遮住了两处最能分辨的部分",
+          "expected": "共享的身份不能重复，补测能缩至真实可互换位置"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-03",
+      "goal": "印一册折订后锁纹真正对接的实体谜面册",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "1e4b7c576a898e46833cb5e3e99025a28c51974bccab70fe6e7ca541cb5284b1",
+      "categoryEvidence": "基线外的完整功能。只有单面一行纸，馆藏只含一张固定短句，无页序、折痕及裁切。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "我想把机关的四则谜面印成能折订的小册子。",
+        "attempt": "按四格左右反排，逐关验印并重开馆藏",
+        "observed": "只有单面一行纸，馆藏只含一张固定短句，无页序、折痕及裁切",
+        "expected": "比较真实页序和裁切残迹，提供可行重分帖或换纸",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "试装翻页和正式机关使用同一装订结果，过关后保留小册子的真实页面和每一面反查版位的索引。",
+          "reason": "拥有双面印张和各页版位。产生正反面实印并保留裁线和接合点。按装订后相邻边获得真实机关输入。保留页序及版位的可逆索引。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "厚内页裁齐以后可能把本来能对接的笔画裁掉，向内补偿又会让另一页跨出印机可打印范围。",
+          "reason": "求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "在试印阶段逐面排版，再查看装订本真正的页序、上下方向和锁纹接合。",
+          "reason": "中间纸厚加倍，裁前第 2、3 页锁线刚对接，向内补偿会压到幅面外。比较真实页序和裁切残迹，提供可行重分帖或换纸。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "在试印阶段逐面排版，再查看装订本真正的页序、上下方向和锁纹接合。",
+          "reasoning": "求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝",
+          "failureCase": "中间纸厚加倍，裁前第 2、3 页锁线刚对接，向内补偿会压到幅面外。裁前判定成功，装订翻页后裁掉半个锁纹"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。只有单面一行纸，馆藏只含一张固定短句，无页序、折痕及裁切",
+        "simplestApproach": "固定印版模板按页码摆每一张正反面",
+        "remainingDecision": "求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝",
+        "tension": "中间纸厚加倍，裁前第 2、3 页锁线刚对接，向内补偿会压到幅面外。求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝",
+        "choice": "求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝",
+        "correctnessImpact": "比较真实页序和裁切残迹，提供可行重分帖或换纸",
+        "options": [
+          {
+            "approach": "固定印版模板按页码摆每一张正反面",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "裁前判定成功，装订翻页后裁掉半个锁纹"
+          },
+          {
+            "approach": "求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝",
+            "validWhen": "题面复现 中间纸厚加倍，裁前第 2、3 页锁线刚对接，向内补偿会压到幅面外 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "中间纸厚加倍，裁前第 2、3 页锁线刚对接，向内补偿会压到幅面外",
+          "expected": "比较真实页序和裁切残迹，提供可行重分帖或换纸",
+          "wrongResult": "裁前判定成功，装订翻页后裁掉半个锁纹",
+          "constraintQuote": "厚内页裁齐以后可能把本来能对接的笔画裁掉，向内补偿又会让另一页跨出印机可打印范围。",
+          "whyRoutineFixFails": "求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝。局部检查时会产生的错误为 裁前判定成功，装订翻页后裁掉半个锁纹。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "拥有双面印张和各页版位",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "产生正反面实印并保留裁线和接合点",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "按装订后相邻边获得真实机关输入",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "保留页序及版位的可逆索引",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/lib/imposeSignature.ts",
+          "reason": "处理折订关系、纸偏移和可印幅面约束",
+          "action": "add"
+        },
+        {
+          "path": "src/features/layout/ui/BindingPanel.tsx",
+          "reason": "分层查看印张和实体翻页",
+          "action": "add"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "拥有双面印张和各页版位",
+          "产生正反面实印并保留裁线和接合点",
+          "按装订后相邻边获得真实机关输入",
+          "保留页序及版位的可逆索引",
+          "处理折订关系、纸偏移和可印幅面约束",
+          "分层查看印张和实体翻页"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。求同时满足幅面、折订厚度及笔画接合的拼版，并检查实裁后的接缝。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "等厚纸小册确保页序和正反方向，跨页标可实际用来验机关",
+          "expected": "比较真实页序和裁切残迹，提供可行重分帖或换纸"
+        },
+        {
+          "kind": "boundary",
+          "steps": "中间纸厚加倍，裁前第 2、3 页锁线刚对接，向内补偿会压到幅面外",
+          "expected": "比较真实页序和裁切残迹，提供可行重分帖或换纸"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-04",
+      "goal": "用有真实齿边和接触路径的滑纸机关揭谜",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "a69548e8464a86baa634b7d39921f6d49e29fafa6c30ea65f27de0acc3acdaae",
+      "categoryEvidence": "基线外的完整功能。纸上只有格子中的四个字，没有形状、重叠或行程。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "增加一个靠滑动纸条揭谜的机关工位。",
+        "attempt": "在印框换字，改变纸面后验印",
+        "observed": "纸上只有格子中的四个字，没有形状、重叠或行程",
+        "expected": "准确诊断第一次失效而且可从证据原纸重复实走",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请同时检验全过程接触、可读区与最终锁位，失败标出最先卡住或提前漏字的齿。",
+          "reason": "保存纸条轮廓和方向、原印片与搭接关系。产出可裁开窗且带残句的实印纸条。求连续运动的接触、弯曲及剩余位置。从沿途遮盖和终点锁位核实谜句。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "允许用纸边弹性使齿尖短暂弯曲，但能穿过一处窄口的变形会改变后面开窗的揭字顺序。",
+          "reason": "接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "末端看起来同样齐全的两副纸条，中途可能一副被逆齿绊住，另一副在达到停止位前已露出完整答案。",
+          "reason": "两副纸条末端同样对齐，一副倒齿先卡住，另一副先露出整句。准确诊断第一次失效而且可从证据原纸重复实走。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "末端看起来同样齐全的两副纸条，中途可能一副被逆齿绊住，另一副在达到停止位前已露出完整答案。",
+          "reasoning": "接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径",
+          "failureCase": "两副纸条末端同样对齐，一副倒齿先卡住，另一副先露出整句。因为末端图正确而把两副都收藏为可用"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。纸上只有格子中的四个字，没有形状、重叠或行程",
+        "simplestApproach": "按停靠位置栅格拼出纸条可见的最终短句",
+        "remainingDecision": "接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径",
+        "tension": "两副纸条末端同样对齐，一副倒齿先卡住，另一副先露出整句。接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径",
+        "choice": "接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径",
+        "correctnessImpact": "准确诊断第一次失效而且可从证据原纸重复实走",
+        "options": [
+          {
+            "approach": "按停靠位置栅格拼出纸条可见的最终短句",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "因为末端图正确而把两副都收藏为可用"
+          },
+          {
+            "approach": "接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径",
+            "validWhen": "题面复现 两副纸条末端同样对齐，一副倒齿先卡住，另一副先露出整句 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "两副纸条末端同样对齐，一副倒齿先卡住，另一副先露出整句",
+          "expected": "准确诊断第一次失效而且可从证据原纸重复实走",
+          "wrongResult": "因为末端图正确而把两副都收藏为可用",
+          "constraintQuote": "允许用纸边弹性使齿尖短暂弯曲，但能穿过一处窄口的变形会改变后面开窗的揭字顺序。",
+          "whyRoutineFixFails": "接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径。局部检查时会产生的错误为 因为末端图正确而把两副都收藏为可用。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "保存纸条轮廓和方向、原印片与搭接关系",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "产出可裁开窗且带残句的实印纸条",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/lib/sliderContact.ts",
+          "reason": "求连续运动的接触、弯曲及剩余位置",
+          "action": "add"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "从沿途遮盖和终点锁位核实谜句",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "收藏可重放的实物关系及卡点",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/ui/SliderBench.tsx",
+          "reason": "操控和定位出错齿",
+          "action": "add"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存纸条轮廓和方向、原印片与搭接关系",
+          "产出可裁开窗且带残句的实印纸条",
+          "求连续运动的接触、弯曲及剩余位置",
+          "从沿途遮盖和终点锁位核实谜句",
+          "收藏可重放的实物关系及卡点",
+          "操控和定位出错齿"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。接触状态、材料弹性与露字顺序随行程互相影响，必须兼顾整段路径。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "允许的纸齿弯曲能过窄口，答案只在终点露出才通过",
+          "expected": "准确诊断第一次失效而且可从证据原纸重复实走"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两副纸条末端同样对齐，一副倒齿先卡住，另一副先露出整句",
+          "expected": "准确诊断第一次失效而且可从证据原纸重复实走"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-05",
+      "goal": "异宽同日印两扇窗且实体家具和连接笔画都合格",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "3287220e73996cb009b847229cbd75ae1b60ea4ed4de2cea45755a508f9b4b32",
+      "categoryEvidence": "基线外的完整功能。固定格子只按字名和完整顺序验印，同一枚不能放两格，但无家具和锁舌。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "新开一个给两扇异宽窗条排印长句的工位。",
+        "attempt": "拆版、交换四格位置、尝试借同一字再打样",
+        "observed": "固定格子只按字名和完整顺序验印，同一枚不能放两格，但无家具和锁舌",
+        "expected": "两张版可并存并保住指定接笔，或定位不可兼得的实物与笔画",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请给出能实际锁紧两版并在纸面接通指定锁舌的排法，允许钉住一枚块后再算剩余空间。",
+          "reason": "登记共享家具和连体块，核对唯一占用。改固定单格为跨幅排版与承力状态。把连体字等真实边缘印到纸上。用纸面锁舌连通代替词串判定。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "挪动中段能对齐锁舌时，窗边可能失去让印版承力的家具，第二扇窗也可能需要同一件。",
+          "reason": "可读、字迹连通与两张横版的实物资源冲突需联合求解。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "某方案字序正确也填满了窗，却把两条应该接上的笔画错开。",
+          "reason": "两张光学上都满宽，但同时需要同一件带弹性家具；第一版移开能借出却断掉锁舌。两张版可并存并保住指定接笔，或定位不可兼得的实物与笔画。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "某方案字序正确也填满了窗，却把两条应该接上的笔画错开。",
+          "reasoning": "可读、字迹连通与两张横版的实物资源冲突需联合求解",
+          "failureCase": "两张光学上都满宽，但同时需要同一件带弹性家具；第一版移开能借出却断掉锁舌。误判可排两张，实际总有一张锁不紧或断笔"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。固定格子只按字名和完整顺序验印，同一枚不能放两格，但无家具和锁舌",
+        "simplestApproach": "词序正确后用逐行字距对齐，再分别适配家具",
+        "remainingDecision": "可读、字迹连通与两张横版的实物资源冲突需联合求解",
+        "tension": "两张光学上都满宽，但同时需要同一件带弹性家具；第一版移开能借出却断掉锁舌。可读、字迹连通与两张横版的实物资源冲突需联合求解",
+        "choice": "可读、字迹连通与两张横版的实物资源冲突需联合求解",
+        "correctnessImpact": "两张版可并存并保住指定接笔，或定位不可兼得的实物与笔画",
+        "options": [
+          {
+            "approach": "词序正确后用逐行字距对齐，再分别适配家具",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "误判可排两张，实际总有一张锁不紧或断笔"
+          },
+          {
+            "approach": "可读、字迹连通与两张横版的实物资源冲突需联合求解",
+            "validWhen": "题面复现 两张光学上都满宽，但同时需要同一件带弹性家具；第一版移开能借出却断掉锁舌 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "两张光学上都满宽，但同时需要同一件带弹性家具；第一版移开能借出却断掉锁舌",
+          "expected": "两张版可并存并保住指定接笔，或定位不可兼得的实物与笔画",
+          "wrongResult": "误判可排两张，实际总有一张锁不紧或断笔",
+          "constraintQuote": "挪动中段能对齐锁舌时，窗边可能失去让印版承力的家具，第二扇窗也可能需要同一件。",
+          "whyRoutineFixFails": "可读、字迹连通与两张横版的实物资源冲突需联合求解。局部检查时会产生的错误为 误判可排两张，实际总有一张锁不紧或断笔。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "登记共享家具和连体块，核对唯一占用",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "改固定单格为跨幅排版与承力状态",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "把连体字等真实边缘印到纸上",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "用纸面锁舌连通代替词串判定",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/lib/fitChases.ts",
+          "reason": "求两版的实物及墨迹联合可行性",
+          "action": "add"
+        },
+        {
+          "path": "src/features/layout/ui/PlatePanel.tsx",
+          "reason": "支持锁住实体并给出不可同时满足的位置",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "登记共享家具和连体块，核对唯一占用",
+          "改固定单格为跨幅排版与承力状态",
+          "把连体字等真实边缘印到纸上",
+          "用纸面锁舌连通代替词串判定",
+          "求两版的实物及墨迹联合可行性",
+          "支持锁住实体并给出不可同时满足的位置"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。可读、字迹连通与两张横版的实物资源冲突需联合求解。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "使用可归还的另一件家具使两版都正确，再钉住中段复算",
+          "expected": "两张版可并存并保住指定接笔，或定位不可兼得的实物与笔画"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两张光学上都满宽，但同时需要同一件带弹性家具；第一版移开能借出却断掉锁舌",
+          "expected": "两张版可并存并保住指定接笔，或定位不可兼得的实物与笔画"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-06",
+      "goal": "从形变和缺损的旧印反制可实装字块并独立验证",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "91deea0431e37fdb7a5f061dbe8d4ffa3ad6e334a15bdf42c41f67b531ed9558",
+      "categoryEvidence": "基线外的完整功能。压力只有全纸清晰级别，没有原始旧纸、深度读数和替换字面。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "几张旧纸里保留了同一枚失踪字块在两档压力、两种纸上的字印。",
+        "attempt": "用同版改变两档压力，比较新样张和馆藏",
+        "observed": "压力只有全纸清晰级别，没有原始旧纸、深度读数和替换字面",
+        "expected": "保留并证明两类候选差异，淘汰整版受力不合的复刻",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "验印使用实装版本，馆藏要能查回哪几张旧纸和哪处邻字排除了哪种复刻。",
+          "reason": "容纳候选替块以及已确认可装的实体。实际安装替块并检查与邻字的尺寸和位置。按接触形状和纸种生成可核对的前向样张。整合多压痕约束推断剩余字面集合。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "孤立试印时两个修复候选可以都吻合，放到邻接高字旁边后，共同压印会让其中一候选补足断笔，另一候选却压伤好笔。",
+          "reason": "可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "给每张纸标出漏印处、压痕深度区间和可信边线，找符合这些印迹且按现有版位尺寸能安装的字面。",
+          "reason": "同一字面候选对旧纸都合理，装在高字旁时一个压坏旁字。保留并证明两类候选差异，淘汰整版受力不合的复刻。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给每张纸标出漏印处、压痕深度区间和可信边线，找符合这些印迹且按现有版位尺寸能安装的字面。",
+          "reasoning": "可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变",
+          "failureCase": "同一字面候选对旧纸都合理，装在高字旁时一个压坏旁字。只复刻可见字形而让邻接高字超压"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。压力只有全纸清晰级别，没有原始旧纸、深度读数和替换字面",
+        "simplestApproach": "把多张纸上共有的字迹直接挤成一个字面",
+        "remainingDecision": "可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变",
+        "tension": "同一字面候选对旧纸都合理，装在高字旁时一个压坏旁字。可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变",
+        "choice": "可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变",
+        "correctnessImpact": "保留并证明两类候选差异，淘汰整版受力不合的复刻",
+        "options": [
+          {
+            "approach": "把多张纸上共有的字迹直接挤成一个字面",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "只复刻可见字形而让邻接高字超压"
+          },
+          {
+            "approach": "可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变",
+            "validWhen": "题面复现 同一字面候选对旧纸都合理，装在高字旁时一个压坏旁字 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "同一字面候选对旧纸都合理，装在高字旁时一个压坏旁字",
+          "expected": "保留并证明两类候选差异，淘汰整版受力不合的复刻",
+          "wrongResult": "只复刻可见字形而让邻接高字超压",
+          "constraintQuote": "孤立试印时两个修复候选可以都吻合，放到邻接高字旁边后，共同压印会让其中一候选补足断笔，另一候选却压伤好笔。",
+          "whyRoutineFixFails": "可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变。局部检查时会产生的错误为 只复刻可见字形而让邻接高字超压。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "容纳候选替块以及已确认可装的实体",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "实际安装替块并检查与邻字的尺寸和位置",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "按接触形状和纸种生成可核对的前向样张",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/inventory/lib/reconstructFace.ts",
+          "reason": "整合多压痕约束推断剩余字面集合",
+          "action": "add"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "只把实装候选真实纸面作为闸门证据",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "绑定旧纸与第三副纸的验证记录",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "容纳候选替块以及已确认可装的实体",
+          "实际安装替块并检查与邻字的尺寸和位置",
+          "按接触形状和纸种生成可核对的前向样张",
+          "整合多压痕约束推断剩余字面集合",
+          "只把实装候选真实纸面作为闸门证据",
+          "绑定旧纸与第三副纸的验证记录"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。可行字面异构，须利用多压迹及邻接受力区别本来残损和印时形变。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用留出的纸验证某候选可在当前版位独立替换",
+          "expected": "保留并证明两类候选差异，淘汰整版受力不合的复刻"
+        },
+        {
+          "kind": "boundary",
+          "steps": "同一字面候选对旧纸都合理，装在高字旁时一个压坏旁字",
+          "expected": "保留并证明两类候选差异，淘汰整版受力不合的复刻"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-07",
+      "goal": "用有限声振和实印证据定位印机的松动源",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "fddc5eae97037b3663ec6d8c679c261d12d8ab5694b53b1436da2a4e70ecb2c1",
+      "categoryEvidence": "基线外的完整功能。没有采样计划、声振、组件接触与维修证据。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "几次拉杆时印机发出敲击声，想在印坊加一个听诊测试台，从实际声振和印迹判断松动来自哪枚字、哪段锁框或两个接触处一起作用。",
+        "attempt": "反复调压力拉杆，比较清晰度和样张",
+        "observed": "没有采样计划、声振、组件接触与维修证据",
+        "expected": "给出可区别的试拉和支持的源集合，修复后再测",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "只确认同时符合读数的原因，换掉已证松动件后用不同试拉复验，并让印机日志和库存留下可核对的处置依据。",
+          "reason": "定位可维修的物件后给库存维护状态。保存测点附近的几何及邻块载荷路径。以试拉生成声振读数和浅印空间证据。拟合传播及候选激励区分度。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "比较候选测试有哪些不同的到达次序和纸面浅印，当声振单独不足时选一张最能区分解释的试印。",
+          "reason": "同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "锁框共鸣会让不同松动源在一条录音里有同样的响峰，两个源重叠还可能听起来像更远的一个。",
+          "reason": "两个松动接触叠加与一处远端激励得到同一主峰，但到达时间与纸上缺墨位置不同。给出可区别的试拉和支持的源集合，修复后再测。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "锁框共鸣会让不同松动源在一条录音里有同样的响峰，两个源重叠还可能听起来像更远的一个。",
+          "reasoning": "同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据",
+          "failureCase": "两个松动接触叠加与一处远端激励得到同一主峰，但到达时间与纸上缺墨位置不同。换掉错误字块，原锁框还松动"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。没有采样计划、声振、组件接触与维修证据",
+        "simplestApproach": "对各段声振逐个做峰值匹配并选择最相近零件",
+        "remainingDecision": "同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据",
+        "tension": "两个松动接触叠加与一处远端激励得到同一主峰，但到达时间与纸上缺墨位置不同。同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据",
+        "choice": "同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据",
+        "correctnessImpact": "给出可区别的试拉和支持的源集合，修复后再测",
+        "options": [
+          {
+            "approach": "对各段声振逐个做峰值匹配并选择最相近零件",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "换掉错误字块，原锁框还松动"
+          },
+          {
+            "approach": "同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据",
+            "validWhen": "题面复现 两个松动接触叠加与一处远端激励得到同一主峰，但到达时间与纸上缺墨位置不同 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "两个松动接触叠加与一处远端激励得到同一主峰，但到达时间与纸上缺墨位置不同",
+          "expected": "给出可区别的试拉和支持的源集合，修复后再测",
+          "wrongResult": "换掉错误字块，原锁框还松动",
+          "constraintQuote": "比较候选测试有哪些不同的到达次序和纸面浅印，当声振单独不足时选一张最能区分解释的试印。",
+          "whyRoutineFixFails": "同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据。局部检查时会产生的错误为 换掉错误字块，原锁框还松动。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "定位可维修的物件后给库存维护状态",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "保存测点附近的几何及邻块载荷路径",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "以试拉生成声振读数和浅印空间证据",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/lib/diagnoseRattle.ts",
+          "reason": "拟合传播及候选激励区分度",
+          "action": "add"
+        },
+        {
+          "path": "src/features/press/ui/PressPanel.tsx",
+          "reason": "编辑、执行有额度的测试和复验",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "留存原试拉、修复理由与独立复验",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "定位可维修的物件后给库存维护状态",
+          "保存测点附近的几何及邻块载荷路径",
+          "以试拉生成声振读数和浅印空间证据",
+          "拟合传播及候选激励区分度",
+          "编辑、执行有额度的测试和复验",
+          "留存原试拉、修复理由与独立复验"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。同机内传播叠加、载荷和并发松动未分离，需联合多个激励、测点及纸上失接触证据。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "换不同试拉力度后，纸面和到达次序共同确认修复位置",
+          "expected": "给出可区别的试拉和支持的源集合，修复后再测"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两个松动接触叠加与一处远端激励得到同一主峰，但到达时间与纸上缺墨位置不同",
+          "expected": "给出可区别的试拉和支持的源集合，修复后再测"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-08",
+      "goal": "制作实压折叠后仍可摸读的双面凸点札",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "d84da1d4f761d7ef79e5afe0c9c86a3cd70f89c2d290a5d5a4619f592e4027c1",
+      "categoryEvidence": "基线外的完整功能。字块没有触点，纸只从同一正面读取，机关不识别分节。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "想为印坊做一张折过仍能用手读的双面凸点札。",
+        "attempt": "按线索打字，翻看进度收藏纸",
+        "observed": "字块没有触点，纸只从同一正面读取，机关不识别分节",
+        "expected": "能定位错误读段或寻找另外可压的合法布局",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "无法做成时找出决定读错的短语或相撞凸点，馆藏保留压点选用和复验的折法。",
+          "reason": "保存有限点阵字块和点高垫片。双面排点并绑定折法和可安装实体。模拟纸厚和背压对真实点高的作用。按摸读分节检查折后语义。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请同时提供展开图、按纸折起来的摸读顺序和真正能压出来的点高，允许锁住必须保留的称呼再寻找排法。",
+          "reason": "合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "平铺时合法的两个缩写，折回后可能一组跨棱误读，另一组因背面凸点顶到前面的空点而变成不同意思。",
+          "reason": "第一个缩写方向没跨棱但背面点落到前面空点，第二个可对齐却跨折线并读为两个词。能定位错误读段或寻找另外可压的合法布局。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "平铺时合法的两个缩写，折回后可能一组跨棱误读，另一组因背面凸点顶到前面的空点而变成不同意思。",
+          "reasoning": "合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体",
+          "failureCase": "第一个缩写方向没跨棱但背面点落到前面空点，第二个可对齐却跨折线并读为两个词。平铺转写正确就宣称可用，折后读成另一个词"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。字块没有触点，纸只从同一正面读取，机关不识别分节",
+        "simplestApproach": "先做摸读转写，再按平铺时点位放置",
+        "remainingDecision": "合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体",
+        "tension": "第一个缩写方向没跨棱但背面点落到前面空点，第二个可对齐却跨折线并读为两个词。合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体",
+        "choice": "合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体",
+        "correctnessImpact": "能定位错误读段或寻找另外可压的合法布局",
+        "options": [
+          {
+            "approach": "先做摸读转写，再按平铺时点位放置",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "平铺转写正确就宣称可用，折后读成另一个词"
+          },
+          {
+            "approach": "合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体",
+            "validWhen": "题面复现 第一个缩写方向没跨棱但背面点落到前面空点，第二个可对齐却跨折线并读为两个词 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "第一个缩写方向没跨棱但背面点落到前面空点，第二个可对齐却跨折线并读为两个词",
+          "expected": "能定位错误读段或寻找另外可压的合法布局",
+          "wrongResult": "平铺转写正确就宣称可用，折后读成另一个词",
+          "constraintQuote": "请同时提供展开图、按纸折起来的摸读顺序和真正能压出来的点高，允许锁住必须保留的称呼再寻找排法。",
+          "whyRoutineFixFails": "合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体。局部检查时会产生的错误为 平铺转写正确就宣称可用，折后读成另一个词。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "保存有限点阵字块和点高垫片",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "双面排点并绑定折法和可安装实体",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "模拟纸厚和背压对真实点高的作用",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "按摸读分节检查折后语义",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/lib/fitTactileSheet.ts",
+          "reason": "搜索缩写、折边和点距的联合配置",
+          "action": "add"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "保存实际折法和压印点形",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存有限点阵字块和点高垫片",
+          "双面排点并绑定折法和可安装实体",
+          "模拟纸厚和背压对真实点高的作用",
+          "按摸读分节检查折后语义",
+          "搜索缩写、折边和点距的联合配置",
+          "保存实际折法和压印点形"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。合法缩写、折后顺序与前后点高相撞互相约束，需联合重新分节和占用实体。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "锁住名字后仍有替代缩写允许两面凸点正确摸读",
+          "expected": "能定位错误读段或寻找另外可压的合法布局"
+        },
+        {
+          "kind": "boundary",
+          "steps": "第一个缩写方向没跨棱但背面点落到前面空点，第二个可对齐却跨折线并读为两个词",
+          "expected": "能定位错误读段或寻找另外可压的合法布局"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-09",
+      "goal": "使连续压印带在局部滑移后仍切成含完整两次墨迹的门签",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "2ee9ca166beb455eb136b0d0727ea99c6dcae53cd24d740c15d3524990af7ce8",
+      "categoryEvidence": "基线外的完整功能。始终是单次立即压印四格纸，无连续走纸坐标或裁断事件。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "开一张连续印制、切成可独立交付的门签的卷筒台。",
+        "attempt": "实际压印反序字板，再拆版重用",
+        "observed": "始终是单次立即压印四格纸，无连续走纸坐标或裁断事件",
+        "expected": "确认每个实际裁件具有合法长度及独占完整两道印迹，无法证实的卷段标明风险",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请找出有证据可切的时机与受风险影响的卷段，能够调整下一次压印的时刻和后续空白长度，已经有墨的位置按实印证据保留。",
+          "reason": "两副实物印版各自占用库存并绑定压位和时刻。按连续纸坐标保存已实印痕迹与两个工位。推导累积抖动与重新夹持共同允许的纸段相位。操作下一印次、裁切与废段。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "临时加长当前一张能避开刀口，也可能多吞下后面一张的关键笔画。",
+          "reason": "恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "卷筒在一处跳滑后，即使后来编码器显示送纸速度恢复，两次印迹的相对位置也可能偏到相邻签上。",
+          "reason": "先滑移后恢复速度，两枚相邻签同样长度但一对印迹被旧刀口拆散，后移旧刀口又可能吞掉下一签关键笔。确认每个实际裁件具有合法长度及独占完整两道印迹，无法证实的卷段标明风险。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "卷筒在一处跳滑后，即使后来编码器显示送纸速度恢复，两次印迹的相对位置也可能偏到相邻签上。",
+          "reasoning": "恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度",
+          "failureCase": "先滑移后恢复速度，两枚相邻签同样长度但一对印迹被旧刀口拆散，后移旧刀口又可能吞掉下一签关键笔。把现时速度稳定误判为注册恢复，候选签在物理裁断后只有一组墨迹"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。始终是单次立即压印四格纸，无连续走纸坐标或裁断事件",
+        "simplestApproach": "按编码器固定节距控制两次印刷和切刀",
+        "remainingDecision": "恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度",
+        "tension": "先滑移后恢复速度，两枚相邻签同样长度但一对印迹被旧刀口拆散，后移旧刀口又可能吞掉下一签关键笔。恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度",
+        "choice": "恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度",
+        "correctnessImpact": "确认每个实际裁件具有合法长度及独占完整两道印迹，无法证实的卷段标明风险",
+        "options": [
+          {
+            "approach": "按编码器固定节距控制两次印刷和切刀",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "把现时速度稳定误判为注册恢复，候选签在物理裁断后只有一组墨迹"
+          },
+          {
+            "approach": "恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度",
+            "validWhen": "题面复现 先滑移后恢复速度，两枚相邻签同样长度但一对印迹被旧刀口拆散，后移旧刀口又可能吞掉下一签关键笔 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "先滑移后恢复速度，两枚相邻签同样长度但一对印迹被旧刀口拆散，后移旧刀口又可能吞掉下一签关键笔",
+          "expected": "确认每个实际裁件具有合法长度及独占完整两道印迹，无法证实的卷段标明风险",
+          "wrongResult": "把现时速度稳定误判为注册恢复，候选签在物理裁断后只有一组墨迹",
+          "constraintQuote": "临时加长当前一张能避开刀口，也可能多吞下后面一张的关键笔画。",
+          "whyRoutineFixFails": "恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度。局部检查时会产生的错误为 把现时速度稳定误判为注册恢复，候选签在物理裁断后只有一组墨迹。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "两副实物印版各自占用库存并绑定压位和时刻",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "按连续纸坐标保存已实印痕迹与两个工位",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/lib/webRegistration.ts",
+          "reason": "推导累积抖动与重新夹持共同允许的纸段相位",
+          "action": "add"
+        },
+        {
+          "path": "src/features/press/ui/WebPress.tsx",
+          "reason": "操作下一印次、裁切与废段",
+          "action": "add"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "验两道墨迹物理上处于同一合格裁件而非单张转录",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "保存成品、废纸、刀口和原始滑移证据",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "两副实物印版各自占用库存并绑定压位和时刻",
+          "按连续纸坐标保存已实印痕迹与两个工位",
+          "推导累积抖动与重新夹持共同允许的纸段相位",
+          "操作下一印次、裁切与废段",
+          "验两道墨迹物理上处于同一合格裁件而非单张转录",
+          "保存成品、废纸、刀口和原始滑移证据"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。恢复速度不会校正累计相位。由两次实印可能支持区间约束共同切口，再联合安排后续压印及废纸长度。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "不发生滑移时两处压印可用标准裁距，逐件核对两次印迹",
+          "expected": "确认每个实际裁件具有合法长度及独占完整两道印迹，无法证实的卷段标明风险"
+        },
+        {
+          "kind": "boundary",
+          "steps": "先滑移后恢复速度，两枚相邻签同样长度但一对印迹被旧刀口拆散，后移旧刀口又可能吞掉下一签关键笔",
+          "expected": "确认每个实际裁件具有合法长度及独占完整两道印迹，无法证实的卷段标明风险"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "gen-10",
+      "goal": "从残缺旧纸推断版次并以跨次实物字块身份验印机关",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "df515e080063549c8a7ce133a71757649a41e01aad06d373e10b902ccc580486",
+      "categoryEvidence": "基线外的完整功能。已有印样源字块但机关只按四字和方向，不允许把旧纸推断和跨阶段实物沿用做成可玩验印。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "想从馆藏的残缺旧纸辨出沿用原字、实物换块和照纸反刻的页次，再把这些页次做成可复印的辨版机关。",
+        "attempt": "三关各打印一张实际纸并刷新收藏",
+        "observed": "已有印样源字块但机关只按四字和方向，不允许把旧纸推断和跨阶段实物沿用做成可玩验印",
+        "expected": "按实物身份和旧纸证据验活动阶段，补证只重审受影响的既成样张",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "玩家按由证据支持的页次压一串新样张，沿用的笔画须由前次那枚实物字块印出，确证换过块的则必须使用同字的另一枚，相同的短句可能因此得到不同验印结果。",
+          "reason": "当前一字仅一件，须提供可用同字实物并维持不同块身份。由实体样张标识追踪跨阶段继承和替换而非只验文字。按引用的旧页关系维护过关和需重验阶段。分开持久化旧纸证据版本、关联阶段及保留实际样张。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "推断仍有多解时请显示哪些沿用或更换关系能支持机关，哪些需要补进一张旧纸才能区分。",
+          "reason": "跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "局部残片虽然字形相同，也可能互相排斥于同一套全页对应。",
+          "reason": "旧纸同一缺笔有两种真的来源，两个玩家印出同文但实物标识只一人按版次沿用/换用，补进有锚点的页排除另一种。按实物身份和旧纸证据验活动阶段，补证只重审受影响的既成样张。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "局部残片虽然字形相同，也可能互相排斥于同一套全页对应。",
+          "reasoning": "跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段",
+          "failureCase": "旧纸同一缺笔有两种真的来源，两个玩家印出同文但实物标识只一人按版次沿用/换用，补进有锚点的页排除另一种。独立四格工作台只看图相似，无法按同字异体或跨纸沿用的物权判关"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。已有印样源字块但机关只按四字和方向，不允许把旧纸推断和跨阶段实物沿用做成可玩验印",
+        "simplestApproach": "图形叠比加固定关卡锁点",
+        "remainingDecision": "跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段",
+        "tension": "旧纸同一缺笔有两种真的来源，两个玩家印出同文但实物标识只一人按版次沿用/换用，补进有锚点的页排除另一种。跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段",
+        "choice": "跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段",
+        "correctnessImpact": "按实物身份和旧纸证据验活动阶段，补证只重审受影响的既成样张",
+        "options": [
+          {
+            "approach": "图形叠比加固定关卡锁点",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "独立四格工作台只看图相似，无法按同字异体或跨纸沿用的物权判关"
+          },
+          {
+            "approach": "跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段",
+            "validWhen": "题面复现 旧纸同一缺笔有两种真的来源，两个玩家印出同文但实物标识只一人按版次沿用/换用，补进有锚点的页排除另一种 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "旧纸同一缺笔有两种真的来源，两个玩家印出同文但实物标识只一人按版次沿用/换用，补进有锚点的页排除另一种",
+          "expected": "按实物身份和旧纸证据验活动阶段，补证只重审受影响的既成样张",
+          "wrongResult": "独立四格工作台只看图相似，无法按同字异体或跨纸沿用的物权判关",
+          "constraintQuote": "推断仍有多解时请显示哪些沿用或更换关系能支持机关，哪些需要补进一张旧纸才能区分。",
+          "whyRoutineFixFails": "跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段。局部检查时会产生的错误为 独立四格工作台只看图相似，无法按同字异体或跨纸沿用的物权判关。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "当前一字仅一件，须提供可用同字实物并维持不同块身份",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "由实体样张标识追踪跨阶段继承和替换而非只验文字",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/model/milestones.ts",
+          "reason": "按引用的旧页关系维护过关和需重验阶段",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "分开持久化旧纸证据版本、关联阶段及保留实际样张",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/proofLineage.ts",
+          "reason": "判别相容印版族、实体替换及镜像翻刻候选并输出实际支持关系",
+          "action": "add"
+        },
+        {
+          "path": "src/features/press/ui/Proof.tsx",
+          "reason": "让玩家沿机关闭环回查实印字块来源与相斥的旧纸证据",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "当前一字仅一件，须提供可用同字实物并维持不同块身份",
+          "由实体样张标识追踪跨阶段继承和替换而非只验文字",
+          "按引用的旧页关系维护过关和需重验阶段",
+          "分开持久化旧纸证据版本、关联阶段及保留实际样张",
+          "判别相容印版族、实体替换及镜像翻刻候选并输出实际支持关系",
+          "让玩家沿机关闭环回查实印字块来源与相斥的旧纸证据"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。跨纸布局、版本换块和实物沿用共同决定真假来源，新证据出现时只重新判断依赖特定对应关系的复印阶段。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "以两枚同字和三次旧复印对照，视觉一样但唯满足物件使用关系者能过关",
+          "expected": "按实物身份和旧纸证据验活动阶段，补证只重审受影响的既成样张"
+        },
+        {
+          "kind": "boundary",
+          "steps": "旧纸同一缺笔有两种真的来源，两个玩家印出同文但实物标识只一人按版次沿用/换用，补进有锚点的页排除另一种",
+          "expected": "按实物身份和旧纸证据验活动阶段，补证只重审受影响的既成样张"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-01",
+      "goal": "用可复装垫片在共板受力下确保规定笔画真正印出",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "ded58656c3448356796387c2d1c9f2db5a41650524887832e433fff76b783bd9",
+      "categoryEvidence": "原工作流扩展。压印只给整个纸面的压力标签，字高和触点未建模。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "现在一档印压力度决定整张纸是否清楚，混排高低字时我想用实测压痕做一张可重复安装的垫片图。",
+        "attempt": "同一档压力下压印端部和中部字，调压复验",
+        "observed": "压印只给整个纸面的压力标签，字高和触点未建模",
+        "expected": "报告两端真实受力、脆弱笔画和更换库存后有效范围",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "低字单独加垫后能碰纸，但整版受力可能把另一端抬起，或让邻字超过上限。",
+          "reason": "登记字高区间以及有限垫片实物。管理垫片安装和可复装的位置关系。把单压阈扩为可读的共同板接触计算。绘出受力和不能落纸的细笔。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "现在一档印压力度决定整张纸是否清楚，混排高低字时我想用实测压痕做一张可重复安装的垫片图。",
+          "reason": "进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "能标每枚字的高度区间、压板刚度、可取得的几种垫片和每个字最深允许压痕。",
+          "reason": "给最矮块加一层能接触，但抬起压板一端，邻字低于可读阈。报告两端真实受力、脆弱笔画和更换库存后有效范围。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "能标每枚字的高度区间、压板刚度、可取得的几种垫片和每个字最深允许压痕。",
+          "reasoning": "进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片",
+          "failureCase": "给最矮块加一层能接触，但抬起压板一端，邻字低于可读阈。所有局部高度看似在区间里，实印仍缺关键边笔"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。压印只给整个纸面的压力标签，字高和触点未建模",
+        "simplestApproach": "独立对每枚低块补偿到目标高度",
+        "remainingDecision": "进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片",
+        "tension": "给最矮块加一层能接触，但抬起压板一端，邻字低于可读阈。进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片",
+        "choice": "进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片",
+        "correctnessImpact": "报告两端真实受力、脆弱笔画和更换库存后有效范围",
+        "options": [
+          {
+            "approach": "独立对每枚低块补偿到目标高度",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "所有局部高度看似在区间里，实印仍缺关键边笔"
+          },
+          {
+            "approach": "进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片",
+            "validWhen": "题面复现 给最矮块加一层能接触，但抬起压板一端，邻字低于可读阈 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "给最矮块加一层能接触，但抬起压板一端，邻字低于可读阈",
+          "expected": "报告两端真实受力、脆弱笔画和更换库存后有效范围",
+          "wrongResult": "所有局部高度看似在区间里，实印仍缺关键边笔",
+          "constraintQuote": "现在一档印压力度决定整张纸是否清楚，混排高低字时我想用实测压痕做一张可重复安装的垫片图。",
+          "whyRoutineFixFails": "进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片。局部检查时会产生的错误为 所有局部高度看似在区间里，实印仍缺关键边笔。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "登记字高区间以及有限垫片实物",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "管理垫片安装和可复装的位置关系",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/lib/contact.ts",
+          "reason": "把单压阈扩为可读的共同板接触计算",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/ui/Proof.tsx",
+          "reason": "绘出受力和不能落纸的细笔",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "实际按每枚可读区域判定",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/lib/planPacking.ts",
+          "reason": "在离散垫片和高低误差内求稳健配置",
+          "action": "add"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "登记字高区间以及有限垫片实物",
+          "管理垫片安装和可复装的位置关系",
+          "把单压阈扩为可读的共同板接触计算",
+          "绘出受力和不能落纸的细笔",
+          "实际按每枚可读区域判定",
+          "在离散垫片和高低误差内求稳健配置"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。进入接触的块会改变支撑分配与压板姿态，根据误差选择稳健垫片。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "中间与边缘两组高度存在一组共同稳健布垫配置",
+          "expected": "报告两端真实受力、脆弱笔画和更换库存后有效范围"
+        },
+        {
+          "kind": "boundary",
+          "steps": "给最矮块加一层能接触，但抬起压板一端，邻字低于可读阈",
+          "expected": "报告两端真实受力、脆弱笔画和更换库存后有效范围"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-02",
+      "goal": "用实物流转控制同一批次字面上的纸面分色",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "79e8cedba68099c9fcaa81dc843d8c1a0227ec07fce3c374815fc22f9613491b",
+      "categoryEvidence": "原工作流扩展。墨色为整张布尔选择，拆版不储存剩墨。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "把现有墨色选择扩成按真实字面分色，同一张纸可以先后上两遍墨再压。",
+        "attempt": "换墨各印一张同版纸再拆除字块",
+        "observed": "墨色为整张布尔选择，拆版不储存剩墨",
+        "expected": "真实着色和守恒可以共同核对，复查回箱后余墨",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "先滚黑后滚朱和先朱后黑，最终接触到同一格时未必有相同颜色。",
+          "reason": "回箱字面保留实际染料余量。维护遮条和滚面可接触的真实字区。计算材料间染料守恒及次序。纸样以实际转移数据生成。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "为了保住邻字边线，停顿清洗会减少可供给后方的墨量，打完后抬起滚子不能把已经转给字面的墨算回去。",
+          "reason": "轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "可以限制滚墨轨迹、给一段字面上遮条，观察滚子从哪块吸走旧墨又在哪块放下。",
+          "reason": "半干黑墨先被朱砂滚吸起一部分再压在邻块，停顿另耗剩余墨。真实着色和守恒可以共同核对，复查回箱后余墨。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "可以限制滚墨轨迹、给一段字面上遮条，观察滚子从哪块吸走旧墨又在哪块放下。",
+          "reasoning": "轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开",
+          "failureCase": "半干黑墨先被朱砂滚吸起一部分再压在邻块，停顿另耗剩余墨。两次操作被纯视觉混色近似，算回已给纸的墨或遗漏交叉污染"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。墨色为整张布尔选择，拆版不储存剩墨",
+        "simplestApproach": "给字面上色图层并在两次作画时做透明混合",
+        "remainingDecision": "轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开",
+        "tension": "半干黑墨先被朱砂滚吸起一部分再压在邻块，停顿另耗剩余墨。轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开",
+        "choice": "轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开",
+        "correctnessImpact": "真实着色和守恒可以共同核对，复查回箱后余墨",
+        "options": [
+          {
+            "approach": "给字面上色图层并在两次作画时做透明混合",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "两次操作被纯视觉混色近似，算回已给纸的墨或遗漏交叉污染"
+          },
+          {
+            "approach": "轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开",
+            "validWhen": "题面复现 半干黑墨先被朱砂滚吸起一部分再压在邻块，停顿另耗剩余墨 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "半干黑墨先被朱砂滚吸起一部分再压在邻块，停顿另耗剩余墨",
+          "expected": "真实着色和守恒可以共同核对，复查回箱后余墨",
+          "wrongResult": "两次操作被纯视觉混色近似，算回已给纸的墨或遗漏交叉污染",
+          "constraintQuote": "为了保住邻字边线，停顿清洗会减少可供给后方的墨量，打完后抬起滚子不能把已经转给字面的墨算回去。",
+          "whyRoutineFixFails": "轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开。局部检查时会产生的错误为 两次操作被纯视觉混色近似，算回已给纸的墨或遗漏交叉污染。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "回箱字面保留实际染料余量",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "维护遮条和滚面可接触的真实字区",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/lib/inkTransfer.ts",
+          "reason": "计算材料间染料守恒及次序",
+          "action": "add"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "纸样以实际转移数据生成",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "基于实印颜色与边线正误判关",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/ui/PressPanel.tsx",
+          "reason": "审查滚墨路径和局部收支",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "回箱字面保留实际染料余量",
+          "维护遮条和滚面可接触的真实字区",
+          "计算材料间染料守恒及次序",
+          "纸样以实际转移数据生成",
+          "基于实印颜色与边线正误判关",
+          "审查滚墨路径和局部收支"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。轨迹重叠使染料在三种材料之间实际进出，交换顺序与库存复用不可分开。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "用同初墨反转两次轨迹可量出纸面比例不同",
+          "expected": "真实着色和守恒可以共同核对，复查回箱后余墨"
+        },
+        {
+          "kind": "boundary",
+          "steps": "半干黑墨先被朱砂滚吸起一部分再压在邻块，停顿另耗剩余墨",
+          "expected": "真实着色和守恒可以共同核对，复查回箱后余墨"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-03",
+      "goal": "湿纸揭离时判断并保全可继续使用的纸和实物版",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "c3a62cf6a2d8a84b74cb936853bd77d92af90fc6343a55c912b252f68e09bdbf",
+      "categoryEvidence": "原工作流扩展。压印为瞬时纯转换，纸和库存间无持续力或裂纹。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "现有压印一落杆就直接给出纸面，希望湿纸模式下把揭纸变成一次真实操作。",
+        "attempt": "先落杆给样张，回箱后再看旧纸",
+        "observed": "压印为瞬时纯转换，纸和库存间无持续力或裂纹",
+        "expected": "按真实中间状态继续，纸和实物移位可以核查",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请用同一版纸比较从左揭和从右揭，预览完整剥离行程并让正式操作按已有损伤前进。",
+          "reason": "落实字块在实际剥离中的移位与归还前检查。更新接触前沿、裂口和相互受力。把立即完成改为受损纸和版的可继续印程。执行换角暂停支撑及证据回看。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "后退只回到看过的状态，确认继续须从当时实物出发。",
+          "reason": "脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "最先松开的地方会把载荷转到还粘着的笔画，剥出裂口后纸边绕过邻字可能把那枚活动字从版里带偏。",
+          "reason": "左端先松后已有裂边把边上邻字带偏，右端先揭则可保住它。按真实中间状态继续，纸和实物移位可以核查。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "最先松开的地方会把载荷转到还粘着的笔画，剥出裂口后纸边绕过邻字可能把那枚活动字从版里带偏。",
+          "reasoning": "脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块",
+          "failureCase": "左端先松后已有裂边把边上邻字带偏，右端先揭则可保住它。初始阈值确定后看不到剥离中被改变的力和实体"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。压印为瞬时纯转换，纸和库存间无持续力或裂纹",
+        "simplestApproach": "按最开始的各点粘性阈值选择剥离方向",
+        "remainingDecision": "脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块",
+        "tension": "左端先松后已有裂边把边上邻字带偏，右端先揭则可保住它。脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块",
+        "choice": "脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块",
+        "correctnessImpact": "按真实中间状态继续，纸和实物移位可以核查",
+        "options": [
+          {
+            "approach": "按最开始的各点粘性阈值选择剥离方向",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "初始阈值确定后看不到剥离中被改变的力和实体"
+          },
+          {
+            "approach": "脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块",
+            "validWhen": "题面复现 左端先松后已有裂边把边上邻字带偏，右端先揭则可保住它 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "左端先松后已有裂边把边上邻字带偏，右端先揭则可保住它",
+          "expected": "按真实中间状态继续，纸和实物移位可以核查",
+          "wrongResult": "初始阈值确定后看不到剥离中被改变的力和实体",
+          "constraintQuote": "后退只回到看过的状态，确认继续须从当时实物出发。",
+          "whyRoutineFixFails": "脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块。局部检查时会产生的错误为 初始阈值确定后看不到剥离中被改变的力和实体。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "落实字块在实际剥离中的移位与归还前检查",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/lib/stripWetPaper.ts",
+          "reason": "更新接触前沿、裂口和相互受力",
+          "action": "add"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "把立即完成改为受损纸和版的可继续印程",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/ui/PressPanel.tsx",
+          "reason": "执行换角暂停支撑及证据回看",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "从揭下有效部分判定",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "记录完成纸与损伤证据",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "落实字块在实际剥离中的移位与归还前检查",
+          "更新接触前沿、裂口和相互受力",
+          "把立即完成改为受损纸和版的可继续印程",
+          "执行换角暂停支撑及证据回看",
+          "从揭下有效部分判定",
+          "记录完成纸与损伤证据"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。脱离与裂口会更改当前受力，既要控制纸片又要追踪被牵动的字块。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "同版左右揭，比较终态完整纸及被带动的字块身份",
+          "expected": "按真实中间状态继续，纸和实物移位可以核查"
+        },
+        {
+          "kind": "boundary",
+          "steps": "左端先松后已有裂边把边上邻字带偏，右端先揭则可保住它",
+          "expected": "按真实中间状态继续，纸和实物移位可以核查"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-04",
+      "goal": "在实印纸与机关卡的联合空间证据下作唯一验印",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "e2bf124604fd91dc636f14a5a6c5de61800a298681dfcf65198ffc6a641088bf",
+      "categoryEvidence": "原工作流扩展。明文短句只按顺序，且没有圈笔、孔版、对齐候选或墨迹归属。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "让验印支持带孔位的机关卡。",
+        "attempt": "做错位样张、重印后验印、翻旧印纸",
+        "observed": "明文短句只按顺序，且没有圈笔、孔版、对齐候选或墨迹归属",
+        "expected": "显示未决孔位与下一处有效补圈，旧纸证据可复查",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "某一段印迹同时贴近两个孔边，分别识别时可能被两边借用，但纸面只有一份笔画可落到其中一孔。",
+          "reason": "纸面以具体可圈墨迹和固定样张编号表达。交互圈笔并呈现孔位对齐和冲突。联合推断孔分配、空间姿态与区分笔。使验印闸门使用唯一合法解释。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "还有两种候选对齐都能解释已画区域，只有补圈一笔才知道该开左门还是右门。",
+          "reason": "一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "玩家要在现有实印纸上圈出每个孔的有效笔画，把纸推到机关卡不同的允许位置后，只有剩下的笔画结构和相互连通能对上指定谜面才开锁。",
+          "reason": "压在两贴边孔中间的同一笔，被独立 OCR 同时借用，两个门表面都成立。显示未决孔位与下一处有效补圈，旧纸证据可复查。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "玩家要在现有实印纸上圈出每个孔的有效笔画，把纸推到机关卡不同的允许位置后，只有剩下的笔画结构和相互连通能对上指定谜面才开锁。",
+          "reasoning": "一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立",
+          "failureCase": "压在两贴边孔中间的同一笔，被独立 OCR 同时借用，两个门表面都成立。把共享笔重复计入两个孔，并开启不唯一的闸门"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。明文短句只按顺序，且没有圈笔、孔版、对齐候选或墨迹归属",
+        "simplestApproach": "对每个孔令最像某字的像素通过再拼回短句",
+        "remainingDecision": "一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立",
+        "tension": "压在两贴边孔中间的同一笔，被独立 OCR 同时借用，两个门表面都成立。一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立",
+        "choice": "一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立",
+        "correctnessImpact": "显示未决孔位与下一处有效补圈，旧纸证据可复查",
+        "options": [
+          {
+            "approach": "对每个孔令最像某字的像素通过再拼回短句",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "把共享笔重复计入两个孔，并开启不唯一的闸门"
+          },
+          {
+            "approach": "一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立",
+            "validWhen": "题面复现 压在两贴边孔中间的同一笔，被独立 OCR 同时借用，两个门表面都成立 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "压在两贴边孔中间的同一笔，被独立 OCR 同时借用，两个门表面都成立",
+          "expected": "显示未决孔位与下一处有效补圈，旧纸证据可复查",
+          "wrongResult": "把共享笔重复计入两个孔，并开启不唯一的闸门",
+          "constraintQuote": "还有两种候选对齐都能解释已画区域，只有补圈一笔才知道该开左门还是右门。",
+          "whyRoutineFixFails": "一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立。局部检查时会产生的错误为 把共享笔重复计入两个孔，并开启不唯一的闸门。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "quote": "const phrase = sheet.marks.map(mark => mark?.glyph).join('');"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "纸面以具体可圈墨迹和固定样张编号表达",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/ui/Proof.tsx",
+          "reason": "交互圈笔并呈现孔位对齐和冲突",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/clues/lib/fitHoleCard.ts",
+          "reason": "联合推断孔分配、空间姿态与区分笔",
+          "action": "add"
+        },
+        {
+          "path": "src/features/clues/lib/readProof.ts",
+          "reason": "使验印闸门使用唯一合法解释",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/model/milestones.ts",
+          "reason": "保存实际开锁证据并可回到原样",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "独立归档翻印前后纸的证据",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "纸面以具体可圈墨迹和固定样张编号表达",
+          "交互圈笔并呈现孔位对齐和冲突",
+          "联合推断孔分配、空间姿态与区分笔",
+          "使验印闸门使用唯一合法解释",
+          "保存实际开锁证据并可回到原样",
+          "独立归档翻印前后纸的证据"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。一份实印像素只授权给一个孔，整体位置与逐孔解释必须同时成立。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "补圈独占一笔后确定唯一左门且重印按新样张重算",
+          "expected": "显示未决孔位与下一处有效补圈，旧纸证据可复查"
+        },
+        {
+          "kind": "boundary",
+          "steps": "压在两贴边孔中间的同一笔，被独立 OCR 同时借用，两个门表面都成立",
+          "expected": "显示未决孔位与下一处有效补圈，旧纸证据可复查"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    },
+    {
+      "id": "feature-05",
+      "goal": "从误差可区分的实印审查同字活字剩余寿命",
+      "difficulty": "困难",
+      "draftLabel": "困难",
+      "itemSha256": "fd060cf19738ac9e88f9ea936ae32bd41c537f2bff94891966873758aadd6b7c",
+      "categoryEvidence": "原工作流扩展。每个字只有唯一枚，回箱后没有物理累积历史或寿命。从当前冻结版起步。",
+      "baselineGap": {
+        "quote": "拆版回箱后给同字的老铅块建立可核验的剩余寿命记录。",
+        "attempt": "调压力后拆版再重复打一张同字纸",
+        "observed": "每个字只有唯一枚，回箱后没有物理累积历史或寿命",
+        "expected": "计算下个指定版位可互换的压力域，已发生的磨损不随取消验印消失",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请判断各字块在下一关指定位置和压力范围可互换到什么程度，允许用能区分这两种原因的试印来收窄结论。",
+          "reason": "维护多个同字库存实体与各自的磨损证据。落实按物理件和指定姿态重排及复验。每次真实压印记录不可回滚的接触载荷。分离偏载与缺料并核对可替范围。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "在某件被确认为磨损前，现有馆藏继续展示老印迹。",
+          "reason": "方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间。"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "允许在上一张实印中查到实际字面缺笔，并拿两枚同字备用块在两种方向和一个故意偏压的位置做复验。",
+          "reason": "一度缺笔的字换向正常，压力偏载和物理薄边仍都符合；加偏压试验可分离。计算下个指定版位可互换的压力域，已发生的磨损不随取消验印消失。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "允许在上一张实印中查到实际字面缺笔，并拿两枚同字备用块在两种方向和一个故意偏压的位置做复验。",
+          "reasoning": "方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间",
+          "failureCase": "一度缺笔的字换向正常，压力偏载和物理薄边仍都符合；加偏压试验可分离。好件按单次缺笔报废，或回滚纸张顺便把已印磨损清除"
+        }
+      ],
+      "designDecision": {
+        "baselineReuse": "复用库存唯一标识、版位控制、当前压印及可以关联到通关样张的入口。每个字只有唯一枚，回箱后没有物理累积历史或寿命",
+        "simplestApproach": "按每次印刷加使用次数，到次数整枚报废",
+        "remainingDecision": "方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间",
+        "tension": "一度缺笔的字换向正常，压力偏载和物理薄边仍都符合；加偏压试验可分离。方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间",
+        "choice": "方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间",
+        "correctnessImpact": "计算下个指定版位可互换的压力域，已发生的磨损不随取消验印消失",
+        "options": [
+          {
+            "approach": "按每次印刷加使用次数，到次数整枚报废",
+            "validWhen": "普通单纸、单个约束独立时可直接采用。",
+            "cost": "好件按单次缺笔报废，或回滚纸张顺便把已印磨损清除"
+          },
+          {
+            "approach": "方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间",
+            "validWhen": "题面复现 一度缺笔的字换向正常，压力偏载和物理薄边仍都符合；加偏压试验可分离 的联合场景。",
+            "cost": "要明确联动状态、失败证据及与纸上可见结果的关联。"
+          }
+        ],
+        "counterexample": {
+          "steps": "一度缺笔的字换向正常，压力偏载和物理薄边仍都符合；加偏压试验可分离",
+          "expected": "计算下个指定版位可互换的压力域，已发生的磨损不随取消验印消失",
+          "wrongResult": "好件按单次缺笔报废，或回滚纸张顺便把已印磨损清除",
+          "constraintQuote": "在某件被确认为磨损前，现有馆藏继续展示老印迹。",
+          "whyRoutineFixFails": "方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间。局部检查时会产生的错误为 好件按单次缺笔报废，或回滚纸张顺便把已印磨损清除。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "quote": "export const sorts: readonly Sort[] = drawers.flat().map((glyph, i) => ({"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "quote": "if (item || plate.some(entry => entry?.sortId === command.sortId)"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "quote": "const marks = Array.from(plate).reverse().map((placement, index) => {"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "quote": "return Array.isArray(parsed) ? parsed.filter((item): item is Milestone =>"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/inventory/model/case.ts",
+          "reason": "维护多个同字库存实体与各自的磨损证据",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/layout/model/plate.ts",
+          "reason": "落实按物理件和指定姿态重排及复验",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/press/model/impression.ts",
+          "reason": "每次真实压印记录不可回滚的接触载荷",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/inventory/lib/inferWear.ts",
+          "reason": "分离偏载与缺料并核对可替范围",
+          "action": "add"
+        },
+        {
+          "path": "src/features/inventory/ui/SortCase.tsx",
+          "reason": "呈现实物可替区间与下一张测量建议",
+          "action": "modify"
+        },
+        {
+          "path": "src/features/progress/lib/archive.ts",
+          "reason": "保留历史纸面与当时载荷证据",
+          "action": "modify"
+        }
+      ],
+      "minimality": "作者拟议的实质边界见 changes。合并一套新独立界面及求解器仍需接回实体版位、实印纸面和验印或馆藏业务，否则正常及联合失败用例无法同时跑通。共享数据和旧画布可复用。下限与逐文件不可省略性待独立检验。",
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "维护多个同字库存实体与各自的磨损证据",
+          "落实按物理件和指定姿态重排及复验",
+          "每次真实压印记录不可回滚的接触载荷",
+          "分离偏载与缺料并核对可替范围",
+          "呈现实物可替区间与下一张测量建议",
+          "保留历史纸面与当时载荷证据"
+        ],
+        "efficientPathAnalysis": "批量阅读现有版位、压印、验闸和收藏入口，并共用现成 UI 与文档结构，一次运行正常和边界验收。方向和偏载混淆隐藏磨损，需联合区分纸面证据与压力下的恢复区间。没有实际轨迹可证明调用次数。",
+        "estimate": null,
+        "runs": []
+      },
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "通过两方向和偏压试验确定哪枚备用能代替磨损块",
+          "expected": "计算下个指定版位可互换的压力域，已发生的磨损不随取消验印消失"
+        },
+        {
+          "kind": "boundary",
+          "steps": "一度缺笔的字换向正常，压力偏载和物理薄边仍都符合；加偏压试验可分离",
+          "expected": "计算下个指定版位可互换的压力域，已发生的磨损不随取消验印消失"
+        }
+      ],
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending",
+        "p6Analysis": "没有可独立审计的解题轨迹。",
+        "report": "independent-review.md"
+      }
+    }
+  ]
+}
