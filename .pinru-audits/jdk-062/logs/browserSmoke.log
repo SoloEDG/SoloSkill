@@ -1,0 +1,6 @@
+Command: node browser.mjs
+frames→membrane: separation 2.6 breaks connection, reducing alone retains discs, rewet joins; shape triangle changes mesh
+experiment→surface: 0.12 impulse changes true mesh and decay drops below .04; camera rotation changes projected raster
+archive→comparison→export: two frozen meshes displayed, JSON has original circle vertices, restore and reload preserve saved objects
+HTTP/assets/fallback passed; 375px no overflow, application errors0
+Exit: 0

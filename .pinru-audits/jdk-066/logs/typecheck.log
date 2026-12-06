@@ -1,0 +1,6 @@
+Command: npm run typecheck
+
+> jdk-066@1.0.0 typecheck
+> tsc --noEmit
+
+Exit: 0

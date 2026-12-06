@@ -1,0 +1,8 @@
+Command: node browser.mjs http://127.0.0.1:8065
+HTTP home, JS, deep-link fallback passed /assets/index-B8n3U3TZ.js
+砖片→接边→生长. 三级图案130块，切换方向刻线实际改变画布。
+选择→局部替换→接缝. 细分守恒，补全未重复覆盖父片，回并恢复130块。 十重对称 · 黄金三角形
+132 块 / 深度 3
+播放→导出. 真实步骤 2 PNG 960×880
+375px无横向溢出。运行错误0。
+Exit: 0

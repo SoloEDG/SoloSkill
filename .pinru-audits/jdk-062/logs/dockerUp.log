@@ -1,0 +1,3 @@
+Command: docker compose -p jdk-062-1206-audit up -d --no-build
+ Container jdk-062-1206-audit-workspace-1 Running 
+Exit: 0

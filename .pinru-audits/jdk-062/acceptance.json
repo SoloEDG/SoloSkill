@@ -1,0 +1,2332 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "7e8d544b377a6bb80f7c3b7c7350a762402012a5711280e7ad644843cd894b15",
+  "promptSha256": "ef7ea8557e8d9cef848fabe57f9998f0ecb8147ed95f4ea340bd8bcff2d2e99a",
+  "status": "pending-independent-and-p6",
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk-062-1206-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk-062-1206-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose ps; curl home, built asset, and fallback route on 127.0.0.1:8062",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "capacityLog": "capacity.md",
+    "pureFrontend": "框架、三角网格和扰动均由浏览器状态计算与 Canvas 渲染。作品保存在 localStorage，用户可下载 JSON。Docker 只静态托管。",
+    "cohesion": "frames负责边界参数，membrane负责物理曲面离散与面积，observer只投影渲染，experiment更新真实形态扰动，archive保存全量几何快照。跨模块仅从 index.ts 引入。",
+    "responsibilities": {
+      "frames": "生成圆环与折线框边界并处理支点",
+      "membrane": "按框架状态生成膜网格和几何指标",
+      "observer": "旋转投影、显示三角膜面及支点交互",
+      "experiment": "改变相对张力、施加扰动和推进松弛",
+      "archive": "持久化作品形态、恢复、比较和下载"
+    },
+    "interactions": [
+      {
+        "from": "frames",
+        "to": "membrane",
+        "steps": "将两个圆框拉开到2.6再拉回1.0并重新蘸膜",
+        "expected": "窄颈连接先断为双盘，近框重新生成连接曲面",
+        "observed": "状态由连接膜变双盘膜，再经重新蘸膜恢复连接，画布网格变化",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "experiment",
+        "to": "observer",
+        "steps": "停止松弛后施加轻触，再重启并看振动消散",
+        "expected": "施扰立刻改变曲面，之后幅度按张力下降",
+        "observed": "振幅约0.12，等待后降至0.04以下，Canvas像素变化",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "archive",
+        "to": "observer",
+        "steps": "保存形态、拉开框架、并列比较后恢复并刷新",
+        "expected": "旧网格不随新形态更新，比较和重载保持几何",
+        "observed": "双画布并列显示，恢复与刷新后两份作品留存",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿用上一批用户指定数量10道0-1、5道Feature、0道Bug"
+  },
+  "review": {
+    "author": "/root",
+    "reviewer": "/root/scroll_064",
+    "independent": true,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "difficulty": "困难",
+      "goal": "从滑移边界和观测历史确定膜分支",
+      "itemSha256": "996323536b6fca2d9eb4eea064f4b5541149572bda02ee32414b1ddcdaf773cf",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。基线每次从当前框架决定joined/separate，没有边缘接触状态或中间加载路径",
+      "baselineGap": {
+        "quote": "把两个圆环拉远时，颈部会突然变得很细。",
+        "attempt": "拖动两个支点改变框距，比较实时曲面",
+        "observed": "基线每次从当前框架决定joined/separate，没有边缘接触状态或中间加载路径",
+        "expected": "从滑移边界和观测历史确定膜分支",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "只按端点形状重新找一张最小面，会在同一边界下跳到另一种连接状态；而薄膜有自己的边界牵引力，不会跟着线框瞬间换支。",
+          "reason": "平衡能最低解在薄膜窄颈实际断开前跳到第二解，导致未观测的拓扑跳变"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "扰动和存档都按此实际分支更新。",
+          "reason": "frames/model/frame.ts,observer/lib/project.ts,membrane/lib/solve.ts,membrane/ui/FilmPanel.tsx,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "只按端点形状重新找一张最小面，会在同一边界下跳到另一种连接状态；而薄膜有自己的边界牵引力，不会跟着线框瞬间换支。",
+          "reason": "移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "只按端点形状重新找一张最小面，会在同一边界下跳到另一种连接状态；而薄膜有自己的边界牵引力，不会跟着线框瞬间换支。",
+          "reasoning": "移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳",
+          "failureCase": "平衡能最低解在薄膜窄颈实际断开前跳到第二解，导致未观测的拓扑跳变"
+        }
+      ],
+      "designDecision": {
+        "tension": "移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "平衡能最低解在薄膜窄颈实际断开前跳到第二解，导致未观测的拓扑跳变",
+        "baselineReuse": "基线每次从当前框架决定joined/separate，没有边缘接触状态或中间加载路径",
+        "simplestApproach": "边界闭合且刚度与润湿数据完整的两个连续位置",
+        "remainingDecision": "移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳",
+        "options": [
+          {
+            "approach": "边界闭合且刚度与润湿数据完整的两个连续位置",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "平衡能最低解在薄膜窄颈实际断开前跳到第二解，导致未观测的拓扑跳变"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳"
+          }
+        ],
+        "counterexample": {
+          "steps": "只按端点形状重新找一张最小面，会在同一边界下跳到另一种连接状态；而薄膜有自己的边界牵引力，不会跟着线框瞬间换支。",
+          "expected": "从滑移边界和观测历史确定膜分支",
+          "wrongResult": "平衡能最低解在薄膜窄颈实际断开前跳到第二解，导致未观测的拓扑跳变",
+          "constraintQuote": "只按端点形状重新找一张最小面，会在同一边界下跳到另一种连接状态；而薄膜有自己的边界牵引力，不会跟着线框瞬间换支。",
+          "whyRoutineFixFails": "移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useSculpture.ts",
+          "quote": "export function useSculpture"
+        },
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "quote": "export function boundaries"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/membrane/lib/area.ts",
+          "quote": "export function meshArea"
+        },
+        {
+          "path": "src/features/archive/ui/ArchivePanel.tsx",
+          "quote": "export function ArchivePanel"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/model/frame.ts承担从滑移边界和观测历史确定膜分支的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/project.ts承担从滑移边界和观测历史确定膜分支的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担从滑移边界和观测历史确定膜分支的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/ui/FilmPanel.tsx",
+          "action": "modify",
+          "reason": "在src/features/membrane/ui/FilmPanel.tsx承担从滑移边界和观测历史确定膜分支的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担从滑移边界和观测历史确定膜分支的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "把两个圆环拉远时，颈部会突然变得很细。",
+          "expected": "从滑移边界和观测历史确定膜分支"
+        },
+        {
+          "kind": "boundary",
+          "steps": "只按端点形状重新找一张最小面，会在同一边界下跳到另一种连接状态；而薄膜有自己的边界牵引力，不会跟着线框瞬间换支。",
+          "expected": "边界条件下仍满足完整约束；平衡能最低解在薄膜窄颈实际断开前跳到第二解，导致未观测的拓扑跳变"
+        }
+      ],
+      "duplicates": {
+        "history": "#698 液滴黏窗边与转入方向有关；本题是两边界膜解受移动接触影响",
+        "batch": "062/gen-09需要已断裂后规划路径，本题追踪加载期间的临界接触路径"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/frames/model/frame.ts承担从滑移边界和观测历史确定膜分支的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/project.ts承担从滑移边界和观测历史确定膜分支的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担从滑移边界和观测历史确定膜分支的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/ui/FilmPanel.tsx承担从滑移边界和观测历史确定膜分支的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担从滑移边界和观测历史确定膜分支的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。移动支点时按接触滞后和薄膜稳定性延续分支，并判断交线接触何时失稳。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-02",
+      "difficulty": "困难",
+      "goal": "求多张膜共同节点的力平衡",
+      "itemSha256": "f5fad1e03586cea3d7f3053ad8e17457f969a484d6704611585e34332e8a64aa",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。基线没有多张膜共享节点、面张力和交线力向量",
+      "baselineGap": {
+        "quote": "两个交叉环和一根偏心曲线框围成的薄膜可能形成多条三岔交线。",
+        "attempt": "拖动线框使表面渲染重算",
+        "observed": "基线没有多张膜共享节点、面张力和交线力向量",
+        "expected": "求多张膜共同节点的力平衡",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "每一片的面积变小并不能保证总力也减小，三条边在不同时刻改变方向时会把顶点拉向互相冲突的侧面。",
+          "reason": "单片面积都下降却三股力之和把节点推出几何允许区；渲染顶点无实际力条件"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "圆环面和交线动画都要读取同一组三岔顶点，若框移动后已没有可行的共同平衡，应标出未解交点。",
+          "reason": "shared/types.ts,frames/model/frame.ts,membrane/lib/solve.ts,membrane/lib/area.ts,observer/lib/paint.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "每一片的面积变小并不能保证总力也减小，三条边在不同时刻改变方向时会把顶点拉向互相冲突的侧面。",
+          "reason": "同时解各膜片的张力方向与交线节点并按扰动判稳定性"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "每一片的面积变小并不能保证总力也减小，三条边在不同时刻改变方向时会把顶点拉向互相冲突的侧面。",
+          "reasoning": "同时解各膜片的张力方向与交线节点并按扰动判稳定性",
+          "failureCase": "单片面积都下降却三股力之和把节点推出几何允许区；渲染顶点无实际力条件"
+        }
+      ],
+      "designDecision": {
+        "tension": "同时解各膜片的张力方向与交线节点并按扰动判稳定性",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "单片面积都下降却三股力之和把节点推出几何允许区；渲染顶点无实际力条件",
+        "baselineReuse": "基线没有多张膜共享节点、面张力和交线力向量",
+        "simplestApproach": "已知各片张力与边界的三个膜片静态平衡",
+        "remainingDecision": "同时解各膜片的张力方向与交线节点并按扰动判稳定性",
+        "options": [
+          {
+            "approach": "已知各片张力与边界的三个膜片静态平衡",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "单片面积都下降却三股力之和把节点推出几何允许区；渲染顶点无实际力条件"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "同时解各膜片的张力方向与交线节点并按扰动判稳定性"
+          }
+        ],
+        "counterexample": {
+          "steps": "每一片的面积变小并不能保证总力也减小，三条边在不同时刻改变方向时会把顶点拉向互相冲突的侧面。",
+          "expected": "求多张膜共同节点的力平衡",
+          "wrongResult": "单片面积都下降却三股力之和把节点推出几何允许区；渲染顶点无实际力条件",
+          "constraintQuote": "每一片的面积变小并不能保证总力也减小，三条边在不同时刻改变方向时会把顶点拉向互相冲突的侧面。",
+          "whyRoutineFixFails": "同时解各膜片的张力方向与交线节点并按扰动判稳定性"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "quote": "export function updateFrame"
+        },
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "quote": "export function boundaries"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/membrane/lib/area.ts",
+          "quote": "export function meshArea"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担求多张膜共同节点的力平衡的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/model/frame.ts承担求多张膜共同节点的力平衡的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担求多张膜共同节点的力平衡的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/area.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/area.ts承担求多张膜共同节点的力平衡的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担求多张膜共同节点的力平衡的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。同时解各膜片的张力方向与交线节点并按扰动判稳定性。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "两个交叉环和一根偏心曲线框围成的薄膜可能形成多条三岔交线。",
+          "expected": "求多张膜共同节点的力平衡"
+        },
+        {
+          "kind": "boundary",
+          "steps": "每一片的面积变小并不能保证总力也减小，三条边在不同时刻改变方向时会把顶点拉向互相冲突的侧面。",
+          "expected": "边界条件下仍满足完整约束；单片面积都下降却三股力之和把节点推出几何允许区；渲染顶点无实际力条件"
+        }
+      ],
+      "duplicates": {
+        "history": "#698 两液滴改变条纹折映；本题多片膜真实力平衡",
+        "batch": "062/gen-01针对框架接触滞后，本题检验多膜共同交线稳定态"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担求多张膜共同节点的力平衡的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/frames/model/frame.ts承担求多张膜共同节点的力平衡的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担求多张膜共同节点的力平衡的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/area.ts承担求多张膜共同节点的力平衡的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担求多张膜共同节点的力平衡的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。同时解各膜片的张力方向与交线节点并按扰动判稳定性。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-03",
+      "difficulty": "困难",
+      "goal": "求穿孔框的泡面连通拓扑和解交线",
+      "itemSha256": "d7c9203c010ecf2f09e350be76ad3b8056e6baaadd1276776dbc2644f0af28e1",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。框架生成固定数量两边界的连接面或独立盘膜，没有孔约束与多片共享边",
+      "baselineGap": {
+        "quote": "在一条扭转的多边形框边上开两个小孔后，薄膜可能分成若干组泡面。",
+        "attempt": "用矩形环和折线框改变表面形状",
+        "observed": "框架生成固定数量两边界的连接面或独立盘膜，没有孔约束与多片共享边",
+        "expected": "求穿孔框的泡面连通拓扑和解交线",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "逐格最小化总面积会偏好把近邻孔直接接在一起，但那条接法可能穿过线框实体；把每个孔都独立封边又会遗漏共享泡面。",
+          "reason": "逐孔取最近点会生成互相穿越的连接；独立封边则漏掉共用泡面的实际拓扑"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "将框绕轴转回一圈时，已有记录需能区分真实拓扑转换与投影交叉。",
+          "reason": "frames/lib/boundary.ts,membrane/lib/solve.ts,membrane/model/status.ts,observer/lib/paint.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "逐格最小化总面积会偏好把近邻孔直接接在一起，但那条接法可能穿过线框实体；把每个孔都独立封边又会遗漏共享泡面。",
+          "reason": "联合求各孔连接组、泡面和不穿实体框的边界路径"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "逐格最小化总面积会偏好把近邻孔直接接在一起，但那条接法可能穿过线框实体；把每个孔都独立封边又会遗漏共享泡面。",
+          "reasoning": "联合求各孔连接组、泡面和不穿实体框的边界路径",
+          "failureCase": "逐孔取最近点会生成互相穿越的连接；独立封边则漏掉共用泡面的实际拓扑"
+        }
+      ],
+      "designDecision": {
+        "tension": "联合求各孔连接组、泡面和不穿实体框的边界路径",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "逐孔取最近点会生成互相穿越的连接；独立封边则漏掉共用泡面的实际拓扑",
+        "baselineReuse": "框架生成固定数量两边界的连接面或独立盘膜，没有孔约束与多片共享边",
+        "simplestApproach": "固定框上至少三个可行的孔边接触和不穿框的离散边界",
+        "remainingDecision": "联合求各孔连接组、泡面和不穿实体框的边界路径",
+        "options": [
+          {
+            "approach": "固定框上至少三个可行的孔边接触和不穿框的离散边界",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "逐孔取最近点会生成互相穿越的连接；独立封边则漏掉共用泡面的实际拓扑"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "联合求各孔连接组、泡面和不穿实体框的边界路径"
+          }
+        ],
+        "counterexample": {
+          "steps": "逐格最小化总面积会偏好把近邻孔直接接在一起，但那条接法可能穿过线框实体；把每个孔都独立封边又会遗漏共享泡面。",
+          "expected": "求穿孔框的泡面连通拓扑和解交线",
+          "wrongResult": "逐孔取最近点会生成互相穿越的连接；独立封边则漏掉共用泡面的实际拓扑",
+          "constraintQuote": "逐格最小化总面积会偏好把近邻孔直接接在一起，但那条接法可能穿过线框实体；把每个孔都独立封边又会遗漏共享泡面。",
+          "whyRoutineFixFails": "联合求各孔连接组、泡面和不穿实体框的边界路径"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "quote": "export function boundaries"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/membrane/model/status.ts",
+          "quote": "export function surfaceMetrics"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/lib/boundary.ts承担求穿孔框的泡面连通拓扑和解交线的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担求穿孔框的泡面连通拓扑和解交线的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/model/status.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/model/status.ts承担求穿孔框的泡面连通拓扑和解交线的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担求穿孔框的泡面连通拓扑和解交线的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担求穿孔框的泡面连通拓扑和解交线的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。联合求各孔连接组、泡面和不穿实体框的边界路径。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "在一条扭转的多边形框边上开两个小孔后，薄膜可能分成若干组泡面。",
+          "expected": "求穿孔框的泡面连通拓扑和解交线"
+        },
+        {
+          "kind": "boundary",
+          "steps": "逐格最小化总面积会偏好把近邻孔直接接在一起，但那条接法可能穿过线框实体；把每个孔都独立封边又会遗漏共享泡面。",
+          "expected": "边界条件下仍满足完整约束；逐孔取最近点会生成互相穿越的连接；独立封边则漏掉共用泡面的实际拓扑"
+        }
+      ],
+      "duplicates": {
+        "history": "#694 双稳态薄片同一终态有两种形态；本题分类孔约束下的曲面拓扑",
+        "batch": "062/gen-01不同支点接触下同一连接膜的延续，本题求多孔边界可能拓扑"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/frames/lib/boundary.ts承担求穿孔框的泡面连通拓扑和解交线的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担求穿孔框的泡面连通拓扑和解交线的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/model/status.ts承担求穿孔框的泡面连通拓扑和解交线的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担求穿孔框的泡面连通拓扑和解交线的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担求穿孔框的泡面连通拓扑和解交线的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。联合求各孔连接组、泡面和不穿实体框的边界路径。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-04",
+      "difficulty": "困难",
+      "goal": "反演带液滴表面组成和膜移动的共同轨迹",
+      "itemSha256": "edea55a22f2382324d5bf7109d5c6d521117cdc4f912de539d648f2418b45577",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。彩色条纹固定按网格索引绘制，液滴不占体积、不改变张力",
+      "baselineGap": {
+        "quote": "我想用实际拍下的标记点校正三维观察里的相机角度，随后量两次作品中同一根环边是否真的抬高。",
+        "attempt": "给当前曲面施加轻触，实时扰动网格",
+        "observed": "彩色条纹固定按网格索引绘制，液滴不占体积、不改变张力",
+        "expected": "反演带液滴表面组成和膜移动的共同轨迹",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请先用已知间距的框架标记限定相机位置，再显示哪些膜面位移能在校正误差范围内确认。",
+          "reason": "颜色质心向框移动可能是染料扩散；单独平移液滴不能同时解释未标记的真实膜标记点"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "允许加入一张不同视角的实拍收窄相机候选，作品比较和点击定位仍能回到各自原照。",
+          "reason": "shared/types.ts,experiment/lib/relax.ts,membrane/lib/solve.ts,observer/lib/paint.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请先用已知间距的框架标记限定相机位置，再显示哪些膜面位移能在校正误差范围内确认。",
+          "reason": "联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请先用已知间距的框架标记限定相机位置，再显示哪些膜面位移能在校正误差范围内确认。",
+          "reasoning": "联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据",
+          "failureCase": "颜色质心向框移动可能是染料扩散；单独平移液滴不能同时解释未标记的真实膜标记点"
+        }
+      ],
+      "designDecision": {
+        "tension": "联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "颜色质心向框移动可能是染料扩散；单独平移液滴不能同时解释未标记的真实膜标记点",
+        "baselineReuse": "彩色条纹固定按网格索引绘制，液滴不占体积、不改变张力",
+        "simplestApproach": "两色液滴路径、两轮有先后顺序的表面流样本",
+        "remainingDecision": "联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据",
+        "options": [
+          {
+            "approach": "两色液滴路径、两轮有先后顺序的表面流样本",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "颜色质心向框移动可能是染料扩散；单独平移液滴不能同时解释未标记的真实膜标记点"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据"
+          }
+        ],
+        "counterexample": {
+          "steps": "请先用已知间距的框架标记限定相机位置，再显示哪些膜面位移能在校正误差范围内确认。",
+          "expected": "反演带液滴表面组成和膜移动的共同轨迹",
+          "wrongResult": "颜色质心向框移动可能是染料扩散；单独平移液滴不能同时解释未标记的真实膜标记点",
+          "constraintQuote": "请先用已知间距的框架标记限定相机位置，再显示哪些膜面位移能在校正误差范围内确认。",
+          "whyRoutineFixFails": "联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "quote": "export function updateFrame"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "quote": "export function impulse"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担反演带液滴表面组成和膜移动的共同轨迹的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "action": "modify",
+          "reason": "在src/features/experiment/lib/relax.ts承担反演带液滴表面组成和膜移动的共同轨迹的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担反演带液滴表面组成和膜移动的共同轨迹的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担反演带液滴表面组成和膜移动的共同轨迹的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担反演带液滴表面组成和膜移动的共同轨迹的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想用实际拍下的标记点校正三维观察里的相机角度，随后量两次作品中同一根环边是否真的抬高。",
+          "expected": "反演带液滴表面组成和膜移动的共同轨迹"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请先用已知间距的框架标记限定相机位置，再显示哪些膜面位移能在校正误差范围内确认。",
+          "expected": "边界条件下仍满足完整约束；颜色质心向框移动可能是染料扩散；单独平移液滴不能同时解释未标记的真实膜标记点"
+        }
+      ],
+      "duplicates": {
+        "history": "#567 彩色玻璃纹理决定透光色斑，本题通过成分运输改变曲面膜力",
+        "batch": "062/gen-10把候选厚度图作为输出；本题直接分析表面活性剂影响流场和张力"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担反演带液滴表面组成和膜移动的共同轨迹的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/experiment/lib/relax.ts承担反演带液滴表面组成和膜移动的共同轨迹的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担反演带液滴表面组成和膜移动的共同轨迹的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担反演带液滴表面组成和膜移动的共同轨迹的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担反演带液滴表面组成和膜移动的共同轨迹的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。联立表面活性剂扩散、框边吸附、液滴移动与张力梯度并用留出流场证据。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-05",
+      "difficulty": "困难",
+      "goal": "预测膜上微珠滑移并更新局部接触",
+      "itemSha256": "bf1e69e86a472546ec7bef97f68549f7a36819c0f2e4c1ffb56e0a2fa4cde50f",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。曲面仅由两个框线位置和距离决定，没有珠子或膜-珠耦合",
+      "baselineGap": {
+        "quote": "一颗极轻的微珠在膜上移动时，支撑它的局部液体有时会被拖开。",
+        "attempt": "显示当前膜几何并旋转观察",
+        "observed": "曲面仅由两个框线位置和距离决定，没有珠子或膜-珠耦合",
+        "expected": "预测膜上微珠滑移并更新局部接触",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "给微珠重量及润湿角范围，让它从膜中心放开，观察它最终靠向支撑环还是停在曲率较小的区域。",
+          "reason": "固定面网格上珠子重心停住不代表局部接触力可支撑重量"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "扰动和作品对比保留珠子轨迹与受力结果。",
+          "reason": "shared/types.ts,membrane/lib/solve.ts,membrane/lib/area.ts,observer/lib/paint.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "给微珠重量及润湿角范围，让它从膜中心放开，观察它最终靠向支撑环还是停在曲率较小的区域。",
+          "reason": "将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给微珠重量及润湿角范围，让它从膜中心放开，观察它最终靠向支撑环还是停在曲率较小的区域。",
+          "reasoning": "将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡",
+          "failureCase": "固定面网格上珠子重心停住不代表局部接触力可支撑重量"
+        }
+      ],
+      "designDecision": {
+        "tension": "将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "固定面网格上珠子重心停住不代表局部接触力可支撑重量",
+        "baselineReuse": "曲面仅由两个框线位置和距离决定，没有珠子或膜-珠耦合",
+        "simplestApproach": "可用称重微珠和一段膜边界的准静态观察",
+        "remainingDecision": "将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡",
+        "options": [
+          {
+            "approach": "可用称重微珠和一段膜边界的准静态观察",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "固定面网格上珠子重心停住不代表局部接触力可支撑重量"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡"
+          }
+        ],
+        "counterexample": {
+          "steps": "给微珠重量及润湿角范围，让它从膜中心放开，观察它最终靠向支撑环还是停在曲率较小的区域。",
+          "expected": "预测膜上微珠滑移并更新局部接触",
+          "wrongResult": "固定面网格上珠子重心停住不代表局部接触力可支撑重量",
+          "constraintQuote": "给微珠重量及润湿角范围，让它从膜中心放开，观察它最终靠向支撑环还是停在曲率较小的区域。",
+          "whyRoutineFixFails": "将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "quote": "export function project"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/membrane/lib/area.ts",
+          "quote": "export function meshArea"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担预测膜上微珠滑移并更新局部接触的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担预测膜上微珠滑移并更新局部接触的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/area.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/area.ts承担预测膜上微珠滑移并更新局部接触的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担预测膜上微珠滑移并更新局部接触的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担预测膜上微珠滑移并更新局部接触的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "一颗极轻的微珠在膜上移动时，支撑它的局部液体有时会被拖开。",
+          "expected": "预测膜上微珠滑移并更新局部接触"
+        },
+        {
+          "kind": "boundary",
+          "steps": "给微珠重量及润湿角范围，让它从膜中心放开，观察它最终靠向支撑环还是停在曲率较小的区域。",
+          "expected": "边界条件下仍满足完整约束；固定面网格上珠子重心停住不代表局部接触力可支撑重量"
+        }
+      ],
+      "duplicates": {
+        "history": "#748 膜曲面重建颜色混叠；本题静物实际接触改造膜自身的几何",
+        "batch": "062/gen-02交线受共同张力约束，本题是膜与重力微珠共同稳定"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担预测膜上微珠滑移并更新局部接触的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担预测膜上微珠滑移并更新局部接触的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/area.ts承担预测膜上微珠滑移并更新局部接触的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担预测膜上微珠滑移并更新局部接触的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担预测膜上微珠滑移并更新局部接触的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。将接触斑、润湿角范围、微珠受力和柔性膜形共同求平衡。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-06",
+      "difficulty": "困难",
+      "goal": "追踪表面活性剂液滴影响张力的移动与吸附",
+      "itemSha256": "e3f0216f5cf5fc409d55765325015fc752462322c011093935fd3c144178812e",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。基线颜色由三角面索引赋值，不能表示材料组分或它的扩散",
+      "baselineGap": {
+        "quote": "把一滴有颜色的液体放到薄膜上，想追踪它被张力梯度带着走的路径。",
+        "attempt": "以颜色观察扰动后的膜面",
+        "observed": "基线颜色由三角面索引赋值，不能表示材料组分或它的扩散",
+        "expected": "追踪表面活性剂液滴影响张力的移动与吸附",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "若只按颜色质心求速度，会把成分混合造成的变色误认为滴在移动。",
+          "reason": "对颜色质心求液滴速度会把浓度扩散误判为液体整体运动"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用相同初始位置但交换投滴顺序的实验，比较两滴最终顺序是否可能互换；曲面、颜色和记录使用同一场时间数据。",
+          "reason": "shared/types.ts,membrane/lib/solve.ts,experiment/model/useOscillation.ts,observer/lib/paint.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "若只按颜色质心求速度，会把成分混合造成的变色误认为滴在移动。",
+          "reason": "保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "若只按颜色质心求速度，会把成分混合造成的变色误认为滴在移动。",
+          "reasoning": "保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度",
+          "failureCase": "对颜色质心求液滴速度会把浓度扩散误判为液体整体运动"
+        }
+      ],
+      "designDecision": {
+        "tension": "保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "对颜色质心求液滴速度会把浓度扩散误判为液体整体运动",
+        "baselineReuse": "基线颜色由三角面索引赋值，不能表示材料组分或它的扩散",
+        "simplestApproach": "同一初始位置和不同投滴顺序的两个液滴观测",
+        "remainingDecision": "保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度",
+        "options": [
+          {
+            "approach": "同一初始位置和不同投滴顺序的两个液滴观测",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "对颜色质心求液滴速度会把浓度扩散误判为液体整体运动"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度"
+          }
+        ],
+        "counterexample": {
+          "steps": "若只按颜色质心求速度，会把成分混合造成的变色误认为滴在移动。",
+          "expected": "追踪表面活性剂液滴影响张力的移动与吸附",
+          "wrongResult": "对颜色质心求液滴速度会把浓度扩散误判为液体整体运动",
+          "constraintQuote": "若只按颜色质心求速度，会把成分混合造成的变色误认为滴在移动。",
+          "whyRoutineFixFails": "保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "quote": "export function boundaries"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "quote": "export function impulse"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担追踪表面活性剂液滴影响张力的移动与吸附的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担追踪表面活性剂液滴影响张力的移动与吸附的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/experiment/model/useOscillation.ts",
+          "action": "modify",
+          "reason": "在src/features/experiment/model/useOscillation.ts承担追踪表面活性剂液滴影响张力的移动与吸附的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担追踪表面活性剂液滴影响张力的移动与吸附的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担追踪表面活性剂液滴影响张力的移动与吸附的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "把一滴有颜色的液体放到薄膜上，想追踪它被张力梯度带着走的路径。",
+          "expected": "追踪表面活性剂液滴影响张力的移动与吸附"
+        },
+        {
+          "kind": "boundary",
+          "steps": "若只按颜色质心求速度，会把成分混合造成的变色误认为滴在移动。",
+          "expected": "边界条件下仍满足完整约束；对颜色质心求液滴速度会把浓度扩散误判为液体整体运动"
+        }
+      ],
+      "duplicates": {
+        "history": "#567 玻璃纹理方向影响室内光斑，工作结果是图案透射；本题组分实际在膜上运输",
+        "batch": "062/gen-04反演液滴与膜纹路，本题保留真实组分守恒和后续张力效应"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担追踪表面活性剂液滴影响张力的移动与吸附的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担追踪表面活性剂液滴影响张力的移动与吸附的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/experiment/model/useOscillation.ts承担追踪表面活性剂液滴影响张力的移动与吸附的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担追踪表面活性剂液滴影响张力的移动与吸附的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担追踪表面活性剂液滴影响张力的移动与吸附的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。保存浓度、沿膜迁移、边界吸附与多滴交互并计算实际张力梯度。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-07",
+      "difficulty": "困难",
+      "goal": "用局部液量与接触线判定何时局部或整片破裂",
+      "itemSha256": "d0eae05d5081dd2c6658acf4defec48e716aae8684ae3cce88845e24661bc6b6",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。只有一个基于框距的全局断开阈值，没有厚度、漏液或回吸",
+      "baselineGap": {
+        "quote": "我想检查一小滴液体从环边缓慢漏出后，什么时候先断开哪一段膜。",
+        "attempt": "拖动边框查看joined/separate状态",
+        "observed": "只有一个基于框距的全局断开阈值，没有厚度、漏液或回吸",
+        "expected": "用局部液量与接触线判定何时局部或整片破裂",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "把一整滴平均扣减会预测总量正确，却可能在最薄处尚未到临界时就整片断开。",
+          "reason": "总量守恒正常但最薄处早已破裂；全片一次转换丢掉仍在环边的液量"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "导出物质收支要分别列出膜内、沿框外流和蒸发量，允许调整排液速度重算未发生的过程，已观察到的断裂时刻应冻结。",
+          "reason": "shared/types.ts,membrane/lib/solve.ts,experiment/lib/relax.ts,observer/lib/paint.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "把一整滴平均扣减会预测总量正确，却可能在最薄处尚未到临界时就整片断开。",
+          "reason": "追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "把一整滴平均扣减会预测总量正确，却可能在最薄处尚未到临界时就整片断开。",
+          "reasoning": "追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸",
+          "failureCase": "总量守恒正常但最薄处早已破裂；全片一次转换丢掉仍在环边的液量"
+        }
+      ],
+      "designDecision": {
+        "tension": "追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "总量守恒正常但最薄处早已破裂；全片一次转换丢掉仍在环边的液量",
+        "baselineReuse": "只有一个基于框距的全局断开阈值，没有厚度、漏液或回吸",
+        "simplestApproach": "具有厚度梯度的一段环膜缓慢排液到破裂",
+        "remainingDecision": "追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸",
+        "options": [
+          {
+            "approach": "具有厚度梯度的一段环膜缓慢排液到破裂",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "总量守恒正常但最薄处早已破裂；全片一次转换丢掉仍在环边的液量"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸"
+          }
+        ],
+        "counterexample": {
+          "steps": "把一整滴平均扣减会预测总量正确，却可能在最薄处尚未到临界时就整片断开。",
+          "expected": "用局部液量与接触线判定何时局部或整片破裂",
+          "wrongResult": "总量守恒正常但最薄处早已破裂；全片一次转换丢掉仍在环边的液量",
+          "constraintQuote": "把一整滴平均扣减会预测总量正确，却可能在最薄处尚未到临界时就整片断开。",
+          "whyRoutineFixFails": "追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "quote": "export function impulse"
+        },
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "quote": "export function boundaries"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担用局部液量与接触线判定何时局部或整片破裂的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担用局部液量与接触线判定何时局部或整片破裂的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "action": "modify",
+          "reason": "在src/features/experiment/lib/relax.ts承担用局部液量与接触线判定何时局部或整片破裂的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担用局部液量与接触线判定何时局部或整片破裂的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担用局部液量与接触线判定何时局部或整片破裂的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想检查一小滴液体从环边缓慢漏出后，什么时候先断开哪一段膜。",
+          "expected": "用局部液量与接触线判定何时局部或整片破裂"
+        },
+        {
+          "kind": "boundary",
+          "steps": "把一整滴平均扣减会预测总量正确，却可能在最薄处尚未到临界时就整片断开。",
+          "expected": "边界条件下仍满足完整约束；总量守恒正常但最薄处早已破裂；全片一次转换丢掉仍在环边的液量"
+        }
+      ],
+      "duplicates": {
+        "history": "#698 液滴黏边并随倾角变形，本题判断膜薄处破裂和接触线液量",
+        "batch": "062/gen-04 表面组分不改变全局拓扑，当前问题要局部断裂和液量分配"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担用局部液量与接触线判定何时局部或整片破裂的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担用局部液量与接触线判定何时局部或整片破裂的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/experiment/lib/relax.ts承担用局部液量与接触线判定何时局部或整片破裂的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担用局部液量与接触线判定何时局部或整片破裂的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担用局部液量与接触线判定何时局部或整片破裂的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。追踪局部液量、接触角、蒸发和多片膜的断后保留/回吸。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-08",
+      "difficulty": "困难",
+      "goal": "联合杆件弯曲与薄膜张力求结构平衡",
+      "itemSha256": "2c601d504242bc3c9489f9da2383a0a523ec7a0edc0666dcecde0cc4bee683d9",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。边界框是不可变硬环，膜的顶点不会对框产生回传力",
+      "baselineGap": {
+        "quote": "细框会在薄膜拉力下弯曲，我想同时求它的挠曲和膜面形态。",
+        "attempt": "拖支点后直接重算膜面",
+        "observed": "边界框是不可变硬环，膜的顶点不会对框产生回传力",
+        "expected": "联合杆件弯曲与薄膜张力求结构平衡",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "先求固定框再单向算膜力，会漏掉框变弯后局部张力再次改变形状的反馈；直接对所有顶点做无约束最小面积，也可能把固定端移开。",
+          "reason": "先算框再算膜会漏掉反作用；不带约束的总面积最小化会移动夹持端"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "改变一根杆件后重新校验全局平衡，并在相同最终支点位置的加载与卸载回程中保留路径历史。",
+          "reason": "shared/types.ts,frames/model/frame.ts,frames/lib/boundary.ts,membrane/lib/solve.ts,observer/lib/paint.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "先求固定框再单向算膜力，会漏掉框变弯后局部张力再次改变形状的反馈；直接对所有顶点做无约束最小面积，也可能把固定端移开。",
+          "reason": "将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "先求固定框再单向算膜力，会漏掉框变弯后局部张力再次改变形状的反馈；直接对所有顶点做无约束最小面积，也可能把固定端移开。",
+          "reasoning": "将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代",
+          "failureCase": "先算框再算膜会漏掉反作用；不带约束的总面积最小化会移动夹持端"
+        }
+      ],
+      "designDecision": {
+        "tension": "将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "先算框再算膜会漏掉反作用；不带约束的总面积最小化会移动夹持端",
+        "baselineReuse": "边界框是不可变硬环，膜的顶点不会对框产生回传力",
+        "simplestApproach": "刚度和固定约束已知的一副柔性杆框与两张膜",
+        "remainingDecision": "将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代",
+        "options": [
+          {
+            "approach": "刚度和固定约束已知的一副柔性杆框与两张膜",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "先算框再算膜会漏掉反作用；不带约束的总面积最小化会移动夹持端"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代"
+          }
+        ],
+        "counterexample": {
+          "steps": "先求固定框再单向算膜力，会漏掉框变弯后局部张力再次改变形状的反馈；直接对所有顶点做无约束最小面积，也可能把固定端移开。",
+          "expected": "联合杆件弯曲与薄膜张力求结构平衡",
+          "wrongResult": "先算框再算膜会漏掉反作用；不带约束的总面积最小化会移动夹持端",
+          "constraintQuote": "先求固定框再单向算膜力，会漏掉框变弯后局部张力再次改变形状的反馈；直接对所有顶点做无约束最小面积，也可能把固定端移开。",
+          "whyRoutineFixFails": "将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useSculpture.ts",
+          "quote": "export function useSculpture"
+        },
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "quote": "export function updateFrame"
+        },
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "quote": "export function boundaries"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担联合杆件弯曲与薄膜张力求结构平衡的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/model/frame.ts承担联合杆件弯曲与薄膜张力求结构平衡的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/lib/boundary.ts承担联合杆件弯曲与薄膜张力求结构平衡的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担联合杆件弯曲与薄膜张力求结构平衡的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担联合杆件弯曲与薄膜张力求结构平衡的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "细框会在薄膜拉力下弯曲，我想同时求它的挠曲和膜面形态。",
+          "expected": "联合杆件弯曲与薄膜张力求结构平衡"
+        },
+        {
+          "kind": "boundary",
+          "steps": "先求固定框再单向算膜力，会漏掉框变弯后局部张力再次改变形状的反馈；直接对所有顶点做无约束最小面积，也可能把固定端移开。",
+          "expected": "边界条件下仍满足完整约束；先算框再算膜会漏掉反作用；不带约束的总面积最小化会移动夹持端"
+        }
+      ],
+      "duplicates": {
+        "history": "#702 热胀槽片反馈改变通行；本题实体杆挠曲与膜张力共轭平衡",
+        "batch": "062/gen-02共享顶点间膜力，本题把力传回真实柔框和固定端"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担联合杆件弯曲与薄膜张力求结构平衡的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/frames/model/frame.ts承担联合杆件弯曲与薄膜张力求结构平衡的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/frames/lib/boundary.ts承担联合杆件弯曲与薄膜张力求结构平衡的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担联合杆件弯曲与薄膜张力求结构平衡的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担联合杆件弯曲与薄膜张力求结构平衡的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。将框杆的弯曲平衡、端点约束和膜张力在一个平衡系统内迭代。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-09",
+      "difficulty": "困难",
+      "goal": "为三支点规划可连续执行且保留真实断裂的接合路径",
+      "itemSha256": "574d94493eb777817eecb8e270a249a2e6e98102e31836d01bbcb419b234a0e6",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。基线每次求瞬时形态，没有运动时间、速度或断裂事件计划",
+      "baselineGap": {
+        "quote": "三个支点可沿各自导轨缓慢移动，目标是把两张膜接成一个跨框曲面，同时尽量避免旧膜断开。",
+        "attempt": "逐步拖三个支点并看最终曲面",
+        "observed": "基线每次求瞬时形态，没有运动时间、速度或断裂事件计划",
+        "expected": "为三支点规划可连续执行且保留真实断裂的接合路径",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "只检查起点和终点的拓扑无法发现中途颈部先断，最短直线支点轨迹也可能越过另一支稳定解。",
+          "reason": "只检查起终态的图搜索会从不可跨越的断连中穿过"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "播放规划后可插入一次实际测量曲率更新后续路线，已移动的支点和已断连接不回滚。",
+          "reason": "shared/types.ts,frames/model/frame.ts,membrane/lib/solve.ts,experiment/model/useOscillation.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "只检查起点和终点的拓扑无法发现中途颈部先断，最短直线支点轨迹也可能越过另一支稳定解。",
+          "reason": "在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "只检查起点和终点的拓扑无法发现中途颈部先断，最短直线支点轨迹也可能越过另一支稳定解。",
+          "reasoning": "在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作",
+          "failureCase": "只检查起终态的图搜索会从不可跨越的断连中穿过"
+        }
+      ],
+      "designDecision": {
+        "tension": "在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "只检查起终态的图搜索会从不可跨越的断连中穿过",
+        "baselineReuse": "基线每次求瞬时形态，没有运动时间、速度或断裂事件计划",
+        "simplestApproach": "两段支点动作和连续位移执行上限",
+        "remainingDecision": "在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作",
+        "options": [
+          {
+            "approach": "两段支点动作和连续位移执行上限",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "只检查起终态的图搜索会从不可跨越的断连中穿过"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作"
+          }
+        ],
+        "counterexample": {
+          "steps": "只检查起点和终点的拓扑无法发现中途颈部先断，最短直线支点轨迹也可能越过另一支稳定解。",
+          "expected": "为三支点规划可连续执行且保留真实断裂的接合路径",
+          "wrongResult": "只检查起终态的图搜索会从不可跨越的断连中穿过",
+          "constraintQuote": "只检查起点和终点的拓扑无法发现中途颈部先断，最短直线支点轨迹也可能越过另一支稳定解。",
+          "whyRoutineFixFails": "在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useSculpture.ts",
+          "quote": "export function useSculpture"
+        },
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "quote": "export function updateFrame"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/experiment/model/useOscillation.ts",
+          "quote": "export function useOscillation"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/model/frame.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/experiment/model/useOscillation.ts",
+          "action": "modify",
+          "reason": "在src/features/experiment/model/useOscillation.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "三个支点可沿各自导轨缓慢移动，目标是把两张膜接成一个跨框曲面，同时尽量避免旧膜断开。",
+          "expected": "为三支点规划可连续执行且保留真实断裂的接合路径"
+        },
+        {
+          "kind": "boundary",
+          "steps": "只检查起点和终点的拓扑无法发现中途颈部先断，最短直线支点轨迹也可能越过另一支稳定解。",
+          "expected": "边界条件下仍满足完整约束；只检查起终态的图搜索会从不可跨越的断连中穿过"
+        }
+      ],
+      "duplicates": {
+        "history": "#532 卷帘安全排程约束执行时间；本题动态几何路径中必须显式经历膜断态",
+        "batch": "062/gen-01在接触状态间求解分支，本题是可执行的多支点操作路径"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/frames/model/frame.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/experiment/model/useOscillation.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担为三支点规划可连续执行且保留真实断裂的接合路径的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。在连续框架空间搜索路径，同时保留中途断裂间隙和恢复膜的操作。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-10",
+      "difficulty": "困难",
+      "goal": "从多角照明反推连续区域的膜厚与阶次不确定性",
+      "itemSha256": "a7f726b84b68f73a8f0a843e41eeea5e4fd84899f2d1a5ff4dec0713a04d49db",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。颜色按三角片索引生成，亮度不由膜厚、照明或偏振决定",
+      "baselineGap": {
+        "quote": "通过不同方向的照明拍摄彩色薄膜，我想从亮度和色彩恢复每个位置的厚度范围。",
+        "attempt": "观察彩色网格并旋转相机",
+        "observed": "颜色按三角片索引生成，亮度不由膜厚、照明或偏振决定",
+        "expected": "从多角照明反推连续区域的膜厚与阶次不确定性",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "逐像素选最接近的彩色周期会在相邻区域突然跳阶，平滑整图又会跨过颈部真实断开的边。",
+          "reason": "逐像素匹配颜色周期造成邻接处跳阶，平滑又跨过真实断开的颈部"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "观察图例和导出的厚度图应对同一不确定区域给出相同结论。",
+          "reason": "shared/types.ts,observer/lib/paint.ts,membrane/lib/solve.ts,membrane/ui/FilmPanel.tsx,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "逐像素选最接近的彩色周期会在相邻区域突然跳阶，平滑整图又会跨过颈部真实断开的边。",
+          "reason": "求各向照明强度对应的多周期厚度解并保持跨区域阶次相容"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "逐像素选最接近的彩色周期会在相邻区域突然跳阶，平滑整图又会跨过颈部真实断开的边。",
+          "reasoning": "求各向照明强度对应的多周期厚度解并保持跨区域阶次相容",
+          "failureCase": "逐像素匹配颜色周期造成邻接处跳阶，平滑又跨过真实断开的颈部"
+        }
+      ],
+      "designDecision": {
+        "tension": "求各向照明强度对应的多周期厚度解并保持跨区域阶次相容",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "逐像素匹配颜色周期造成邻接处跳阶，平滑又跨过真实断开的颈部",
+        "baselineReuse": "颜色按三角片索引生成，亮度不由膜厚、照明或偏振决定",
+        "simplestApproach": "同一膜面三向照明和一幅未拟合的斜侧验证照",
+        "remainingDecision": "求各向照明强度对应的多周期厚度解并保持跨区域阶次相容",
+        "options": [
+          {
+            "approach": "同一膜面三向照明和一幅未拟合的斜侧验证照",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "逐像素匹配颜色周期造成邻接处跳阶，平滑又跨过真实断开的颈部"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "求各向照明强度对应的多周期厚度解并保持跨区域阶次相容"
+          }
+        ],
+        "counterexample": {
+          "steps": "逐像素选最接近的彩色周期会在相邻区域突然跳阶，平滑整图又会跨过颈部真实断开的边。",
+          "expected": "从多角照明反推连续区域的膜厚与阶次不确定性",
+          "wrongResult": "逐像素匹配颜色周期造成邻接处跳阶，平滑又跨过真实断开的颈部",
+          "constraintQuote": "逐像素选最接近的彩色周期会在相邻区域突然跳阶，平滑整图又会跨过颈部真实断开的边。",
+          "whyRoutineFixFails": "求各向照明强度对应的多周期厚度解并保持跨区域阶次相容"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "quote": "export function project"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/membrane/model/status.ts",
+          "quote": "export function surfaceMetrics"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/ui/FilmPanel.tsx",
+          "action": "modify",
+          "reason": "在src/features/membrane/ui/FilmPanel.tsx承担从多角照明反推连续区域的膜厚与阶次不确定性的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。求各向照明强度对应的多周期厚度解并保持跨区域阶次相容。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "通过不同方向的照明拍摄彩色薄膜，我想从亮度和色彩恢复每个位置的厚度范围。",
+          "expected": "从多角照明反推连续区域的膜厚与阶次不确定性"
+        },
+        {
+          "kind": "boundary",
+          "steps": "逐像素选最接近的彩色周期会在相邻区域突然跳阶，平滑整图又会跨过颈部真实断开的边。",
+          "expected": "边界条件下仍满足完整约束；逐像素匹配颜色周期造成邻接处跳阶，平滑又跨过真实断开的颈部"
+        }
+      ],
+      "duplicates": {
+        "history": "#392 多层镀膜按已知层序正向算反射；本题从有限观测逆推未知膜厚",
+        "batch": "062/feature-04 使用多光向区分对齐和厚度，本题主要目标即反演局部厚度范围"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/ui/FilmPanel.tsx承担从多角照明反推连续区域的膜厚与阶次不确定性的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担从多角照明反推连续区域的膜厚与阶次不确定性的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。求各向照明强度对应的多周期厚度解并保持跨区域阶次相容。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-01",
+      "difficulty": "困难",
+      "goal": "在现有扰动流程用多测点辨别张力下的膜振型",
+      "itemSha256": "feb57f327be1f179444fdd415300b9fbb890de393ee915a4dc1d3634526215e4",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。只有统一指数衰减，不采集边界激励或内部相位响应",
+      "baselineGap": {
+        "quote": "扰动实验现在只显示手指轻触后曲面振动，我想借几段线框作不同频率的微小振动，判断薄膜当前连接属于哪种振型。",
+        "attempt": "单次轻触后观看膜面动态变化",
+        "observed": "只有统一指数衰减，不采集边界激励或内部相位响应",
+        "expected": "在现有扰动流程用多测点辨别张力下的膜振型",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两个候选振型在正视投影近似相同，但从侧面看相位相反。",
+          "reason": "两种模态正视同相、侧视相反，振幅曲线单独不能区分"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "曲面观察、扰动播放和作品记录都要引用实测振型版本。",
+          "reason": "shared/types.ts,experiment/model/useOscillation.ts,experiment/lib/relax.ts,observer/lib/paint.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两个候选振型在正视投影近似相同，但从侧面看相位相反。",
+          "reason": "设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两个候选振型在正视投影近似相同，但从侧面看相位相反。",
+          "reasoning": "设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影",
+          "failureCase": "两种模态正视同相、侧视相反，振幅曲线单独不能区分"
+        }
+      ],
+      "designDecision": {
+        "tension": "设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "两种模态正视同相、侧视相反，振幅曲线单独不能区分",
+        "baselineReuse": "只有统一指数衰减，不采集边界激励或内部相位响应",
+        "simplestApproach": "同一膜在多个已知方向激励下的侧视标记点轨迹",
+        "remainingDecision": "设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影",
+        "options": [
+          {
+            "approach": "同一膜在多个已知方向激励下的侧视标记点轨迹",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "两种模态正视同相、侧视相反，振幅曲线单独不能区分"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影"
+          }
+        ],
+        "counterexample": {
+          "steps": "两个候选振型在正视投影近似相同，但从侧面看相位相反。",
+          "expected": "在现有扰动流程用多测点辨别张力下的膜振型",
+          "wrongResult": "两种模态正视同相、侧视相反，振幅曲线单独不能区分",
+          "constraintQuote": "两个候选振型在正视投影近似相同，但从侧面看相位相反。",
+          "whyRoutineFixFails": "设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/experiment/model/useOscillation.ts",
+          "quote": "export function useOscillation"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "quote": "export function impulse"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "quote": "export function paint"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担在现有扰动流程用多测点辨别张力下的膜振型的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/experiment/model/useOscillation.ts",
+          "action": "modify",
+          "reason": "在src/features/experiment/model/useOscillation.ts承担在现有扰动流程用多测点辨别张力下的膜振型的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "action": "modify",
+          "reason": "在src/features/experiment/lib/relax.ts承担在现有扰动流程用多测点辨别张力下的膜振型的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担在现有扰动流程用多测点辨别张力下的膜振型的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担在现有扰动流程用多测点辨别张力下的膜振型的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "扰动实验现在只显示手指轻触后曲面振动，我想借几段线框作不同频率的微小振动，判断薄膜当前连接属于哪种振型。",
+          "expected": "在现有扰动流程用多测点辨别张力下的膜振型"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两个候选振型在正视投影近似相同，但从侧面看相位相反。",
+          "expected": "边界条件下仍满足完整约束；两种模态正视同相、侧视相反，振幅曲线单独不能区分"
+        }
+      ],
+      "duplicates": {
+        "history": "#699 机械摆板振动改变底板；本题膜面有真实分布振型和独立留出观测",
+        "batch": "062/feature-03求双稳态泡面拓扑，不从实验推断振动模态"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担在现有扰动流程用多测点辨别张力下的膜振型的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/experiment/model/useOscillation.ts承担在现有扰动流程用多测点辨别张力下的膜振型的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/experiment/lib/relax.ts承担在现有扰动流程用多测点辨别张力下的膜振型的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担在现有扰动流程用多测点辨别张力下的膜振型的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担在现有扰动流程用多测点辨别张力下的膜振型的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。设计分频边界激励并拟合实际膜面相位，使用留出视角区分投影伪影。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-02",
+      "difficulty": "困难",
+      "goal": "用挡风片和方向脉冲检验框架对膜面的气动力影响",
+      "itemSha256": "1334403785c343016a3cd69c152160c4bd0be6742883c6a09a1dc0fc19bc293e",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。只有统一振幅的指数衰减，无局部风场与框架遮挡",
+      "baselineGap": {
+        "quote": "我会在两个框架之间放一块可移动挡风片，比较相同总风量从不同方向经过时膜面怎样响应。",
+        "attempt": "轻触后观察曲面衰减",
+        "observed": "只有统一振幅的指数衰减，无局部风场与框架遮挡",
+        "expected": "用挡风片和方向脉冲检验框架对膜面的气动力影响",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请结合实际框架与挡风片的位置显示局部气流对膜面的压力和形态变化，允许暂停后移动挡片再继续。",
+          "reason": "相同总风量而脉冲先后不同，在背风回流区产生相反膜面位移"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "观察和记录能对照无挡片、挡片靠近圆环及移到折线框后的结果，框架移动后只重算尚未播放的风场。",
+          "reason": "shared/types.ts,frames/model/frame.ts,experiment/lib/relax.ts,observer/lib/paint.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请结合实际框架与挡风片的位置显示局部气流对膜面的压力和形态变化，允许暂停后移动挡片再继续。",
+          "reason": "联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请结合实际框架与挡风片的位置显示局部气流对膜面的压力和形态变化，允许暂停后移动挡片再继续。",
+          "reasoning": "联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形",
+          "failureCase": "相同总风量而脉冲先后不同，在背风回流区产生相反膜面位移"
+        }
+      ],
+      "designDecision": {
+        "tension": "联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "相同总风量而脉冲先后不同，在背风回流区产生相反膜面位移",
+        "baselineReuse": "只有统一振幅的指数衰减，无局部风场与框架遮挡",
+        "simplestApproach": "实测无挡片、近环挡片、折线框挡片三种压力分布",
+        "remainingDecision": "联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形",
+        "options": [
+          {
+            "approach": "实测无挡片、近环挡片、折线框挡片三种压力分布",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "相同总风量而脉冲先后不同，在背风回流区产生相反膜面位移"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形"
+          }
+        ],
+        "counterexample": {
+          "steps": "请结合实际框架与挡风片的位置显示局部气流对膜面的压力和形态变化，允许暂停后移动挡片再继续。",
+          "expected": "用挡风片和方向脉冲检验框架对膜面的气动力影响",
+          "wrongResult": "相同总风量而脉冲先后不同，在背风回流区产生相反膜面位移",
+          "constraintQuote": "请结合实际框架与挡风片的位置显示局部气流对膜面的压力和形态变化，允许暂停后移动挡片再继续。",
+          "whyRoutineFixFails": "联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useSculpture.ts",
+          "quote": "export function useSculpture"
+        },
+        {
+          "path": "src/features/membrane/model/status.ts",
+          "quote": "export function surfaceMetrics"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "quote": "export function createSurface"
+        },
+        {
+          "path": "src/features/observer/ui/SurfaceView.tsx",
+          "quote": "export function SurfaceView"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/frames/model/frame.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/model/frame.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/experiment/lib/relax.ts",
+          "action": "modify",
+          "reason": "在src/features/experiment/lib/relax.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我会在两个框架之间放一块可移动挡风片，比较相同总风量从不同方向经过时膜面怎样响应。",
+          "expected": "用挡风片和方向脉冲检验框架对膜面的气动力影响"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请结合实际框架与挡风片的位置显示局部气流对膜面的压力和形态变化，允许暂停后移动挡片再继续。",
+          "expected": "边界条件下仍满足完整约束；相同总风量而脉冲先后不同，在背风回流区产生相反膜面位移"
+        }
+      ],
+      "duplicates": {
+        "history": "#603 航天器喷流污染翼面；本题低速气流绕过实际框架并改变柔性膜受力",
+        "batch": "062/feature-01研究边界激励下的模态识别，本题加入挡片和框架空间造成的局部气动力"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/frames/model/frame.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/experiment/lib/relax.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的experiment业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担用挡风片和方向脉冲检验框架对膜面的气动力影响的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。联立流动方向、框架遮挡与膜面压力并以摄像标记比对变形。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-03",
+      "difficulty": "困难",
+      "goal": "区分对齐误差与实际曲面变化的存档差异",
+      "itemSha256": "e1b4f7e14ee8848f7e9f4284ca2b2732054377f6eb1495d6f90192c9a96cd35b",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。基线存相机和网格，可直接恢复，但没有跨观测框架基准配准及误差范围",
+      "baselineGap": {
+        "quote": "保存前后的作品已有几何对比，我希望在同一测量相机下比较哪一处的面积变化来自真实膜面、哪一处来自支点高度测量误差。",
+        "attempt": "保存当前作品后转动相机比较两个形态",
+        "observed": "基线存相机和网格，可直接恢复，但没有跨观测框架基准配准及误差范围",
+        "expected": "区分对齐误差与实际曲面变化的存档差异",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "整幅曲面最佳刚性对齐可能会把真实变形消掉；完全不对齐又会把相机微移算作变形。",
+          "reason": "刚性对齐会消去真实整体变形，不对齐则把相机偏移记作膜变化"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "生成对比报告时保留支点误差，而不是只存一张调好角度的截图。",
+          "reason": "shared/types.ts,archive/model/storage.ts,archive/lib/snapshot.ts,observer/lib/project.ts,observer/ui/SurfaceView.tsx"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "整幅曲面最佳刚性对齐可能会把真实变形消掉；完全不对齐又会把相机微移算作变形。",
+          "reason": "对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "整幅曲面最佳刚性对齐可能会把真实变形消掉；完全不对齐又会把相机微移算作变形。",
+          "reasoning": "对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域",
+          "failureCase": "刚性对齐会消去真实整体变形，不对齐则把相机偏移记作膜变化"
+        }
+      ],
+      "designDecision": {
+        "tension": "对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "刚性对齐会消去真实整体变形，不对齐则把相机偏移记作膜变化",
+        "baselineReuse": "基线存相机和网格，可直接恢复，但没有跨观测框架基准配准及误差范围",
+        "simplestApproach": "两张作品都有共同标记和支点误差记录",
+        "remainingDecision": "对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域",
+        "options": [
+          {
+            "approach": "两张作品都有共同标记和支点误差记录",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "刚性对齐会消去真实整体变形，不对齐则把相机偏移记作膜变化"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域"
+          }
+        ],
+        "counterexample": {
+          "steps": "整幅曲面最佳刚性对齐可能会把真实变形消掉；完全不对齐又会把相机微移算作变形。",
+          "expected": "区分对齐误差与实际曲面变化的存档差异",
+          "wrongResult": "刚性对齐会消去真实整体变形，不对齐则把相机偏移记作膜变化",
+          "constraintQuote": "整幅曲面最佳刚性对齐可能会把真实变形消掉；完全不对齐又会把相机微移算作变形。",
+          "whyRoutineFixFails": "对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useSculpture.ts",
+          "quote": "export function useSculpture"
+        },
+        {
+          "path": "src/features/archive/model/storage.ts",
+          "quote": "export function readWorks"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "quote": "export function project"
+        },
+        {
+          "path": "src/features/archive/ui/ArchivePanel.tsx",
+          "quote": "export function ArchivePanel"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担区分对齐误差与实际曲面变化的存档差异的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/model/storage.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/model/storage.ts承担区分对齐误差与实际曲面变化的存档差异的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担区分对齐误差与实际曲面变化的存档差异的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/project.ts承担区分对齐误差与实际曲面变化的存档差异的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/ui/SurfaceView.tsx",
+          "action": "modify",
+          "reason": "在src/features/observer/ui/SurfaceView.tsx承担区分对齐误差与实际曲面变化的存档差异的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "保存前后的作品已有几何对比，我希望在同一测量相机下比较哪一处的面积变化来自真实膜面、哪一处来自支点高度测量误差。",
+          "expected": "区分对齐误差与实际曲面变化的存档差异"
+        },
+        {
+          "kind": "boundary",
+          "steps": "整幅曲面最佳刚性对齐可能会把真实变形消掉；完全不对齐又会把相机微移算作变形。",
+          "expected": "边界条件下仍满足完整约束；刚性对齐会消去真实整体变形，不对齐则把相机偏移记作膜变化"
+        }
+      ],
+      "duplicates": {
+        "history": "#752 焦平面对齐有无色标版约束并报告局部色差；本题估计真实几何变形与相机姿态",
+        "batch": "062/gen-01有加载路径延续，本题作两次独立观测误差分离"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担区分对齐误差与实际曲面变化的存档差异的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/model/storage.ts承担区分对齐误差与实际曲面变化的存档差异的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担区分对齐误差与实际曲面变化的存档差异的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/project.ts承担区分对齐误差与实际曲面变化的存档差异的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/ui/SurfaceView.tsx承担区分对齐误差与实际曲面变化的存档差异的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。对齐两个测量视图并联合估计基准位移与曲面差，报告不确定区域。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-04",
+      "difficulty": "困难",
+      "goal": "以多偏振和照明观测解释当前彩色曲面的厚度变化",
+      "itemSha256": "a0350704548309a62c9a5edae5354410be57cae82151042fcb978a5ca6d5fe90",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。表面颜色由三角索引伪彩，与光谱或偏振无关",
+      "baselineGap": {
+        "quote": "曲面观察现在使用单一彩色膜面，我想加入可切换偏振与两种照明波段，检验彩色条纹变化究竟来自厚度还是反射方向。",
+        "attempt": "旋转相机查看彩色示意曲面",
+        "observed": "表面颜色由三角索引伪彩，与光谱或偏振无关",
+        "expected": "以多偏振和照明观测解释当前彩色曲面的厚度变化",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请将实时支点位置和真实膜面投影到各光向，对齐局部观测后再显示可确认的厚度变化区。",
+          "reason": "相机转动会改变反射但不能改变厚度，错误地按RGB差值会伪造膜厚波纹"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "扰动和记录应知道哪次光谱观测支持当前颜色解释。",
+          "reason": "shared/types.ts,observer/lib/paint.ts,observer/lib/project.ts,membrane/lib/solve.ts,archive/lib/snapshot.ts"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请将实时支点位置和真实膜面投影到各光向，对齐局部观测后再显示可确认的厚度变化区。",
+          "reason": "统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请将实时支点位置和真实膜面投影到各光向，对齐局部观测后再显示可确认的厚度变化区。",
+          "reasoning": "统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异",
+          "failureCase": "相机转动会改变反射但不能改变厚度，错误地按RGB差值会伪造膜厚波纹"
+        }
+      ],
+      "designDecision": {
+        "tension": "统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "相机转动会改变反射但不能改变厚度，错误地按RGB差值会伪造膜厚波纹",
+        "baselineReuse": "表面颜色由三角索引伪彩，与光谱或偏振无关",
+        "simplestApproach": "相同框架与膜厚在不同相机角、偏振和照明下的观测",
+        "remainingDecision": "统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异",
+        "options": [
+          {
+            "approach": "相同框架与膜厚在不同相机角、偏振和照明下的观测",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "相机转动会改变反射但不能改变厚度，错误地按RGB差值会伪造膜厚波纹"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异"
+          }
+        ],
+        "counterexample": {
+          "steps": "请将实时支点位置和真实膜面投影到各光向，对齐局部观测后再显示可确认的厚度变化区。",
+          "expected": "以多偏振和照明观测解释当前彩色曲面的厚度变化",
+          "wrongResult": "相机转动会改变反射但不能改变厚度，错误地按RGB差值会伪造膜厚波纹",
+          "constraintQuote": "请将实时支点位置和真实膜面投影到各光向，对齐局部观测后再显示可确认的厚度变化区。",
+          "whyRoutineFixFails": "统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useSculpture.ts",
+          "quote": "export function useSculpture"
+        },
+        {
+          "path": "src/features/archive/model/storage.ts",
+          "quote": "export function readWorks"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "quote": "export function project"
+        },
+        {
+          "path": "src/features/observer/ui/SurfaceView.tsx",
+          "quote": "export function SurfaceView"
+        },
+        {
+          "path": "src/features/archive/ui/ArchivePanel.tsx",
+          "quote": "export function ArchivePanel"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/shared/types.ts",
+          "action": "add",
+          "reason": "在src/features/shared/types.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/paint.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/paint.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/project.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/solve.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/solve.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "曲面观察现在使用单一彩色膜面，我想加入可切换偏振与两种照明波段，检验彩色条纹变化究竟来自厚度还是反射方向。",
+          "expected": "以多偏振和照明观测解释当前彩色曲面的厚度变化"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请将实时支点位置和真实膜面投影到各光向，对齐局部观测后再显示可确认的厚度变化区。",
+          "expected": "边界条件下仍满足完整约束；相机转动会改变反射但不能改变厚度，错误地按RGB差值会伪造膜厚波纹"
+        }
+      ],
+      "duplicates": {
+        "history": "#747 焦前后光强反演相位；本题已知实时彩色曲面、单为区分偏振反射和厚度",
+        "batch": "062/gen-10从已标定光向反推膜厚，本题在实时观察叠加上解读厚度与反射"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/shared/types.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的shared业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/paint.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/project.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/solve.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担以多偏振和照明观测解释当前彩色曲面的厚度变化的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。统一配准光谱纹理并比较观测，分离真实厚度变化与反射差异。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-05",
+      "difficulty": "困难",
+      "goal": "将实际曲面分片为能按尺寸装配的展平模板",
+      "itemSha256": "60da7b135885369fe20526fd9b6b5763530c9262f99300345852a20a31c2c956",
+      "categoryEvidence": "新目标独立依赖现有线框、曲面、实时扰动、观察或归档中的至少一条真实数据流。只输出离散网格JSON，不求展平或裁切装配",
+      "baselineGap": {
+        "quote": "我要把当前薄膜雕塑的线框尺寸与形态做成可按实际长度搭建的纸样。",
+        "attempt": "保存截图和网格形态",
+        "observed": "只输出离散网格JSON，不求展平或裁切装配",
+        "expected": "将实际曲面分片为能按尺寸装配的展平模板",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "任意把三维曲面摊成二维会拉伸三角片，按屏幕截图缩放又无法保持长度。",
+          "reason": "投影式展平改变长度且无法把双曲部分摊平"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "改变一处框架后只更新受影响模板，作品记录保留原始物理单位及展平版本对应关系。",
+          "reason": "frames/lib/boundary.ts,membrane/lib/area.ts,observer/lib/project.ts,archive/lib/snapshot.ts,archive/ui/ArchivePanel.tsx"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "任意把三维曲面摊成二维会拉伸三角片，按屏幕截图缩放又无法保持长度。",
+          "reason": "对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "任意把三维曲面摊成二维会拉伸三角片，按屏幕截图缩放又无法保持长度。",
+          "reasoning": "对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片",
+          "failureCase": "投影式展平改变长度且无法把双曲部分摊平"
+        }
+      ],
+      "designDecision": {
+        "tension": "对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片",
+        "choice": "按同一状态证据求解约束后再回写观察和存档",
+        "correctnessImpact": "投影式展平改变长度且无法把双曲部分摊平",
+        "baselineReuse": "只输出离散网格JSON，不求展平或裁切装配",
+        "simplestApproach": "目标物理环径、纸板幅面和允许局部长度误差",
+        "remainingDecision": "对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片",
+        "options": [
+          {
+            "approach": "目标物理环径、纸板幅面和允许局部长度误差",
+            "validWhen": "本题边界相互独立且已有观测完整的普通情形",
+            "cost": "投影式展平改变长度且无法把双曲部分摊平"
+          },
+          {
+            "approach": "保留共同状态与跨边界约束再验证",
+            "validWhen": "多个观察量与接触历史影响同一形态",
+            "cost": "对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片"
+          }
+        ],
+        "counterexample": {
+          "steps": "任意把三维曲面摊成二维会拉伸三角片，按屏幕截图缩放又无法保持长度。",
+          "expected": "将实际曲面分片为能按尺寸装配的展平模板",
+          "wrongResult": "投影式展平改变长度且无法把双曲部分摊平",
+          "constraintQuote": "任意把三维曲面摊成二维会拉伸三角片，按屏幕截图缩放又无法保持长度。",
+          "whyRoutineFixFails": "对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "quote": "export function boundaries"
+        },
+        {
+          "path": "src/features/membrane/lib/area.ts",
+          "quote": "export function meshArea"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "quote": "export function project"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "quote": "export function snapshot"
+        },
+        {
+          "path": "src/features/archive/ui/ArchivePanel.tsx",
+          "quote": "export function ArchivePanel"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/frames/lib/boundary.ts",
+          "action": "modify",
+          "reason": "在src/features/frames/lib/boundary.ts承担将实际曲面分片为能按尺寸装配的展平模板的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/membrane/lib/area.ts",
+          "action": "modify",
+          "reason": "在src/features/membrane/lib/area.ts承担将实际曲面分片为能按尺寸装配的展平模板的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/observer/lib/project.ts",
+          "action": "modify",
+          "reason": "在src/features/observer/lib/project.ts承担将实际曲面分片为能按尺寸装配的展平模板的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/lib/snapshot.ts",
+          "action": "modify",
+          "reason": "在src/features/archive/lib/snapshot.ts承担将实际曲面分片为能按尺寸装配的展平模板的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        },
+        {
+          "path": "src/features/archive/ui/ArchivePanel.tsx",
+          "action": "modify",
+          "reason": "在src/features/archive/ui/ArchivePanel.tsx承担将实际曲面分片为能按尺寸装配的展平模板的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        }
+      ],
+      "minimality": "允许复用现有网格、相机和归档，不按组件层强行拆职责。对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片。独立复核需根据实际正确实现证明至少五处所列业务变化不能省略。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我要把当前薄膜雕塑的线框尺寸与形态做成可按实际长度搭建的纸样。",
+          "expected": "将实际曲面分片为能按尺寸装配的展平模板"
+        },
+        {
+          "kind": "boundary",
+          "steps": "任意把三维曲面摊成二维会拉伸三角片，按屏幕截图缩放又无法保持长度。",
+          "expected": "边界条件下仍满足完整约束；投影式展平改变长度且无法把双曲部分摊平"
+        }
+      ],
+      "duplicates": {
+        "history": "#546 玻璃窗花下料中有刀缝剩料；本题展平膜面并附真实组装模板",
+        "batch": "062/gen-10输出厚度图，不做可制造的几何展平件"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "在src/features/frames/lib/boundary.ts承担将实际曲面分片为能按尺寸装配的展平模板的frames业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/membrane/lib/area.ts承担将实际曲面分片为能按尺寸装配的展平模板的membrane业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/observer/lib/project.ts承担将实际曲面分片为能按尺寸装配的展平模板的observer业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/lib/snapshot.ts承担将实际曲面分片为能按尺寸装配的展平模板的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。",
+          "在src/features/archive/ui/ArchivePanel.tsx承担将实际曲面分片为能按尺寸装配的展平模板的archive业务责任，并维持其与现有状态及输出的专属连接；省略后该流程无法获得对应观察或状态变化。"
+        ],
+        "efficientPathAnalysis": "批量读取涉及模块并复用真实工作区状态、边界函数与画布。对可展区域选择切口并对不能无应变展平部分报告误差，再输出可裁边片。仍需正常场景、具体失败例和跨模块交互验证，不能从文件数推断调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Command: docker compose ps; curl home, built asset, and fallback route on 127.0.0.1:8062
+NAME                             IMAGE                                                                     COMMAND                  SERVICE     CREATED       STATUS       PORTS
+jdk-062-1206-audit-workspace-1   sha256:6beb9cebde2bed85eb5604760bded5d9b569e371f0e72b157bbea704ea7ecae9   "/docker-entrypoint.…"   workspace   8 hours ago   Up 8 hours   127.0.0.1:8062->80/tcp
+home HTTP 200
+asset /assets/index-CEKXUa_u.js HTTP 200
+home route body bytes      377
+deep route HTTP 200
+Expected named service container: jdk-062-1206-audit
+Exit: 0

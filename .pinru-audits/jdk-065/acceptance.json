@@ -1,0 +1,2323 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "9eaef00dbc8902c67bbd9c08c1d51ce268cf7a496d885999d34e53560ce3cccb",
+  "promptSha256": "acd965548c1cca547fc8d36afc77cac9b3138a74dc300df9d0860a08e0e1c514",
+  "status": "pending-p6-and-file-necessity",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "本批沿用上一批每个项目10道0-1、5道Feature。"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk065-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk065-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose -p jdk065-audit ps",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs http://127.0.0.1:8065",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "React/Canvas 计算与本地内存文档。PNG 使用 Blob 下载。Docker nginx 只提供静态文件。",
+    "cohesion": "tiles 拥有黄金细分，matching 核对共边重叠，growth 生成预定图和前沿，replacement 守恒局部替换，exhibition 拥有画布播放与导出。app 只组合公开接口，shared 只存纯数据与几何。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "tiles": "黄金砖型、几何细分与选择",
+      "matching": "共边重叠、方向刻线与边界长度核对",
+      "growth": "十扇初始与黄金比例细分，合法前沿接入",
+      "replacement": "选区细分与回并、外边界面积校验",
+      "exhibition": "真实步骤播放、矿物与夜色视图、截框高清PNG"
+    },
+    "interactions": [
+      {
+        "from": "tiles",
+        "to": "growth",
+        "steps": "选择砖型并沿当前前沿接入，补全三级图",
+        "expected": "逐块只接有真实公共边的砖",
+        "observed": "三级130块，画布像素改变",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "matching",
+        "to": "replacement",
+        "steps": "选砖细分，补全前沿，再回并",
+        "expected": "细分及回并仍保持原外边和总面积",
+        "observed": "132块回到130块，接缝长度改变，父砖未重复覆盖",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "growth",
+        "to": "exhibition",
+        "steps": "播放过程暂停在第2步，再跳到全部并设置截框",
+        "expected": "画布和下载用同一播放步数据",
+        "observed": "步骤2/130。导出真实960×880PNG。375px无溢出",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "review": {
+    "author": "/root/quasicrystal_065",
+    "reviewer": "/root",
+    "independent": true,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "goal": "寻找能生成锁定实砖的共同直线族相位范围",
+      "difficulty": "困难",
+      "itemSha256": "bbceed2d78a7879035fbb8cb3ee7dd0f0c275e620c5c8eee37d7b23ec4eeb8be",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。只用固定十扇起始和细分生成，不能编辑直线族或求共同相位。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "请加一个从五族直线构造准晶的工作台，让我画出各族的间距、方向误差和可移动的相位带，再指定几块已摆好的黄金砖必须保留。",
+        "attempt": "补全黄金图案，再连续选择几块砖和切换层级",
+        "observed": "只用固定十扇起始和细分生成，不能编辑直线族或求共同相位",
+        "expected": "寻找能生成锁定实砖的共同直线族相位范围",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "工作台能比较仍允许的整片图案，选定一组后将它作为真实砖片接回工坊，用一处额外锁定点检验原有解被收窄还是完全排除，交付记录保留临界处尚未确定的接法。",
+          "reason": "表达五族方向与共同相位。缺少此职责时无法完成题面对应的可观察结果。 求锁区与临界相位的整片可行集。缺少此职责时无法完成题面对应的可观察结果。 校核变化拓扑中的真实接边。缺少此职责时无法完成题面对应的可观察结果。 对比临界前后和剩余歧义。缺少此职责时无法完成题面对应的可观察结果。 生成选定共同解的真实砖片。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两个局部区域分别都能与直线族对上，放到一起却可能要求同一族同时向相反方向移动。",
+          "reason": "临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两个局部区域分别都能与直线族对上，放到一起却可能要求同一族同时向相反方向移动。",
+          "reason": "两锁区分别需同族向相反方向移动，独立生成的两片不能拼成一张"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两个局部区域分别都能与直线族对上，放到一起却可能要求同一族同时向相反方向移动。",
+          "reasoning": "临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行",
+          "failureCase": "两锁区分别需同族向相反方向移动，独立生成的两片不能拼成一张"
+        }
+      ],
+      "designDecision": {
+        "tension": "临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行",
+        "baselineReuse": "只用固定十扇起始和细分生成，不能编辑直线族或求共同相位",
+        "simplestApproach": "独立对每个锁区拟合族相位",
+        "remainingDecision": "临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "两锁区分别需同族向相反方向移动，独立生成的两片不能拼成一张",
+        "options": [
+          {
+            "approach": "独立对每个锁区拟合族相位",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "两锁区分别需同族向相反方向移动，独立生成的两片不能拼成一张"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行"
+          }
+        ],
+        "counterexample": {
+          "steps": "两个局部区域分别都能与直线族对上，放到一起却可能要求同一族同时向相反方向移动。",
+          "expected": "寻找能生成锁定实砖的共同直线族相位范围",
+          "wrongResult": "两锁区分别需同族向相反方向移动，独立生成的两片不能拼成一张",
+          "constraintQuote": "两个局部区域分别都能与直线族对上，放到一起却可能要求同一族同时向相反方向移动。",
+          "whyRoutineFixFails": "临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/lineFamilies.ts",
+          "action": "add",
+          "reason": "表达五族方向与共同相位。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/lib/phaseFeasibility.ts",
+          "action": "add",
+          "reason": "求锁区与临界相位的整片可行集。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/model/report.ts",
+          "action": "modify",
+          "reason": "校核变化拓扑中的真实接边。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/PatternCanvas.tsx",
+          "action": "modify",
+          "reason": "对比临界前后和剩余歧义。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/model/initial.ts",
+          "action": "modify",
+          "reason": "生成选定共同解的真实砖片。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "请加一个从五族直线构造准晶的工作台，让我画出各族的间距、方向误差和可移动的相位带，再指定几块已摆好的黄金砖必须保留。",
+          "expected": "寻找能生成锁定实砖的共同直线族相位范围"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两个局部区域分别都能与直线族对上，放到一起却可能要求同一族同时向相反方向移动。",
+          "expected": "识别下述普通方案反例并保留正确结果。两锁区分别需同族向相反方向移动，独立生成的两片不能拼成一张"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#687 两层条纹罗盘识别方向，本题求共用五族相位可生成的真实砖图，方向已知仍有多个可行整体",
+        "historicalLine": 1569,
+        "nearestBatch": "本批gen-02 是把物理残片落到现有图，本题从约束生成整张图"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "表达五族方向与共同相位。缺少此职责时无法完成题面对应的可观察结果。",
+          "求锁区与临界相位的整片可行集。缺少此职责时无法完成题面对应的可观察结果。",
+          "校核变化拓扑中的真实接边。缺少此职责时无法完成题面对应的可观察结果。",
+          "对比临界前后和剩余歧义。缺少此职责时无法完成题面对应的可观察结果。",
+          "生成选定共同解的真实砖片。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。临界交点改变图拓扑，两个局部可拟不等于同一组全局相位可行。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-02",
+      "goal": "设计稀疏可读标记识别砖型和朝向",
+      "difficulty": "困难",
+      "itemSha256": "688fcfb5dc31ef716c0153eea3895f6dfa5f8e2a204a6f2d3ed85e868f0a954c",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。当前砖直接显示其类型与朝向，没有边缘印记、局部照片输入或不完全观测。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "我想给一套实际砖片设计能被相机读取的稀疏边缘标记，之后局部掉砖或被遮住时还能确认砖型和朝向。",
+        "attempt": "在局部画布选择砖并观察三角朝向",
+        "observed": "当前砖直接显示其类型与朝向，没有边缘印记、局部照片输入或不完全观测",
+        "expected": "设计稀疏可读标记识别砖型和朝向",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用一张未参与选标的裁片照片验证识别结果，局部细分后标记随真实子砖继承；报告要说明哪些朝向由砖的边缘信息而不是周围完整图案唯一确定。",
+          "reason": "undefined。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
+          "reason": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
+          "reason": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
+          "reasoning": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合",
+          "failureCase": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+        }
+      ],
+      "designDecision": {
+        "tension": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合",
+        "baselineReuse": "当前砖直接显示其类型与朝向，没有边缘印记、局部照片输入或不完全观测",
+        "simplestApproach": "给有限墨色预算和窄缝只能从一面读取的实际切片",
+        "remainingDecision": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆",
+        "options": [
+          {
+            "approach": "给有限墨色预算和窄缝只能从一面读取的实际切片",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合"
+          }
+        ],
+        "counterexample": {
+          "steps": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
+          "expected": "设计稀疏可读标记识别砖型和朝向",
+          "wrongResult": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆",
+          "constraintQuote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
+          "whyRoutineFixFails": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/src/shared/document.ts,src/features/tiles/model/tile.ts,src/features/matching/lib/edges.ts,src/features/replacement/model/changePatch.ts,src/features/exhibition/ui/Canvas.tsx",
+          "action": "add",
+          "reason": "undefined。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想给一套实际砖片设计能被相机读取的稀疏边缘标记，之后局部掉砖或被遮住时还能确认砖型和朝向。",
+          "expected": "设计稀疏可读标记识别砖型和朝向"
+        },
+        {
+          "kind": "boundary",
+          "steps": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
+          "expected": "识别下述普通方案反例并保留正确结果。局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#746 斜边标版测方向响应；此题设计印刷识别代码使实物砖的朝向可辨",
+        "historicalLine": 1758,
+        "nearestBatch": "#065/gen-08 是目标级折板相机标定；本题给单砖边标生成高效可读码"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "undefined。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-03",
+      "goal": "设计可站立且可装配的起伏雕塑",
+      "difficulty": "困难",
+      "itemSha256": "4f2b64fd5e67c6fc6cd3ac88299af4a16eccee2124ab483c9336f0a7214e76fe",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。砖点都是二维三角形，没有空间安装和支撑。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "想把一片准晶饰面做成能站立的浅起伏雕塑。",
+        "attempt": "选中砖细分，观察现有二维画面",
+        "observed": "砖点都是二维三角形，没有空间安装和支撑",
+        "expected": "设计可站立且可装配的起伏雕塑",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用两个终态看似相同、装配中一段会倒下的顺序作核对，导出带真实安装角和临时支撑的可执行说明。",
+          "reason": "表达厚度坡面安装边。缺少此职责时无法完成题面对应的可观察结果。 全环闭合和接触约束。缺少此职责时无法完成题面对应的可观察结果。 逐步检查临时支承。缺少此职责时无法完成题面对应的可观察结果。 呈现真实空间安装角和碰撞。缺少此职责时无法完成题面对应的可观察结果。 交付顺序与支承证据。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "局部把相邻面都接上以后，绕一圈可能闭不回来；将缝压平又可能让上方重心越过最后的支撑边。",
+          "reason": "闭合接边、重心和临时支撑共同决定存在的装配分支"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "局部把相邻面都接上以后，绕一圈可能闭不回来；将缝压平又可能让上方重心越过最后的支撑边。",
+          "reason": "每片终态能靠近，顺序中移开最后支座会在完工前倾倒"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "局部把相邻面都接上以后，绕一圈可能闭不回来；将缝压平又可能让上方重心越过最后的支撑边。",
+          "reasoning": "闭合接边、重心和临时支撑共同决定存在的装配分支",
+          "failureCase": "每片终态能靠近，顺序中移开最后支座会在完工前倾倒"
+        }
+      ],
+      "designDecision": {
+        "tension": "闭合接边、重心和临时支撑共同决定存在的装配分支",
+        "baselineReuse": "砖点都是二维三角形，没有空间安装和支撑",
+        "simplestApproach": "按每片允许坡度局部拼接",
+        "remainingDecision": "闭合接边、重心和临时支撑共同决定存在的装配分支",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "每片终态能靠近，顺序中移开最后支座会在完工前倾倒",
+        "options": [
+          {
+            "approach": "按每片允许坡度局部拼接",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "每片终态能靠近，顺序中移开最后支座会在完工前倾倒"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "闭合接边、重心和临时支撑共同决定存在的装配分支"
+          }
+        ],
+        "counterexample": {
+          "steps": "局部把相邻面都接上以后，绕一圈可能闭不回来；将缝压平又可能让上方重心越过最后的支撑边。",
+          "expected": "设计可站立且可装配的起伏雕塑",
+          "wrongResult": "每片终态能靠近，顺序中移开最后支座会在完工前倾倒",
+          "constraintQuote": "局部把相邻面都接上以后，绕一圈可能闭不回来；将缝压平又可能让上方重心越过最后的支撑边。",
+          "whyRoutineFixFails": "闭合接边、重心和临时支撑共同决定存在的装配分支"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/raisedPanels.ts",
+          "action": "add",
+          "reason": "表达厚度坡面安装边。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/closure.ts",
+          "action": "add",
+          "reason": "全环闭合和接触约束。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/lib/assemblyStability.ts",
+          "action": "add",
+          "reason": "逐步检查临时支承。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/draw.ts",
+          "action": "modify",
+          "reason": "呈现真实空间安装角和碰撞。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "交付顺序与支承证据。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。闭合接边、重心和临时支撑共同决定存在的装配分支。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想把一片准晶饰面做成能站立的浅起伏雕塑。",
+          "expected": "设计可站立且可装配的起伏雕塑"
+        },
+        {
+          "kind": "boundary",
+          "steps": "局部把相邻面都接上以后，绕一圈可能闭不回来；将缝压平又可能让上方重心越过最后的支撑边。",
+          "expected": "识别下述普通方案反例并保留正确结果。每片终态能靠近，顺序中移开最后支座会在完工前倾倒"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#301 按组联动既有折痕，本题分配有限接条并使实体站立，闭环可折还需临时支承",
+        "historicalLine": 601,
+        "nearestBatch": "本批gen-07 百叶重在驱动透光，此题无受光要求只验承重装配"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "表达厚度坡面安装边。缺少此职责时无法完成题面对应的可观察结果。",
+          "全环闭合和接触约束。缺少此职责时无法完成题面对应的可观察结果。",
+          "逐步检查临时支承。缺少此职责时无法完成题面对应的可观察结果。",
+          "呈现真实空间安装角和碰撞。缺少此职责时无法完成题面对应的可观察结果。",
+          "交付顺序与支承证据。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。闭合接边、重心和临时支撑共同决定存在的装配分支。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-04",
+      "goal": "设计准晶边网的双频导声结果",
+      "difficulty": "困难",
+      "itemSha256": "31f714e616b8944598931363dc9337f952eee197c2a214fbe98322e3be2412aa",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。没有声源、导声材料或节点散射。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "我想用当前准晶边网做一块能把两个音段送往不同接收端的声学样板。",
+        "attempt": "播放拼接序列，观察砖缝长度",
+        "observed": "没有声源、导声材料或节点散射",
+        "expected": "设计准晶边网的双频导声结果",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用一段未参与设计的扫频复核，图上能点出主导回路和仍不确定的材料误差，交付可实际拼装的条段、节点与接收结果。",
+          "reason": "材料长度和节点接口。缺少此职责时无法完成题面对应的可观察结果。 实际边网的散射关系。缺少此职责时无法完成题面对应的可观察结果。 双通带与串音联合选择。缺少此职责时无法完成题面对应的可观察结果。 实际声音和留出扫频对比。缺少此职责时无法完成题面对应的可观察结果。 查看贡献回路和材料不确定性。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两条路线单独测量都到得了，却可能因环路返回的声波在某个频带互相抵消，挪一个节点还会同时改两个接收端。",
+          "reason": "环路相干回返与共享节点共同改变两个输出，不可分别最大化"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两条路线单独测量都到得了，却可能因环路返回的声波在某个频带互相抵消，挪一个节点还会同时改两个接收端。",
+          "reason": "两个单独够亮的通道连接后，目标频带因回路相位抵消"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两条路线单独测量都到得了，却可能因环路返回的声波在某个频带互相抵消，挪一个节点还会同时改两个接收端。",
+          "reasoning": "环路相干回返与共享节点共同改变两个输出，不可分别最大化",
+          "failureCase": "两个单独够亮的通道连接后，目标频带因回路相位抵消"
+        }
+      ],
+      "designDecision": {
+        "tension": "环路相干回返与共享节点共同改变两个输出，不可分别最大化",
+        "baselineReuse": "没有声源、导声材料或节点散射",
+        "simplestApproach": "独立累加每条路径延迟",
+        "remainingDecision": "环路相干回返与共享节点共同改变两个输出，不可分别最大化",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "两个单独够亮的通道连接后，目标频带因回路相位抵消",
+        "options": [
+          {
+            "approach": "独立累加每条路径延迟",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "两个单独够亮的通道连接后，目标频带因回路相位抵消"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "环路相干回返与共享节点共同改变两个输出，不可分别最大化"
+          }
+        ],
+        "counterexample": {
+          "steps": "两条路线单独测量都到得了，却可能因环路返回的声波在某个频带互相抵消，挪一个节点还会同时改两个接收端。",
+          "expected": "设计准晶边网的双频导声结果",
+          "wrongResult": "两个单独够亮的通道连接后，目标频带因回路相位抵消",
+          "constraintQuote": "两条路线单独测量都到得了，却可能因环路返回的声波在某个频带互相抵消，挪一个节点还会同时改两个接收端。",
+          "whyRoutineFixFails": "环路相干回返与共享节点共同改变两个输出，不可分别最大化"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/acousticStrips.ts",
+          "action": "add",
+          "reason": "材料长度和节点接口。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/scatteringGraph.ts",
+          "action": "add",
+          "reason": "实际边网的散射关系。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/lib/solveAcousticLayout.ts",
+          "action": "add",
+          "reason": "双通带与串音联合选择。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/model/useAcoustic.ts",
+          "action": "add",
+          "reason": "实际声音和留出扫频对比。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/DisplayPanel.tsx",
+          "action": "modify",
+          "reason": "查看贡献回路和材料不确定性。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。环路相干回返与共享节点共同改变两个输出，不可分别最大化。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想用当前准晶边网做一块能把两个音段送往不同接收端的声学样板。",
+          "expected": "设计准晶边网的双频导声结果"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两条路线单独测量都到得了，却可能因环路返回的声波在某个频带互相抵消，挪一个节点还会同时改两个接收端。",
+          "expected": "识别下述普通方案反例并保留正确结果。两个单独够亮的通道连接后，目标频带因回路相位抵消"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#528 整板冲击共振研究，本题沿边导声条分配和节点开口设计双输出传输通带",
+        "historicalLine": 1064,
+        "nearestBatch": "本批gen-05 电路直流翻色目标，不验音频相位或可听输出"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "材料长度和节点接口。缺少此职责时无法完成题面对应的可观察结果。",
+          "实际边网的散射关系。缺少此职责时无法完成题面对应的可观察结果。",
+          "双通带与串音联合选择。缺少此职责时无法完成题面对应的可观察结果。",
+          "实际声音和留出扫频对比。缺少此职责时无法完成题面对应的可观察结果。",
+          "查看贡献回路和材料不确定性。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。环路相干回返与共享节点共同改变两个输出，不可分别最大化。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-05",
+      "goal": "预演共享电回路驱动实体变色提示",
+      "difficulty": "困难",
+      "itemSha256": "84ab37d13b66894cc36b4660be43fdba1467faa4cb3d30bf95ac1e9aa2feb6e1",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。配色只改变当前画布，未登记翻色动力。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "请给作品加一个可通电变色的实体拼装模式，每块砖的两种涂层有各自翻色电荷、保持漏电和温度上限。",
+        "attempt": "切换矿物夜色并播放各块拼接",
+        "observed": "配色只改变当前画布，未登记翻色动力",
+        "expected": "预演共享电回路驱动实体变色提示",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请显示可执行的电压与颜色过程，断开一条已铺边后重算余下提示，导出线网和按真实电荷核对的逐时读数。",
+          "reason": "砖层电荷与热状态。缺少此职责时无法完成题面对应的可观察结果。 共边电回路和接头。缺少此职责时无法完成题面对应的可观察结果。 电流与颜色驻留联合安排。缺少此职责时无法完成题面对应的可观察结果。 推进真实电荷和颜色。缺少此职责时无法完成题面对应的可观察结果。 查询断边后的提示及实际读数。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "我要在整片图案里完成一组互相接续的颜色提示，保住中间的细窄符号，并限制接头电流。",
+          "reason": "回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "我要在整片图案里完成一组互相接续的颜色提示，保住中间的细窄符号，并限制接头电流。",
+          "reason": "统一放慢保总电流，却失去窄符号必须停留的时长"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "我要在整片图案里完成一组互相接续的颜色提示，保住中间的细窄符号，并限制接头电流。",
+          "reasoning": "回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流",
+          "failureCase": "统一放慢保总电流，却失去窄符号必须停留的时长"
+        }
+      ],
+      "designDecision": {
+        "tension": "回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流",
+        "baselineReuse": "配色只改变当前画布，未登记翻色动力",
+        "simplestApproach": "每砖独立积分电荷再排时间",
+        "remainingDecision": "回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "统一放慢保总电流，却失去窄符号必须停留的时长",
+        "options": [
+          {
+            "approach": "每砖独立积分电荷再排时间",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "统一放慢保总电流，却失去窄符号必须停留的时长"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流"
+          }
+        ],
+        "counterexample": {
+          "steps": "我要在整片图案里完成一组互相接续的颜色提示，保住中间的细窄符号，并限制接头电流。",
+          "expected": "预演共享电回路驱动实体变色提示",
+          "wrongResult": "统一放慢保总电流，却失去窄符号必须停留的时长",
+          "constraintQuote": "我要在整片图案里完成一组互相接续的颜色提示，保住中间的细窄符号，并限制接头电流。",
+          "whyRoutineFixFails": "回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/electrochromic.ts",
+          "action": "add",
+          "reason": "砖层电荷与热状态。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/wireNetwork.ts",
+          "action": "add",
+          "reason": "共边电回路和接头。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/lib/driveSchedule.ts",
+          "action": "add",
+          "reason": "电流与颜色驻留联合安排。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/model/drivePreview.ts",
+          "action": "add",
+          "reason": "推进真实电荷和颜色。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/DisplayPanel.tsx",
+          "action": "modify",
+          "reason": "查询断边后的提示及实际读数。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "请给作品加一个可通电变色的实体拼装模式，每块砖的两种涂层有各自翻色电荷、保持漏电和温度上限。",
+          "expected": "预演共享电回路驱动实体变色提示"
+        },
+        {
+          "kind": "boundary",
+          "steps": "我要在整片图案里完成一组互相接续的颜色提示，保住中间的细窄符号，并限制接头电流。",
+          "expected": "识别下述普通方案反例并保留正确结果。统一放慢保总电流，却失去窄符号必须停留的时长"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#541 有限双面彩色圆片选择，本题同实砖翻色电荷经共享回路回收，颜色和能量在时间内连续变化",
+        "historicalLine": 1103,
+        "nearestBatch": "本批gen-04 验音段传输，本题验翻色驻留、电荷和温度"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "砖层电荷与热状态。缺少此职责时无法完成题面对应的可观察结果。",
+          "共边电回路和接头。缺少此职责时无法完成题面对应的可观察结果。",
+          "电流与颜色驻留联合安排。缺少此职责时无法完成题面对应的可观察结果。",
+          "推进真实电荷和颜色。缺少此职责时无法完成题面对应的可观察结果。",
+          "查询断边后的提示及实际读数。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。回流和电荷回收改变其他砖的实际速度和局部热，单独最快会超接头电流。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-06",
+      "goal": "给真实切件保留临时连接桥并输出刀路",
+      "difficulty": "困难",
+      "itemSha256": "70c7ef5de03dfb3b31eda5ad8251547f8f7b08fa0e1f256ff77eb927f9d6977f",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。输出是栅格图，没有刀缝、夹具和实际取件。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "一块饰板要从同一张薄板上切出来，希望在工坊增加真实刀路排练。",
+        "attempt": "用选区PNG查看当前已摆边",
+        "observed": "输出是栅格图，没有刀缝、夹具和实际取件",
+        "expected": "给真实切件保留临时连接桥并输出刀路",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "局部替换后只保留仍对应真实边的刀段，下载的路径和取件清单须能复核共边切量及每个零件的留量。",
+          "reason": "实坯留量和夹持信息。缺少此职责时无法完成题面对应的可观察结果。 共边刀缝与留桥。缺少此职责时无法完成题面对应的可观察结果。 逐段支撑与取件可行性。缺少此职责时无法完成题面对应的可观察结果。 检查中间剩余夹持材料。缺少此职责时无法完成题面对应的可观察结果。 交付刀段和取件指令。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "相邻两砖的共边可以共切，但早切一边可能使后面的细长砖先脱落，剩下那段轮廓再也没有支撑。",
+          "reason": "共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "相邻两砖的共边可以共切，但早切一边可能使后面的细长砖先脱落，剩下那段轮廓再也没有支撑。",
+          "reason": "终态零件相同但过早脱落的细长砖不能再完成最后边"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "相邻两砖的共边可以共切，但早切一边可能使后面的细长砖先脱落，剩下那段轮廓再也没有支撑。",
+          "reasoning": "共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持",
+          "failureCase": "终态零件相同但过早脱落的细长砖不能再完成最后边"
+        }
+      ],
+      "designDecision": {
+        "tension": "共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持",
+        "baselineReuse": "输出是栅格图，没有刀缝、夹具和实际取件",
+        "simplestApproach": "按独立零件最短轮廓路径切割",
+        "remainingDecision": "共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "终态零件相同但过早脱落的细长砖不能再完成最后边",
+        "options": [
+          {
+            "approach": "按独立零件最短轮廓路径切割",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "终态零件相同但过早脱落的细长砖不能再完成最后边"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持"
+          }
+        ],
+        "counterexample": {
+          "steps": "相邻两砖的共边可以共切，但早切一边可能使后面的细长砖先脱落，剩下那段轮廓再也没有支撑。",
+          "expected": "给真实切件保留临时连接桥并输出刀路",
+          "wrongResult": "终态零件相同但过早脱落的细长砖不能再完成最后边",
+          "constraintQuote": "相邻两砖的共边可以共切，但早切一边可能使后面的细长砖先脱落，剩下那段轮廓再也没有支撑。",
+          "whyRoutineFixFails": "共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/sheetParts.ts",
+          "action": "add",
+          "reason": "实坯留量和夹持信息。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/kerfPaths.ts",
+          "action": "add",
+          "reason": "共边刀缝与留桥。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/lib/cutOrder.ts",
+          "action": "add",
+          "reason": "逐段支撑与取件可行性。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/PatternCanvas.tsx",
+          "action": "modify",
+          "reason": "检查中间剩余夹持材料。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "交付刀段和取件指令。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "一块饰板要从同一张薄板上切出来，希望在工坊增加真实刀路排练。",
+          "expected": "给真实切件保留临时连接桥并输出刀路"
+        },
+        {
+          "kind": "boundary",
+          "steps": "相邻两砖的共边可以共切，但早切一边可能使后面的细长砖先脱落，剩下那段轮廓再也没有支撑。",
+          "expected": "识别下述普通方案反例并保留正确结果。终态零件相同但过早脱落的细长砖不能再完成最后边"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#546 平板玻璃排料与刀缝预算，本题已定布局的共边释放顺序和中途支撑，排好料也可能切不出来",
+        "historicalLine": 1122,
+        "nearestBatch": "本批feature-02 从组装件抽换，本题从整板连续切离制作"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "实坯留量和夹持信息。缺少此职责时无法完成题面对应的可观察结果。",
+          "共边刀缝与留桥。缺少此职责时无法完成题面对应的可观察结果。",
+          "逐段支撑与取件可行性。缺少此职责时无法完成题面对应的可观察结果。",
+          "检查中间剩余夹持材料。缺少此职责时无法完成题面对应的可观察结果。",
+          "交付刀段和取件指令。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。共边切割省刀量也改变支撑连通，取件顺序须保证后切处仍夹持。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-07",
+      "goal": "设计活动百叶联动与双光向可读性",
+      "difficulty": "困难",
+      "itemSha256": "8d912975f06d71614de801e7713a8a02b0dedce4eb28fc068817e7b36efc2ad0",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。砖片无实体铰轴、驱动与光场。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "我想把准晶拼成一块能随太阳方向转变遮光率的活动百叶。",
+        "attempt": "在画布点砖和切换夜色",
+        "observed": "砖片无实体铰轴、驱动与光场",
+        "expected": "设计活动百叶联动与双光向可读性",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "预览能分清物理碰撞、受力超限和只是光线被遮住，最后交付可安装的轴、联动关系与能按时间回查的透光结果。",
+          "reason": "真实转轴和允许行程。缺少此职责时无法完成题面对应的可观察结果。 跨片同驱动约束。缺少此职责时无法完成题面对应的可观察结果。 联合力矩和照明选择。缺少此职责时无法完成题面对应的可观察结果。 呈现移动实体与实际受光。缺少此职责时无法完成题面对应的可观察结果。 回放首次阻碍及输出安装关系。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "相邻叶片各自展开时不相碰，并不说明一组共同转到另一角的途中能通过，某个先收拢的薄叶还可能遮住后面叶片的受光面。",
+          "reason": "连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "相邻叶片各自展开时不相碰，并不说明一组共同转到另一角的途中能通过，某个先收拢的薄叶还可能遮住后面叶片的受光面。",
+          "reason": "每片单独不碰，联合旋转时一片先锁住邻片通道"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "相邻叶片各自展开时不相碰，并不说明一组共同转到另一角的途中能通过，某个先收拢的薄叶还可能遮住后面叶片的受光面。",
+          "reasoning": "连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制",
+          "failureCase": "每片单独不碰，联合旋转时一片先锁住邻片通道"
+        }
+      ],
+      "designDecision": {
+        "tension": "连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制",
+        "baselineReuse": "砖片无实体铰轴、驱动与光场",
+        "simplestApproach": "分开求每片两个安全终角",
+        "remainingDecision": "连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "每片单独不碰，联合旋转时一片先锁住邻片通道",
+        "options": [
+          {
+            "approach": "分开求每片两个安全终角",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "每片单独不碰，联合旋转时一片先锁住邻片通道"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制"
+          }
+        ],
+        "counterexample": {
+          "steps": "相邻叶片各自展开时不相碰，并不说明一组共同转到另一角的途中能通过，某个先收拢的薄叶还可能遮住后面叶片的受光面。",
+          "expected": "设计活动百叶联动与双光向可读性",
+          "wrongResult": "每片单独不碰，联合旋转时一片先锁住邻片通道",
+          "constraintQuote": "相邻叶片各自展开时不相碰，并不说明一组共同转到另一角的途中能通过，某个先收拢的薄叶还可能遮住后面叶片的受光面。",
+          "whyRoutineFixFails": "连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/louvers.ts",
+          "action": "add",
+          "reason": "真实转轴和允许行程。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/linkages.ts",
+          "action": "add",
+          "reason": "跨片同驱动约束。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/lib/solarSchedule.ts",
+          "action": "add",
+          "reason": "联合力矩和照明选择。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/louverView.ts",
+          "action": "add",
+          "reason": "呈现移动实体与实际受光。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/DisplayPanel.tsx",
+          "action": "modify",
+          "reason": "回放首次阻碍及输出安装关系。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想把准晶拼成一块能随太阳方向转变遮光率的活动百叶。",
+          "expected": "设计活动百叶联动与双光向可读性"
+        },
+        {
+          "kind": "boundary",
+          "steps": "相邻叶片各自展开时不相碰，并不说明一组共同转到另一角的途中能通过，某个先收拢的薄叶还可能遮住后面叶片的受光面。",
+          "expected": "识别下述普通方案反例并保留正确结果。每片单独不碰，联合旋转时一片先锁住邻片通道"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#789 翻页招牌固定姿态投影，本题物理联杆分组和太阳方向决定开口遮光，未使用投影贴图",
+        "historicalLine": 1899,
+        "nearestBatch": "本批gen-03 起伏雕塑只验装配站立，此题在日光下反复运动"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "真实转轴和允许行程。缺少此职责时无法完成题面对应的可观察结果。",
+          "跨片同驱动约束。缺少此职责时无法完成题面对应的可观察结果。",
+          "联合力矩和照明选择。缺少此职责时无法完成题面对应的可观察结果。",
+          "呈现移动实体与实际受光。缺少此职责时无法完成题面对应的可观察结果。",
+          "回放首次阻碍及输出安装关系。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。连杆共用行程和力，过渡碰撞与遮光可在不同顺序互相牵制。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-08",
+      "goal": "将准晶衍射峰与窗边和采样伪峰区分",
+      "difficulty": "困难",
+      "itemSha256": "6ab0ecb3a948fed3799b7c082b414858112a1ea06510aee4906b6fa1e8ced7a7",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。只有实空间像素，无散射仪表和频谱。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "请做一个准晶衍射实验，研究图上几处小缺口是否真的破坏了长程秩序。",
+        "attempt": "导出原图并改变裁框",
+        "observed": "只有实空间像素，无散射仪表和频谱",
+        "expected": "将准晶衍射峰与窗边和采样伪峰区分",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "点峰可看贡献的真实砖区、窗边和未分离来源，导出保留仪器尺度与留出角下仍成立的峰宽结论。",
+          "reason": "顶点与面散射量。缺少此职责时无法完成题面对应的可观察结果。 实际窗和像元积分。缺少此职责时无法完成题面对应的可观察结果。 原作缺陷替换的共证对比。缺少此职责时无法完成题面对应的可观察结果。 峰点归因到真实砖区。缺少此职责时无法完成题面对应的可观察结果。 交付仪器尺度与留出角证据。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "某个亮峰可能来自真实有序结构，也可能只是裁窗的长边或探测采样混叠，换裁窗后消失不能直接算结构已被修好。",
+          "reason": "不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "某个亮峰可能来自真实有序结构，也可能只是裁窗的长边或探测采样混叠，换裁窗后消失不能直接算结构已被修好。",
+          "reason": "换窗消失的峰若属窗边不代表缺陷被替换修好"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "某个亮峰可能来自真实有序结构，也可能只是裁窗的长边或探测采样混叠，换裁窗后消失不能直接算结构已被修好。",
+          "reasoning": "不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证",
+          "failureCase": "换窗消失的峰若属窗边不代表缺陷被替换修好"
+        }
+      ],
+      "designDecision": {
+        "tension": "不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证",
+        "baselineReuse": "只有实空间像素，无散射仪表和频谱",
+        "simplestApproach": "将当前点集做一次傅里叶变换",
+        "remainingDecision": "不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "换窗消失的峰若属窗边不代表缺陷被替换修好",
+        "options": [
+          {
+            "approach": "将当前点集做一次傅里叶变换",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "换窗消失的峰若属窗边不代表缺陷被替换修好"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证"
+          }
+        ],
+        "counterexample": {
+          "steps": "某个亮峰可能来自真实有序结构，也可能只是裁窗的长边或探测采样混叠，换裁窗后消失不能直接算结构已被修好。",
+          "expected": "将准晶衍射峰与窗边和采样伪峰区分",
+          "wrongResult": "换窗消失的峰若属窗边不代表缺陷被替换修好",
+          "constraintQuote": "某个亮峰可能来自真实有序结构，也可能只是裁窗的长边或探测采样混叠，换裁窗后消失不能直接算结构已被修好。",
+          "whyRoutineFixFails": "不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/scatterers.ts",
+          "action": "add",
+          "reason": "顶点与面散射量。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/diffraction.ts",
+          "action": "add",
+          "reason": "实际窗和像元积分。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/lib/compareSpectra.ts",
+          "action": "add",
+          "reason": "原作缺陷替换的共证对比。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/PatternCanvas.tsx",
+          "action": "modify",
+          "reason": "峰点归因到真实砖区。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "交付仪器尺度与留出角证据。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "请做一个准晶衍射实验，研究图上几处小缺口是否真的破坏了长程秩序。",
+          "expected": "将准晶衍射峰与窗边和采样伪峰区分"
+        },
+        {
+          "kind": "boundary",
+          "steps": "某个亮峰可能来自真实有序结构，也可能只是裁窗的长边或探测采样混叠，换裁窗后消失不能直接算结构已被修好。",
+          "expected": "识别下述普通方案反例并保留正确结果。换窗消失的峰若属窗边不代表缺陷被替换修好"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#389 狭缝波前传播实验，本题从有限准晶与窗边和仪器观测判真实长程秩序，非通用光学器材传播",
+        "historicalLine": 777,
+        "nearestBatch": "本批feature-04 纸面实际网点形成拍纹，本题散射角谱仪"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "顶点与面散射量。缺少此职责时无法完成题面对应的可观察结果。",
+          "实际窗和像元积分。缺少此职责时无法完成题面对应的可观察结果。",
+          "原作缺陷替换的共证对比。缺少此职责时无法完成题面对应的可观察结果。",
+          "峰点归因到真实砖区。缺少此职责时无法完成题面对应的可观察结果。",
+          "交付仪器尺度与留出角证据。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。不同物窗和探测格的耦合会造与缺陷相同的旁峰，必须留角验证。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-09",
+      "goal": "制作曲面滚印准晶的可裁印模",
+      "difficulty": "困难",
+      "itemSha256": "f9760ad5c9198a291a7120dbe0bd3229ea2ae1d97978bea4c1b92dbd31f41cac",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。截框仅二维栅格，不支持曲面覆盖和实际绕转闭合。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "我想制作一套能在曲面上重复压出这片准晶的滚动印模。",
+        "attempt": "导出选定矩形区域",
+        "observed": "截框仅二维栅格，不支持曲面覆盖和实际绕转闭合",
+        "expected": "制作曲面滚印准晶的可裁印模",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "旋转观察可以查每段接边实际落在何处，下载提供平板可裁形状、安装方向和第一次闭合时的可核对误差。",
+          "reason": "柔性板材尺寸和弯曲界。缺少此职责时无法完成题面对应的可观察结果。 曲面展开与闭合接边。缺少此职责时无法完成题面对应的可观察结果。 补缝片和分片范围选择。缺少此职责时无法完成题面对应的可观察结果。 实际逐步滚印位置。缺少此职责时无法完成题面对应的可观察结果。 按尺寸交付平板裁形和安装方向。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "纸面上能接好的两块在曲面展开后可能沿另一条绕行路径错开一个砖距，印模转一圈回到起点也要对上真实接缝。",
+          "reason": "曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "纸面上能接好的两块在曲面展开后可能沿另一条绕行路径错开一个砖距，印模转一圈回到起点也要对上真实接缝。",
+          "reason": "一周后印模回到相同方向却错开一个砖距，局部压印都合格"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "纸面上能接好的两块在曲面展开后可能沿另一条绕行路径错开一个砖距，印模转一圈回到起点也要对上真实接缝。",
+          "reasoning": "曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致",
+          "failureCase": "一周后印模回到相同方向却错开一个砖距，局部压印都合格"
+        }
+      ],
+      "designDecision": {
+        "tension": "曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致",
+        "baselineReuse": "截框仅二维栅格，不支持曲面覆盖和实际绕转闭合",
+        "simplestApproach": "把二维图直接映到圆柱表面",
+        "remainingDecision": "曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "一周后印模回到相同方向却错开一个砖距，局部压印都合格",
+        "options": [
+          {
+            "approach": "把二维图直接映到圆柱表面",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "一周后印模回到相同方向却错开一个砖距，局部压印都合格"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致"
+          }
+        ],
+        "counterexample": {
+          "steps": "纸面上能接好的两块在曲面展开后可能沿另一条绕行路径错开一个砖距，印模转一圈回到起点也要对上真实接缝。",
+          "expected": "制作曲面滚印准晶的可裁印模",
+          "wrongResult": "一周后印模回到相同方向却错开一个砖距，局部压印都合格",
+          "constraintQuote": "纸面上能接好的两块在曲面展开后可能沿另一条绕行路径错开一个砖距，印模转一圈回到起点也要对上真实接缝。",
+          "whyRoutineFixFails": "曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/stampSheets.ts",
+          "action": "add",
+          "reason": "柔性板材尺寸和弯曲界。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/surfaceRegister.ts",
+          "action": "add",
+          "reason": "曲面展开与闭合接边。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/lib/partitionStamp.ts",
+          "action": "add",
+          "reason": "补缝片和分片范围选择。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/stampView.ts",
+          "action": "add",
+          "reason": "实际逐步滚印位置。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "按尺寸交付平板裁形和安装方向。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想制作一套能在曲面上重复压出这片准晶的滚动印模。",
+          "expected": "制作曲面滚印准晶的可裁印模"
+        },
+        {
+          "kind": "boundary",
+          "steps": "纸面上能接好的两块在曲面展开后可能沿另一条绕行路径错开一个砖距，印模转一圈回到起点也要对上真实接缝。",
+          "expected": "识别下述普通方案反例并保留正确结果。一周后印模回到相同方向却错开一个砖距，局部压印都合格"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#684 圆柱钥片沿门槽转入，本题一整张准晶在曲面铺印的无拉伸拼接及绕周闭合",
+        "historicalLine": 1560,
+        "nearestBatch": "本批gen-06 是平板切离，本题曲面多片组合重复滚印"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "柔性板材尺寸和弯曲界。缺少此职责时无法完成题面对应的可观察结果。",
+          "曲面展开与闭合接边。缺少此职责时无法完成题面对应的可观察结果。",
+          "补缝片和分片范围选择。缺少此职责时无法完成题面对应的可观察结果。",
+          "实际逐步滚印位置。缺少此职责时无法完成题面对应的可观察结果。",
+          "按尺寸交付平板裁形和安装方向。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。曲率、有限片材和不可拉伸边标使两条绕行路径在同一点可能不一致。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-10",
+      "goal": "设计磁边规则下能装成且能暴露自锁的砖组",
+      "difficulty": "困难",
+      "itemSha256": "e10790eab7abf76c19608a5bbf3e9df822aaac3dc2c73c8481508e437c89af00",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。不模拟磁极和抓取，加入只靠确定库存邻边。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "给两种黄金砖各装上可选方向的磁性边，我想设计一套能从散块逐次吸成指定准晶局部的拼装实验。",
+        "attempt": "依理想几何接入预先生成的下一块",
+        "observed": "不模拟磁极和抓取，加入只靠确定库存邻边",
+        "expected": "设计磁边规则下能装成且能暴露自锁的砖组",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "回放要能定位首次无法继续的吸合，交付既保留目标装配，也列出同规则下仍可能自锁的错误局部。",
+          "reason": "通用磁边配置和实物朝向。缺少此职责时无法完成题面对应的可观察结果。 稳定吸合及错接判据。缺少此职责时无法完成题面对应的可观察结果。 实际动作下多个吸合终态。缺少此职责时无法完成题面对应的可观察结果。 逐次抓取和自锁原位复核。缺少此职责时无法完成题面对应的可观察结果。 交付目标与反例局部的配置。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "少数错误贴合会先把可转动的长边锁住，最后虽然每对边都能吸合，整片却围出无法补上的空腔。",
+          "reason": "同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "少数错误贴合会先把可转动的长边锁住，最后虽然每对边都能吸合，整片却围出无法补上的空腔。",
+          "reason": "所有目标边可吸，但散块先形成另一个稳定闭环使目标无法达成"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "少数错误贴合会先把可转动的长边锁住，最后虽然每对边都能吸合，整片却围出无法补上的空腔。",
+          "reasoning": "同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔",
+          "failureCase": "所有目标边可吸，但散块先形成另一个稳定闭环使目标无法达成"
+        }
+      ],
+      "designDecision": {
+        "tension": "同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔",
+        "baselineReuse": "不模拟磁极和抓取，加入只靠确定库存邻边",
+        "simplestApproach": "给目标每边写相吸并按图装",
+        "remainingDecision": "同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "所有目标边可吸，但散块先形成另一个稳定闭环使目标无法达成",
+        "options": [
+          {
+            "approach": "给目标每边写相吸并按图装",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "所有目标边可吸，但散块先形成另一个稳定闭环使目标无法达成"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔"
+          }
+        ],
+        "counterexample": {
+          "steps": "少数错误贴合会先把可转动的长边锁住，最后虽然每对边都能吸合，整片却围出无法补上的空腔。",
+          "expected": "设计磁边规则下能装成且能暴露自锁的砖组",
+          "wrongResult": "所有目标边可吸，但散块先形成另一个稳定闭环使目标无法达成",
+          "constraintQuote": "少数错误贴合会先把可转动的长边锁住，最后虽然每对边都能吸合，整片却围出无法补上的空腔。",
+          "whyRoutineFixFails": "同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/magnets.ts",
+          "action": "add",
+          "reason": "通用磁边配置和实物朝向。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/magneticContacts.ts",
+          "action": "add",
+          "reason": "稳定吸合及错接判据。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/lib/assemblyBranches.ts",
+          "action": "add",
+          "reason": "实际动作下多个吸合终态。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/assemblyView.ts",
+          "action": "add",
+          "reason": "逐次抓取和自锁原位复核。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/DisplayPanel.tsx",
+          "action": "modify",
+          "reason": "交付目标与反例局部的配置。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "给两种黄金砖各装上可选方向的磁性边，我想设计一套能从散块逐次吸成指定准晶局部的拼装实验。",
+          "expected": "设计磁边规则下能装成且能暴露自锁的砖组"
+        },
+        {
+          "kind": "boundary",
+          "steps": "少数错误贴合会先把可转动的长边锁住，最后虽然每对边都能吸合，整片却围出无法补上的空腔。",
+          "expected": "识别下述普通方案反例并保留正确结果。所有目标边可吸，但散块先形成另一个稳定闭环使目标无法达成"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#86 推箱托盘齿咬合形成整块，本题设计通用磁极让散件自组装且评估错接终态，动作不是仓库推箱",
+        "historicalLine": 171,
+        "nearestBatch": "本批gen-02 在现成残片反推落位，本题设计未制造的边规则"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "通用磁边配置和实物朝向。缺少此职责时无法完成题面对应的可观察结果。",
+          "稳定吸合及错接判据。缺少此职责时无法完成题面对应的可观察结果。",
+          "实际动作下多个吸合终态。缺少此职责时无法完成题面对应的可观察结果。",
+          "逐次抓取和自锁原位复核。缺少此职责时无法完成题面对应的可观察结果。",
+          "交付目标与反例局部的配置。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。同一类砖规则必须通用，局部吸合会排除后续抓取姿态并封空腔。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-01",
+      "goal": "让理想接边给出真实公差下共同装配范围",
+      "difficulty": "困难",
+      "itemSha256": "d5e552f7ad5a87bbeabbe600258b3c5758c4eb9a5bc24e0fe7595b523146f77b",
+      "categoryEvidence": "扩展当前真实生长、替换、接边或导出流程，并影响其原有业务结果。只以高精度理想共线长度计算，不表达公差和锁点。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "目前接边只检查理想几何，我要用有制造公差的实砖装出同一片图案。",
+        "attempt": "切换接边刻线并观察细分后的短边",
+        "observed": "只以高精度理想共线长度计算，不表达公差和锁点",
+        "expected": "让理想接边给出真实公差下共同装配范围",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "画布中的缝和导出的实际装配位置使用同一组可行结果，无解时保留原作品供继续编辑。",
+          "reason": "登记批次制造偏差。缺少此职责时无法完成题面对应的可观察结果。 共同装配误差域。缺少此职责时无法完成题面对应的可观察结果。 冲突环和补测输入。缺少此职责时无法完成题面对应的可观察结果。 按同一可行姿态显示缝隙。缺少此职责时无法完成题面对应的可观察结果。 输出真实安装和未决位置。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "每条缝单独都能靠近不代表整环同时有位置可放，逐边取最坏值也会把不可能同时发生的误差拼在一起。",
+          "reason": "共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "每条缝单独都能靠近不代表整环同时有位置可放，逐边取最坏值也会把不可能同时发生的误差拼在一起。",
+          "reason": "每缝都能单独压紧，但最后一条边与固定安装点矛盾"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "每条缝单独都能靠近不代表整环同时有位置可放，逐边取最坏值也会把不可能同时发生的误差拼在一起。",
+          "reasoning": "共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代",
+          "failureCase": "每缝都能单独压紧，但最后一条边与固定安装点矛盾"
+        }
+      ],
+      "designDecision": {
+        "tension": "共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代",
+        "baselineReuse": "只以高精度理想共线长度计算，不表达公差和锁点",
+        "simplestApproach": "对每条缝单独取最坏误差",
+        "remainingDecision": "共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "每缝都能单独压紧，但最后一条边与固定安装点矛盾",
+        "options": [
+          {
+            "approach": "对每条缝单独取最坏误差",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "每缝都能单独压紧，但最后一条边与固定安装点矛盾"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代"
+          }
+        ],
+        "counterexample": {
+          "steps": "每条缝单独都能靠近不代表整环同时有位置可放，逐边取最坏值也会把不可能同时发生的误差拼在一起。",
+          "expected": "让理想接边给出真实公差下共同装配范围",
+          "wrongResult": "每缝都能单独压紧，但最后一条边与固定安装点矛盾",
+          "constraintQuote": "每条缝单独都能靠近不代表整环同时有位置可放，逐边取最坏值也会把不可能同时发生的误差拼在一起。",
+          "whyRoutineFixFails": "共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/catalog.ts",
+          "action": "modify",
+          "reason": "登记批次制造偏差。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/toleranceClosure.ts",
+          "action": "add",
+          "reason": "共同装配误差域。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/ui/SeamPanel.tsx",
+          "action": "modify",
+          "reason": "冲突环和补测输入。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/draw.ts",
+          "action": "modify",
+          "reason": "按同一可行姿态显示缝隙。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "输出真实安装和未决位置。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "目前接边只检查理想几何，我要用有制造公差的实砖装出同一片图案。",
+          "expected": "让理想接边给出真实公差下共同装配范围"
+        },
+        {
+          "kind": "boundary",
+          "steps": "每条缝单独都能靠近不代表整环同时有位置可放，逐边取最坏值也会把不可能同时发生的误差拼在一起。",
+          "expected": "识别下述普通方案反例并保留正确结果。每缝都能单独压紧，但最后一条边与固定安装点矛盾"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#407 通用光学器材公差统计，本题闭环实体砖共享顶点与刀具误差的可同时装配性",
+        "historicalLine": 813,
+        "nearestBatch": "本批gen-01 是理想数学相位匹配，此题实际砖安装偏差"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "登记批次制造偏差。缺少此职责时无法完成题面对应的可观察结果。",
+          "共同装配误差域。缺少此职责时无法完成题面对应的可观察结果。",
+          "冲突环和补测输入。缺少此职责时无法完成题面对应的可观察结果。",
+          "按同一可行姿态显示缝隙。缺少此职责时无法完成题面对应的可观察结果。",
+          "输出真实安装和未决位置。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。共享刀具偏差与顶点位移相关，全环可行性不能由各边窗口相交替代。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-02",
+      "goal": "在固定库存中执行真实可抓取的局部返工",
+      "difficulty": "困难",
+      "itemSha256": "cfe651d85e8d50fb409512ad657def37be24c8f5e198cf59d3482ea8afabc332",
+      "categoryEvidence": "扩展当前真实生长、替换、接边或导出流程，并影响其原有业务结果。内部几何只要守恒就直接替换，无中间拆装。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "现有黄金细分能保持外边界，我想把它做成固定库存下可以在现场执行的返工。",
+        "attempt": "选一块细分并回并，随后补全前沿",
+        "observed": "内部几何只要守恒就直接替换，无中间拆装",
+        "expected": "在固定库存中执行真实可抓取的局部返工",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "只借库存里实际已归还的砖，预览可暂停在每一步检查周围接缝，导出返工单标出无法达到终态的首个具体阻碍。",
+          "reason": "库存实物与胶接朝向。缺少此职责时无法完成题面对应的可观察结果。 拆装动作状态。缺少此职责时无法完成题面对应的可观察结果。 夹持支承下求实际顺序。缺少此职责时无法完成题面对应的可观察结果。 显示中间开放边界。缺少此职责时无法完成题面对应的可观察结果。 暂停核对和交付返工单。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "新组合终态恰好填满原区，拆到一半时仍可能切断支撑桥，或者拿掉一块后才发现夹具挡住最后的长砖。",
+          "reason": "临时承重、抓取入口与回收实砖的先后必须同时满足"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "新组合终态恰好填满原区，拆到一半时仍可能切断支撑桥，或者拿掉一块后才发现夹具挡住最后的长砖。",
+          "reason": "整片终态拼得上，抽出最后长砖时被夹具挡住且库存尚没回收"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "新组合终态恰好填满原区，拆到一半时仍可能切断支撑桥，或者拿掉一块后才发现夹具挡住最后的长砖。",
+          "reasoning": "临时承重、抓取入口与回收实砖的先后必须同时满足",
+          "failureCase": "整片终态拼得上，抽出最后长砖时被夹具挡住且库存尚没回收"
+        }
+      ],
+      "designDecision": {
+        "tension": "临时承重、抓取入口与回收实砖的先后必须同时满足",
+        "baselineReuse": "内部几何只要守恒就直接替换，无中间拆装",
+        "simplestApproach": "终态扣库存后一次替换",
+        "remainingDecision": "临时承重、抓取入口与回收实砖的先后必须同时满足",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "整片终态拼得上，抽出最后长砖时被夹具挡住且库存尚没回收",
+        "options": [
+          {
+            "approach": "终态扣库存后一次替换",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "整片终态拼得上，抽出最后长砖时被夹具挡住且库存尚没回收"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "临时承重、抓取入口与回收实砖的先后必须同时满足"
+          }
+        ],
+        "counterexample": {
+          "steps": "新组合终态恰好填满原区，拆到一半时仍可能切断支撑桥，或者拿掉一块后才发现夹具挡住最后的长砖。",
+          "expected": "在固定库存中执行真实可抓取的局部返工",
+          "wrongResult": "整片终态拼得上，抽出最后长砖时被夹具挡住且库存尚没回收",
+          "constraintQuote": "新组合终态恰好填满原区，拆到一半时仍可能切断支撑桥，或者拿掉一块后才发现夹具挡住最后的长砖。",
+          "whyRoutineFixFails": "临时承重、抓取入口与回收实砖的先后必须同时满足"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/tiles/model/catalog.ts",
+          "action": "modify",
+          "reason": "库存实物与胶接朝向。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "action": "modify",
+          "reason": "拆装动作状态。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/lib/reworkOrder.ts",
+          "action": "add",
+          "reason": "夹持支承下求实际顺序。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/draw.ts",
+          "action": "modify",
+          "reason": "显示中间开放边界。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/DisplayPanel.tsx",
+          "action": "modify",
+          "reason": "暂停核对和交付返工单。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。临时承重、抓取入口与回收实砖的先后必须同时满足。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有黄金细分能保持外边界，我想把它做成固定库存下可以在现场执行的返工。",
+          "expected": "在固定库存中执行真实可抓取的局部返工"
+        },
+        {
+          "kind": "boundary",
+          "steps": "新组合终态恰好填满原区，拆到一半时仍可能切断支撑桥，或者拿掉一块后才发现夹具挡住最后的长砖。",
+          "expected": "识别下述普通方案反例并保留正确结果。整片终态拼得上，抽出最后长砖时被夹具挡住且库存尚没回收"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#562 裂口玻璃的承力连接，本题从现有拼装中按可抓入口拆出再装入，终态连接合格不足以执行返工",
+        "historicalLine": 1170,
+        "nearestBatch": "本批gen-06 整板切离制造，本题使用既有成品回收实砖"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "库存实物与胶接朝向。缺少此职责时无法完成题面对应的可观察结果。",
+          "拆装动作状态。缺少此职责时无法完成题面对应的可观察结果。",
+          "夹持支承下求实际顺序。缺少此职责时无法完成题面对应的可观察结果。",
+          "显示中间开放边界。缺少此职责时无法完成题面对应的可观察结果。",
+          "暂停核对和交付返工单。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。临时承重、抓取入口与回收实砖的先后必须同时满足。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-03",
+      "goal": "给有限余砖的生长提供整片完成性见证",
+      "difficulty": "困难",
+      "itemSha256": "01c988bfd38f290940ca3fed2ecd38279f5fecb6350ca378ceb79809061631ac",
+      "categoryEvidence": "扩展当前真实生长、替换、接边或导出流程，并影响其原有业务结果。基线只从一个预定完整图择下块，不支持用户轮廓和贯通带。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "现在从中心接一块就能继续生长，我希望在有限砖量下为指定外轮廓长出一片始终可连接的装饰。",
+        "attempt": "连续按两种砖型生长并补全前沿",
+        "observed": "基线只从一个预定完整图择下块，不支持用户轮廓和贯通带",
+        "expected": "给有限余砖的生长提供整片完成性见证",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "真正提交一块或做一次局部细分后，以实际余量重验剩下区域，播放和下载能回看哪一步首次失去可完成性。",
+          "reason": "实际目标轮廓和余量。缺少此职责时无法完成题面对应的可观察结果。 全域补全及未知分支。缺少此职责时无法完成题面对应的可观察结果。 接入见证或未决操作。缺少此职责时无法完成题面对应的可观察结果。 指定贯通带和锁边规则。缺少此职责时无法完成题面对应的可观察结果。 显示首次失去可完成性的位置。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "眼前同时合法的两处接入，可能各自把后续必需的另一种砖困在窄口外；逐个填最近空位最后会出现只剩同型砖的死端。",
+          "reason": "局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "眼前同时合法的两处接入，可能各自把后续必需的另一种砖困在窄口外；逐个填最近空位最后会出现只剩同型砖的死端。",
+          "reason": "两处都可接单片，先接近处后另一型砖无法越过窄口"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "眼前同时合法的两处接入，可能各自把后续必需的另一种砖困在窄口外；逐个填最近空位最后会出现只剩同型砖的死端。",
+          "reasoning": "局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存",
+          "failureCase": "两处都可接单片，先接近处后另一型砖无法越过窄口"
+        }
+      ],
+      "designDecision": {
+        "tension": "局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存",
+        "baselineReuse": "基线只从一个预定完整图择下块，不支持用户轮廓和贯通带",
+        "simplestApproach": "每次贪心接最近合法片",
+        "remainingDecision": "局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "两处都可接单片，先接近处后另一型砖无法越过窄口",
+        "options": [
+          {
+            "approach": "每次贪心接最近合法片",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "两处都可接单片，先接近处后另一型砖无法越过窄口"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存"
+          }
+        ],
+        "counterexample": {
+          "steps": "眼前同时合法的两处接入，可能各自把后续必需的另一种砖困在窄口外；逐个填最近空位最后会出现只剩同型砖的死端。",
+          "expected": "给有限余砖的生长提供整片完成性见证",
+          "wrongResult": "两处都可接单片，先接近处后另一型砖无法越过窄口",
+          "constraintQuote": "眼前同时合法的两处接入，可能各自把后续必需的另一种砖困在窄口外；逐个填最近空位最后会出现只剩同型砖的死端。",
+          "whyRoutineFixFails": "局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/growth/model/initial.ts",
+          "action": "modify",
+          "reason": "实际目标轮廓和余量。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/lib/completion.ts",
+          "action": "add",
+          "reason": "全域补全及未知分支。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/growth/ui/GrowthPanel.tsx",
+          "action": "modify",
+          "reason": "接入见证或未决操作。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/model/report.ts",
+          "action": "modify",
+          "reason": "指定贯通带和锁边规则。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/PatternCanvas.tsx",
+          "action": "modify",
+          "reason": "显示首次失去可完成性的位置。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现在从中心接一块就能继续生长，我希望在有限砖量下为指定外轮廓长出一片始终可连接的装饰。",
+          "expected": "给有限余砖的生长提供整片完成性见证"
+        },
+        {
+          "kind": "boundary",
+          "steps": "眼前同时合法的两处接入，可能各自把后续必需的另一种砖困在窄口外；逐个填最近空位最后会出现只剩同型砖的死端。",
+          "expected": "识别下述普通方案反例并保留正确结果。两处都可接单片，先接近处后另一型砖无法越过窄口"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#1 消除游戏最少重排保留晶石，本题实体砖形和贯通几何下的有限库存无洞补全",
+        "historicalLine": 1,
+        "nearestBatch": "本批gen-10 磁性散块可能自锁，本题只有几何与库存无动力"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "实际目标轮廓和余量。缺少此职责时无法完成题面对应的可观察结果。",
+          "全域补全及未知分支。缺少此职责时无法完成题面对应的可观察结果。",
+          "接入见证或未决操作。缺少此职责时无法完成题面对应的可观察结果。",
+          "指定贯通带和锁边规则。缺少此职责时无法完成题面对应的可观察结果。",
+          "显示首次失去可完成性的位置。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。局部合法会共同消耗异型砖或关窄口，需查完整剩余区域的几何和库存。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-04",
+      "goal": "在现有导出中验证实际印刷网点与细缝",
+      "difficulty": "困难",
+      "itemSha256": "51599e40304244caadfd08d84191741c9083b850db700f2ba93f6ed5a0b0cf43",
+      "categoryEvidence": "扩展当前真实生长、替换、接边或导出流程，并影响其原有业务结果。在精确几何上直接高分辨率绘图，没有墨色点阵。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "请让现有 PNG 导出能为指定印刷机做网点预检。",
+        "attempt": "改变裁框和倍率导出PNG",
+        "observed": "在精确几何上直接高分辨率绘图，没有墨色点阵",
+        "expected": "在现有导出中验证实际印刷网点与细缝",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "局部替换或裁框改变后重验相关频带，导出实际点阵及支持该选择的误差范围。",
+          "reason": "印刷网角墨点和套准范围。缺少此职责时无法完成题面对应的可观察结果。 实际墨点形状和面积。缺少此职责时无法完成题面对应的可观察结果。 细砖缝可读性。缺少此职责时无法完成题面对应的可观察结果。 正常距离和点阵对照。缺少此职责时无法完成题面对应的可观察结果。 同设置实际点阵交付。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "相同的屏幕图案在不同网角可能长出低频条带，直接加分辨率不能消掉两层实际网点叠出的拍纹；把网点全部打散又会让那条窄缝并起来。",
+          "reason": "物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "相同的屏幕图案在不同网角可能长出低频条带，直接加分辨率不能消掉两层实际网点叠出的拍纹；把网点全部打散又会让那条窄缝并起来。",
+          "reason": "同屏图在两个实际网角分别假条带和细缝合并"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "相同的屏幕图案在不同网角可能长出低频条带，直接加分辨率不能消掉两层实际网点叠出的拍纹；把网点全部打散又会让那条窄缝并起来。",
+          "reasoning": "物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连",
+          "failureCase": "同屏图在两个实际网角分别假条带和细缝合并"
+        }
+      ],
+      "designDecision": {
+        "tension": "物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连",
+        "baselineReuse": "在精确几何上直接高分辨率绘图，没有墨色点阵",
+        "simplestApproach": "超采样渲染后统一缩小",
+        "remainingDecision": "物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "同屏图在两个实际网角分别假条带和细缝合并",
+        "options": [
+          {
+            "approach": "超采样渲染后统一缩小",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "同屏图在两个实际网角分别假条带和细缝合并"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连"
+          }
+        ],
+        "counterexample": {
+          "steps": "相同的屏幕图案在不同网角可能长出低频条带，直接加分辨率不能消掉两层实际网点叠出的拍纹；把网点全部打散又会让那条窄缝并起来。",
+          "expected": "在现有导出中验证实际印刷网点与细缝",
+          "wrongResult": "同屏图在两个实际网角分别假条带和细缝合并",
+          "constraintQuote": "相同的屏幕图案在不同网角可能长出低频条带，直接加分辨率不能消掉两层实际网点叠出的拍纹；把网点全部打散又会让那条窄缝并起来。",
+          "whyRoutineFixFails": "物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/exhibition/model/printSettings.ts",
+          "action": "add",
+          "reason": "印刷网角墨点和套准范围。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/halftone.ts",
+          "action": "add",
+          "reason": "实际墨点形状和面积。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/lib/printSeams.ts",
+          "action": "add",
+          "reason": "细砖缝可读性。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/DisplayPanel.tsx",
+          "action": "modify",
+          "reason": "正常距离和点阵对照。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "同设置实际点阵交付。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "请让现有 PNG 导出能为指定印刷机做网点预检。",
+          "expected": "在现有导出中验证实际印刷网点与细缝"
+        },
+        {
+          "kind": "boundary",
+          "steps": "相同的屏幕图案在不同网角可能长出低频条带，直接加分辨率不能消掉两层实际网点叠出的拍纹；把网点全部打散又会让那条窄缝并起来。",
+          "expected": "识别下述普通方案反例并保留正确结果。同屏图在两个实际网角分别假条带和细缝合并"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#696 观察窗显示采样与原始拍纹，本题实体印刷网点制造方案和墨点稳定阈值，输出是点阵而非观察资格",
+        "historicalLine": 1596,
+        "nearestBatch": "本批gen-08 探测器散射角谱，此题纸面墨色并按阅读距离检验"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "印刷网角墨点和套准范围。缺少此职责时无法完成题面对应的可观察结果。",
+          "实际墨点形状和面积。缺少此职责时无法完成题面对应的可观察结果。",
+          "细砖缝可读性。缺少此职责时无法完成题面对应的可观察结果。",
+          "正常距离和点阵对照。缺少此职责时无法完成题面对应的可观察结果。",
+          "同设置实际点阵交付。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。物理网点交叠可造低频拍纹，分散网点会使受保护细缝失连。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-05",
+      "goal": "判定实际细分后的区域是否来自同一粗尺度砖",
+      "difficulty": "困难",
+      "itemSha256": "29a2acf0b4ffb608a696c58a84dd00831adb247682ed33aaff1b2bc89ac9ebc9",
+      "categoryEvidence": "扩展当前真实生长、替换、接边或导出流程，并影响其原有业务结果。仅单块可按记载回并，不支持照片跨尺度圈选和多粗砖歧义。本题从同一基线独立开展。",
+      "baselineGap": {
+        "quote": "我会把现有局部细分连续做几次，再从照片里圈一片图案，想判断它是否真的对应原作的某个较粗尺度。",
+        "attempt": "连续细分后查看其深度并回并",
+        "observed": "仅单块可按记载回并，不支持照片跨尺度圈选和多粗砖歧义",
+        "expected": "判定实际细分后的区域是否来自同一粗尺度砖",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "补入一块边缘后更新可成立的解释，导出报告区分几何相似、确有同一替换来源和证据不足。",
+          "reason": "保留可查询真实替换来源。缺少此职责时无法完成题面对应的可观察结果。 多粗片与照片歧义联合求解。缺少此职责时无法完成题面对应的可观察结果。 跨尺度外边和缺测对应。缺少此职责时无法完成题面对应的可观察结果。 细粗和实际步骤联查。缺少此职责时无法完成题面对应的可观察结果。 交付三类可证关系。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "同样的五角花在两个尺度上都很像，但只对齐中心会把粗层跨边的三块误当成同一个后代。",
+          "reason": "重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "同样的五角花在两个尺度上都很像，但只对齐中心会把粗层跨边的三块误当成同一个后代。",
+          "reason": "只对齐五角中心会将来自相邻三块的细砖误认成一块后代"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "同样的五角花在两个尺度上都很像，但只对齐中心会把粗层跨边的三块误当成同一个后代。",
+          "reasoning": "重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合",
+          "failureCase": "只对齐五角中心会将来自相邻三块的细砖误认成一块后代"
+        }
+      ],
+      "designDecision": {
+        "tension": "重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合",
+        "baselineReuse": "仅单块可按记载回并，不支持照片跨尺度圈选和多粗砖歧义",
+        "simplestApproach": "把两个局部图旋转缩放后最高分配准",
+        "remainingDecision": "重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合",
+        "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
+        "correctnessImpact": "只对齐五角中心会将来自相邻三块的细砖误认成一块后代",
+        "options": [
+          {
+            "approach": "把两个局部图旋转缩放后最高分配准",
+            "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
+            "cost": "只对齐五角中心会将来自相邻三块的细砖误认成一块后代"
+          },
+          {
+            "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
+            "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
+            "cost": "重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合"
+          }
+        ],
+        "counterexample": {
+          "steps": "同样的五角花在两个尺度上都很像，但只对齐中心会把粗层跨边的三块误当成同一个后代。",
+          "expected": "判定实际细分后的区域是否来自同一粗尺度砖",
+          "wrongResult": "只对齐五角中心会将来自相邻三块的细砖误认成一块后代",
+          "constraintQuote": "同样的五角花在两个尺度上都很像，但只对齐中心会把粗层跨边的三块误当成同一个后代。",
+          "whyRoutineFixFails": "重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/tiles/lib/subdivide.ts",
+          "quote": "export function subdivide"
+        },
+        {
+          "path": "src/features/matching/lib/edges.ts",
+          "quote": "export function joins"
+        },
+        {
+          "path": "src/features/growth/lib/candidates.ts",
+          "quote": "export function candidates"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "quote": "export function refine"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "quote": "export async function exportPng"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "action": "modify",
+          "reason": "保留可查询真实替换来源。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/lib/scaleCorrespondence.ts",
+          "action": "add",
+          "reason": "多粗片与照片歧义联合求解。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/matching/model/report.ts",
+          "action": "modify",
+          "reason": "跨尺度外边和缺测对应。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/PatternCanvas.tsx",
+          "action": "modify",
+          "reason": "细粗和实际步骤联查。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "交付三类可证关系。缺少此职责时无法完成题面对应的可观察结果。"
+        }
+      ],
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我会把现有局部细分连续做几次，再从照片里圈一片图案，想判断它是否真的对应原作的某个较粗尺度。",
+          "expected": "判定实际细分后的区域是否来自同一粗尺度砖"
+        },
+        {
+          "kind": "boundary",
+          "steps": "同样的五角花在两个尺度上都很像，但只对齐中心会把粗层跨边的三块误当成同一个后代。",
+          "expected": "识别下述普通方案反例并保留正确结果。只对齐五角中心会将来自相邻三块的细砖误认成一块后代"
+        }
+      ],
+      "duplicates": {
+        "nearestHistorical": "#636 细胞宏格编码验证另一自动机，本题已发生的实体砖细分与残缺照片来源判定，没有演化规则等价",
+        "historicalLine": 1408,
+        "nearestBatch": "本批gen-02 同尺度残片刚体落位，本题跨几何尺度和真实替换谱系"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保留可查询真实替换来源。缺少此职责时无法完成题面对应的可观察结果。",
+          "多粗片与照片歧义联合求解。缺少此职责时无法完成题面对应的可观察结果。",
+          "跨尺度外边和缺测对应。缺少此职责时无法完成题面对应的可观察结果。",
+          "细粗和实际步骤联查。缺少此职责时无法完成题面对应的可观察结果。",
+          "交付三类可证关系。缺少此职责时无法完成题面对应的可观察结果。"
+        ],
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。重复花形和跨边后代使几何相似不等于同来源，半边缺失影响整体粗片组合。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    }
+  ]
+}

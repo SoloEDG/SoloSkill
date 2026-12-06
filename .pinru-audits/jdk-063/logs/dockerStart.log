@@ -1,0 +1,10 @@
+Command: docker compose -p jdk063-audit up -d --no-build
+ Network jdk063-audit_default Creating 
+ Network jdk063-audit_default Creating 
+ Network jdk063-audit_default Created 
+ Network jdk063-audit_default Created 
+ Container jdk063-audit-mycelium-1 Creating 
+ Container jdk063-audit-mycelium-1 Created 
+ Container jdk063-audit-mycelium-1 Starting 
+ Container jdk063-audit-mycelium-1 Started 
+Exit: 0

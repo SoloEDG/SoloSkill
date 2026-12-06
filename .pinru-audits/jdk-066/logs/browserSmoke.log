@@ -1,0 +1,6 @@
+Command: node browser.mjs
+container→gates→grains: closed gates retain all grains, opening flows and counts update
+grains→goals: bins meet targets, acceptance halts flow; downloaded 84 unique particles and solved snapshot
+gravity→grains→goals: reversing direction drains bins and invalidates success [ '34 / 32', '34 / 32' ] [ '0 / 32', '0 / 32' ]
+reset restores closed gates/down gravity/zero bins; level change resets all. HTTP/assets/fallback,375px no overflow, app errors0
+Exit: 0

@@ -1,0 +1,19 @@
+Command: docker compose -p jdk064-audit config
+name: jdk064-audit
+services:
+  archive:
+    build:
+      context: /Users/cool/work/self-project/solo/SoloSkill/origin-project/jdk-064
+      dockerfile: Dockerfile
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "8064"
+        protocol: tcp
+networks:
+  default:
+    name: jdk064-audit_default
+Exit: 0

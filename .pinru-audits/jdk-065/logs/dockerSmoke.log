@@ -1,0 +1,4 @@
+Command: docker compose -p jdk065-audit ps
+NAME                      IMAGE                   COMMAND                  SERVICE    CREATED                  STATUS                  PORTS
+jdk065-audit-workshop-1   jdk065-audit-workshop   "/docker-entrypoint.…"   workshop   Less than a second ago   Up Less than a second   127.0.0.1:8065->80/tcp
+Exit: 0

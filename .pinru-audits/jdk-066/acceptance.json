@@ -1,0 +1,1926 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "21a8d3aa428e8c2e744f9ee93f3bd9f2e7fea9f3bb735645fd7afb031578e6d0",
+  "promptSha256": "e772e5af6f7c525884d0f4e7c7cbdf0057096aa6b3599a460a7ec9bcd87f3141",
+  "status": "pending-independent-and-p6",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "用户沿用上一批10/5/0题数"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk-066-1206-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk-066-1206-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose -p jdk-066-1206-audit ps",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "capacityLog": "capacity.md",
+    "pureFrontend": "格点粒子、计量仓和关卡状态由浏览器计算，保存和导出使用本地下载。Docker 只静态提供页面。",
+    "cohesion": "container持有墙和仓几何，grains持有颗粒与步进，gravity控制方向，gates管理通道，goals统计实际库存与验收。",
+    "responsibilities": {
+      "container": "容器墙体和计量仓几何",
+      "grains": "粒子状态、移动及画布",
+      "gravity": "重力旋转和定时流动",
+      "gates": "闸板状态、合法开闭和阻流",
+      "goals": "关卡加载、库存计数、验收与下载"
+    },
+    "interactions": [
+      {
+        "from": "container",
+        "to": "grains",
+        "steps": "加载容器并启动流动",
+        "expected": "粒子受到墙体和闸口约束",
+        "observed": "84颗粒无穿墙并形成双仓分布",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "gates",
+        "to": "grains",
+        "steps": "关闭闸门阻流再开闸",
+        "expected": "粒子分别停留和继续移动",
+        "observed": "关闭时计量零，开启后两仓达到目标",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "gravity",
+        "to": "goals",
+        "steps": "完成计量后转向180度并继续流动",
+        "expected": "仓内实际颗粒倒流且成功状态失效",
+        "observed": "两个仓计量从34降为0，完成标记清除",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "review": {
+    "author": "/root",
+    "reviewer": "/root/scroll_064",
+    "independent": true,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "difficulty": "困难",
+      "goal": "异粒径筛分与承载架桥",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "我想用两层可更换筛网把粗砂和细砂送进不同计量仓。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "异粒径筛分与承载架桥",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "只看两个筛孔的名义宽度会把错位后形成的窄缝当成正常开口。",
+          "reason": "中心占格不能保证实体互不穿越或粗粒承载细粒。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "关卡可以按各仓粗细比例判定，不能用总粒数代替每种粒径的结果。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "只看两个筛孔的名义宽度会把错位后形成的窄缝当成正常开口。",
+          "reason": "承载链可能改变筛分次序和之后进料。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "只看两个筛孔的名义宽度会把错位后形成的窄缝当成正常开口。",
+          "reasoning": "承载链可能改变筛分次序和之后进料。",
+          "failureCase": "中心占格不能保证实体互不穿越或粗粒承载细粒。"
+        }
+      ],
+      "designDecision": {
+        "tension": "承载链可能改变筛分次序和之后进料。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "中心占格不能保证实体互不穿越或粗粒承载细粒。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "按直径和间隙判定大小粒通过，再用共同受力约束找架桥。",
+        "remainingDecision": "承载链可能改变筛分次序和之后进料。",
+        "options": [
+          {
+            "approach": "按直径和间隙判定大小粒通过，再用共同受力约束找架桥。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "中心占格不能保证实体互不穿越或粗粒承载细粒。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "承载链可能改变筛分次序和之后进料。"
+          }
+        ],
+        "counterexample": {
+          "steps": "只看两个筛孔的名义宽度会把错位后形成的窄缝当成正常开口。",
+          "expected": "异粒径筛分与承载架桥",
+          "wrongResult": "中心占格不能保证实体互不穿越或粗粒承载细粒。",
+          "constraintQuote": "只看两个筛孔的名义宽度会把错位后形成的窄缝当成正常开口。",
+          "whyRoutineFixFails": "承载链可能改变筛分次序和之后进料。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/container/lib/shape.ts",
+          "action": "add",
+          "reason": "处理异粒径筛分与承载架桥的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/model/seed.ts",
+          "action": "add",
+          "reason": "处理异粒径筛分与承载架桥的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理异粒径筛分与承载架桥的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理异粒径筛分与承载架桥的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理异粒径筛分与承载架桥的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。承载链可能改变筛分次序和之后进料。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想用两层可更换筛网把粗砂和细砂送进不同计量仓。",
+          "expected": "异粒径筛分与承载架桥"
+        },
+        {
+          "kind": "boundary",
+          "steps": "只看两个筛孔的名义宽度会把错位后形成的窄缝当成正常开口。",
+          "expected": "中心占格不能保证实体互不穿越或粗粒承载细粒。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "异粒径筛分与承载架桥",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-02",
+      "difficulty": "困难",
+      "goal": "透水滤层压差与反冲冲蚀",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "窄仓壁有一条能透水但挡砂的滤层。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "透水滤层压差与反冲冲蚀",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "输入滤层位置、孔径、进水脉冲和有限排水口；同一个入口水量可以先润湿砂体，也可以在滤层两侧积成压力。",
+          "reason": "相同水量但不同脉冲可在不同位置冲穿。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "两个同水量但脉冲间隔不同的实验要有不同的堵塞或贯通结论，液体与颗粒各自守恒，未观测的孔隙通道保留为不确定区。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "输入滤层位置、孔径、进水脉冲和有限排水口；同一个入口水量可以先润湿砂体，也可以在滤层两侧积成压力。",
+          "reason": "堵塞反过来改写下一步压力泄放。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "输入滤层位置、孔径、进水脉冲和有限排水口；同一个入口水量可以先润湿砂体，也可以在滤层两侧积成压力。",
+          "reasoning": "堵塞反过来改写下一步压力泄放。",
+          "failureCase": "相同水量但不同脉冲可在不同位置冲穿。"
+        }
+      ],
+      "designDecision": {
+        "tension": "堵塞反过来改写下一步压力泄放。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "相同水量但不同脉冲可在不同位置冲穿。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "守恒液体库存，过滤细粒并累计压差与冲蚀。",
+        "remainingDecision": "堵塞反过来改写下一步压力泄放。",
+        "options": [
+          {
+            "approach": "守恒液体库存，过滤细粒并累计压差与冲蚀。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "相同水量但不同脉冲可在不同位置冲穿。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "堵塞反过来改写下一步压力泄放。"
+          }
+        ],
+        "counterexample": {
+          "steps": "输入滤层位置、孔径、进水脉冲和有限排水口；同一个入口水量可以先润湿砂体，也可以在滤层两侧积成压力。",
+          "expected": "透水滤层压差与反冲冲蚀",
+          "wrongResult": "相同水量但不同脉冲可在不同位置冲穿。",
+          "constraintQuote": "输入滤层位置、孔径、进水脉冲和有限排水口；同一个入口水量可以先润湿砂体，也可以在滤层两侧积成压力。",
+          "whyRoutineFixFails": "堵塞反过来改写下一步压力泄放。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/container/model/levelShape.ts",
+          "action": "add",
+          "reason": "处理透水滤层压差与反冲冲蚀的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/container/lib/shape.ts",
+          "action": "add",
+          "reason": "处理透水滤层压差与反冲冲蚀的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理透水滤层压差与反冲冲蚀的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理透水滤层压差与反冲冲蚀的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理透水滤层压差与反冲冲蚀的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。堵塞反过来改写下一步压力泄放。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "窄仓壁有一条能透水但挡砂的滤层。",
+          "expected": "透水滤层压差与反冲冲蚀"
+        },
+        {
+          "kind": "boundary",
+          "steps": "输入滤层位置、孔径、进水脉冲和有限排水口；同一个入口水量可以先润湿砂体，也可以在滤层两侧积成压力。",
+          "expected": "相同水量但不同脉冲可在不同位置冲穿。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "透水滤层压差与反冲冲蚀",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-03",
+      "difficulty": "困难",
+      "goal": "温度驱动蜡粒软化变形",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "我想让少量水汽让细砂在一段窄缝上形成短暂的毛细团聚，随后干燥再散开。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "温度驱动蜡粒软化变形",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "只提高摩擦系数会让干砂同样黏住，按颜色画团块又不改变后续流动。",
+          "reason": "先软化再冷却与转向时加热卡缝不同。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "目标计量和过程导出核对水分与砂粒质量。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "只提高摩擦系数会让干砂同样黏住，按颜色画团块又不改变后续流动。",
+          "reason": "相变形状与粒子接触耦合。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "只提高摩擦系数会让干砂同样黏住，按颜色画团块又不改变后续流动。",
+          "reasoning": "相变形状与粒子接触耦合。",
+          "failureCase": "先软化再冷却与转向时加热卡缝不同。"
+        }
+      ],
+      "designDecision": {
+        "tension": "相变形状与粒子接触耦合。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "先软化再冷却与转向时加热卡缝不同。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "按遮挡热史改变蜡粒形状并冷却恢复。",
+        "remainingDecision": "相变形状与粒子接触耦合。",
+        "options": [
+          {
+            "approach": "按遮挡热史改变蜡粒形状并冷却恢复。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "先软化再冷却与转向时加热卡缝不同。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "相变形状与粒子接触耦合。"
+          }
+        ],
+        "counterexample": {
+          "steps": "只提高摩擦系数会让干砂同样黏住，按颜色画团块又不改变后续流动。",
+          "expected": "温度驱动蜡粒软化变形",
+          "wrongResult": "先软化再冷却与转向时加热卡缝不同。",
+          "constraintQuote": "只提高摩擦系数会让干砂同样黏住，按颜色画团块又不改变后续流动。",
+          "whyRoutineFixFails": "相变形状与粒子接触耦合。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/container/lib/shape.ts",
+          "action": "add",
+          "reason": "处理温度驱动蜡粒软化变形的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/model/seed.ts",
+          "action": "add",
+          "reason": "处理温度驱动蜡粒软化变形的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理温度驱动蜡粒软化变形的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gravity/model/useClock.ts",
+          "action": "add",
+          "reason": "处理温度驱动蜡粒软化变形的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理温度驱动蜡粒软化变形的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。相变形状与粒子接触耦合。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想让少量水汽让细砂在一段窄缝上形成短暂的毛细团聚，随后干燥再散开。",
+          "expected": "温度驱动蜡粒软化变形"
+        },
+        {
+          "kind": "boundary",
+          "steps": "只提高摩擦系数会让干砂同样黏住，按颜色画团块又不改变后续流动。",
+          "expected": "先软化再冷却与转向时加热卡缝不同。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "温度驱动蜡粒软化变形",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-04",
+      "difficulty": "困难",
+      "goal": "气腔与颗粒的压力做功",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "关卡中有两只空气腔，中间由细管和单向阀相连。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "气腔与颗粒的压力做功",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "每侧气体温度和可用容积都有限，开阀会把压力传到对侧，同时也可能吹起尚未入仓的细砂。",
+          "reason": "先存压后开阀与开阀时压缩推动不同方向。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用独立压力读数核对一个未参与驱动的气腔，漏气或压力无法区分时，目标完成状态不能仅按已落入的颜色计数通过。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "每侧气体温度和可用容积都有限，开阀会把压力传到对侧，同时也可能吹起尚未入仓的细砂。",
+          "reason": "阀序与颗粒占据容积共同改变气腔压力。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "每侧气体温度和可用容积都有限，开阀会把压力传到对侧，同时也可能吹起尚未入仓的细砂。",
+          "reasoning": "阀序与颗粒占据容积共同改变气腔压力。",
+          "failureCase": "先存压后开阀与开阀时压缩推动不同方向。"
+        }
+      ],
+      "designDecision": {
+        "tension": "阀序与颗粒占据容积共同改变气腔压力。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "先存压后开阀与开阀时压缩推动不同方向。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "守恒两侧气体并跨阀估算压缩膨胀与砂体受力。",
+        "remainingDecision": "阀序与颗粒占据容积共同改变气腔压力。",
+        "options": [
+          {
+            "approach": "守恒两侧气体并跨阀估算压缩膨胀与砂体受力。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "先存压后开阀与开阀时压缩推动不同方向。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "阀序与颗粒占据容积共同改变气腔压力。"
+          }
+        ],
+        "counterexample": {
+          "steps": "每侧气体温度和可用容积都有限，开阀会把压力传到对侧，同时也可能吹起尚未入仓的细砂。",
+          "expected": "气腔与颗粒的压力做功",
+          "wrongResult": "先存压后开阀与开阀时压缩推动不同方向。",
+          "constraintQuote": "每侧气体温度和可用容积都有限，开阀会把压力传到对侧，同时也可能吹起尚未入仓的细砂。",
+          "whyRoutineFixFails": "阀序与颗粒占据容积共同改变气腔压力。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/container/model/levelShape.ts",
+          "action": "add",
+          "reason": "处理气腔与颗粒的压力做功的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gates/lib/switch.ts",
+          "action": "add",
+          "reason": "处理气腔与颗粒的压力做功的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理气腔与颗粒的压力做功的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理气腔与颗粒的压力做功的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理气腔与颗粒的压力做功的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。阀序与颗粒占据容积共同改变气腔压力。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "关卡中有两只空气腔，中间由细管和单向阀相连。",
+          "expected": "气腔与颗粒的压力做功"
+        },
+        {
+          "kind": "boundary",
+          "steps": "每侧气体温度和可用容积都有限，开阀会把压力传到对侧，同时也可能吹起尚未入仓的细砂。",
+          "expected": "先存压后开阀与开阀时压缩推动不同方向。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "气腔与颗粒的压力做功",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-05",
+      "difficulty": "困难",
+      "goal": "有限传送带清堵",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "顶部有一条带齿的传送带，容器旋转时它可以从堵塞口抽走少量颗粒，再送入另一端。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "有限传送带清堵",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两个堵塞处各自都能清空，但共用传送带时先抽近处会改变远处的松动和下落顺序。",
+          "reason": "运输中切向不能瞬移到仓。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用两处同样体积、不同承载链的堵塞案例比较为何可搬运粒数不同，关卡清算要核对带上、途中和仓内的总量。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两个堵塞处各自都能清空，但共用传送带时先抽近处会改变远处的松动和下落顺序。",
+          "reason": "在途颗粒、闸门、重力和目标库存共用事件。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两个堵塞处各自都能清空，但共用传送带时先抽近处会改变远处的松动和下落顺序。",
+          "reasoning": "在途颗粒、闸门、重力和目标库存共用事件。",
+          "failureCase": "运输中切向不能瞬移到仓。"
+        }
+      ],
+      "designDecision": {
+        "tension": "在途颗粒、闸门、重力和目标库存共用事件。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "运输中切向不能瞬移到仓。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "有上限带长与承载，逐粒标识实际在途物料。",
+        "remainingDecision": "在途颗粒、闸门、重力和目标库存共用事件。",
+        "options": [
+          {
+            "approach": "有上限带长与承载，逐粒标识实际在途物料。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "运输中切向不能瞬移到仓。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "在途颗粒、闸门、重力和目标库存共用事件。"
+          }
+        ],
+        "counterexample": {
+          "steps": "两个堵塞处各自都能清空，但共用传送带时先抽近处会改变远处的松动和下落顺序。",
+          "expected": "有限传送带清堵",
+          "wrongResult": "运输中切向不能瞬移到仓。",
+          "constraintQuote": "两个堵塞处各自都能清空，但共用传送带时先抽近处会改变远处的松动和下落顺序。",
+          "whyRoutineFixFails": "在途颗粒、闸门、重力和目标库存共用事件。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/grains/model/seed.ts",
+          "action": "add",
+          "reason": "处理有限传送带清堵的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理有限传送带清堵的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gates/lib/switch.ts",
+          "action": "add",
+          "reason": "处理有限传送带清堵的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/model/levels.ts",
+          "action": "add",
+          "reason": "处理有限传送带清堵的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/ui/GoalPanel.tsx",
+          "action": "add",
+          "reason": "处理有限传送带清堵的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。在途颗粒、闸门、重力和目标库存共用事件。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "顶部有一条带齿的传送带，容器旋转时它可以从堵塞口抽走少量颗粒，再送入另一端。",
+          "expected": "有限传送带清堵"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两个堵塞处各自都能清空，但共用传送带时先抽近处会改变远处的松动和下落顺序。",
+          "expected": "运输中切向不能瞬移到仓。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "有限传送带清堵",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-06",
+      "difficulty": "困难",
+      "goal": "壁片湿干吸附",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "添加一组会随液体润湿后吸附细砂的粗糙壁片。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "壁片湿干吸附",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请把有限壁片装到现有容器，逐步观察同一砂堆在干态、润湿和转向后如何改变通道。",
+          "reason": "同一吸附粒随实体移动不可留在旧坐标。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用粒子落仓的实际数量核对壁面吸附与释放质量，拆下一片后未释放的砂要随该片留存，不能算作凭空回仓。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请把有限壁片装到现有容器，逐步观察同一砂堆在干态、润湿和转向后如何改变通道。",
+          "reason": "干湿循环与位置改变释放/吸附粒子。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请把有限壁片装到现有容器，逐步观察同一砂堆在干态、润湿和转向后如何改变通道。",
+          "reasoning": "干湿循环与位置改变释放/吸附粒子。",
+          "failureCase": "同一吸附粒随实体移动不可留在旧坐标。"
+        }
+      ],
+      "designDecision": {
+        "tension": "干湿循环与位置改变释放/吸附粒子。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "同一吸附粒随实体移动不可留在旧坐标。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "记录墙面吸附量，壁片交换连同颗粒迁移。",
+        "remainingDecision": "干湿循环与位置改变释放/吸附粒子。",
+        "options": [
+          {
+            "approach": "记录墙面吸附量，壁片交换连同颗粒迁移。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "同一吸附粒随实体移动不可留在旧坐标。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "干湿循环与位置改变释放/吸附粒子。"
+          }
+        ],
+        "counterexample": {
+          "steps": "请把有限壁片装到现有容器，逐步观察同一砂堆在干态、润湿和转向后如何改变通道。",
+          "expected": "壁片湿干吸附",
+          "wrongResult": "同一吸附粒随实体移动不可留在旧坐标。",
+          "constraintQuote": "请把有限壁片装到现有容器，逐步观察同一砂堆在干态、润湿和转向后如何改变通道。",
+          "whyRoutineFixFails": "干湿循环与位置改变释放/吸附粒子。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/container/model/levelShape.ts",
+          "action": "add",
+          "reason": "处理壁片湿干吸附的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gates/lib/switch.ts",
+          "action": "add",
+          "reason": "处理壁片湿干吸附的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理壁片湿干吸附的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理壁片湿干吸附的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理壁片湿干吸附的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。干湿循环与位置改变释放/吸附粒子。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "添加一组会随液体润湿后吸附细砂的粗糙壁片。",
+          "expected": "壁片湿干吸附"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请把有限壁片装到现有容器，逐步观察同一砂堆在干态、润湿和转向后如何改变通道。",
+          "expected": "同一吸附粒随实体移动不可留在旧坐标。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "壁片湿干吸附",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-07",
+      "difficulty": "困难",
+      "goal": "遮挡下多视角颗粒身份",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "我想追踪两种同色但来源不同的砂料在转仓过程中如何混合。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "遮挡下多视角颗粒身份",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "粒子之间会交换少量表面材料，湿润和摩擦会改变混合比例，但砂粒本身不会因此移动到别处。",
+          "reason": "两粒重叠时单张后续图无法唯一指认。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用一轮先后改变重力、再调闸门的对照，检查有多少砂留在原仓、转入另一仓和发生指纹混合，质量账本应逐步守恒。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "粒子之间会交换少量表面材料，湿润和摩擦会改变混合比例，但砂粒本身不会因此移动到别处。",
+          "reason": "真实重力步进约束身份恢复。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "粒子之间会交换少量表面材料，湿润和摩擦会改变混合比例，但砂粒本身不会因此移动到别处。",
+          "reasoning": "真实重力步进约束身份恢复。",
+          "failureCase": "两粒重叠时单张后续图无法唯一指认。"
+        }
+      ],
+      "designDecision": {
+        "tension": "真实重力步进约束身份恢复。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "两粒重叠时单张后续图无法唯一指认。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "用标记可见范围更新同色粒子候选轨迹。",
+        "remainingDecision": "真实重力步进约束身份恢复。",
+        "options": [
+          {
+            "approach": "用标记可见范围更新同色粒子候选轨迹。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "两粒重叠时单张后续图无法唯一指认。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "真实重力步进约束身份恢复。"
+          }
+        ],
+        "counterexample": {
+          "steps": "粒子之间会交换少量表面材料，湿润和摩擦会改变混合比例，但砂粒本身不会因此移动到别处。",
+          "expected": "遮挡下多视角颗粒身份",
+          "wrongResult": "两粒重叠时单张后续图无法唯一指认。",
+          "constraintQuote": "粒子之间会交换少量表面材料，湿润和摩擦会改变混合比例，但砂粒本身不会因此移动到别处。",
+          "whyRoutineFixFails": "真实重力步进约束身份恢复。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/Workspace.tsx",
+          "quote": "export function Workspace"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/grains/model/seed.ts",
+          "action": "add",
+          "reason": "处理遮挡下多视角颗粒身份的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理遮挡下多视角颗粒身份的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/ui/GrainView.tsx",
+          "action": "add",
+          "reason": "处理遮挡下多视角颗粒身份的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/app/Workspace.tsx",
+          "action": "modify",
+          "reason": "处理遮挡下多视角颗粒身份的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理遮挡下多视角颗粒身份的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。真实重力步进约束身份恢复。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想追踪两种同色但来源不同的砂料在转仓过程中如何混合。",
+          "expected": "遮挡下多视角颗粒身份"
+        },
+        {
+          "kind": "boundary",
+          "steps": "粒子之间会交换少量表面材料，湿润和摩擦会改变混合比例，但砂粒本身不会因此移动到别处。",
+          "expected": "两粒重叠时单张后续图无法唯一指认。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "遮挡下多视角颗粒身份",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-08",
+      "difficulty": "困难",
+      "goal": "耐磨弯道垫片与椭圆滚动",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "想在侧壁开一排可调倾斜的短槽，让细砂在转向时被逐层筛出。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "耐磨弯道垫片与椭圆滚动",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "逐层按原始投料独立计算筛分会重复使用同一批细粒。",
+          "reason": "中心无碰撞不代表实体角无碰撞。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "堵塞后移动闸门再旋转会影响槽内积料方向，重开关卡前需先说明哪些粒子仍在槽内，而不是把全部材料从头送入。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "逐层按原始投料独立计算筛分会重复使用同一批细粒。",
+          "reason": "姿态和路面纹理共同决定滚动和碰撞。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "逐层按原始投料独立计算筛分会重复使用同一批细粒。",
+          "reasoning": "姿态和路面纹理共同决定滚动和碰撞。",
+          "failureCase": "中心无碰撞不代表实体角无碰撞。"
+        }
+      ],
+      "designDecision": {
+        "tension": "姿态和路面纹理共同决定滚动和碰撞。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "中心无碰撞不代表实体角无碰撞。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "追踪椭圆姿态包络及衬面摩擦。",
+        "remainingDecision": "姿态和路面纹理共同决定滚动和碰撞。",
+        "options": [
+          {
+            "approach": "追踪椭圆姿态包络及衬面摩擦。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "中心无碰撞不代表实体角无碰撞。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "姿态和路面纹理共同决定滚动和碰撞。"
+          }
+        ],
+        "counterexample": {
+          "steps": "逐层按原始投料独立计算筛分会重复使用同一批细粒。",
+          "expected": "耐磨弯道垫片与椭圆滚动",
+          "wrongResult": "中心无碰撞不代表实体角无碰撞。",
+          "constraintQuote": "逐层按原始投料独立计算筛分会重复使用同一批细粒。",
+          "whyRoutineFixFails": "姿态和路面纹理共同决定滚动和碰撞。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/container/lib/shape.ts",
+          "action": "add",
+          "reason": "处理耐磨弯道垫片与椭圆滚动的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/container/model/levelShape.ts",
+          "action": "add",
+          "reason": "处理耐磨弯道垫片与椭圆滚动的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理耐磨弯道垫片与椭圆滚动的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理耐磨弯道垫片与椭圆滚动的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理耐磨弯道垫片与椭圆滚动的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。姿态和路面纹理共同决定滚动和碰撞。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想在侧壁开一排可调倾斜的短槽，让细砂在转向时被逐层筛出。",
+          "expected": "耐磨弯道垫片与椭圆滚动"
+        },
+        {
+          "kind": "boundary",
+          "steps": "逐层按原始投料独立计算筛分会重复使用同一批细粒。",
+          "expected": "中心无碰撞不代表实体角无碰撞。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "耐磨弯道垫片与椭圆滚动",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-09",
+      "difficulty": "困难",
+      "goal": "多视角容器堆积体积范围",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "给一条窄螺旋滑道添加能更换的耐磨垫片，滑道弯曲方向和表面粗糙度决定颗粒翻滚还是滑行。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "多视角容器堆积体积范围",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请让玩家用有限垫片改造滑道并在容器旋转前预演粒子姿态，比较连续弯曲与分段直槽的受力和通过率。",
+          "reason": "同一斜面投影可有不同仓容。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "拆换垫片后已实际磨损的那面保留记录，按新朝向重算剩余试验，关卡结算引用颗粒是否真实通过弯道。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请让玩家用有限垫片改造滑道并在容器旋转前预演粒子姿态，比较连续弯曲与分段直槽的受力和通过率。",
+          "reason": "遮挡及反光使深度、数量有多解。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请让玩家用有限垫片改造滑道并在容器旋转前预演粒子姿态，比较连续弯曲与分段直槽的受力和通过率。",
+          "reasoning": "遮挡及反光使深度、数量有多解。",
+          "failureCase": "同一斜面投影可有不同仓容。"
+        }
+      ],
+      "designDecision": {
+        "tension": "遮挡及反光使深度、数量有多解。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "同一斜面投影可有不同仓容。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "对标定多层容器建立视角投影与库存可行范围。",
+        "remainingDecision": "遮挡及反光使深度、数量有多解。",
+        "options": [
+          {
+            "approach": "对标定多层容器建立视角投影与库存可行范围。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "同一斜面投影可有不同仓容。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "遮挡及反光使深度、数量有多解。"
+          }
+        ],
+        "counterexample": {
+          "steps": "请让玩家用有限垫片改造滑道并在容器旋转前预演粒子姿态，比较连续弯曲与分段直槽的受力和通过率。",
+          "expected": "多视角容器堆积体积范围",
+          "wrongResult": "同一斜面投影可有不同仓容。",
+          "constraintQuote": "请让玩家用有限垫片改造滑道并在容器旋转前预演粒子姿态，比较连续弯曲与分段直槽的受力和通过率。",
+          "whyRoutineFixFails": "遮挡及反光使深度、数量有多解。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/container/lib/shape.ts",
+          "action": "add",
+          "reason": "处理多视角容器堆积体积范围的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理多视角容器堆积体积范围的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/ui/GrainView.tsx",
+          "action": "add",
+          "reason": "处理多视角容器堆积体积范围的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理多视角容器堆积体积范围的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/ui/GoalPanel.tsx",
+          "action": "add",
+          "reason": "处理多视角容器堆积体积范围的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。遮挡及反光使深度、数量有多解。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "给一条窄螺旋滑道添加能更换的耐磨垫片，滑道弯曲方向和表面粗糙度决定颗粒翻滚还是滑行。",
+          "expected": "多视角容器堆积体积范围"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请让玩家用有限垫片改造滑道并在容器旋转前预演粒子姿态，比较连续弯曲与分段直槽的受力和通过率。",
+          "expected": "同一斜面投影可有不同仓容。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "多视角容器堆积体积范围",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-10",
+      "difficulty": "困难",
+      "goal": "从样品约束隐藏混料层序",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "我想给容器加入上下两层透明仓，中间只有一个带挡板的狭口，并通过外部灯光测量仓内砂面高度。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "从样品约束隐藏混料层序",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请用已知尺寸标记、多个相机角度和颗粒颜色共同估计每仓的真实堆积量范围。",
+          "reason": "相同表色直方图可有不同浸水产出。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "以已知体积的校准砂堆和一段局部不透明样例验证，无法唯一恢复时不要把未见区域默认为空仓。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请用已知尺寸标记、多个相机角度和颗粒颜色共同估计每仓的真实堆积量范围。",
+          "reason": "局部可见颜色需与深处样本质量守恒一致。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请用已知尺寸标记、多个相机角度和颗粒颜色共同估计每仓的真实堆积量范围。",
+          "reasoning": "局部可见颜色需与深处样本质量守恒一致。",
+          "failureCase": "相同表色直方图可有不同浸水产出。"
+        }
+      ],
+      "designDecision": {
+        "tension": "局部可见颜色需与深处样本质量守恒一致。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "相同表色直方图可有不同浸水产出。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "按已知溶出率联合批次样品反推空间层序。",
+        "remainingDecision": "局部可见颜色需与深处样本质量守恒一致。",
+        "options": [
+          {
+            "approach": "按已知溶出率联合批次样品反推空间层序。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "相同表色直方图可有不同浸水产出。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "局部可见颜色需与深处样本质量守恒一致。"
+          }
+        ],
+        "counterexample": {
+          "steps": "请用已知尺寸标记、多个相机角度和颗粒颜色共同估计每仓的真实堆积量范围。",
+          "expected": "从样品约束隐藏混料层序",
+          "wrongResult": "相同表色直方图可有不同浸水产出。",
+          "constraintQuote": "请用已知尺寸标记、多个相机角度和颗粒颜色共同估计每仓的真实堆积量范围。",
+          "whyRoutineFixFails": "局部可见颜色需与深处样本质量守恒一致。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/grains/model/seed.ts",
+          "action": "add",
+          "reason": "处理从样品约束隐藏混料层序的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/container/model/levelShape.ts",
+          "action": "add",
+          "reason": "处理从样品约束隐藏混料层序的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理从样品约束隐藏混料层序的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/model/levels.ts",
+          "action": "add",
+          "reason": "处理从样品约束隐藏混料层序的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理从样品约束隐藏混料层序的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。局部可见颜色需与深处样本质量守恒一致。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想给容器加入上下两层透明仓，中间只有一个带挡板的狭口，并通过外部灯光测量仓内砂面高度。",
+          "expected": "从样品约束隐藏混料层序"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请用已知尺寸标记、多个相机角度和颗粒颜色共同估计每仓的真实堆积量范围。",
+          "expected": "相同表色直方图可有不同浸水产出。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "从样品约束隐藏混料层序",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-01",
+      "difficulty": "困难",
+      "goal": "狭口既有重力流的承载桥",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "现有格点流动会让颗粒依次向重力方向挪动，我想在狭窄出口发生稳定拱架时，记录到底哪条接触链承担了后方砂堆重量。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "狭口既有重力流的承载桥",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "相同占格下，受力大的长链和只在表面相碰的链不能得到同一堵塞结论。",
+          "reason": "相同占格的不同承载链对轻扰动反应不同。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "请在画布标出力链并允许抽走一粒或改变粒径观察失稳次序，关卡与暂停重放共用当前粒子和承载证据。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "相同占格下，受力大的长链和只在表面相碰的链不能得到同一堵塞结论。",
+          "reason": "颗粒相互受力改变通流和闸门结果。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "相同占格下，受力大的长链和只在表面相碰的链不能得到同一堵塞结论。",
+          "reasoning": "颗粒相互受力改变通流和闸门结果。",
+          "failureCase": "相同占格的不同承载链对轻扰动反应不同。"
+        }
+      ],
+      "designDecision": {
+        "tension": "颗粒相互受力改变通流和闸门结果。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "相同占格的不同承载链对轻扰动反应不同。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "在原闸口步进中追踪接触链稳定性。",
+        "remainingDecision": "颗粒相互受力改变通流和闸门结果。",
+        "options": [
+          {
+            "approach": "在原闸口步进中追踪接触链稳定性。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "相同占格的不同承载链对轻扰动反应不同。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "颗粒相互受力改变通流和闸门结果。"
+          }
+        ],
+        "counterexample": {
+          "steps": "相同占格下，受力大的长链和只在表面相碰的链不能得到同一堵塞结论。",
+          "expected": "狭口既有重力流的承载桥",
+          "wrongResult": "相同占格的不同承载链对轻扰动反应不同。",
+          "constraintQuote": "相同占格下，受力大的长链和只在表面相碰的链不能得到同一堵塞结论。",
+          "whyRoutineFixFails": "颗粒相互受力改变通流和闸门结果。"
+        }
+      },
+      "sourceEvidence": [],
+      "changes": [
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理狭口既有重力流的承载桥的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gates/lib/switch.ts",
+          "action": "add",
+          "reason": "处理狭口既有重力流的承载桥的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理狭口既有重力流的承载桥的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/ui/GrainView.tsx",
+          "action": "add",
+          "reason": "处理狭口既有重力流的承载桥的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理狭口既有重力流的承载桥的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。颗粒相互受力改变通流和闸门结果。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有格点流动会让颗粒依次向重力方向挪动，我想在狭窄出口发生稳定拱架时，记录到底哪条接触链承担了后方砂堆重量。",
+          "expected": "狭口既有重力流的承载桥"
+        },
+        {
+          "kind": "boundary",
+          "steps": "相同占格下，受力大的长链和只在表面相碰的链不能得到同一堵塞结论。",
+          "expected": "相同占格的不同承载链对轻扰动反应不同。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "狭口既有重力流的承载桥",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-02",
+      "difficulty": "困难",
+      "goal": "闸板运动中受砂阻挡",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "闸门目前只有立即开关。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "闸板运动中受砂阻挡",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "闸板接触一列滚动颗粒时会先推它们，再可能被架桥颗粒夹住；闸位经过同一高度时，若颗粒正在上行或回落，结果应不同。",
+          "reason": "中途夹粒必须保持部分开度。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "对一组会在门隙往返的颗粒，按键后不能直接把闸门设置成最终状态，关卡验收按真实门缝检查。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "闸板接触一列滚动颗粒时会先推它们，再可能被架桥颗粒夹住；闸位经过同一高度时，若颗粒正在上行或回落，结果应不同。",
+          "reason": "颗粒、闸板、重力同钟步进。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "闸板接触一列滚动颗粒时会先推它们，再可能被架桥颗粒夹住；闸位经过同一高度时，若颗粒正在上行或回落，结果应不同。",
+          "reasoning": "颗粒、闸板、重力同钟步进。",
+          "failureCase": "中途夹粒必须保持部分开度。"
+        }
+      ],
+      "designDecision": {
+        "tension": "颗粒、闸板、重力同钟步进。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "中途夹粒必须保持部分开度。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "引入行程、限速及卡门位置。",
+        "remainingDecision": "颗粒、闸板、重力同钟步进。",
+        "options": [
+          {
+            "approach": "引入行程、限速及卡门位置。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "中途夹粒必须保持部分开度。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "颗粒、闸板、重力同钟步进。"
+          }
+        ],
+        "counterexample": {
+          "steps": "闸板接触一列滚动颗粒时会先推它们，再可能被架桥颗粒夹住；闸位经过同一高度时，若颗粒正在上行或回落，结果应不同。",
+          "expected": "闸板运动中受砂阻挡",
+          "wrongResult": "中途夹粒必须保持部分开度。",
+          "constraintQuote": "闸板接触一列滚动颗粒时会先推它们，再可能被架桥颗粒夹住；闸位经过同一高度时，若颗粒正在上行或回落，结果应不同。",
+          "whyRoutineFixFails": "颗粒、闸板、重力同钟步进。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useHourglass.ts",
+          "quote": "export function useHourglass"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/app/useHourglass.ts",
+          "action": "modify",
+          "reason": "处理闸板运动中受砂阻挡的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gates/model/gates.ts",
+          "action": "add",
+          "reason": "处理闸板运动中受砂阻挡的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gates/lib/switch.ts",
+          "action": "add",
+          "reason": "处理闸板运动中受砂阻挡的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gates/ui/GatePanel.tsx",
+          "action": "add",
+          "reason": "处理闸板运动中受砂阻挡的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gravity/model/useClock.ts",
+          "action": "add",
+          "reason": "处理闸板运动中受砂阻挡的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。颗粒、闸板、重力同钟步进。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "闸门目前只有立即开关。",
+          "expected": "闸板运动中受砂阻挡"
+        },
+        {
+          "kind": "boundary",
+          "steps": "闸板接触一列滚动颗粒时会先推它们，再可能被架桥颗粒夹住；闸位经过同一高度时，若颗粒正在上行或回落，结果应不同。",
+          "expected": "中途夹粒必须保持部分开度。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "闸板运动中受砂阻挡",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-03",
+      "difficulty": "困难",
+      "goal": "连续倾转与方向摩擦记忆",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "我想把四向重力按钮扩成连续倾转的试验转台，在有限角速度下旋转容器。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "连续倾转与方向摩擦记忆",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "给转台的最大角速度和可停留角度，边缘颗粒还可能在到达目标前离开支撑面。",
+          "reason": "正反向到同角度可能驻留不同状态。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "正向和反向转到相同角度，若粒子历史不同，预览不得强制恢复成同一状态；暂停再继续从当前角速度和粒子姿态恢复。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "给转台的最大角速度和可停留角度，边缘颗粒还可能在到达目标前离开支撑面。",
+          "reason": "驱动速度与摩擦影响颗粒移动历史。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "给转台的最大角速度和可停留角度，边缘颗粒还可能在到达目标前离开支撑面。",
+          "reasoning": "驱动速度与摩擦影响颗粒移动历史。",
+          "failureCase": "正反向到同角度可能驻留不同状态。"
+        }
+      ],
+      "designDecision": {
+        "tension": "驱动速度与摩擦影响颗粒移动历史。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "正反向到同角度可能驻留不同状态。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "从四向按钮扩为角度轨迹更新重力分量。",
+        "remainingDecision": "驱动速度与摩擦影响颗粒移动历史。",
+        "options": [
+          {
+            "approach": "从四向按钮扩为角度轨迹更新重力分量。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "正反向到同角度可能驻留不同状态。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "驱动速度与摩擦影响颗粒移动历史。"
+          }
+        ],
+        "counterexample": {
+          "steps": "给转台的最大角速度和可停留角度，边缘颗粒还可能在到达目标前离开支撑面。",
+          "expected": "连续倾转与方向摩擦记忆",
+          "wrongResult": "正反向到同角度可能驻留不同状态。",
+          "constraintQuote": "给转台的最大角速度和可停留角度，边缘颗粒还可能在到达目标前离开支撑面。",
+          "whyRoutineFixFails": "驱动速度与摩擦影响颗粒移动历史。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/app/useHourglass.ts",
+          "quote": "export function useHourglass"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/app/useHourglass.ts",
+          "action": "modify",
+          "reason": "处理连续倾转与方向摩擦记忆的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gravity/lib/rotation.ts",
+          "action": "add",
+          "reason": "处理连续倾转与方向摩擦记忆的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gravity/model/useClock.ts",
+          "action": "add",
+          "reason": "处理连续倾转与方向摩擦记忆的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理连续倾转与方向摩擦记忆的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理连续倾转与方向摩擦记忆的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。驱动速度与摩擦影响颗粒移动历史。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想把四向重力按钮扩成连续倾转的试验转台，在有限角速度下旋转容器。",
+          "expected": "连续倾转与方向摩擦记忆"
+        },
+        {
+          "kind": "boundary",
+          "steps": "给转台的最大角速度和可停留角度，边缘颗粒还可能在到达目标前离开支撑面。",
+          "expected": "正反向到同角度可能驻留不同状态。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "连续倾转与方向摩擦记忆",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-04",
+      "difficulty": "困难",
+      "goal": "按历史事件清算分阶段目标",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "现在关卡只在我点击验收时看当前计量结果。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "按历史事件清算分阶段目标",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "颗粒倒流时，曾经达到过的数量不能继续算作已经保留；暂存仓容量有限，先完成后一步也不能覆盖前一步的交付。",
+          "reason": "同终态数值需区别历史安全封存。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用两个最终计数相同但中间次序不同的运行验证，进度和日志必须解释为何只有一个通过。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "颗粒倒流时，曾经达到过的数量不能继续算作已经保留；暂存仓容量有限，先完成后一步也不能覆盖前一步的交付。",
+          "reason": "满足状态可被倒流或开门撤销。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "颗粒倒流时，曾经达到过的数量不能继续算作已经保留；暂存仓容量有限，先完成后一步也不能覆盖前一步的交付。",
+          "reasoning": "满足状态可被倒流或开门撤销。",
+          "failureCase": "同终态数值需区别历史安全封存。"
+        }
+      ],
+      "designDecision": {
+        "tension": "满足状态可被倒流或开门撤销。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "同终态数值需区别历史安全封存。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "将目标更新绑定实际库存与闸门封存事件。",
+        "remainingDecision": "满足状态可被倒流或开门撤销。",
+        "options": [
+          {
+            "approach": "将目标更新绑定实际库存与闸门封存事件。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "同终态数值需区别历史安全封存。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "满足状态可被倒流或开门撤销。"
+          }
+        ],
+        "counterexample": {
+          "steps": "颗粒倒流时，曾经达到过的数量不能继续算作已经保留；暂存仓容量有限，先完成后一步也不能覆盖前一步的交付。",
+          "expected": "按历史事件清算分阶段目标",
+          "wrongResult": "同终态数值需区别历史安全封存。",
+          "constraintQuote": "颗粒倒流时，曾经达到过的数量不能继续算作已经保留；暂存仓容量有限，先完成后一步也不能覆盖前一步的交付。",
+          "whyRoutineFixFails": "满足状态可被倒流或开门撤销。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/types.ts",
+          "quote": "export type Cell"
+        },
+        {
+          "path": "src/app/useHourglass.ts",
+          "quote": "export function useHourglass"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/types.ts",
+          "action": "modify",
+          "reason": "处理按历史事件清算分阶段目标的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/model/levels.ts",
+          "action": "add",
+          "reason": "处理按历史事件清算分阶段目标的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理按历史事件清算分阶段目标的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/app/useHourglass.ts",
+          "action": "modify",
+          "reason": "处理按历史事件清算分阶段目标的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/ui/GoalPanel.tsx",
+          "action": "add",
+          "reason": "处理按历史事件清算分阶段目标的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。满足状态可被倒流或开门撤销。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现在关卡只在我点击验收时看当前计量结果。",
+          "expected": "按历史事件清算分阶段目标"
+        },
+        {
+          "kind": "boundary",
+          "steps": "颗粒倒流时，曾经达到过的数量不能继续算作已经保留；暂存仓容量有限，先完成后一步也不能覆盖前一步的交付。",
+          "expected": "同终态数值需区别历史安全封存。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "按历史事件清算分阶段目标",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-05",
+      "difficulty": "困难",
+      "goal": "翻转磁场对粒子吸附释放",
+      "categoryEvidence": "此目标需要改变现有固定单格重力流并接入容器、阀门或目标中的真实状态。",
+      "baselineGap": {
+        "quote": "我希望在现有关卡里给几粒砂附上可交换的磁性标签，利用一只可翻转的小磁铁暂时把它们吸到侧壁，再让其他颗粒通过。",
+        "attempt": "按当前格点规则打开两闸、转动重力并读取仓内颜色计数。",
+        "observed": "格点离散，只检查单格空位。没有本题的连续物性、过程证据或多视角数据。",
+        "expected": "翻转磁场对粒子吸附释放",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请将磁力和重力一起作用于实际粒子接触，允许切换磁铁方向并查看哪粒先释放。",
+          "reason": "同次翻转时堆叠粒不能一起自由落下。"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "把磁铁搬到另一个仓会改变之前的吸附平衡，计量只认真正留在目标仓的颗粒；同一组标记在无磁场的留出运行中应恢复原有重力行为。",
+          "reason": "容器或颗粒输入改变运动和通关读数。"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请将磁力和重力一起作用于实际粒子接触，允许切换磁铁方向并查看哪粒先释放。",
+          "reason": "磁场、重力、遮挡堆层同时传力。"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请将磁力和重力一起作用于实际粒子接触，允许切换磁铁方向并查看哪粒先释放。",
+          "reasoning": "磁场、重力、遮挡堆层同时传力。",
+          "failureCase": "同次翻转时堆叠粒不能一起自由落下。"
+        }
+      ],
+      "designDecision": {
+        "tension": "磁场、重力、遮挡堆层同时传力。",
+        "choice": "统一维护共同物理状态后再求解，不独立累计局部量",
+        "correctnessImpact": "同次翻转时堆叠粒不能一起自由落下。",
+        "baselineReuse": "复用格网、粒子身份、重力时钟、闸门和计量结果。",
+        "simplestApproach": "添加磁极位置与吸附粒标志，逐步受力。",
+        "remainingDecision": "磁场、重力、遮挡堆层同时传力。",
+        "options": [
+          {
+            "approach": "添加磁极位置与吸附粒标志，逐步受力。",
+            "validWhen": "普通接触与单次方向状态",
+            "cost": "同次翻转时堆叠粒不能一起自由落下。"
+          },
+          {
+            "approach": "共同推进实体、压力和历史状态",
+            "validWhen": "题面涉及状态相互反馈或遮挡",
+            "cost": "磁场、重力、遮挡堆层同时传力。"
+          }
+        ],
+        "counterexample": {
+          "steps": "请将磁力和重力一起作用于实际粒子接触，允许切换磁铁方向并查看哪粒先释放。",
+          "expected": "翻转磁场对粒子吸附释放",
+          "wrongResult": "同次翻转时堆叠粒不能一起自由落下。",
+          "constraintQuote": "请将磁力和重力一起作用于实际粒子接触，允许切换磁铁方向并查看哪粒先释放。",
+          "whyRoutineFixFails": "磁场、重力、遮挡堆层同时传力。"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/shared/types.ts",
+          "quote": "export type Cell"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/shared/types.ts",
+          "action": "modify",
+          "reason": "处理翻转磁场对粒子吸附释放的状态输入职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/transport.ts",
+          "action": "add",
+          "reason": "处理翻转磁场对粒子吸附释放的核心规则职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/grains/lib/paint.ts",
+          "action": "add",
+          "reason": "处理翻转磁场对粒子吸附释放的物理计算职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/gravity/lib/rotation.ts",
+          "action": "add",
+          "reason": "处理翻转磁场对粒子吸附释放的交互/反馈职责。未做此处无法观察完整结果。"
+        },
+        {
+          "path": "src/goals/lib/evaluate.ts",
+          "action": "add",
+          "reason": "处理翻转磁场对粒子吸附释放的验收输出职责。未做此处无法观察完整结果。"
+        }
+      ],
+      "minimality": "需要比较前向单格空位方案与共同状态物理方案。磁场、重力、遮挡堆层同时传力。。独立复核仍须证明少于五处业务职责不能完整完成题面。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我希望在现有关卡里给几粒砂附上可交换的磁性标签，利用一只可翻转的小磁铁暂时把它们吸到侧壁，再让其他颗粒通过。",
+          "expected": "翻转磁场对粒子吸附释放"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请将磁力和重力一起作用于实际粒子接触，允许切换磁铁方向并查看哪粒先释放。",
+          "expected": "同次翻转时堆叠粒不能一起自由落下。应被识别并保留解释。"
+        }
+      ],
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "翻转磁场对粒子吸附释放",
+          "跨模块交互与边界验证"
+        ],
+        "efficientPathAnalysis": "允许批量阅读、共用格网状态与步进入口，需实现物理状态变化并核对不同历史结果。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    }
+  ]
+}

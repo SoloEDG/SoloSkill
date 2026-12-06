@@ -1,0 +1,2505 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "60a124497ca87826d2c248157de981373deaae1d50080db3166fca685fec7d6d",
+  "promptSha256": "0b0c3bf02bc5e8140609f4506f1bbf076edad9c47bba83e50da0a03e6520925b",
+  "status": "pending-p6-and-independent-review",
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk063-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk063-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose -p jdk063-audit ps",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs http://127.0.0.1:8063",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "React 状态驱动 Canvas 地图、节点和移动养分，JSON 下载使用 Blob，nginx 容器只托管静态构建。",
+    "cohesion": "土壤拥有固定地形和底图，growth 拥有编辑与连通，transport 拥有质量和通量，hazards 拥有环境损伤，survival 拥有目标与记录。app 仅按公开入口编排每轮顺序。五模块没有跨目录私有导入和循环。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "soil": "岩石、干燥带、污染区、食物与地形画布",
+      "growth": "生长、加固、放弃和菌丝连通性",
+      "transport": "有限食物提取、边通量、回流与养分核对",
+      "hazards": "气候预报、失水及污染造成的损伤和断路",
+      "survival": "同时连接三食源、送回25g及活过24轮的目标与下载记录"
+    },
+    "interactions": [
+      {
+        "from": "soil",
+        "to": "growth",
+        "steps": "点击岩石被拒，再生长四格到腐叶袋",
+        "expected": "菌丝只能相邻生长并扣除真实储粮",
+        "observed": "五节点连通，储粮由14变为10.8g",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "growth",
+        "to": "transport",
+        "steps": "连接食源并推进15轮",
+        "expected": "有限食物逐段回流",
+        "observed": "已提取22.5g，回流13.8g，储粮23.43g",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "hazards",
+        "to": "growth",
+        "steps": "建干燥带两节点，仅一段加固，推进到28轮",
+        "expected": "普通段断开，加固段保住，并可修复",
+        "observed": "普通段健康0，加固段0.9，修复恢复连通",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "transport",
+        "to": "survival",
+        "steps": "继续连接三食源，推进并下载",
+        "expected": "达到三食源和25g回流，完成目标，导出同一状态",
+        "observed": "第42轮 won，累计回流25.3g，质量方程误差小于1e-7",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿用上一批10道0-1、5道Feature，用户本次要求新五项目。"
+  },
+  "review": {
+    "author": "/root/mycelium_063",
+    "reviewer": "pending independent reviewer",
+    "independent": false,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "goal": "互惠根供氮与回碳共同维持菌落",
+      "difficulty": "困难",
+      "itemSha256": "54d57b10b5da80f3bc399e8ff17ba3d9db93c88843c78b3b86ccdc81fe7147bf",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "在地下放两株会向菌丝付出碳源的树根，想通过真正的氮碳交换让三方撑过缺光期。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "互惠根供氮与回碳共同维持菌落",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用同样初末库存而交换顺序相反的两场验证结果，查看某笔回流时能追到它依赖的供氮与根部水势；存活目标按真实到账的碳判定。",
+          "reason": "根水势和氮碳契约，共享通量与延期回款，供氮的实际操作，双方存活门槛，到账与承诺的证据显示"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "允许只把一部分氮送给某根，但两根不能各自使用同一份菌丝存粮。",
+          "reason": "返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "允许只把一部分氮送给某根，但两根不能各自使用同一份菌丝存粮。",
+          "reason": "近根先收氮回报却晚于远根的断供，分别可活的两个合同不能共用一份母体碳"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "允许只把一部分氮送给某根，但两根不能各自使用同一份菌丝存粮。",
+          "reasoning": "返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定",
+          "failureCase": "近根先收氮回报却晚于远根的断供，分别可活的两个合同不能共用一份母体碳"
+        }
+      ],
+      "designDecision": {
+        "tension": "返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "给每根独立按兑换比转库存",
+        "remainingDecision": "返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "近根先收氮回报却晚于远根的断供，分别可活的两个合同不能共用一份母体碳",
+        "options": [
+          {
+            "approach": "给每根独立按兑换比转库存",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "近根先收氮回报却晚于远根的断供，分别可活的两个合同不能共用一份母体碳"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定"
+          }
+        ],
+        "counterexample": {
+          "steps": "允许只把一部分氮送给某根，但两根不能各自使用同一份菌丝存粮。",
+          "expected": "互惠根供氮与回碳共同维持菌落",
+          "wrongResult": "近根先收氮回报却晚于远根的断供，分别可活的两个合同不能共用一份母体碳",
+          "constraintQuote": "允许只把一部分氮送给某根，但两根不能各自使用同一份菌丝存粮。",
+          "whyRoutineFixFails": "返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/soil/model/rootExchange.ts",
+          "action": "add",
+          "reason": "根水势和氮碳契约"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "共享通量与延期回款"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "供氮的实际操作"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "action": "modify",
+          "reason": "双方存活门槛"
+        },
+        {
+          "path": "src/features/transport/ui/TransportPanel.tsx",
+          "action": "modify",
+          "reason": "到账与承诺的证据显示"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。根水势和氮碳契约;共享通量与延期回款;供氮的实际操作;双方存活门槛;到账与承诺的证据显示。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 给每根独立按兑换比转库存 在 返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "在地下放两株会向菌丝付出碳源的树根，想通过真正的氮碳交换让三方撑过缺光期。",
+          "expected": "互惠根供氮与回碳共同维持菌落"
+        },
+        {
+          "kind": "boundary",
+          "steps": "允许只把一部分氮送给某根，但两根不能各自使用同一份菌丝存粮。",
+          "expected": "共同约束下排除错误结果：近根先收氮回报却晚于远根的断供，分别可活的两个合同不能共用一份母体碳"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 48,
+        "line": 95,
+        "difference": "旧题给观测陪练换舷后的起跑策略；本题以实际氮碳质量和根部迟滞决定三方存活",
+        "batch": "gen-08 为酶和木质材料转化，根互惠要为活着的伙伴保粮"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "根水势和氮碳契约",
+          "共享通量与延期回款",
+          "供氮的实际操作",
+          "双方存活门槛",
+          "到账与承诺的证据显示"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，返碳迟滞与根部水势改变共享管路，供氮顺序必须在本体和两根同时存活下判定 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-02",
+      "goal": "让菌株选择融合且不越过不相容隔膜",
+      "difficulty": "困难",
+      "itemSha256": "921a02304f5a54abbfaf78b0da7e104a0f48c97dff55b68eb9b83eab2bcfa8bc",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "想让两种菌株从土壤两侧长进同一片食物区，玩家可以决定哪些接触点融合，哪些形成隔膜。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "让菌株选择融合且不越过不相容隔膜",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用两次局部都合法但串起来会把有害内容带进接种点的接触验证，运输、加固与存活判断都使用真实隔膜和管内比例。",
+          "reason": "每段菌株比例，接触与隔膜操作，比例依赖的识别，穿膜真实分量通量，显示具体隔膜和混合管段"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "每段融合后的管道保存实际菌株比例，比例改变会影响下一处的识别和收缩，切断后留下的内容仍在原段里。",
+          "reason": "相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "每段融合后的管道保存实际菌株比例，比例改变会影响下一处的识别和收缩，切断后留下的内容仍在原段里。",
+          "reason": "甲经兼容乙进入丙，局部边合法而真实菌株内容不能跨越"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "每段融合后的管道保存实际菌株比例，比例改变会影响下一处的识别和收缩，切断后留下的内容仍在原段里。",
+          "reasoning": "相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围",
+          "failureCase": "甲经兼容乙进入丙，局部边合法而真实菌株内容不能跨越"
+        }
+      ],
+      "designDecision": {
+        "tension": "相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "同类并图并为异类切边",
+        "remainingDecision": "相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "甲经兼容乙进入丙，局部边合法而真实菌株内容不能跨越",
+        "options": [
+          {
+            "approach": "同类并图并为异类切边",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "甲经兼容乙进入丙，局部边合法而真实菌株内容不能跨越"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围"
+          }
+        ],
+        "counterexample": {
+          "steps": "每段融合后的管道保存实际菌株比例，比例改变会影响下一处的识别和收缩，切断后留下的内容仍在原段里。",
+          "expected": "让菌株选择融合且不越过不相容隔膜",
+          "wrongResult": "甲经兼容乙进入丙，局部边合法而真实菌株内容不能跨越",
+          "constraintQuote": "每段融合后的管道保存实际菌株比例，比例改变会影响下一处的识别和收缩，切断后留下的内容仍在原段里。",
+          "whyRoutineFixFails": "相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "每段菌株比例"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "接触与隔膜操作"
+        },
+        {
+          "path": "src/features/growth/lib/fusionCompatibility.ts",
+          "action": "add",
+          "reason": "比例依赖的识别"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "穿膜真实分量通量"
+        },
+        {
+          "path": "src/features/soil/lib/drawNetwork.ts",
+          "action": "modify",
+          "reason": "显示具体隔膜和混合管段"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。每段菌株比例;接触与隔膜操作;比例依赖的识别;穿膜真实分量通量;显示具体隔膜和混合管段。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 同类并图并为异类切边 在 相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想让两种菌株从土壤两侧长进同一片食物区，玩家可以决定哪些接触点融合，哪些形成隔膜。",
+          "expected": "让菌株选择融合且不越过不相容隔膜"
+        },
+        {
+          "kind": "boundary",
+          "steps": "每段融合后的管道保存实际菌株比例，比例改变会影响下一处的识别和收缩，切断后留下的内容仍在原段里。",
+          "expected": "共同约束下排除错误结果：甲经兼容乙进入丙，局部边合法而真实菌株内容不能跨越"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 638,
+        "line": 1414,
+        "difference": "旧题给双网格时序耦合邻格输入；本题存在实体内容、膜和不传递的生物相容",
+        "batch": "feature-05 撤粮用单菌株与切口，融合要保留三种原始菌株"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "每段菌株比例",
+          "接触与隔膜操作",
+          "比例依赖的识别",
+          "穿膜真实分量通量",
+          "显示具体隔膜和混合管段"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，相容不可传递，管内容物比例反改膜识别，接触历史影响后续可交换范围 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-03",
+      "goal": "从分叉反射和不应期波形求放电源",
+      "difficulty": "困难",
+      "itemSha256": "e9a87053be77dc49ced3c69c0240e516e0301237b1e365b8b53ca9c6a8652cbe",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "菌网上几处节点出现先后放电，我想做一次电位寻源实验。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "从分叉反射和不应期波形求放电源",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "点击候选能回看波如何经过真实管路和已失活节点，切断一条路后重测应排除相应解释，不能只按最早峰选最近节点。",
+          "reason": "电极部署和原始记录，刺激及切路操作，时刻波形和不应期状态，反射与源解释求解，导出可复核波形和剩余源"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两个先后触发的源可能在窄支汇合后只剩一个峰，同一源经长短两路又可能被误认成两次。",
+          "reason": "同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两个先后触发的源可能在窄支汇合后只剩一个峰，同一源经长短两路又可能被误认成两次。",
+          "reason": "两触发经过窄支后只有一个峰，最早峰不能证明最近节点是源"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两个先后触发的源可能在窄支汇合后只剩一个峰，同一源经长短两路又可能被误认成两次。",
+          "reasoning": "同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激",
+          "failureCase": "两触发经过窄支后只有一个峰，最早峰不能证明最近节点是源"
+        }
+      ],
+      "designDecision": {
+        "tension": "同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "按图距给波峰分配最近源",
+        "remainingDecision": "同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "两触发经过窄支后只有一个峰，最早峰不能证明最近节点是源",
+        "options": [
+          {
+            "approach": "按图距给波峰分配最近源",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "两触发经过窄支后只有一个峰，最早峰不能证明最近节点是源"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激"
+          }
+        ],
+        "counterexample": {
+          "steps": "两个先后触发的源可能在窄支汇合后只剩一个峰，同一源经长短两路又可能被误认成两次。",
+          "expected": "从分叉反射和不应期波形求放电源",
+          "wrongResult": "两触发经过窄支后只有一个峰，最早峰不能证明最近节点是源",
+          "constraintQuote": "两个先后触发的源可能在窄支汇合后只剩一个峰，同一源经长短两路又可能被误认成两次。",
+          "whyRoutineFixFails": "同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/soil/ui/SoilMap.tsx",
+          "action": "modify",
+          "reason": "电极部署和原始记录"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "刺激及切路操作"
+        },
+        {
+          "path": "src/features/transport/model/electricalTrace.ts",
+          "action": "add",
+          "reason": "时刻波形和不应期状态"
+        },
+        {
+          "path": "src/features/transport/lib/excitation.ts",
+          "action": "add",
+          "reason": "反射与源解释求解"
+        },
+        {
+          "path": "src/features/survival/lib/archive.ts",
+          "action": "modify",
+          "reason": "导出可复核波形和剩余源"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。电极部署和原始记录;刺激及切路操作;时刻波形和不应期状态;反射与源解释求解;导出可复核波形和剩余源。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 按图距给波峰分配最近源 在 同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "菌网上几处节点出现先后放电，我想做一次电位寻源实验。",
+          "expected": "从分叉反射和不应期波形求放电源"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两个先后触发的源可能在窄支汇合后只剩一个峰，同一源经长短两路又可能被误认成两次。",
+          "expected": "共同约束下排除错误结果：两触发经过窄支后只有一个峰，最早峰不能证明最近节点是源"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 685,
+        "line": 1563,
+        "difference": "旧题用浮膜波干涉走压力板；本题是传导不应期下的发源节点反演",
+        "batch": "gen-09 用成像与养分核对物理通路，电位有兴奋恢复和反射波"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "电极部署和原始记录",
+          "刺激及切路操作",
+          "时刻波形和不应期状态",
+          "反射与源解释求解",
+          "导出可复核波形和剩余源"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，同源多峰与双源汇合会互相伪装，需共同波形前向解释并选能分开的刺激 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-04",
+      "goal": "有限母体孢子播散产生真实新接种区",
+      "difficulty": "困难",
+      "itemSha256": "92e32d0c836bc7732c87c8401cad2aa804a2105086c561d632f05d04b17e31f9",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "一阵风把菌落的孢子吹过四片湿度不一的土壤，我要决定哪些落点值得花掉仅有的三次接种机会。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "有限母体孢子播散产生真实新接种区",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "展示哪些接种决策在合理的湿度与污染解释下仍能持续生长，补一次剖面后指出哪项决定真正改变。",
+          "reason": "可附着孔隙与气候，吸湿飞行再悬浮，新落点可萌发菌体，母体支出和死亡质量，新菌落真实存活"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两块浅洼的表面都潮湿，第一块下面有污染层，另一块的湿土只在窄孔连着深处水源。",
+          "reason": "吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两块浅洼的表面都潮湿，第一块下面有污染层，另一块的湿土只在窄孔连着深处水源。",
+          "reason": "同格落下的一批早期暴干和一批湿窗释放不能生成同量活体"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两块浅洼的表面都潮湿，第一块下面有污染层，另一块的湿土只在窄孔连着深处水源。",
+          "reasoning": "吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束",
+          "failureCase": "同格落下的一批早期暴干和一批湿窗释放不能生成同量活体"
+        }
+      ],
+      "designDecision": {
+        "tension": "吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "随风移动粒子到落点即建菌落",
+        "remainingDecision": "吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "同格落下的一批早期暴干和一批湿窗释放不能生成同量活体",
+        "options": [
+          {
+            "approach": "随风移动粒子到落点即建菌落",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "同格落下的一批早期暴干和一批湿窗释放不能生成同量活体"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束"
+          }
+        ],
+        "counterexample": {
+          "steps": "两块浅洼的表面都潮湿，第一块下面有污染层，另一块的湿土只在窄孔连着深处水源。",
+          "expected": "有限母体孢子播散产生真实新接种区",
+          "wrongResult": "同格落下的一批早期暴干和一批湿窗释放不能生成同量活体",
+          "constraintQuote": "两块浅洼的表面都潮湿，第一块下面有污染层，另一块的湿土只在窄孔连着深处水源。",
+          "whyRoutineFixFails": "吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/soil/model/airPores.ts",
+          "action": "add",
+          "reason": "可附着孔隙与气候"
+        },
+        {
+          "path": "src/features/growth/lib/sporeFlight.ts",
+          "action": "add",
+          "reason": "吸湿飞行再悬浮"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "新落点可萌发菌体"
+        },
+        {
+          "path": "src/features/transport/model/balance.ts",
+          "action": "modify",
+          "reason": "母体支出和死亡质量"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "action": "modify",
+          "reason": "新菌落真实存活"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。可附着孔隙与气候;吸湿飞行再悬浮;新落点可萌发菌体;母体支出和死亡质量;新菌落真实存活。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 随风移动粒子到落点即建菌落 在 吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "一阵风把菌落的孢子吹过四片湿度不一的土壤，我要决定哪些落点值得花掉仅有的三次接种机会。",
+          "expected": "有限母体孢子播散产生真实新接种区"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两块浅洼的表面都潮湿，第一块下面有污染层，另一块的湿土只在窄孔连着深处水源。",
+          "expected": "共同约束下排除错误结果：同格落下的一批早期暴干和一批湿窗释放不能生成同量活体"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 610,
+        "line": 1326,
+        "difference": "旧题用一次示踪识别海床地下流路，本题是在风场窗口主动检测孢子可萌发性、分配稀缺接种机会并选择保种位置。",
+        "batch": "gen-07 休眠节在原菌网保种，本题将飞行孢子新建不同深度菌落"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "可附着孔隙与气候",
+          "吸湿飞行再悬浮",
+          "新落点可萌发菌体",
+          "母体支出和死亡质量",
+          "新菌落真实存活"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，吸水改变沉降，粘附再释放影响累计干燥，落点覆盖与存活孢子分配共同约束 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-05",
+      "goal": "共用材料架桥后承受首次回流",
+      "difficulty": "困难",
+      "itemSha256": "c14c85180870bbee89282b8c5d6179abf0cea2e2738739a5788c73034b7ba1f6",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "土壤里开出两条窄裂隙，我想让菌丝用自己分泌的黏结材料架桥，连到另一侧食物。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "共用材料架桥后承受首次回流",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用两个单独能跨过去、一起架设却因共享材料或回流受力而失败的裂隙检验，断桥后存粮应落在真实残留支路里。",
+          "reason": "真实壁材与架设顺序，孔壁支持几何，湿重张力与松弛求解，流量与湿重反馈，受力与脱落显示"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "通了以后携带水分的菌丝重量和长度都会变化，原先够稳的桥可能在第一次大回流时脱落。",
+          "reason": "桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "通了以后携带水分的菌丝重量和长度都会变化，原先够稳的桥可能在第一次大回流时脱落。",
+          "reason": "两个单独成立的跨隙桥合并后只能稳住一个"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "通了以后携带水分的菌丝重量和长度都会变化，原先够稳的桥可能在第一次大回流时脱落。",
+          "reasoning": "桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性",
+          "failureCase": "两个单独成立的跨隙桥合并后只能稳住一个"
+        }
+      ],
+      "designDecision": {
+        "tension": "桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "桥跨距满足即连边",
+        "remainingDecision": "桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "两个单独成立的跨隙桥合并后只能稳住一个",
+        "options": [
+          {
+            "approach": "桥跨距满足即连边",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "两个单独成立的跨隙桥合并后只能稳住一个"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性"
+          }
+        ],
+        "counterexample": {
+          "steps": "通了以后携带水分的菌丝重量和长度都会变化，原先够稳的桥可能在第一次大回流时脱落。",
+          "expected": "共用材料架桥后承受首次回流",
+          "wrongResult": "两个单独成立的跨隙桥合并后只能稳住一个",
+          "constraintQuote": "通了以后携带水分的菌丝重量和长度都会变化，原先够稳的桥可能在第一次大回流时脱落。",
+          "whyRoutineFixFails": "桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "真实壁材与架设顺序"
+        },
+        {
+          "path": "src/features/soil/model/poreWalls.ts",
+          "action": "add",
+          "reason": "孔壁支持几何"
+        },
+        {
+          "path": "src/features/growth/lib/bridgeContact.ts",
+          "action": "add",
+          "reason": "湿重张力与松弛求解"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "流量与湿重反馈"
+        },
+        {
+          "path": "src/features/soil/lib/drawNetwork.ts",
+          "action": "modify",
+          "reason": "受力与脱落显示"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。真实壁材与架设顺序;孔壁支持几何;湿重张力与松弛求解;流量与湿重反馈;受力与脱落显示。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 桥跨距满足即连边 在 桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "土壤里开出两条窄裂隙，我想让菌丝用自己分泌的黏结材料架桥，连到另一侧食物。",
+          "expected": "共用材料架桥后承受首次回流"
+        },
+        {
+          "kind": "boundary",
+          "steps": "通了以后携带水分的菌丝重量和长度都会变化，原先够稳的桥可能在第一次大回流时脱落。",
+          "expected": "共同约束下排除错误结果：两个单独成立的跨隙桥合并后只能稳住一个"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 548,
+        "line": 1128,
+        "difference": "旧题处理彩窗铅条施工结构；本题为持续生长材料的软桥及通液后形变",
+        "batch": "feature-02 在旧土中回收壁材，架桥要处理孔壁接触和悬跨"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "真实壁材与架设顺序",
+          "孔壁支持几何",
+          "湿重张力与松弛求解",
+          "流量与湿重反馈",
+          "受力与脱落显示"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，桥受力取决于湿重和运输，先架桥消耗材料会改变后架支路和已有桥可承载性 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-06",
+      "goal": "判定旧菌丝活化后还能清洁供粮的范围",
+      "difficulty": "困难",
+      "itemSha256": "612aa427ec94ec924e607bd845d2e9f9421ed6586f6b723441df461aa48222ec",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "废弃的菌丝能吸附土壤里的金属污染，我想决定哪些旧支路可以活化后再次使用。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "判定旧菌丝活化后还能清洁供粮的范围",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "不能按当前读数给整条支路永久贴清洁标签，观察记录需能追到污染原来在何处、因哪次活化重新进入了菌网。",
+          "reason": "吸附物种及位点，酸度和置换释放，修复与封堵动作，污染随真实回流，污染来源与释放事件回查"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两条支路当前水中的污染一样低，一条却藏着足够污染在活化后逆流进入食物区。",
+          "reason": "吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两条支路当前水中的污染一样低，一条却藏着足够污染在活化后逆流进入食物区。",
+          "reason": "一段当前干净却被络合物置换出污染，重新接通后逆流污染食源"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两条支路当前水中的污染一样低，一条却藏着足够污染在活化后逆流进入食物区。",
+          "reasoning": "吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域",
+          "failureCase": "一段当前干净却被络合物置换出污染，重新接通后逆流污染食源"
+        }
+      ],
+      "designDecision": {
+        "tension": "吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "当前浓度低就准许修复",
+        "remainingDecision": "吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "一段当前干净却被络合物置换出污染，重新接通后逆流污染食源",
+        "options": [
+          {
+            "approach": "当前浓度低就准许修复",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "一段当前干净却被络合物置换出污染，重新接通后逆流污染食源"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域"
+          }
+        ],
+        "counterexample": {
+          "steps": "两条支路当前水中的污染一样低，一条却藏着足够污染在活化后逆流进入食物区。",
+          "expected": "判定旧菌丝活化后还能清洁供粮的范围",
+          "wrongResult": "一段当前干净却被络合物置换出污染，重新接通后逆流污染食源",
+          "constraintQuote": "两条支路当前水中的污染一样低，一条却藏着足够污染在活化后逆流进入食物区。",
+          "whyRoutineFixFails": "吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/hazards/model/sorption.ts",
+          "action": "add",
+          "reason": "吸附物种及位点"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "action": "modify",
+          "reason": "酸度和置换释放"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "修复与封堵动作"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "污染随真实回流"
+        },
+        {
+          "path": "src/features/survival/ui/Journal.tsx",
+          "action": "modify",
+          "reason": "污染来源与释放事件回查"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。吸附物种及位点;酸度和置换释放;修复与封堵动作;污染随真实回流;污染来源与释放事件回查。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 当前浓度低就准许修复 在 吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "废弃的菌丝能吸附土壤里的金属污染，我想决定哪些旧支路可以活化后再次使用。",
+          "expected": "判定旧菌丝活化后还能清洁供粮的范围"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两条支路当前水中的污染一样低，一条却藏着足够污染在活化后逆流进入食物区。",
+          "expected": "共同约束下排除错误结果：一段当前干净却被络合物置换出污染，重新接通后逆流污染食源"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 775,
+        "line": 1853,
+        "difference": "旧题分离艇的推进尾迹与自然浑浊；本题污染在菌丝吸附位内并因再生回用释放",
+        "batch": "feature-05 有期限撤粮只争流量和切口，活化须判定化学安全性"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "吸附物种及位点",
+          "酸度和置换释放",
+          "修复与封堵动作",
+          "污染随真实回流",
+          "污染来源与释放事件回查"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，吸附位与络合竞争决定尚未入水的污染，活化顺序会从旧段释放并改变上游安全域 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-07",
+      "goal": "用有限储备保住能火后复苏的休眠节",
+      "difficulty": "困难",
+      "itemSha256": "5529216d8bfb8a4353330b7acedb4b0af6774ffb9e500f3add5ea6583bf4a5ec",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "我想为将遭受地表火烧的菌落安排休眠节，火后从活下来的位置复苏。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "用有限储备保住能火后复苏的休眠节",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "地图能回放热损伤、休眠消耗与复苏后的生长，存活目标读取真正恢复的网络。",
+          "reason": "热脉冲穿土，休眠损伤积累，提前储备及萌发，休眠消耗和剩余养分，真正恢复连通的目标判定"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两次最高温度一样的热脉冲，持续时间与间隔不同，可能让同一节出现相反存活结果。",
+          "reason": "土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两次最高温度一样的热脉冲，持续时间与间隔不同，可能让同一节出现相反存活结果。",
+          "reason": "同最高温的双脉冲和单脉冲损伤不同，深节幸存却耗尽穿硬层储备"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两次最高温度一样的热脉冲，持续时间与间隔不同，可能让同一节出现相反存活结果。",
+          "reasoning": "土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源",
+          "failureCase": "同最高温的双脉冲和单脉冲损伤不同，深节幸存却耗尽穿硬层储备"
+        }
+      ],
+      "designDecision": {
+        "tension": "土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "把深节点设保护倒计时",
+        "remainingDecision": "土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "同最高温的双脉冲和单脉冲损伤不同，深节幸存却耗尽穿硬层储备",
+        "options": [
+          {
+            "approach": "把深节点设保护倒计时",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "同最高温的双脉冲和单脉冲损伤不同，深节幸存却耗尽穿硬层储备"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源"
+          }
+        ],
+        "counterexample": {
+          "steps": "两次最高温度一样的热脉冲，持续时间与间隔不同，可能让同一节出现相反存活结果。",
+          "expected": "用有限储备保住能火后复苏的休眠节",
+          "wrongResult": "同最高温的双脉冲和单脉冲损伤不同，深节幸存却耗尽穿硬层储备",
+          "constraintQuote": "两次最高温度一样的热脉冲，持续时间与间隔不同，可能让同一节出现相反存活结果。",
+          "whyRoutineFixFails": "土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/hazards/model/heatLayers.ts",
+          "action": "add",
+          "reason": "热脉冲穿土"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "action": "modify",
+          "reason": "休眠损伤积累"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "提前储备及萌发"
+        },
+        {
+          "path": "src/features/transport/model/balance.ts",
+          "action": "modify",
+          "reason": "休眠消耗和剩余养分"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "action": "modify",
+          "reason": "真正恢复连通的目标判定"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。热脉冲穿土;休眠损伤积累;提前储备及萌发;休眠消耗和剩余养分;真正恢复连通的目标判定。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 把深节点设保护倒计时 在 土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想为将遭受地表火烧的菌落安排休眠节，火后从活下来的位置复苏。",
+          "expected": "用有限储备保住能火后复苏的休眠节"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两次最高温度一样的热脉冲，持续时间与间隔不同，可能让同一节出现相反存活结果。",
+          "expected": "共同约束下排除错误结果：同最高温的双脉冲和单脉冲损伤不同，深节幸存却耗尽穿硬层储备"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 535,
+        "line": 1085,
+        "difference": "旧题为机械线圈跨场景热预算；本题组织休眠损伤与火后可达食源的生存",
+        "batch": "gen-04 播散先通过空气再萌发，休眠节是原有管路的存粮部署"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "热脉冲穿土",
+          "休眠损伤积累",
+          "提前储备及萌发",
+          "休眠消耗和剩余养分",
+          "真正恢复连通的目标判定"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，土层导热及热损伤积累耦合休眠耗能，活节不能只在火中活着还要能穿回食源 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-08",
+      "goal": "用有限酶改变木芯净养分回收",
+      "difficulty": "困难",
+      "itemSha256": "043531f40d9988dec592cfffa939c3d8449e875ca3117480f8bc12add27e4417",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "一截横过菌落的木芯表面有两种可溶成分，我想边投放少量酶边决定把哪个菌株留在木芯旁。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "用有限酶改变木芯净养分回收",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "回放能看到被哪次决定锁住的吸附位，剩余养分按真实可利用产物结算。",
+          "reason": "有限底物和含水结构，供酶支路和撤回，催化吸附失活，可溶产物渗透通量，投放净回收证据"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "木芯一端的清水孔与另一端的污染孔会随菌丝抽水而改变流向，先在表面测得的酶浓度不等于随后到达的活性。",
+          "reason": "外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "木芯一端的清水孔与另一端的污染孔会随菌丝抽水而改变流向，先在表面测得的酶浓度不等于随后到达的活性。",
+          "reason": "各点独立投放最优但争同一薄底物层，撤枝后残酶仍持续反应"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "木芯一端的清水孔与另一端的污染孔会随菌丝抽水而改变流向，先在表面测得的酶浓度不等于随后到达的活性。",
+          "reasoning": "外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量",
+          "failureCase": "各点独立投放最优但争同一薄底物层，撤枝后残酶仍持续反应"
+        }
+      ],
+      "designDecision": {
+        "tension": "外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "按投酶量固定解锁食物",
+        "remainingDecision": "外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "各点独立投放最优但争同一薄底物层，撤枝后残酶仍持续反应",
+        "options": [
+          {
+            "approach": "按投酶量固定解锁食物",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "各点独立投放最优但争同一薄底物层，撤枝后残酶仍持续反应"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量"
+          }
+        ],
+        "counterexample": {
+          "steps": "木芯一端的清水孔与另一端的污染孔会随菌丝抽水而改变流向，先在表面测得的酶浓度不等于随后到达的活性。",
+          "expected": "用有限酶改变木芯净养分回收",
+          "wrongResult": "各点独立投放最优但争同一薄底物层，撤枝后残酶仍持续反应",
+          "constraintQuote": "木芯一端的清水孔与另一端的污染孔会随菌丝抽水而改变流向，先在表面测得的酶浓度不等于随后到达的活性。",
+          "whyRoutineFixFails": "外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/soil/model/woodSubstrate.ts",
+          "action": "add",
+          "reason": "有限底物和含水结构"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "供酶支路和撤回"
+        },
+        {
+          "path": "src/features/transport/lib/enzymeDiffusion.ts",
+          "action": "add",
+          "reason": "催化吸附失活"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "可溶产物渗透通量"
+        },
+        {
+          "path": "src/features/survival/lib/archive.ts",
+          "action": "modify",
+          "reason": "投放净回收证据"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。有限底物和含水结构;供酶支路和撤回;催化吸附失活;可溶产物渗透通量;投放净回收证据。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 按投酶量固定解锁食物 在 外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "一截横过菌落的木芯表面有两种可溶成分，我想边投放少量酶边决定把哪个菌株留在木芯旁。",
+          "expected": "用有限酶改变木芯净养分回收"
+        },
+        {
+          "kind": "boundary",
+          "steps": "木芯一端的清水孔与另一端的污染孔会随菌丝抽水而改变流向，先在表面测得的酶浓度不等于随后到达的活性。",
+          "expected": "共同约束下排除错误结果：各点独立投放最优但争同一薄底物层，撤枝后残酶仍持续反应"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 675,
+        "line": 1529,
+        "difference": "旧题观察两釉边界的给定成分反应层，本题加入可改菌株和水流的干预，竞争吸附/有毒结壳造成跨阶段不可逆供碳决策。",
+        "batch": "gen-04 孢子活体部署，本题在既知木材中选择可产生可食碳的菌株"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "有限底物和含水结构",
+          "供酶支路和撤回",
+          "催化吸附失活",
+          "可溶产物渗透通量",
+          "投放净回收证据"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，外扩散吸附和失活同时争酶，水解产物改变渗透反馈，分时投放影响有效可收量 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-09",
+      "goal": "以深度成像和脉冲到达共同确认隐藏菌路",
+      "difficulty": "困难",
+      "itemSha256": "2177d9999419462891cff4117e7e097dbb2c3bc235230306d04adddb897f1366",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "我想从几次有深度选择的弱成像中核对，食源到接种点之间到底有没有一条未被挖开的菌路。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "以深度成像和脉冲到达共同确认隐藏菌路",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "点运输曲线能查源图与深度假设，导出保留仍无法确认的连接，不能把最亮轮廓直接当通路。",
+          "reason": "成像原始深度数据，描记与候选显示，多角几何及对应关系，真实脉冲到达验证，仍未确证连接的归档"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请保留能同时解释原始图的三维管路候选，再用一次少量养分脉冲的到达记录检验它们。",
+          "reason": "根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请保留能同时解释原始图的三维管路候选，再用一次少量养分脉冲的到达记录检验它们。",
+          "reason": "两个等亮投影对应一条穿通和一条绕进死端，成像独自不能确认"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请保留能同时解释原始图的三维管路候选，再用一次少量养分脉冲的到达记录检验它们。",
+          "reasoning": "根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端",
+          "failureCase": "两个等亮投影对应一条穿通和一条绕进死端，成像独自不能确认"
+        }
+      ],
+      "designDecision": {
+        "tension": "根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "把亮线成一张连通图",
+        "remainingDecision": "根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "两个等亮投影对应一条穿通和一条绕进死端，成像独自不能确认",
+        "options": [
+          {
+            "approach": "把亮线成一张连通图",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "两个等亮投影对应一条穿通和一条绕进死端，成像独自不能确认"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端"
+          }
+        ],
+        "counterexample": {
+          "steps": "请保留能同时解释原始图的三维管路候选，再用一次少量养分脉冲的到达记录检验它们。",
+          "expected": "以深度成像和脉冲到达共同确认隐藏菌路",
+          "wrongResult": "两个等亮投影对应一条穿通和一条绕进死端，成像独自不能确认",
+          "constraintQuote": "请保留能同时解释原始图的三维管路候选，再用一次少量养分脉冲的到达记录检验它们。",
+          "whyRoutineFixFails": "根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/soil/model/tomography.ts",
+          "action": "add",
+          "reason": "成像原始深度数据"
+        },
+        {
+          "path": "src/features/soil/ui/SoilMap.tsx",
+          "action": "modify",
+          "reason": "描记与候选显示"
+        },
+        {
+          "path": "src/features/growth/lib/geometryCandidates.ts",
+          "action": "add",
+          "reason": "多角几何及对应关系"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "真实脉冲到达验证"
+        },
+        {
+          "path": "src/features/survival/lib/archive.ts",
+          "action": "modify",
+          "reason": "仍未确证连接的归档"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。成像原始深度数据;描记与候选显示;多角几何及对应关系;真实脉冲到达验证;仍未确证连接的归档。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 把亮线成一张连通图 在 根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想从几次有深度选择的弱成像中核对，食源到接种点之间到底有没有一条未被挖开的菌路。",
+          "expected": "以深度成像和脉冲到达共同确认隐藏菌路"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请保留能同时解释原始图的三维管路候选，再用一次少量养分脉冲的到达记录检验它们。",
+          "expected": "共同约束下排除错误结果：两个等亮投影对应一条穿通和一条绕进死端，成像独自不能确认"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 771,
+        "line": 1841,
+        "difference": "旧题凭盐和压力推定海床入渗区；本题先区分有深度的根须和菌丝几何，再检验实体连接",
+        "batch": "gen-03 是电位源定位，本题给出真实物理管道及成像支持"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "成像原始深度数据",
+          "描记与候选显示",
+          "多角几何及对应关系",
+          "真实脉冲到达验证",
+          "仍未确证连接的归档"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，根须与菌丝同投影且缺角可有多套三维连接，需用实际脉冲传输排除死端 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-10",
+      "goal": "以热和养分两种标记区分真实输运",
+      "difficulty": "困难",
+      "itemSha256": "bb4289d169b3a6ea35984fe09d020eb996ec14fccc3802fa5ffd7887b15b51fe",
+      "categoryEvidence": "新增独立的实验或生存机制。地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+      "baselineGap": {
+        "quote": "给同一菌网做一次热标记实验，比较暖水脉冲与染色养分的回流，判断哪段热响应真的来自运输。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "expected": "以热和养分两种标记区分真实输运",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "地图与运输记录要分别核对土壤热量、液体携热和养分质量，不能把热扩散的捷径计入真实供粮路径。",
+          "reason": "土壤热容量与热边界，壁导热与液体能量，两类标记停留与方向，温度计及取样证据对照，反向实验与质量能量记录"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "某个节点先升温不代表暖水已经抵达，另一个节点的染料晚到也不代表管路更长。",
+          "reason": "壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "某个节点先升温不代表暖水已经抵达，另一个节点的染料晚到也不代表管路更长。",
+          "reason": "没有液体到达的捷径先升温，不能折算成快速供粮路径"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "某个节点先升温不代表暖水已经抵达，另一个节点的染料晚到也不代表管路更长。",
+          "reasoning": "壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向",
+          "failureCase": "没有液体到达的捷径先升温，不能折算成快速供粮路径"
+        }
+      ],
+      "designDecision": {
+        "tension": "壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向",
+        "baselineReuse": "地图只有二维格和三处固定碳源，增长用公有储粮、运输沿接种点最短深度同步回流。没有根伙伴、菌株比例、复杂生物化学、空中对象、三维成像或热电观测。",
+        "simplestApproach": "用最早热峰当到达时间",
+        "remainingDecision": "壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "没有液体到达的捷径先升温，不能折算成快速供粮路径",
+        "options": [
+          {
+            "approach": "用最早热峰当到达时间",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "没有液体到达的捷径先升温，不能折算成快速供粮路径"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向"
+          }
+        ],
+        "counterexample": {
+          "steps": "某个节点先升温不代表暖水已经抵达，另一个节点的染料晚到也不代表管路更长。",
+          "expected": "以热和养分两种标记区分真实输运",
+          "wrongResult": "没有液体到达的捷径先升温，不能折算成快速供粮路径",
+          "constraintQuote": "某个节点先升温不代表暖水已经抵达，另一个节点的染料晚到也不代表管路更长。",
+          "whyRoutineFixFails": "壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/soil/model/thermalSoil.ts",
+          "action": "add",
+          "reason": "土壤热容量与热边界"
+        },
+        {
+          "path": "src/features/transport/lib/heatTransport.ts",
+          "action": "add",
+          "reason": "壁导热与液体能量"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "两类标记停留与方向"
+        },
+        {
+          "path": "src/features/transport/ui/TransportPanel.tsx",
+          "action": "modify",
+          "reason": "温度计及取样证据对照"
+        },
+        {
+          "path": "src/features/survival/lib/archive.ts",
+          "action": "modify",
+          "reason": "反向实验与质量能量记录"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。土壤热容量与热边界;壁导热与液体能量;两类标记停留与方向;温度计及取样证据对照;反向实验与质量能量记录。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 用最早热峰当到达时间 在 壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "给同一菌网做一次热标记实验，比较暖水脉冲与染色养分的回流，判断哪段热响应真的来自运输。",
+          "expected": "以热和养分两种标记区分真实输运"
+        },
+        {
+          "kind": "boundary",
+          "steps": "某个节点先升温不代表暖水已经抵达，另一个节点的染料晚到也不代表管路更长。",
+          "expected": "共同约束下排除错误结果：没有液体到达的捷径先升温，不能折算成快速供粮路径"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 702,
+        "line": 1614,
+        "difference": "旧题热胀影响槽片可插拔；本题热仅为辨别真实营养路径的实验信号",
+        "batch": "gen-03 电位不应期而非液体热扩散"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "土壤热容量与热边界",
+          "壁导热与液体能量",
+          "两类标记停留与方向",
+          "温度计及取样证据对照",
+          "反向实验与质量能量记录"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，壁导热与液体携热同时传播而标记有停留，联合反向实验才可区别循环真实流向 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-01",
+      "goal": "让现有被动回流接受有限主动泵送",
+      "difficulty": "困难",
+      "itemSha256": "bab2a2b73369f11103c323a3df3d1a53beafb651e74cc97f26cb553a8ce3a617",
+      "categoryEvidence": "在当前真实生长、回流、环境或放弃链路上接入尚无的机制。现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+      "baselineGap": {
+        "quote": "现有养分会自动沿连通菌丝回到接种点，我想在几处活节加入能耗有限的主动泵送。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "expected": "让现有被动回流接受有限主动泵送",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "用相同总泵功、顺序相反的两轮检查边流与节点存量，生存目标只认可真送回的量，回看某次流量突变时能查到对应压力和首次闭合的细支。",
+          "reason": "泵状态能量与时段，实际启停和方向，全图回流守恒，闭合与压力共同求解，真实可用养分存活目标"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "高压可能使细支闭合，停泵后又会在剩余水量作用下倒流。",
+          "reason": "局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "高压可能使细支闭合，停泵后又会在剩余水量作用下倒流。",
+          "reason": "同样泵功先后相反导致不同首次闭合枝，局部最大回流并非全局可用粮"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "高压可能使细支闭合，停泵后又会在剩余水量作用下倒流。",
+          "reasoning": "局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路",
+          "failureCase": "同样泵功先后相反导致不同首次闭合枝，局部最大回流并非全局可用粮"
+        }
+      ],
+      "designDecision": {
+        "tension": "局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路",
+        "baselineReuse": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "simplestApproach": "将选中边流量乘固定数",
+        "remainingDecision": "局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "同样泵功先后相反导致不同首次闭合枝，局部最大回流并非全局可用粮",
+        "options": [
+          {
+            "approach": "将选中边流量乘固定数",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "同样泵功先后相反导致不同首次闭合枝，局部最大回流并非全局可用粮"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路"
+          }
+        ],
+        "counterexample": {
+          "steps": "高压可能使细支闭合，停泵后又会在剩余水量作用下倒流。",
+          "expected": "让现有被动回流接受有限主动泵送",
+          "wrongResult": "同样泵功先后相反导致不同首次闭合枝，局部最大回流并非全局可用粮",
+          "constraintQuote": "高压可能使细支闭合，停泵后又会在剩余水量作用下倒流。",
+          "whyRoutineFixFails": "局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "泵状态能量与时段"
+        },
+        {
+          "path": "src/features/growth/ui/GrowthPanel.tsx",
+          "action": "modify",
+          "reason": "实际启停和方向"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "全图回流守恒"
+        },
+        {
+          "path": "src/features/transport/lib/pumpPressure.ts",
+          "action": "add",
+          "reason": "闭合与压力共同求解"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "action": "modify",
+          "reason": "真实可用养分存活目标"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。泵状态能量与时段;实际启停和方向;全图回流守恒;闭合与压力共同求解;真实可用养分存活目标。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 将选中边流量乘固定数 在 局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有养分会自动沿连通菌丝回到接种点，我想在几处活节加入能耗有限的主动泵送。",
+          "expected": "让现有被动回流接受有限主动泵送"
+        },
+        {
+          "kind": "boundary",
+          "steps": "高压可能使细支闭合，停泵后又会在剩余水量作用下倒流。",
+          "expected": "共同约束下排除错误结果：同样泵功先后相反导致不同首次闭合枝，局部最大回流并非全局可用粮"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 771,
+        "line": 1841,
+        "difference": "旧题以自然压力差推断海床通路；本题直接控制菌丝活泵并承担闭管和耗能",
+        "batch": "feature-02 壁材迁移改变几何容量，泵送先固定壁材"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "泵状态能量与时段",
+          "实际启停和方向",
+          "全图回流守恒",
+          "闭合与压力共同求解",
+          "真实可用养分存活目标"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，局部压差重排整图并可闭合细支，泵序与全局能耗共同改变到达和活路 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-02",
+      "goal": "把既有加固变为壁材在网络中的真实重分配",
+      "difficulty": "困难",
+      "itemSha256": "5d7e61011a4213811d1f499d5170f06a3be9ae645f947ea440d1b3b996975ad9",
+      "categoryEvidence": "在当前真实生长、回流、环境或放弃链路上接入尚无的机制。现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+      "baselineGap": {
+        "quote": "加固现在直接扣储粮，我想让现有枝条的粗细由有限壁材重新分配。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "expected": "把既有加固变为壁材在网络中的真实重分配",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "运输、储粮消耗和断路日志要同时反映实际尺寸与到达时刻，无可执行顺序时指出卡住的材料或通路。",
+          "reason": "壁材在途和附着份额，缩增分段操作，材料真正到达供用，按实际直径判抗旱，显示回收进度和新旧管径"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请让我编排几段先缩后增的过程，并在地图预演未来一轮干旱前能完成的加固。",
+          "reason": "回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请让我编排几段先缩后增的过程，并在地图预演未来一轮干旱前能完成的加固。",
+          "reason": "先缩唯一细颈使原本可回收材料永远留在远端"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请让我编排几段先缩后增的过程，并在地图预演未来一轮干旱前能完成的加固。",
+          "reasoning": "回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约",
+          "failureCase": "先缩唯一细颈使原本可回收材料永远留在远端"
+        }
+      ],
+      "designDecision": {
+        "tension": "回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约",
+        "baselineReuse": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "simplestApproach": "缩细立即返库存再增粗",
+        "remainingDecision": "回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "先缩唯一细颈使原本可回收材料永远留在远端",
+        "options": [
+          {
+            "approach": "缩细立即返库存再增粗",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "先缩唯一细颈使原本可回收材料永远留在远端"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约"
+          }
+        ],
+        "counterexample": {
+          "steps": "请让我编排几段先缩后增的过程，并在地图预演未来一轮干旱前能完成的加固。",
+          "expected": "把既有加固变为壁材在网络中的真实重分配",
+          "wrongResult": "先缩唯一细颈使原本可回收材料永远留在远端",
+          "constraintQuote": "请让我编排几段先缩后增的过程，并在地图预演未来一轮干旱前能完成的加固。",
+          "whyRoutineFixFails": "回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "壁材在途和附着份额"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "缩增分段操作"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "材料真正到达供用"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "action": "modify",
+          "reason": "按实际直径判抗旱"
+        },
+        {
+          "path": "src/features/soil/lib/drawNetwork.ts",
+          "action": "modify",
+          "reason": "显示回收进度和新旧管径"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。壁材在途和附着份额;缩增分段操作;材料真正到达供用;按实际直径判抗旱;显示回收进度和新旧管径。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 缩细立即返库存再增粗 在 回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "加固现在直接扣储粮，我想让现有枝条的粗细由有限壁材重新分配。",
+          "expected": "把既有加固变为壁材在网络中的真实重分配"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请让我编排几段先缩后增的过程，并在地图预演未来一轮干旱前能完成的加固。",
+          "expected": "共同约束下排除错误结果：先缩唯一细颈使原本可回收材料永远留在远端"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 382,
+        "line": 763,
+        "difference": "旧题合成工作台计算配方物资；本题壁材附着在会因撤除而失去运输能力的网络",
+        "batch": "gen-05 悬跨桥处理张力，本题旧枝材料回收途中占容量"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "壁材在途和附着份额",
+          "缩增分段操作",
+          "材料真正到达供用",
+          "按实际直径判抗旱",
+          "显示回收进度和新旧管径"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，回收材料要沿仍可用通道运输且缩细改变该通道，执行顺序受未来干旱和流量制约 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-03",
+      "goal": "用现有生长吸水反作用重算干旱预报",
+      "difficulty": "困难",
+      "itemSha256": "4a813af8ee7a879bda13fe77daaf8d4f780c8177174343edea38fec45f4263fc",
+      "categoryEvidence": "在当前真实生长、回流、环境或放弃链路上接入尚无的机制。现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+      "baselineGap": {
+        "quote": "干燥带现在按固定轮次变化，希望当前菌丝的吸水也会改变这片土的下一轮含水。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "expected": "用现有生长吸水反作用重算干旱预报",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "断路原因、运输能力和存活判定应来自同一轮实际含水，记录可核对渗出、吸入及仍留土中的水。",
+          "reason": "有限含水层与毛细通路，长粗改变抽水边界，含水预报替代固定周期，实际失水损伤，含水约束运输容量"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "请在现有环境预报中同时显示扩张、加固和暂停生长后的可达湿度范围，玩家改一条枝后要重算受它影响的水路。",
+          "reason": "毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "请在现有环境预报中同时显示扩张、加固和暂停生长后的可达湿度范围，玩家改一条枝后要重算受它影响的水路。",
+          "reason": "两个单网各自供水充足，共同接入却抽干同一水层"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "请在现有环境预报中同时显示扩张、加固和暂停生长后的可达湿度范围，玩家改一条枝后要重算受它影响的水路。",
+          "reasoning": "毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并",
+          "failureCase": "两个单网各自供水充足，共同接入却抽干同一水层"
+        }
+      ],
+      "designDecision": {
+        "tension": "毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并",
+        "baselineReuse": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "simplestApproach": "逐格减少固定水量",
+        "remainingDecision": "毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "两个单网各自供水充足，共同接入却抽干同一水层",
+        "options": [
+          {
+            "approach": "逐格减少固定水量",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "两个单网各自供水充足，共同接入却抽干同一水层"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并"
+          }
+        ],
+        "counterexample": {
+          "steps": "请在现有环境预报中同时显示扩张、加固和暂停生长后的可达湿度范围，玩家改一条枝后要重算受它影响的水路。",
+          "expected": "用现有生长吸水反作用重算干旱预报",
+          "wrongResult": "两个单网各自供水充足，共同接入却抽干同一水层",
+          "constraintQuote": "请在现有环境预报中同时显示扩张、加固和暂停生长后的可达湿度范围，玩家改一条枝后要重算受它影响的水路。",
+          "whyRoutineFixFails": "毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "action": "modify",
+          "reason": "有限含水层与毛细通路"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "长粗改变抽水边界"
+        },
+        {
+          "path": "src/features/hazards/model/climate.ts",
+          "action": "modify",
+          "reason": "含水预报替代固定周期"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "action": "modify",
+          "reason": "实际失水损伤"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "含水约束运输容量"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。有限含水层与毛细通路;长粗改变抽水边界;含水预报替代固定周期;实际失水损伤;含水约束运输容量。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 逐格减少固定水量 在 毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "干燥带现在按固定轮次变化，希望当前菌丝的吸水也会改变这片土的下一轮含水。",
+          "expected": "用现有生长吸水反作用重算干旱预报"
+        },
+        {
+          "kind": "boundary",
+          "steps": "请在现有环境预报中同时显示扩张、加固和暂停生长后的可达湿度范围，玩家改一条枝后要重算受它影响的水路。",
+          "expected": "共同约束下排除错误结果：两个单网各自供水充足，共同接入却抽干同一水层"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 377,
+        "line": 753,
+        "difference": "旧题方块水渠按地形流动；本题胞壁吸水与不饱和毛细回补共同决定活枝",
+        "batch": "gen-08 酶改变局部含水，本题直接对现有旱区预报做全域水量反馈"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "有限含水层与毛细通路",
+          "长粗改变抽水边界",
+          "含水预报替代固定周期",
+          "实际失水损伤",
+          "含水约束运输容量"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，毛细补给、有限地下水和粗菌丝吸水域使邻网共用水源，独立局部湿度场不能合并 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-04",
+      "goal": "由同位素与呼吸气估计真正成为菌体的各源碳",
+      "difficulty": "困难",
+      "itemSha256": "18636df17bb721e29146dfee96f759a2df886352edaac41af383dac826447a6e",
+      "categoryEvidence": "在当前真实生长、回流、环境或放弃链路上接入尚无的机制。现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+      "baselineGap": {
+        "quote": "养分运输面板已有回流总量，我想知道新长出的菌丝真正同化了哪处食物的碳。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "expected": "由同位素与呼吸气估计真正成为菌体的各源碳",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "点击某处菌丝能回到它的生长时段、样品及仍可替代的来源解释，存活目标只计真正可用的物质。",
+          "reason": "同位素与呼吸库存，流中标记与选择代谢，生长时真正同化份额，联合来源区间求解，组织样品和替代来源解释"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "不同底物被优先代谢的速度和同化分馏都有已知范围，所以组织中的同位素比例不能直接当成送达量比例。",
+          "reason": "选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "不同底物被优先代谢的速度和同化分馏都有已知范围，所以组织中的同位素比例不能直接当成送达量比例。",
+          "reason": "相同回流总量改变喂养先后会改组织来源，同位素组织不能独自反推原送量"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "不同底物被优先代谢的速度和同化分馏都有已知范围，所以组织中的同位素比例不能直接当成送达量比例。",
+          "reasoning": "选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价",
+          "failureCase": "相同回流总量改变喂养先后会改组织来源，同位素组织不能独自反推原送量"
+        }
+      ],
+      "designDecision": {
+        "tension": "选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价",
+        "baselineReuse": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "simplestApproach": "组织同位素比例直接乘回流",
+        "remainingDecision": "选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "相同回流总量改变喂养先后会改组织来源，同位素组织不能独自反推原送量",
+        "options": [
+          {
+            "approach": "组织同位素比例直接乘回流",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "相同回流总量改变喂养先后会改组织来源，同位素组织不能独自反推原送量"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价"
+          }
+        ],
+        "counterexample": {
+          "steps": "不同底物被优先代谢的速度和同化分馏都有已知范围，所以组织中的同位素比例不能直接当成送达量比例。",
+          "expected": "由同位素与呼吸气估计真正成为菌体的各源碳",
+          "wrongResult": "相同回流总量改变喂养先后会改组织来源，同位素组织不能独自反推原送量",
+          "constraintQuote": "不同底物被优先代谢的速度和同化分馏都有已知范围，所以组织中的同位素比例不能直接当成送达量比例。",
+          "whyRoutineFixFails": "选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "同位素与呼吸库存"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "流中标记与选择代谢"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "生长时真正同化份额"
+        },
+        {
+          "path": "src/features/transport/lib/isotopeAssimilation.ts",
+          "action": "add",
+          "reason": "联合来源区间求解"
+        },
+        {
+          "path": "src/features/transport/ui/TransportPanel.tsx",
+          "action": "modify",
+          "reason": "组织样品和替代来源解释"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。同位素与呼吸库存;流中标记与选择代谢;生长时真正同化份额;联合来源区间求解;组织样品和替代来源解释。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 组织同位素比例直接乘回流 在 选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "养分运输面板已有回流总量，我想知道新长出的菌丝真正同化了哪处食物的碳。",
+          "expected": "由同位素与呼吸气估计真正成为菌体的各源碳"
+        },
+        {
+          "kind": "boundary",
+          "steps": "不同底物被优先代谢的速度和同化分馏都有已知范围，所以组织中的同位素比例不能直接当成送达量比例。",
+          "expected": "共同约束下排除错误结果：相同回流总量改变喂养先后会改组织来源，同位素组织不能独自反推原送量"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 774,
+        "line": 1850,
+        "difference": "旧题分配同一释放水团在两口截取；本题问经代谢分馏后真正构成生物组织的碳",
+        "batch": "feature-01 泵送控制回流量，同化任务以测量反解已形成组织来源"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "同位素与呼吸库存",
+          "流中标记与选择代谢",
+          "生长时真正同化份额",
+          "联合来源区间求解",
+          "组织样品和替代来源解释"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，选择代谢、同化分馏和组织生长时段同时约束三源去向，送达与同化不等价 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-05",
+      "goal": "在旧放弃操作前安排有期限的撤粮",
+      "difficulty": "困难",
+      "itemSha256": "917115b5e713a43605c2f92e74f9148c5e7b845fac396cf5ffe46785d2c9faaf",
+      "categoryEvidence": "在当前真实生长、回流、环境或放弃链路上接入尚无的机制。现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+      "baselineGap": {
+        "quote": "现在放弃支路会丢掉内部存粮，我想在原按钮前选择一次有期限的撤粮。",
+        "attempt": "生长并连接三处食源、推进到第42轮，检查干旱、修复、放弃、运输面板和下载记录；在相关源代码中查询本题领域输入和输出。",
+        "observed": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "expected": "在旧放弃操作前安排有期限的撤粮",
+        "log": "baseline-gaps.md"
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/soil/model/earth.ts",
+          "quote": "export function soilMoisture"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "quote": "export function editColony"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "quote": "export function moveNutrients"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/survival/model/goals.ts",
+          "quote": "export function evaluate"
+        }
+      ],
+      "features": [
+        {
+          "kind": "多模块整合",
+          "quote": "请在地图显示可实际带回的量、仍在途中和必须遗留的量，放弃后生存目标、污染状态及质量核对都承认当时真正跨过切口的物质。",
+          "reason": "撤粮目标与截止时间，放弃前真实封切流程，撤粮和常规回流共同容量，吸入污染与安全分界，切口前后实际收支回看"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "玩家可以规定必须保住的食源和关断时刻，比较先撤远枝与先封近口的结果。",
+          "reason": "撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全"
+        },
+        {
+          "kind": "复杂技术关注点",
+          "quote": "玩家可以规定必须保住的食源和关断时刻，比较先撤远枝与先封近口的结果。",
+          "reason": "各枝独自可全退但共用细颈无法同时准时退回，提前封近口丢远端粮"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "玩家可以规定必须保住的食源和关断时刻，比较先撤远枝与先封近口的结果。",
+          "reasoning": "撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全",
+          "failureCase": "各枝独自可全退但共用细颈无法同时准时退回，提前封近口丢远端粮"
+        }
+      ],
+      "designDecision": {
+        "tension": "撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全",
+        "baselineReuse": "现有循环由固定气候、节点活性、有限碳回流与维持消耗组成，加固一次扣储粮、放弃直接丢内部存粮。没有主动压力、直径材料运输、水量反馈、同位素代谢或延迟封切。",
+        "simplestApproach": "删枝时按固定比例返还",
+        "remainingDecision": "撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全",
+        "choice": "保留同一真实运行中共享的物质、状态与可实现约束，再比较可行解释或计划。",
+        "correctnessImpact": "各枝独自可全退但共用细颈无法同时准时退回，提前封近口丢远端粮",
+        "options": [
+          {
+            "approach": "删枝时按固定比例返还",
+            "validWhen": "没有题面所述反馈、共用资源或多解的局部子场景",
+            "cost": "各枝独自可全退但共用细颈无法同时准时退回，提前封近口丢远端粮"
+          },
+          {
+            "approach": "将相关物理状态和操作序列联合求解，按真实观测显示可行域",
+            "validWhen": "题面要求的反馈和共享资源同时存在",
+            "cost": "撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全"
+          }
+        ],
+        "counterexample": {
+          "steps": "玩家可以规定必须保住的食源和关断时刻，比较先撤远枝与先封近口的结果。",
+          "expected": "在旧放弃操作前安排有期限的撤粮",
+          "wrongResult": "各枝独自可全退但共用细颈无法同时准时退回，提前封近口丢远端粮",
+          "constraintQuote": "玩家可以规定必须保住的食源和关断时刻，比较先撤远枝与先封近口的结果。",
+          "whyRoutineFixFails": "撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全"
+        }
+      },
+      "changes": [
+        {
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "撤粮目标与截止时间"
+        },
+        {
+          "path": "src/features/growth/model/edit.ts",
+          "action": "modify",
+          "reason": "放弃前真实封切流程"
+        },
+        {
+          "path": "src/features/transport/lib/flux.ts",
+          "action": "modify",
+          "reason": "撤粮和常规回流共同容量"
+        },
+        {
+          "path": "src/features/hazards/lib/exposure.ts",
+          "action": "modify",
+          "reason": "吸入污染与安全分界"
+        },
+        {
+          "path": "src/features/survival/ui/Journal.tsx",
+          "action": "modify",
+          "reason": "切口前后实际收支回看"
+        }
+      ],
+      "minimality": "列出的五处是职责候选。撤粮目标与截止时间;放弃前真实封切流程;撤粮和常规回流共同容量;吸入污染与安全分界;切口前后实际收支回看。允许复用原图、时钟、日志和普通储粮。需由独立复核继续确认 删枝时按固定比例返还 在 撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全 下是否足够，以及能否用少于五个业务文件完成。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现在放弃支路会丢掉内部存粮，我想在原按钮前选择一次有期限的撤粮。",
+          "expected": "在旧放弃操作前安排有期限的撤粮"
+        },
+        {
+          "kind": "boundary",
+          "steps": "玩家可以规定必须保住的食源和关断时刻，比较先撤远枝与先封近口的结果。",
+          "expected": "共同约束下排除错误结果：各枝独自可全退但共用细颈无法同时准时退回，提前封近口丢远端粮"
+        }
+      ],
+      "duplicateReview": {
+        "historyNumber": 774,
+        "line": 1850,
+        "difference": "旧题截取自然释放水团；本题为现有可切除枝规划与活路线竞争的撤回及封切",
+        "batch": "feature-02 回收的是构成壁材并改变管径，撤粮保持壁材至封口"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "撤粮目标与截止时间",
+          "放弃前真实封切流程",
+          "撤粮和常规回流共同容量",
+          "吸入污染与安全分界",
+          "切口前后实际收支回看"
+        ],
+        "efficientPathAnalysis": "允许一次读取有关源码、批量编辑并复用既有渲染和导出，撤粮与活食源共用有限细颈且吸力会带入污染，切口时刻决定能退的质量与安全 仍要在正常与反例中做端到端验证。没有逐题完整运行轨迹，工作量不折算为有效调用数。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "difficultyGates": {
+          "H1": null,
+          "H2": null,
+          "H3": null
+        },
+        "actualDifficulty": null,
+        "featureKinds": [],
+        "necessaryFiles": [],
+        "simpleSolutionSuffices": null,
+        "p6Verdict": "pending"
+      }
+    }
+  ]
+}

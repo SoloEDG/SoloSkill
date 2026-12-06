@@ -1,0 +1,7 @@
+Command: node browser.mjs http://127.0.0.1:8063
+soil → growth → transport {"nodes":5,"bank":23.429999999999996,"extracted":22.5,"delivered":13.800000000000002}
+hazards → growth → connectivity [{"at":[9,4],"thick":false,"health":1},{"at":[9,5],"thick":true,"health":0.8999999999999999},{"at":[9,6],"thick":false,"health":0}]
+three food routes → survival → downloaded record {"outcome":"won","day":42,"delivered":25.29999999999999,"bank":4.763999999999956}
+pruning accounts for lost in-branch nutrients
+375px mobile no overflow; app page errors 0; HTTP/static/fallback passed.
+Exit: 0

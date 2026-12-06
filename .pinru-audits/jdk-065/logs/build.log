@@ -1,0 +1,15 @@
+Command: npm run build
+
+> jdk-065@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1768 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.33 kB
+dist/assets/index-G5qA4WQp.css    5.90 kB │ gzip:  1.89 kB
+dist/assets/index-B8n3U3TZ.js   240.27 kB │ gzip: 76.50 kB
+✓ built in 802ms
+Exit: 0

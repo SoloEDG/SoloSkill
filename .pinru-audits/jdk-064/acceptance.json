@@ -1,0 +1,2340 @@
+{
+  "schemaVersion": 2,
+  "projectSha256": "4cdbc27c827e61c6dca217cfb6de0ffac4b09f500014e9317d9aa5363181fc40",
+  "promptSha256": "6fd20cd1271c8718ea6d9230f10dfa600b2fc45874638535c51e23a61ecdc0e1",
+  "status": "pending-p6",
+  "userOverride": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "source": "沿用上一批每项目 10 道 0-1、5 道 Feature"
+  },
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p jdk064-audit config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p jdk064-audit build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose -p jdk064-audit ps",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node browser.mjs http://127.0.0.1:8064",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "projectReview": {
+    "domain": "游戏图形与多媒体",
+    "pureFrontend": "Canvas 由本地预设生成各波段图像。React 文档记录观察与标注。浏览器下载 JSON，nginx 静态托管。",
+    "cohesion": "browse 保存残页和纸面，spectra 生成谱图，registration 对谱图配准与融合，annotation 重验墨证据，deduction 只消费有效标注。全部对外经 index.ts。",
+    "capacityLog": "capacity.md",
+    "responsibilities": {
+      "browse": "古卷残页及纸面生成",
+      "spectra": "波段和各谱图成像",
+      "registration": "平移配准、选区及局部融合",
+      "annotation": "释读与原照墨迹支持",
+      "deduction": "共同页序候选、关系和证据交付"
+    },
+    "interactions": [
+      {
+        "from": "browse",
+        "to": "spectra",
+        "steps": "选择不同残页并切换 IR/UV",
+        "expected": "对应残页的隐藏墨迹发生实际像素变化",
+        "observed": "Canvas 读取验证可见光、紫外图不同",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "spectra",
+        "to": "registration",
+        "steps": "调乙页 X=-7,Y=5，按框选改融合比例",
+        "expected": "参考十字重合、选区内谱图变化",
+        "observed": "对齐状态已重合且融合比例改变实际 raster",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "registration",
+        "to": "annotation",
+        "steps": "对已支持的灯字更改 X 再恢复",
+        "expected": "标注变待核对，恢复后重新有效",
+        "observed": "浏览器断言两种标记资格",
+        "log": "logs/browserSmoke.log"
+      },
+      {
+        "from": "annotation",
+        "to": "deduction",
+        "steps": "三页取得潮灯归再下载",
+        "expected": "唯一甲乙丙顺序和全部来源",
+        "observed": "六候选→三候选→唯一顺序，JSON 三份有效记录",
+        "log": "logs/browserSmoke.log"
+      }
+    ]
+  },
+  "review": {
+    "author": "/root/scroll_064",
+    "reviewer": "pending-independent-review",
+    "independent": false,
+    "verdict": "pending",
+    "log": "independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "goal": "用支架和展开顺序安全读到折内文字",
+      "difficulty": "困难",
+      "itemSha256": "18e0b02600b98bc4259ea2c6179d9e31cc06b4b923d21255871c6c202825cb39",
+      "categoryEvidence": "从同一冻结基线新增独立能力。现有三张预设平面残页只能切换，不含折叠、支架、层间接触或损伤。",
+      "baselineGap": {
+        "quote": "残卷里有一张向内折了三层的脆纸，字被藏在折缝下面。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "现有三张预设平面残页只能切换，不含折叠、支架、层间接触或损伤。",
+        "expected": "用支架和展开顺序安全读到折内文字",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "录入纸厚、可弯曲的旧折线、脆裂边和两只支架的接触位置，标出必须读到的行。",
+          "reason": "同一终态的两次展开，支架先移走的一次在途中撕裂"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "用两种终态相同、开折先后不同的安排核对，保存的实验记录须保留最先发生的接触或损伤见证，以及仍无法判断安全的动作。",
+          "reason": "保存折纸材料、裂边、阅读行和支架输入、计算展开接触、载荷与可达路径、显示实际开折过程和受阻位置、将读字资格与实际可视纸面绑定、保存动作与最先失效的证据"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "录入纸厚、可弯曲的旧折线、脆裂边和两只支架的接触位置，标出必须读到的行。",
+          "reason": "支架交替承载及中途层间接触决定到达安全终态的路径是否存在"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "录入纸厚、可弯曲的旧折线、脆裂边和两只支架的接触位置，标出必须读到的行。",
+          "reasoning": "支架交替承载及中途层间接触决定到达安全终态的路径是否存在",
+          "failureCase": "同一终态的两次展开，支架先移走的一次在途中撕裂"
+        }
+      ],
+      "designDecision": {
+        "tension": "支架交替承载及中途层间接触决定到达安全终态的路径是否存在",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "同一终态的两次展开，支架先移走的一次在途中撕裂",
+        "baselineReuse": "现有三张预设平面残页只能切换，不含折叠、支架、层间接触或损伤。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "顺着折轴求终态无碰撞",
+        "remainingDecision": "支架交替承载及中途层间接触决定到达安全终态的路径是否存在",
+        "options": [
+          {
+            "approach": "顺着折轴求终态无碰撞",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "同一终态的两次展开，支架先移走的一次在途中撕裂"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "支架交替承载及中途层间接触决定到达安全终态的路径是否存在"
+          }
+        ],
+        "counterexample": {
+          "steps": "录入纸厚、可弯曲的旧折线、脆裂边和两只支架的接触位置，标出必须读到的行。",
+          "expected": "用支架和展开顺序安全读到折内文字",
+          "wrongResult": "同一终态的两次展开，支架先移走的一次在途中撕裂",
+          "constraintQuote": "录入纸厚、可弯曲的旧折线、脆裂边和两只支架的接触位置，标出必须读到的行。",
+          "whyRoutineFixFails": "支架交替承载及中途层间接触决定到达安全终态的路径是否存在"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "保存折纸材料、裂边、阅读行和支架输入"
+        },
+        {
+          "path": "src/features/browse/model/unfolding.ts",
+          "action": "add",
+          "reason": "计算展开接触、载荷与可达路径"
+        },
+        {
+          "path": "src/features/registration/ui/Reader.tsx",
+          "action": "modify",
+          "reason": "显示实际开折过程和受阻位置"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "action": "modify",
+          "reason": "将读字资格与实际可视纸面绑定"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "保存动作与最先失效的证据"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。支架交替承载及中途层间接触决定到达安全终态的路径是否存在。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "残卷里有一张向内折了三层的脆纸，字被藏在折缝下面。",
+          "expected": "用支架和展开顺序安全读到折内文字"
+        },
+        {
+          "kind": "boundary",
+          "steps": "录入纸厚、可弯曲的旧折线、脆裂边和两只支架的接触位置，标出必须读到的行。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 同一终态的两次展开，支架先移走的一次在途中撕裂"
+        }
+      ],
+      "duplicates": {
+        "history": "#305 输出可读折纸说明，旧题选视角解释动作，本题需要真实脆裂纸的可执行无损动作路径",
+        "batch": "gen-07 在材料受潮后判断能否安全展示，本题约束既定折页展开动作"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存折纸材料、裂边、阅读行和支架输入",
+          "计算展开接触、载荷与可达路径",
+          "显示实际开折过程和受阻位置",
+          "将读字资格与实际可视纸面绑定",
+          "保存动作与最先失效的证据"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 支架交替承载及中途层间接触决定到达安全终态的路径是否存在，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-02",
+      "goal": "核对同一书写的跨交叉笔序",
+      "difficulty": "困难",
+      "itemSha256": "687a85ba5de42056e57f2dd65779ca34ea51b711f353a2da4a7eca0e8c7ba28b",
+      "categoryEvidence": "从同一冻结基线新增独立能力。预设残页的字由渲染器绘成，标注只有整字，没有正反压痕、交叉或书写动作。",
+      "baselineGap": {
+        "quote": "两笔墨交叉处究竟先写哪一笔，我想结合正面墨层和反面的压痕查一次。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "预设残页的字由渲染器绘成，标注只有整字，没有正反压痕、交叉或书写动作。",
+        "expected": "核对同一书写的跨交叉笔序",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "后写的湿墨会向旧墨里渗，纸背压痕又可能被后一次垫纸压平，单凭颜色深浅会把顺序反过来。",
+          "reason": "两个交叉各自可解释，合并成同一笔迹时只有一份先后仍可行"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "点笔序中的一条关系能返回正反两面的原始位置，补入另一个交叉后只排除不相容的书写过程，线索推演要能比较不同过程是否真的指向不同读法。",
+          "reason": "接纳正反面及同组照明原证据、联合推断书写动作和交叉关系、正反原照证据位置联查、编辑交叉并比较全行的笔序、不同书写解释驱动线索结果"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "后写的湿墨会向旧墨里渗，纸背压痕又可能被后一次垫纸压平，单凭颜色深浅会把顺序反过来。",
+          "reason": "湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "后写的湿墨会向旧墨里渗，纸背压痕又可能被后一次垫纸压平，单凭颜色深浅会把顺序反过来。",
+          "reasoning": "湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边",
+          "failureCase": "两个交叉各自可解释，合并成同一笔迹时只有一份先后仍可行"
+        }
+      ],
+      "designDecision": {
+        "tension": "湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "两个交叉各自可解释，合并成同一笔迹时只有一份先后仍可行",
+        "baselineReuse": "预设残页的字由渲染器绘成，标注只有整字，没有正反压痕、交叉或书写动作。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "按交叉深浅或局部偏序排序",
+        "remainingDecision": "湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边",
+        "options": [
+          {
+            "approach": "按交叉深浅或局部偏序排序",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "两个交叉各自可解释，合并成同一笔迹时只有一份先后仍可行"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边"
+          }
+        ],
+        "counterexample": {
+          "steps": "后写的湿墨会向旧墨里渗，纸背压痕又可能被后一次垫纸压平，单凭颜色深浅会把顺序反过来。",
+          "expected": "核对同一书写的跨交叉笔序",
+          "wrongResult": "两个交叉各自可解释，合并成同一笔迹时只有一份先后仍可行",
+          "constraintQuote": "后写的湿墨会向旧墨里渗，纸背压痕又可能被后一次垫纸压平，单凭颜色深浅会把顺序反过来。",
+          "whyRoutineFixFails": "湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "接纳正反面及同组照明原证据"
+        },
+        {
+          "path": "src/features/annotation/lib/strokeOrder.ts",
+          "action": "add",
+          "reason": "联合推断书写动作和交叉关系"
+        },
+        {
+          "path": "src/features/registration/ui/Reader.tsx",
+          "action": "modify",
+          "reason": "正反原照证据位置联查"
+        },
+        {
+          "path": "src/features/annotation/ui/MarkPanel.tsx",
+          "action": "modify",
+          "reason": "编辑交叉并比较全行的笔序"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "action": "modify",
+          "reason": "不同书写解释驱动线索结果"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "两笔墨交叉处究竟先写哪一笔，我想结合正面墨层和反面的压痕查一次。",
+          "expected": "核对同一书写的跨交叉笔序"
+        },
+        {
+          "kind": "boundary",
+          "steps": "后写的湿墨会向旧墨里渗，纸背压痕又可能被后一次垫纸压平，单凭颜色深浅会把顺序反过来。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 两个交叉各自可解释，合并成同一笔迹时只有一份先后仍可行"
+        }
+      ],
+      "duplicates": {
+        "history": "#807 从缺笔推断实物字版沿用，旧题推版次和实物换字，本题推墨层动作次序",
+        "batch": "feature-03 在连写中划分字界，本题核验书写动作先后"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "接纳正反面及同组照明原证据",
+          "联合推断书写动作和交叉关系",
+          "正反原照证据位置联查",
+          "编辑交叉并比较全行的笔序",
+          "不同书写解释驱动线索结果"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 湿墨侵入与纸背压痕损失共同允许多个笔序，需要整段共存而非独立挑边，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-03",
+      "goal": "用有限补纸修复虫蚀残页以便翻读",
+      "difficulty": "困难",
+      "itemSha256": "c86537fba1145efa64255b8efad103c0ad2f0ed35805afc46bf738d65b94abea",
+      "categoryEvidence": "从同一冻结基线新增独立能力。纸张是固定平面底图，无虫蚀洞、补纸、胶边或翻页受力。",
+      "baselineGap": {
+        "quote": "古卷上一条虫蚀带横穿字行，我想选补纸和粘接边，把这张纸修到能安全翻读。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "纸张是固定平面底图，无虫蚀洞、补纸、胶边或翻页受力。",
+        "expected": "用有限补纸修复虫蚀残页以便翻读",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "补得更宽能分担拉力，却可能在红外下把洞边的浅字遮成另一笔；干后看着平整的补片在翻页弯过书脊时也可能把裂尖继续拉开。",
+          "reason": "宽补片减小裂尖应力却在红外把浅墨补成假笔画"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "玩家确认粘接并干燥后，光谱、标注与翻页检查要使用这一份修复结果，记录保留胶边、补片耗用与首个失效位置。",
+          "reason": "保存洞形、补片方向与透光参数、推演干缩、胶边和双向翻页支撑、读取实际补片后的各波段材料、撤回被补片遮挡或造假的读法、交付补片、耗用与失效位置"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "补得更宽能分担拉力，却可能在红外下把洞边的浅字遮成另一笔；干后看着平整的补片在翻页弯过书脊时也可能把裂尖继续拉开。",
+          "reason": "有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "补得更宽能分担拉力，却可能在红外下把洞边的浅字遮成另一笔；干后看着平整的补片在翻页弯过书脊时也可能把裂尖继续拉开。",
+          "reasoning": "有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围",
+          "failureCase": "宽补片减小裂尖应力却在红外把浅墨补成假笔画"
+        }
+      ],
+      "designDecision": {
+        "tension": "有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "宽补片减小裂尖应力却在红外把浅墨补成假笔画",
+        "baselineReuse": "纸张是固定平面底图，无虫蚀洞、补纸、胶边或翻页受力。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "按洞形补满并用均匀载荷估强度",
+        "remainingDecision": "有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围",
+        "options": [
+          {
+            "approach": "按洞形补满并用均匀载荷估强度",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "宽补片减小裂尖应力却在红外把浅墨补成假笔画"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围"
+          }
+        ],
+        "counterexample": {
+          "steps": "补得更宽能分担拉力，却可能在红外下把洞边的浅字遮成另一笔；干后看着平整的补片在翻页弯过书脊时也可能把裂尖继续拉开。",
+          "expected": "用有限补纸修复虫蚀残页以便翻读",
+          "wrongResult": "宽补片减小裂尖应力却在红外把浅墨补成假笔画",
+          "constraintQuote": "补得更宽能分担拉力，却可能在红外下把洞边的浅字遮成另一笔；干后看着平整的补片在翻页弯过书脊时也可能把裂尖继续拉开。",
+          "whyRoutineFixFails": "有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "保存洞形、补片方向与透光参数"
+        },
+        {
+          "path": "src/features/browse/lib/repairSupport.ts",
+          "action": "add",
+          "reason": "推演干缩、胶边和双向翻页支撑"
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "action": "modify",
+          "reason": "读取实际补片后的各波段材料"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "action": "modify",
+          "reason": "撤回被补片遮挡或造假的读法"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "交付补片、耗用与失效位置"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "古卷上一条虫蚀带横穿字行，我想选补纸和粘接边，把这张纸修到能安全翻读。",
+          "expected": "用有限补纸修复虫蚀残页以便翻读"
+        },
+        {
+          "kind": "boundary",
+          "steps": "补得更宽能分担拉力，却可能在红外下把洞边的浅字遮成另一笔；干后看着平整的补片在翻页弯过书脊时也可能把裂尖继续拉开。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 宽补片减小裂尖应力却在红外把浅墨补成假笔画"
+        }
+      ],
+      "duplicates": {
+        "history": "#808 压印垫片优化接触深度，本题补片成为永久承载且改变阅读材料",
+        "batch": "gen-07 湿度整体调理，本题为有限补片的真实修复"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存洞形、补片方向与透光参数",
+          "推演干缩、胶边和双向翻页支撑",
+          "读取实际补片后的各波段材料",
+          "撤回被补片遮挡或造假的读法",
+          "交付补片、耗用与失效位置"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 有方向的承载、胶边干缩与光谱透光冲突，必须同时选择铺法和可读范围，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-04",
+      "goal": "拼成可继续光谱阅读的物理残片原页",
+      "difficulty": "困难",
+      "itemSha256": "555b9a01613b93a8ea380ba3fe2bd23fc674d7ce66287c6ada01d0e389781211",
+      "categoryEvidence": "从同一冻结基线新增独立能力。单个 Folio 只含一个正面边界，无可拖放实体残片和跨边纤维。",
+      "baselineGap": {
+        "quote": "我想把几块残片拼回同一张纸，除了外缘还要用纸纤维跨缝的方向和行框交接来判断。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "单个 Folio 只含一个正面边界，无可拖放实体残片和跨边纤维。",
+        "expected": "拼成可继续光谱阅读的物理残片原页",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "分别挑最吻合的一条边可能让几块纸围成重叠圈，纤维又要求从相邻的另一处继续。",
+          "reason": "最吻合的三条边形成实物重叠圈，换一条才纤维连续"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "玩家补圈一束跨边纤维后，能看到哪些整图被排除，并把某个仍相容的拼图带到光谱与文字标注里继续辨字。",
+          "reason": "保存有正反身份的残片实体、求全局纤维、字框、碰撞接缝、摆放和翻转实物同时显示候选接头、将标注落回拼图中的材料片、归档可继续研究的整图与缺口"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "分别挑最吻合的一条边可能让几块纸围成重叠圈，纤维又要求从相邻的另一处继续。",
+          "reason": "纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "分别挑最吻合的一条边可能让几块纸围成重叠圈，纤维又要求从相邻的另一处继续。",
+          "reasoning": "纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色",
+          "failureCase": "最吻合的三条边形成实物重叠圈，换一条才纤维连续"
+        }
+      ],
+      "designDecision": {
+        "tension": "纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "最吻合的三条边形成实物重叠圈，换一条才纤维连续",
+        "baselineReuse": "单个 Folio 只含一个正面边界，无可拖放实体残片和跨边纤维。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "沿边相关贪心拼接",
+        "remainingDecision": "纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色",
+        "options": [
+          {
+            "approach": "沿边相关贪心拼接",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "最吻合的三条边形成实物重叠圈，换一条才纤维连续"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色"
+          }
+        ],
+        "counterexample": {
+          "steps": "分别挑最吻合的一条边可能让几块纸围成重叠圈，纤维又要求从相邻的另一处继续。",
+          "expected": "拼成可继续光谱阅读的物理残片原页",
+          "wrongResult": "最吻合的三条边形成实物重叠圈，换一条才纤维连续",
+          "constraintQuote": "分别挑最吻合的一条边可能让几块纸围成重叠圈，纤维又要求从相邻的另一处继续。",
+          "whyRoutineFixFails": "纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "保存有正反身份的残片实体"
+        },
+        {
+          "path": "src/features/registration/lib/paperJoints.ts",
+          "action": "add",
+          "reason": "求全局纤维、字框、碰撞接缝"
+        },
+        {
+          "path": "src/features/registration/ui/Reader.tsx",
+          "action": "modify",
+          "reason": "摆放和翻转实物同时显示候选接头"
+        },
+        {
+          "path": "src/features/annotation/model/marks.ts",
+          "action": "modify",
+          "reason": "将标注落回拼图中的材料片"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "归档可继续研究的整图与缺口"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想把几块残片拼回同一张纸，除了外缘还要用纸纤维跨缝的方向和行框交接来判断。",
+          "expected": "拼成可继续光谱阅读的物理残片原页"
+        },
+        {
+          "kind": "boundary",
+          "steps": "分别挑最吻合的一条边可能让几块纸围成重叠圈，纤维又要求从相邻的另一处继续。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 最吻合的三条边形成实物重叠圈，换一条才纤维连续"
+        }
+      ],
+      "duplicates": {
+        "history": "#574 实物唱片按缺口闭圈并播音，本题多幅残片纸面纤维与字行二维形态",
+        "batch": "feature-02 单张材料配准，本题多纸件真实接缝及正反身份"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存有正反身份的残片实体",
+          "求全局纤维、字框、碰撞接缝",
+          "摆放和翻转实物同时显示候选接头",
+          "将标注落回拼图中的材料片",
+          "归档可继续研究的整图与缺口"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 纤维与行框同一实物连接须在全图无重叠中成立，缺口不能凭空补色，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-05",
+      "goal": "区分曲面与伸长后量文字真实纸面长度",
+      "difficulty": "困难",
+      "itemSha256": "32fbe5ed3656a45caa235c2e8e3e42706644d2301e61a75630b5585bd52da604",
+      "categoryEvidence": "从同一冻结基线新增独立能力。配准只用两个整数偏移，无相机或曲面度量、实长量测。",
+      "baselineGap": {
+        "quote": "卷起的薄纸在轻压后看着变平，我想测一段文字在纸面上的真实长度。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "配准只用两个整数偏移，无相机或曲面度量、实长量测。",
+        "expected": "区分曲面与伸长后量文字真实纸面长度",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两种曲面能投出同样直的字行，却对应不同纸面长度；把整张照片套到平面上会在卷芯附近把字拉宽。",
+          "reason": "卷芯附近两个平展图一致，而支架释放后只一解释符合新图"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "改变一只支架后用新照片检验旧解释，配准标记与标注坐标应落回同一材料点，下载给出测量路径和不可测的卷内部分。",
+          "reason": "保存斜侧图与支撑实长输入、联合求纸面度量与可证长度、显示卷面长度路线及不可见段、保持不同形态的同材料点坐标、记录长度区间与支持状态"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两种曲面能投出同样直的字行，却对应不同纸面长度；把整张照片套到平面上会在卷芯附近把字拉宽。",
+          "reason": "同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两种曲面能投出同样直的字行，却对应不同纸面长度；把整张照片套到平面上会在卷芯附近把字拉宽。",
+          "reasoning": "同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨",
+          "failureCase": "卷芯附近两个平展图一致，而支架释放后只一解释符合新图"
+        }
+      ],
+      "designDecision": {
+        "tension": "同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "卷芯附近两个平展图一致，而支架释放后只一解释符合新图",
+        "baselineReuse": "配准只用两个整数偏移，无相机或曲面度量、实长量测。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "单次透视拉平",
+        "remainingDecision": "同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨",
+        "options": [
+          {
+            "approach": "单次透视拉平",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "卷芯附近两个平展图一致，而支架释放后只一解释符合新图"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨"
+          }
+        ],
+        "counterexample": {
+          "steps": "两种曲面能投出同样直的字行，却对应不同纸面长度；把整张照片套到平面上会在卷芯附近把字拉宽。",
+          "expected": "区分曲面与伸长后量文字真实纸面长度",
+          "wrongResult": "卷芯附近两个平展图一致，而支架释放后只一解释符合新图",
+          "constraintQuote": "两种曲面能投出同样直的字行，却对应不同纸面长度；把整张照片套到平面上会在卷芯附近把字拉宽。",
+          "whyRoutineFixFails": "同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "保存斜侧图与支撑实长输入"
+        },
+        {
+          "path": "src/features/registration/lib/materialMetric.ts",
+          "action": "add",
+          "reason": "联合求纸面度量与可证长度"
+        },
+        {
+          "path": "src/features/registration/ui/Reader.tsx",
+          "action": "modify",
+          "reason": "显示卷面长度路线及不可见段"
+        },
+        {
+          "path": "src/features/annotation/model/marks.ts",
+          "action": "modify",
+          "reason": "保持不同形态的同材料点坐标"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "记录长度区间与支持状态"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "卷起的薄纸在轻压后看着变平，我想测一段文字在纸面上的真实长度。",
+          "expected": "区分曲面与伸长后量文字真实纸面长度"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两种曲面能投出同样直的字行，却对应不同纸面长度；把整张照片套到平面上会在卷芯附近把字拉宽。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 卷芯附近两个平展图一致，而支架释放后只一解释符合新图"
+        }
+      ],
+      "duplicates": {
+        "history": "#739 用两材料焦位求真实厚度，本题求柔性纸面上的弧长并保持材料坐标",
+        "batch": "feature-02 将多光谱对齐，本题物理测量而非图像配准"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存斜侧图与支撑实长输入",
+          "联合求纸面度量与可证长度",
+          "显示卷面长度路线及不可见段",
+          "保持不同形态的同材料点坐标",
+          "记录长度区间与支持状态"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 同样投影的可变曲面与纤维伸长有不同纸面实长，要在支撑试验中分辨，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-06",
+      "goal": "用有限清洁面安排不带走浅墨的擦拭",
+      "difficulty": "困难",
+      "itemSha256": "ba95d42c80233a31a0635df902063763cee77c096d26c77d6a0e94dc776ed9cf",
+      "categoryEvidence": "从同一冻结基线新增独立能力。谱图通过固定原样生成，不含盐、擦头、颗粒迁移或处理后材料。",
+      "baselineGap": {
+        "quote": "想在古卷的盐霜上做一次有限的虚拟清理实验，判断哪种擦拭会露出字且不带走浅墨。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "谱图通过固定原样生成，不含盐、擦头、颗粒迁移或处理后材料。",
+        "expected": "用有限清洁面安排不带走浅墨的擦拭",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "越擦越亮有时只是盐霜被带走，有时连下面的墨也已丢失，脏擦头经过下一行还会重新沉积。",
+          "reason": "脏擦头换行后再沉积，变亮不能被等同于字显露"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "实际推进一步后，浏览、局部融合和文字证据要对应这次处理后的表面，记录能核对首次造成误读的动作。",
+          "reason": "引入可处理的表面、盐和浅墨数据、在清洁头和纸面之间迁移颗粒与墨、从处理后真实表面生成光谱观察、按处理后表面重验既有标注、记录一次动作消耗及首次误读"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "越擦越亮有时只是盐霜被带走，有时连下面的墨也已丢失，脏擦头经过下一行还会重新沉积。",
+          "reason": "颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "越擦越亮有时只是盐霜被带走，有时连下面的墨也已丢失，脏擦头经过下一行还会重新沉积。",
+          "reasoning": "颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态",
+          "failureCase": "脏擦头换行后再沉积，变亮不能被等同于字显露"
+        }
+      ],
+      "designDecision": {
+        "tension": "颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "脏擦头换行后再沉积，变亮不能被等同于字显露",
+        "baselineReuse": "谱图通过固定原样生成，不含盐、擦头、颗粒迁移或处理后材料。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "按处理后亮度判断除霜",
+        "remainingDecision": "颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态",
+        "options": [
+          {
+            "approach": "按处理后亮度判断除霜",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "脏擦头换行后再沉积，变亮不能被等同于字显露"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态"
+          }
+        ],
+        "counterexample": {
+          "steps": "越擦越亮有时只是盐霜被带走，有时连下面的墨也已丢失，脏擦头经过下一行还会重新沉积。",
+          "expected": "用有限清洁面安排不带走浅墨的擦拭",
+          "wrongResult": "脏擦头换行后再沉积，变亮不能被等同于字显露",
+          "constraintQuote": "越擦越亮有时只是盐霜被带走，有时连下面的墨也已丢失，脏擦头经过下一行还会重新沉积。",
+          "whyRoutineFixFails": "颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "引入可处理的表面、盐和浅墨数据"
+        },
+        {
+          "path": "src/features/spectra/lib/cleaningTransport.ts",
+          "action": "add",
+          "reason": "在清洁头和纸面之间迁移颗粒与墨"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "action": "modify",
+          "reason": "从处理后真实表面生成光谱观察"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "action": "modify",
+          "reason": "按处理后表面重验既有标注"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "记录一次动作消耗及首次误读"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想在古卷的盐霜上做一次有限的虚拟清理实验，判断哪种擦拭会露出字且不带走浅墨。",
+          "expected": "用有限清洁面安排不带走浅墨的擦拭"
+        },
+        {
+          "kind": "boundary",
+          "steps": "越擦越亮有时只是盐霜被带走，有时连下面的墨也已丢失，脏擦头经过下一行还会重新沉积。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 脏擦头换行后再沉积，变亮不能被等同于字显露"
+        }
+      ],
+      "duplicates": {
+        "history": "#809 滚墨造成历史颜色转移，本题清理依附颗粒和脆弱原墨以不损字为验收",
+        "batch": "gen-03 增添补纸承载，本题去除表面盐霜同时保墨"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "引入可处理的表面、盐和浅墨数据",
+          "在清洁头和纸面之间迁移颗粒与墨",
+          "从处理后真实表面生成光谱观察",
+          "按处理后表面重验既有标注",
+          "记录一次动作消耗及首次误读"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 颗粒和墨同时可迁移，接触面历史改变后续沉积，必须保有原表面和清洁介质状态，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-07",
+      "goal": "比较控湿过程下的可读范围及永久形变",
+      "difficulty": "困难",
+      "itemSha256": "62811a58e4e01d96f304b34ccb67a0af63f1f3f68c3e428618f142a2efaf935a",
+      "categoryEvidence": "从同一冻结基线新增独立能力。没有含水状态、湿度控制、材料伸长或恢复历史。",
+      "baselineGap": {
+        "quote": "给古卷展架加入局部控湿试验。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "没有含水状态、湿度控制、材料伸长或恢复历史。",
+        "expected": "比较控湿过程下的可读范围及永久形变",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "纸张不同区的吸湿速度及纤维方向由小样给出，背面的旧补纸会限制局部伸长。",
+          "reason": "终态湿度相同，先湿补纸侧的一次留下不可恢复翘曲"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "玩家可在中途暂停或挪动支撑，接下来按当时含水状态继续，保存的前后形态与读字证据能查到各自的处理历史。",
+          "reason": "保存湿度、补纸和纤维小样、计算含水扩散及历史不可逆伸长、显示支撑和可读范围随时间变化、将读字证据对应含水处理历史、保存前后形态与安全见证"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "纸张不同区的吸湿速度及纤维方向由小样给出，背面的旧补纸会限制局部伸长。",
+          "reason": "含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "纸张不同区的吸湿速度及纤维方向由小样给出，背面的旧补纸会限制局部伸长。",
+          "reasoning": "含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史",
+          "failureCase": "终态湿度相同，先湿补纸侧的一次留下不可恢复翘曲"
+        }
+      ],
+      "designDecision": {
+        "tension": "含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "终态湿度相同，先湿补纸侧的一次留下不可恢复翘曲",
+        "baselineReuse": "没有含水状态、湿度控制、材料伸长或恢复历史。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "按终态湿度和平均伸缩判断",
+        "remainingDecision": "含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史",
+        "options": [
+          {
+            "approach": "按终态湿度和平均伸缩判断",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "终态湿度相同，先湿补纸侧的一次留下不可恢复翘曲"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史"
+          }
+        ],
+        "counterexample": {
+          "steps": "纸张不同区的吸湿速度及纤维方向由小样给出，背面的旧补纸会限制局部伸长。",
+          "expected": "比较控湿过程下的可读范围及永久形变",
+          "wrongResult": "终态湿度相同，先湿补纸侧的一次留下不可恢复翘曲",
+          "constraintQuote": "纸张不同区的吸湿速度及纤维方向由小样给出，背面的旧补纸会限制局部伸长。",
+          "whyRoutineFixFails": "含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "保存湿度、补纸和纤维小样"
+        },
+        {
+          "path": "src/features/browse/lib/humidity.ts",
+          "action": "add",
+          "reason": "计算含水扩散及历史不可逆伸长"
+        },
+        {
+          "path": "src/features/registration/ui/Reader.tsx",
+          "action": "modify",
+          "reason": "显示支撑和可读范围随时间变化"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "action": "modify",
+          "reason": "将读字证据对应含水处理历史"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "保存前后形态与安全见证"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "给古卷展架加入局部控湿试验。",
+          "expected": "比较控湿过程下的可读范围及永久形变"
+        },
+        {
+          "kind": "boundary",
+          "steps": "纸张不同区的吸湿速度及纤维方向由小样给出，背面的旧补纸会限制局部伸长。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 终态湿度相同，先湿补纸侧的一次留下不可恢复翘曲"
+        }
+      ],
+      "duplicates": {
+        "history": "#623 干纸后按校准变形对齐图样，旧题事后测图变形，本题前向控湿过程可读与损伤",
+        "batch": "gen-01 固定材料下展开，本题改变含水场与材料形变"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存湿度、补纸和纤维小样",
+          "计算含水扩散及历史不可逆伸长",
+          "显示支撑和可读范围随时间变化",
+          "将读字证据对应含水处理历史",
+          "保存前后形态与安全见证"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 含水扩散、补纸约束与挪支架共同改变永久应变，需区分路径历史，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-08",
+      "goal": "按真实穿线和解结过程复装可翻古册",
+      "difficulty": "困难",
+      "itemSha256": "e235b7eb5d12ee1581df9efdec2c9f3c1fd046e40c62a6e8fd35d5fdf532f38b",
+      "categoryEvidence": "从同一冻结基线新增独立能力。三幅 Folio 没有孔、穿线、翻页和解结过程。",
+      "baselineGap": {
+        "quote": "我想把选定残页用一根线重新缝成能翻开的册子。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "三幅 Folio 没有孔、穿线、翻页和解结过程。",
+        "expected": "按真实穿线和解结过程复装可翻古册",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "静态孔位都能串起来的两种缝法，翻到中间某页时可能只有一种不会把另一页的孔边拉裂；交叉线在纸面哪一侧也会改变可打开的角度。",
+          "reason": "两种等长缝法同孔位，翻中页时一侧结锁住导致脆孔破裂"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "发现某页必须换向翻读时，可以拆回真实可解开的结继续，标注随纸件回到对应页，作品记录保存完成的缝法、剩余线长与受力证据。",
+          "reason": "保存真实孔、脆边与缝线材料、求穿线、锁结和逐页受力过程、逐步穿线和翻页时可见实际两侧、页内标注随真实纸件翻转定位、保存剩余线长和可解开的阶段"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "静态孔位都能串起来的两种缝法，翻到中间某页时可能只有一种不会把另一页的孔边拉裂；交叉线在纸面哪一侧也会改变可打开的角度。",
+          "reason": "线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "静态孔位都能串起来的两种缝法，翻到中间某页时可能只有一种不会把另一页的孔边拉裂；交叉线在纸面哪一侧也会改变可打开的角度。",
+          "reasoning": "线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读",
+          "failureCase": "两种等长缝法同孔位，翻中页时一侧结锁住导致脆孔破裂"
+        }
+      ],
+      "designDecision": {
+        "tension": "线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "两种等长缝法同孔位，翻中页时一侧结锁住导致脆孔破裂",
+        "baselineReuse": "三幅 Folio 没有孔、穿线、翻页和解结过程。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "孔点串联后按总长估计",
+        "remainingDecision": "线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读",
+        "options": [
+          {
+            "approach": "孔点串联后按总长估计",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "两种等长缝法同孔位，翻中页时一侧结锁住导致脆孔破裂"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读"
+          }
+        ],
+        "counterexample": {
+          "steps": "静态孔位都能串起来的两种缝法，翻到中间某页时可能只有一种不会把另一页的孔边拉裂；交叉线在纸面哪一侧也会改变可打开的角度。",
+          "expected": "按真实穿线和解结过程复装可翻古册",
+          "wrongResult": "两种等长缝法同孔位，翻中页时一侧结锁住导致脆孔破裂",
+          "constraintQuote": "静态孔位都能串起来的两种缝法，翻到中间某页时可能只有一种不会把另一页的孔边拉裂；交叉线在纸面哪一侧也会改变可打开的角度。",
+          "whyRoutineFixFails": "线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "保存真实孔、脆边与缝线材料"
+        },
+        {
+          "path": "src/features/browse/lib/sewing.ts",
+          "action": "add",
+          "reason": "求穿线、锁结和逐页受力过程"
+        },
+        {
+          "path": "src/features/registration/ui/Reader.tsx",
+          "action": "modify",
+          "reason": "逐步穿线和翻页时可见实际两侧"
+        },
+        {
+          "path": "src/features/annotation/model/marks.ts",
+          "action": "modify",
+          "reason": "页内标注随真实纸件翻转定位"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "保存剩余线长和可解开的阶段"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想把选定残页用一根线重新缝成能翻开的册子。",
+          "expected": "按真实穿线和解结过程复装可翻古册"
+        },
+        {
+          "kind": "boundary",
+          "steps": "静态孔位都能串起来的两种缝法，翻到中间某页时可能只有一种不会把另一页的孔边拉裂；交叉线在纸面哪一侧也会改变可打开的角度。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 两种等长缝法同孔位，翻中页时一侧结锁住导致脆孔破裂"
+        }
+      ],
+      "duplicates": {
+        "history": "#800 折订印刷小册与裁切读法，旧题纸面拼版后折订顺序，本题线缆结锁和页孔载荷",
+        "batch": "gen-10 反推旧装订阶段，本题实际制作可翻开的新装订"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存真实孔、脆边与缝线材料",
+          "求穿线、锁结和逐页受力过程",
+          "逐步穿线和翻页时可见实际两侧",
+          "页内标注随真实纸件翻转定位",
+          "保存剩余线长和可解开的阶段"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 线段穿面、结锁历史和逐页受力耦合，静态可串不代表册子能翻读，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-09",
+      "goal": "建立可回原卷核验的抄写者字形族",
+      "difficulty": "困难",
+      "itemSha256": "76d24a94f3e0e53ea4ddf2922933336f80859e1527e3979aa2a1229500a9d5ea",
+      "categoryEvidence": "从同一冻结基线新增独立能力。只有固定的潮灯归三字选项，没有采集偏旁和字形族。",
+      "baselineGap": {
+        "quote": "我要给一位抄书人的连写字做可核验字谱，之后遇到残字可查原卷依据。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "只有固定的潮灯归三字选项，没有采集偏旁和字形族。",
+        "expected": "建立可回原卷核验的抄写者字形族",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两枚外形最相似的偏旁可能属于两个不同字，同一枚字在句首和连写中又会完全不同。",
+          "reason": "句首异形和连写同字分离，近形不同字合并会伪造证据"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "玩家更正一个已确定读法后，要能看见哪些族和跨页线索受影响；用一页未参与归类的手稿核对，字谱不能用推演出的词序反过来冒充已见笔画。",
+          "reason": "保存有来源偏旁、异体和标注状态、构建可反驳的字形族与残字匹配、对照原墨并修订已经确认的读法、阻止推演词序回充视觉证据、导出字形族及未确认的来源"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两枚外形最相似的偏旁可能属于两个不同字，同一枚字在句首和连写中又会完全不同。",
+          "reason": "异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两枚外形最相似的偏旁可能属于两个不同字，同一枚字在句首和连写中又会完全不同。",
+          "reasoning": "异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画",
+          "failureCase": "句首异形和连写同字分离，近形不同字合并会伪造证据"
+        }
+      ],
+      "designDecision": {
+        "tension": "异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "句首异形和连写同字分离，近形不同字合并会伪造证据",
+        "baselineReuse": "只有固定的潮灯归三字选项，没有采集偏旁和字形族。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "按整体图块相似度聚类",
+        "remainingDecision": "异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画",
+        "options": [
+          {
+            "approach": "按整体图块相似度聚类",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "句首异形和连写同字分离，近形不同字合并会伪造证据"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画"
+          }
+        ],
+        "counterexample": {
+          "steps": "两枚外形最相似的偏旁可能属于两个不同字，同一枚字在句首和连写中又会完全不同。",
+          "expected": "建立可回原卷核验的抄写者字形族",
+          "wrongResult": "句首异形和连写同字分离，近形不同字合并会伪造证据",
+          "constraintQuote": "两枚外形最相似的偏旁可能属于两个不同字，同一枚字在句首和连写中又会完全不同。",
+          "whyRoutineFixFails": "异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/annotation/model/marks.ts",
+          "action": "modify",
+          "reason": "保存有来源偏旁、异体和标注状态"
+        },
+        {
+          "path": "src/features/annotation/lib/glyphFamilies.ts",
+          "action": "add",
+          "reason": "构建可反驳的字形族与残字匹配"
+        },
+        {
+          "path": "src/features/annotation/ui/MarkPanel.tsx",
+          "action": "modify",
+          "reason": "对照原墨并修订已经确认的读法"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "action": "modify",
+          "reason": "阻止推演词序回充视觉证据"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "导出字形族及未确认的来源"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我要给一位抄书人的连写字做可核验字谱，之后遇到残字可查原卷依据。",
+          "expected": "建立可回原卷核验的抄写者字形族"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两枚外形最相似的偏旁可能属于两个不同字，同一枚字在句首和连写中又会完全不同。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 句首异形和连写同字分离，近形不同字合并会伪造证据"
+        }
+      ],
+      "duplicates": {
+        "history": "#526 对坏点进行语义等价字形重设计，旧题寻找可用字形，本题用手写原笔画归族",
+        "batch": "feature-03 分字识句，本题跨页构建同一抄写者的字形谱"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存有来源偏旁、异体和标注状态",
+          "构建可反驳的字形族与残字匹配",
+          "对照原墨并修订已经确认的读法",
+          "阻止推演词序回充视觉证据",
+          "导出字形族及未确认的来源"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 异体字和共偏旁使相似关系非传递，文义只能作假设不得回充原笔画，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "gen-10",
+      "goal": "从孔与磨损解释古册可执行拆装阶段",
+      "difficulty": "困难",
+      "itemSha256": "3944560df114a793c72a2d6268386a1e8871df24b9351ac95577a2675687444f",
+      "categoryEvidence": "从同一冻结基线新增独立能力。页序由两条已定的词边限制，不含装订孔、裁切、磨损及阶段历史。",
+      "baselineGap": {
+        "quote": "同一册书的残页有几排装订孔，想复原它经历过哪些拆装。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "页序由两条已定的词边限制，不含装订孔、裁切、磨损及阶段历史。",
+        "expected": "从孔与磨损解释古册可执行拆装阶段",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "按孔距分组会把同一次装订分成两本，也可能把两次碰巧同距的穿孔混在一起。",
+          "reason": "同距两次穿孔不可合并，纸边裁失后只有一个历史仍能翻页"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "补入一张新残页后，仅重新核验依赖它的阶段，记录保留每个阶段所用的原孔和推断补出的缺失关系。",
+          "reason": "保存纸件孔边、裁失与磨损原证据、联合求装订阶段和仍可互换关系、把真实纸件放进某一阶段检查、显示新纸加入后哪些阶段失效、记录历史每阶段的来源关系"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "按孔距分组会把同一次装订分成两本，也可能把两次碰巧同距的穿孔混在一起。",
+          "reason": "裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "按孔距分组会把同一次装订分成两本，也可能把两次碰巧同距的穿孔混在一起。",
+          "reasoning": "裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序",
+          "failureCase": "同距两次穿孔不可合并，纸边裁失后只有一个历史仍能翻页"
+        }
+      ],
+      "designDecision": {
+        "tension": "裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "同距两次穿孔不可合并，纸边裁失后只有一个历史仍能翻页",
+        "baselineReuse": "页序由两条已定的词边限制，不含装订孔、裁切、磨损及阶段历史。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "按孔距聚类再排序",
+        "remainingDecision": "裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序",
+        "options": [
+          {
+            "approach": "按孔距聚类再排序",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "同距两次穿孔不可合并，纸边裁失后只有一个历史仍能翻页"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序"
+          }
+        ],
+        "counterexample": {
+          "steps": "按孔距分组会把同一次装订分成两本，也可能把两次碰巧同距的穿孔混在一起。",
+          "expected": "从孔与磨损解释古册可执行拆装阶段",
+          "wrongResult": "同距两次穿孔不可合并，纸边裁失后只有一个历史仍能翻页",
+          "constraintQuote": "按孔距分组会把同一次装订分成两本，也可能把两次碰巧同距的穿孔混在一起。",
+          "whyRoutineFixFails": "裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "action": "modify",
+          "reason": "保存纸件孔边、裁失与磨损原证据"
+        },
+        {
+          "path": "src/features/deduction/lib/bindingHistory.ts",
+          "action": "add",
+          "reason": "联合求装订阶段和仍可互换关系"
+        },
+        {
+          "path": "src/features/browse/ui/FolioList.tsx",
+          "action": "modify",
+          "reason": "把真实纸件放进某一阶段检查"
+        },
+        {
+          "path": "src/features/deduction/ui/DeductionPanel.tsx",
+          "action": "modify",
+          "reason": "显示新纸加入后哪些阶段失效"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "记录历史每阶段的来源关系"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "同一册书的残页有几排装订孔，想复原它经历过哪些拆装。",
+          "expected": "从孔与磨损解释古册可执行拆装阶段"
+        },
+        {
+          "kind": "boundary",
+          "steps": "按孔距分组会把同一次装订分成两本，也可能把两次碰巧同距的穿孔混在一起。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 同距两次穿孔不可合并，纸边裁失后只有一个历史仍能翻页"
+        }
+      ],
+      "duplicates": {
+        "history": "#807 从残纸推印版沿用或反刻，本题历史对象是穿线孔和页件翻序",
+        "batch": "gen-08 实际穿线复装，本题从旧孔证据反推曾有阶段"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存纸件孔边、裁失与磨损原证据",
+          "联合求装订阶段和仍可互换关系",
+          "把真实纸件放进某一阶段检查",
+          "显示新纸加入后哪些阶段失效",
+          "记录历史每阶段的来源关系"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 裁边丢失与重穿扩大共享几何，需在同实物纸件上验证阶段顺序，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-01",
+      "goal": "用有限两波段曝光交付连续可读的局部融合",
+      "difficulty": "困难",
+      "itemSha256": "03e7346dffa44b82032bdb198eb2435915b79a05cd4ccdb4b30193b5bb0b5514",
+      "categoryEvidence": "以现有图谱、配准、标注或推演入口加入原本不存在的结果。现有 fusion 只有一个强度比例，没有曝光和噪声，不能分配两次真实采集剂量。",
+      "baselineGap": {
+        "quote": "现有选区能按一个比例把光谱叠回可见光，我想让它支持一次曝光预算下的相邻波段对比。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "现有 fusion 只有一个强度比例，没有曝光和噪声，不能分配两次真实采集剂量。",
+        "expected": "用有限两波段曝光交付连续可读的局部融合",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "逐像素挑最清楚的一次会让同一笔在交界处断掉，给每块区域分别最好的曝光也可能超过一次采集的真实预算。",
+          "reason": "单处最好曝光相加超预算，固定拼边使一笔断裂"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "改动配准后重验交界，文字标注只引用本次确认的成片，保存记录须能复算每个局部采用的波段和剩余曝光余量。",
+          "reason": "表达两次曝光、剂量和噪声、选择共享预算下的实际采集、按该采集生成连续局部融合、仅接受确认成片中可支持的墨、交付每局部的实际曝光来源"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "逐像素挑最清楚的一次会让同一笔在交界处断掉，给每块区域分别最好的曝光也可能超过一次采集的真实预算。",
+          "reason": "真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "逐像素挑最清楚的一次会让同一笔在交界处断掉，给每块区域分别最好的曝光也可能超过一次采集的真实预算。",
+          "reasoning": "真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光",
+          "failureCase": "单处最好曝光相加超预算，固定拼边使一笔断裂"
+        }
+      ],
+      "designDecision": {
+        "tension": "真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "单处最好曝光相加超预算，固定拼边使一笔断裂",
+        "baselineReuse": "现有 fusion 只有一个强度比例，没有曝光和噪声，不能分配两次真实采集剂量。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "逐像素选最清楚一图",
+        "remainingDecision": "真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光",
+        "options": [
+          {
+            "approach": "逐像素选最清楚一图",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "单处最好曝光相加超预算，固定拼边使一笔断裂"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光"
+          }
+        ],
+        "counterexample": {
+          "steps": "逐像素挑最清楚的一次会让同一笔在交界处断掉，给每块区域分别最好的曝光也可能超过一次采集的真实预算。",
+          "expected": "用有限两波段曝光交付连续可读的局部融合",
+          "wrongResult": "单处最好曝光相加超预算，固定拼边使一笔断裂",
+          "constraintQuote": "逐像素挑最清楚的一次会让同一笔在交界处断掉，给每块区域分别最好的曝光也可能超过一次采集的真实预算。",
+          "whyRoutineFixFails": "真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/spectra/model/bands.ts",
+          "action": "modify",
+          "reason": "表达两次曝光、剂量和噪声"
+        },
+        {
+          "path": "src/features/spectra/lib/exposurePlan.ts",
+          "action": "add",
+          "reason": "选择共享预算下的实际采集"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "action": "modify",
+          "reason": "按该采集生成连续局部融合"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "action": "modify",
+          "reason": "仅接受确认成片中可支持的墨"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "交付每局部的实际曝光来源"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有选区能按一个比例把光谱叠回可见光，我想让它支持一次曝光预算下的相邻波段对比。",
+          "expected": "用有限两波段曝光交付连续可读的局部融合"
+        },
+        {
+          "kind": "boundary",
+          "steps": "逐像素挑最清楚的一次会让同一笔在交界处断掉，给每块区域分别最好的曝光也可能超过一次采集的真实预算。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 单处最好曝光相加超预算，固定拼边使一笔断裂"
+        }
+      ],
+      "duplicates": {
+        "history": "#748 焦图来源闭合边界交接，本题有限真实曝光下两波段采集组合与噪声证据",
+        "batch": "feature-05 面向多个未知读法的分支补测，本题确认一份融合的实际采集和成片"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "表达两次曝光、剂量和噪声",
+          "选择共享预算下的实际采集",
+          "按该采集生成连续局部融合",
+          "仅接受确认成片中可支持的墨",
+          "交付每局部的实际曝光来源"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 真实采集预算共用，笔画连续性约束不同源边界，不能给每像素独立最优曝光，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-02",
+      "goal": "在裂纸和纤维约束下对齐现有光谱图",
+      "difficulty": "困难",
+      "itemSha256": "6c93d39242ab60ba6bbef12516d9c575e16f1c34c56fe4879eaa975b252bad07",
+      "categoryEvidence": "以现有图谱、配准、标注或推演入口加入原本不存在的结果。现有 AlignPanel 只改 x,y，矩形选区仍在固定平面坐标。",
+      "baselineGap": {
+        "quote": "现有配准只有水平与垂直位移，想把受湿度影响的纸面也带到这个流程。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "现有 AlignPanel 只改 x,y，矩形选区仍在固定平面坐标。",
+        "expected": "在裂纸和纤维约束下对齐现有光谱图",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "纸在纤维横向胀得更多，裂口两边又可能独立移动；若把整幅差异都交给光流抹平，真正消失的一笔也会被拉成还在。",
+          "reason": "锚点撤回后某个字只在被抹掉的一侧仍有真实墨证据"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "选区融合和既有标注使用确认后的材料坐标，撤回一个锚点时能回到原照查影响，纸裂不能被算法补成连续的字。",
+          "reason": "表示纤维、纸裂和锚点置信、求带裂口的不连续材料形变、编辑撤回锚点并显示影响、真实配准控制选区像素来源、原标注迁移到确认的材料坐标"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "纸在纤维横向胀得更多，裂口两边又可能独立移动；若把整幅差异都交给光流抹平，真正消失的一笔也会被拉成还在。",
+          "reason": "材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "纸在纤维横向胀得更多，裂口两边又可能独立移动；若把整幅差异都交给光流抹平，真正消失的一笔也会被拉成还在。",
+          "reasoning": "材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上",
+          "failureCase": "锚点撤回后某个字只在被抹掉的一侧仍有真实墨证据"
+        }
+      ],
+      "designDecision": {
+        "tension": "材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "锚点撤回后某个字只在被抹掉的一侧仍有真实墨证据",
+        "baselineReuse": "现有 AlignPanel 只改 x,y，矩形选区仍在固定平面坐标。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "按稠密光流抹平差异",
+        "remainingDecision": "材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上",
+        "options": [
+          {
+            "approach": "按稠密光流抹平差异",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "锚点撤回后某个字只在被抹掉的一侧仍有真实墨证据"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上"
+          }
+        ],
+        "counterexample": {
+          "steps": "纸在纤维横向胀得更多，裂口两边又可能独立移动；若把整幅差异都交给光流抹平，真正消失的一笔也会被拉成还在。",
+          "expected": "在裂纸和纤维约束下对齐现有光谱图",
+          "wrongResult": "锚点撤回后某个字只在被抹掉的一侧仍有真实墨证据",
+          "constraintQuote": "纸在纤维横向胀得更多，裂口两边又可能独立移动；若把整幅差异都交给光流抹平，真正消失的一笔也会被拉成还在。",
+          "whyRoutineFixFails": "材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/registration/model/alignment.ts",
+          "action": "modify",
+          "reason": "表示纤维、纸裂和锚点置信"
+        },
+        {
+          "path": "src/features/registration/lib/materialRegistration.ts",
+          "action": "add",
+          "reason": "求带裂口的不连续材料形变"
+        },
+        {
+          "path": "src/features/registration/ui/AlignPanel.tsx",
+          "action": "modify",
+          "reason": "编辑撤回锚点并显示影响"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "action": "modify",
+          "reason": "真实配准控制选区像素来源"
+        },
+        {
+          "path": "src/features/annotation/model/marks.ts",
+          "action": "modify",
+          "reason": "原标注迁移到确认的材料坐标"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "现有配准只有水平与垂直位移，想把受湿度影响的纸面也带到这个流程。",
+          "expected": "在裂纸和纤维约束下对齐现有光谱图"
+        },
+        {
+          "kind": "boundary",
+          "steps": "纸在纤维横向胀得更多，裂口两边又可能独立移动；若把整幅差异都交给光流抹平，真正消失的一笔也会被拉成还在。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 锚点撤回后某个字只在被抹掉的一侧仍有真实墨证据"
+        }
+      ],
+      "duplicates": {
+        "history": "#752 色差校准再读真实彩线，旧题分颜色通道几何，本题湿度材料坐标与裂纸非连续配准",
+        "batch": "gen-05 求弧长，本题对齐同材料不同光照图"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "表示纤维、纸裂和锚点置信",
+          "求带裂口的不连续材料形变",
+          "编辑撤回锚点并显示影响",
+          "真实配准控制选区像素来源",
+          "原标注迁移到确认的材料坐标"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 材料形变与真实墨差须分辨，裂缝不能被单一连续形变补上，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-03",
+      "goal": "让现有标注支持共享笔画的整行连写释读",
+      "difficulty": "困难",
+      "itemSha256": "9952a828b227ba1bd08da9878af0129b20b7f5246ad636e9c5aaeabf312a402c",
+      "categoryEvidence": "以现有图谱、配准、标注或推演入口加入原本不存在的结果。makeMark 只允许一个矩形对应一个完整符号，没有连写或共享墨线。",
+      "baselineGap": {
+        "quote": "想把现在一个框只认一个字的标注改成连写释读。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "makeMark 只允许一个矩形对应一个完整符号，没有连写或共享墨线。",
+        "expected": "让现有标注支持共享笔画的整行连写释读",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "一道纸裂既可能吃掉字间空隙，也可能截断同一个字，分别把每个小框识别对仍会拼出一条不存在的句子。",
+          "reason": "一段连线分别被两个小框借用，两局部正确读法不能同时成立"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "线索推演同时比较不同断词是否改变页序，补圈一个字界后更新受影响的句子，下载应保留未选的可行解释和每个字的真实来源。",
+          "reason": "保存整行共享笔画与候选字界、求不可重复分配墨迹的整行解释、比较各整行断词的来源、线索消费共同可行的句子解释、下载保留所有未排除的来源"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "一道纸裂既可能吃掉字间空隙，也可能截断同一个字，分别把每个小框识别对仍会拼出一条不存在的句子。",
+          "reason": "同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "一道纸裂既可能吃掉字间空隙，也可能截断同一个字，分别把每个小框识别对仍会拼出一条不存在的句子。",
+          "reasoning": "同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释",
+          "failureCase": "一段连线分别被两个小框借用，两局部正确读法不能同时成立"
+        }
+      ],
+      "designDecision": {
+        "tension": "同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "一段连线分别被两个小框借用，两局部正确读法不能同时成立",
+        "baselineReuse": "makeMark 只允许一个矩形对应一个完整符号，没有连写或共享墨线。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "逐框识字后连接词",
+        "remainingDecision": "同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释",
+        "options": [
+          {
+            "approach": "逐框识字后连接词",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "一段连线分别被两个小框借用，两局部正确读法不能同时成立"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释"
+          }
+        ],
+        "counterexample": {
+          "steps": "一道纸裂既可能吃掉字间空隙，也可能截断同一个字，分别把每个小框识别对仍会拼出一条不存在的句子。",
+          "expected": "让现有标注支持共享笔画的整行连写释读",
+          "wrongResult": "一段连线分别被两个小框借用，两局部正确读法不能同时成立",
+          "constraintQuote": "一道纸裂既可能吃掉字间空隙，也可能截断同一个字，分别把每个小框识别对仍会拼出一条不存在的句子。",
+          "whyRoutineFixFails": "同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/annotation/model/marks.ts",
+          "action": "modify",
+          "reason": "保存整行共享笔画与候选字界"
+        },
+        {
+          "path": "src/features/annotation/lib/segmentLine.ts",
+          "action": "add",
+          "reason": "求不可重复分配墨迹的整行解释"
+        },
+        {
+          "path": "src/features/annotation/ui/MarkPanel.tsx",
+          "action": "modify",
+          "reason": "比较各整行断词的来源"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "action": "modify",
+          "reason": "线索消费共同可行的句子解释"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "下载保留所有未排除的来源"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "想把现在一个框只认一个字的标注改成连写释读。",
+          "expected": "让现有标注支持共享笔画的整行连写释读"
+        },
+        {
+          "kind": "boundary",
+          "steps": "一道纸裂既可能吃掉字间空隙，也可能截断同一个字，分别把每个小框识别对仍会拼出一条不存在的句子。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 一段连线分别被两个小框借用，两局部正确读法不能同时成立"
+        }
+      ],
+      "duplicates": {
+        "history": "#811 印卡孔位共享笔画，本题连写字界与整行断词并把另一分词送入页序推演",
+        "batch": "gen-09 字形族字谱，本题整行共同断词"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存整行共享笔画与候选字界",
+          "求不可重复分配墨迹的整行解释",
+          "比较各整行断词的来源",
+          "线索消费共同可行的句子解释",
+          "下载保留所有未排除的来源"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 同墨分配和字界断裂导致局部正确整行不成立，线索必须消费共同解释，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-04",
+      "goal": "以指代和原句重算实际页序",
+      "difficulty": "困难",
+      "itemSha256": "94ffdea2762568703d1a10bbc6cb306d93b077e8bf84a73e254d9c847333eef9",
+      "categoryEvidence": "以现有图谱、配准、标注或推演入口加入原本不存在的结果。inferOrder 用固定潮→灯→归的边，未实现句子指代或实体语义。",
+      "baselineGap": {
+        "quote": "目前三个残字确定后就能推出固定页序，我想让线索关系能从真实指代中成立。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "inferOrder 用固定潮→灯→归的边，未实现句子指代或实体语义。",
+        "expected": "以指代和原句重算实际页序",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "把每条看似合理的关系都塞进排序会造出循环，任选一个指代又会错过另一套完整顺序。",
+          "reason": "把来自互斥指代的两条真边并入后产生不存在的循环"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "更正一个旁注时只撤回靠它成立的推断，让玩家比较补认哪一处符号能真正区分剩下两种顺序。",
+          "reason": "保存句子原读法及指代候选、建立同实体引用与互斥解释、联合生成可成立的指代页序、在关系边回查依赖原句、更正时记录撤回推断及来源"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "把每条看似合理的关系都塞进排序会造出循环，任选一个指代又会错过另一套完整顺序。",
+          "reason": "同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "把每条看似合理的关系都塞进排序会造出循环，任选一个指代又会错过另一套完整顺序。",
+          "reasoning": "同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序",
+          "failureCase": "把来自互斥指代的两条真边并入后产生不存在的循环"
+        }
+      ],
+      "designDecision": {
+        "tension": "同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "把来自互斥指代的两条真边并入后产生不存在的循环",
+        "baselineReuse": "inferOrder 用固定潮→灯→归的边，未实现句子指代或实体语义。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "所有边直接拓扑排序",
+        "remainingDecision": "同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序",
+        "options": [
+          {
+            "approach": "所有边直接拓扑排序",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "把来自互斥指代的两条真边并入后产生不存在的循环"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序"
+          }
+        ],
+        "counterexample": {
+          "steps": "把每条看似合理的关系都塞进排序会造出循环，任选一个指代又会错过另一套完整顺序。",
+          "expected": "以指代和原句重算实际页序",
+          "wrongResult": "把来自互斥指代的两条真边并入后产生不存在的循环",
+          "constraintQuote": "把每条看似合理的关系都塞进排序会造出循环，任选一个指代又会错过另一套完整顺序。",
+          "whyRoutineFixFails": "同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/annotation/model/marks.ts",
+          "action": "modify",
+          "reason": "保存句子原读法及指代候选"
+        },
+        {
+          "path": "src/features/deduction/lib/referents.ts",
+          "action": "add",
+          "reason": "建立同实体引用与互斥解释"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "action": "modify",
+          "reason": "联合生成可成立的指代页序"
+        },
+        {
+          "path": "src/features/deduction/ui/ClueGraph.tsx",
+          "action": "modify",
+          "reason": "在关系边回查依赖原句"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "更正时记录撤回推断及来源"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "目前三个残字确定后就能推出固定页序，我想让线索关系能从真实指代中成立。",
+          "expected": "以指代和原句重算实际页序"
+        },
+        {
+          "kind": "boundary",
+          "steps": "把每条看似合理的关系都塞进排序会造出循环，任选一个指代又会错过另一套完整顺序。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 把来自互斥指代的两条真边并入后产生不存在的循环"
+        }
+      ],
+      "duplicates": {
+        "history": "#456 物件声音放入证据论证，旧题整理线索论证，本题歧义指代形成多套可执行页序",
+        "batch": "feature-03 连写断词歧义，本题既有句子指代多个实体"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "保存句子原读法及指代候选",
+          "建立同实体引用与互斥解释",
+          "联合生成可成立的指代页序",
+          "在关系边回查依赖原句",
+          "更正时记录撤回推断及来源"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 同词异实体和旁注依赖使每个边的真值相关，需联合指代与顺序，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    },
+    {
+      "id": "feature-05",
+      "goal": "在有限剂量和换灯成本下顺序补测多个未知字",
+      "difficulty": "困难",
+      "itemSha256": "9cf7d58ccb692379055daba7bfac5b90b2ffd315a23712ed786c8a144a874b13",
+      "categoryEvidence": "以现有图谱、配准、标注或推演入口加入原本不存在的结果。BandPanel 单次切换固定谱图，没有真实测量成本、剂量和自适应计划。",
+      "baselineGap": {
+        "quote": "我想在当前波段检查和文字标注间加一个有限补测计划。",
+        "attempt": "切换三页、各波段、配准、选区标注、改动配准后重验并下载线索记录，核对相关源码入口。",
+        "observed": "BandPanel 单次切换固定谱图，没有真实测量成本、剂量和自适应计划。",
+        "expected": "在有限剂量和换灯成本下顺序补测多个未知字",
+        "log": "baseline-gaps.md"
+      },
+      "features": [
+        {
+          "kind": "复杂技术关注点",
+          "quote": "两次候选照明都能让同一处更清楚，却可能共享同一个受潮补纸假设，重复拍并不会多消除一种解释；先用高能激发也会让下一次荧光变弱。",
+          "reason": "两次同假设照明重复无效，先高能测损坏下一步才能分开的证据"
+        },
+        {
+          "kind": "多模块整合",
+          "quote": "录入实拍后从当前材料状态继续，标注和线索只按实际获得的证据更新，无法在预算内区分的读法保持并列，计划中途换目标能查到已经消耗的剂量。",
+          "reason": "表示灯谱、角度与真实剂量余量、计算依实测分支的后续可执行计划、在原照检查流程执行换灯和采集、只接收实际测得且支持的标注、保存已耗剂量与仍并列的读法"
+        },
+        {
+          "kind": "关键设计取舍",
+          "quote": "两次候选照明都能让同一处更清楚，却可能共享同一个受潮补纸假设，重复拍并不会多消除一种解释；先用高能激发也会让下一次荧光变弱。",
+          "reason": "多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续"
+        }
+      ],
+      "hardConstraints": [
+        {
+          "quote": "两次候选照明都能让同一处更清楚，却可能共享同一个受潮补纸假设，重复拍并不会多消除一种解释；先用高能激发也会让下一次荧光变弱。",
+          "reasoning": "多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续",
+          "failureCase": "两次同假设照明重复无效，先高能测损坏下一步才能分开的证据"
+        }
+      ],
+      "designDecision": {
+        "tension": "多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续",
+        "choice": "以同一实体或采集状态约束可行过程，再用原证据核对范围",
+        "correctnessImpact": "两次同假设照明重复无效，先高能测损坏下一步才能分开的证据",
+        "baselineReuse": "BandPanel 单次切换固定谱图，没有真实测量成本、剂量和自适应计划。 可复用谱图检查、矩形坐标和下载入口。",
+        "simplestApproach": "每次选局部最高对比信息量",
+        "remainingDecision": "多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续",
+        "options": [
+          {
+            "approach": "每次选局部最高对比信息量",
+            "validWhen": "题面允许的无歧义、完整观测或无材料历史耦合的子场景",
+            "cost": "两次同假设照明重复无效，先高能测损坏下一步才能分开的证据"
+          },
+          {
+            "approach": "对共同未知量和实际处理过程保留可行解释，再检验原照和操作结果",
+            "validWhen": "跨记录依赖、材料状态和观测歧义共同存在",
+            "cost": "多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续"
+          }
+        ],
+        "counterexample": {
+          "steps": "两次候选照明都能让同一处更清楚，却可能共享同一个受潮补纸假设，重复拍并不会多消除一种解释；先用高能激发也会让下一次荧光变弱。",
+          "expected": "在有限剂量和换灯成本下顺序补测多个未知字",
+          "wrongResult": "两次同假设照明重复无效，先高能测损坏下一步才能分开的证据",
+          "constraintQuote": "两次候选照明都能让同一处更清楚，却可能共享同一个受潮补纸假设，重复拍并不会多消除一种解释；先用高能激发也会让下一次荧光变弱。",
+          "whyRoutineFixFails": "多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续"
+        }
+      },
+      "sourceEvidence": [
+        {
+          "path": "src/features/browse/model/folios.ts",
+          "quote": "export const folios:Folio[]="
+        },
+        {
+          "path": "src/features/spectra/lib/expose.ts",
+          "quote": "export function expose"
+        },
+        {
+          "path": "src/features/registration/lib/compose.ts",
+          "quote": "export function compose"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "quote": "export function evaluateMark"
+        },
+        {
+          "path": "src/features/deduction/lib/order.ts",
+          "quote": "export function inferOrder"
+        }
+      ],
+      "changes": [
+        {
+          "path": "src/features/spectra/model/bands.ts",
+          "action": "modify",
+          "reason": "表示灯谱、角度与真实剂量余量"
+        },
+        {
+          "path": "src/features/spectra/lib/measurePolicy.ts",
+          "action": "add",
+          "reason": "计算依实测分支的后续可执行计划"
+        },
+        {
+          "path": "src/features/spectra/ui/BandPanel.tsx",
+          "action": "modify",
+          "reason": "在原照检查流程执行换灯和采集"
+        },
+        {
+          "path": "src/features/annotation/lib/evidence.ts",
+          "action": "modify",
+          "reason": "只接收实际测得且支持的标注"
+        },
+        {
+          "path": "src/features/deduction/model/record.ts",
+          "action": "modify",
+          "reason": "保存已耗剂量与仍并列的读法"
+        }
+      ],
+      "minimality": "允许合并读取输入和复用既有浏览、Canvas、标注与下载。多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续。当前路径是按实际职责提出的五文件方案，尚须独立复核确认更少文件的完整方案不能满足要求。",
+      "acceptance": [
+        {
+          "kind": "normal",
+          "steps": "我想在当前波段检查和文字标注间加一个有限补测计划。",
+          "expected": "在有限剂量和换灯成本下顺序补测多个未知字"
+        },
+        {
+          "kind": "boundary",
+          "steps": "两次候选照明都能让同一处更清楚，却可能共享同一个受潮补纸假设，重复拍并不会多消除一种解释；先用高能激发也会让下一次荧光变弱。",
+          "expected": "处理共同约束并保留不能判断的结果，排除 两次同假设照明重复无效，先高能测损坏下一步才能分开的证据"
+        }
+      ],
+      "duplicates": {
+        "history": "#632 细胞规则与初态主动观测，旧题被动选择观测格，本题换灯、材料剂量和随测量改变的实体",
+        "batch": "feature-01 已知目标的融合成片，本题分支计划消除多个读法"
+      },
+      "p6Workload": {
+        "status": "estimated",
+        "necessaryWork": [
+          "表示灯谱、角度与真实剂量余量",
+          "计算依实测分支的后续可执行计划",
+          "在原照检查流程执行换灯和采集",
+          "只接收实际测得且支持的标注",
+          "保存已耗剂量与仍并列的读法"
+        ],
+        "efficientPathAnalysis": "可一次读取五模块并批量修改，复用原照、坐标、Canvas 和导出。剩余工作包括 多个目标共用材料和补纸假设，测量本身改变后续荧光，计划需按实测分支继续，以及反例的算法和端到端检查。调用数依完整实跑核对。",
+        "estimate": null,
+        "runs": []
+      },
+      "review": {
+        "verdict": "pending",
+        "baselineCapability": "unknown",
+        "p6Verdict": "pending"
+      }
+    }
+  ]
+}

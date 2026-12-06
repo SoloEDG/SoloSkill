@@ -1,0 +1,10 @@
+Command: docker compose -p jdk-066-1206-audit up -d --no-build
+ Network jdk-066-1206-audit_default Creating 
+ Network jdk-066-1206-audit_default Creating 
+ Network jdk-066-1206-audit_default Created 
+ Network jdk-066-1206-audit_default Created 
+ Container jdk-066-1206-audit-workspace-1 Creating 
+ Container jdk-066-1206-audit-workspace-1 Created 
+ Container jdk-066-1206-audit-workspace-1 Starting 
+ Container jdk-066-1206-audit-workspace-1 Started 
+Exit: 0
