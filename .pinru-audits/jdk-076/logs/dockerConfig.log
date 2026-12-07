@@ -1,0 +1,19 @@
+Command: docker compose -p solo-jdk-076 config 
+name: solo-jdk-076
+services:
+  workspace:
+    build:
+      context: /Users/cool/work/self-project/solo/SoloSkill/origin-project/jdk-076
+      dockerfile: Dockerfile
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "8076"
+        protocol: tcp
+networks:
+  default:
+    name: solo-jdk-076_default
+Exit: 0

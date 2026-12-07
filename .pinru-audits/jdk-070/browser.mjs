@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+import { chromium } from '/Users/cool/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+const browser=await chromium.launch({channel:'chrome'})
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:1000}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  const url='http://127.0.0.1:8070'
+  const response=await page.goto(url)
+  assert.ok(response.ok())
+  assert.equal(await (await fetch(url+'/postal-route')).text(),await response.text())
+  const move=async (name,count=1)=>{for(let i=0;i<count;i++)await page.getByRole('button',{name,exact:true}).click()}
+  await page.screenshot({path:new URL('./logs/desktop.png',import.meta.url).pathname})
+  await move('前进一步',2)
+  assert.equal(await page.locator('.walkBar small').textContent(),'翻面朝向')
+  assert.equal(await page.locator('.planRow').first().locator('[data-here=true]').count(),1)
+  console.log('Pass: a seam crossing flips facing and negates lane in both views.')
+  await move('前进一步',4)
+  assert.match(await page.locator('.walkBar p').textContent(),/需先投递 A/)
+  await move('重开邮路')
+  await move('前进一步',4)
+  await page.getByRole('button',{name:/投信/}).click()
+  assert.equal(await page.getByLabel('风屋已送达').count(),1)
+  assert.match(await page.locator('.gateList').textContent(),/准许翻面顺行/)
+  await move('前进一步',3)
+  await move('向左换道')
+  await page.getByRole('button',{name:/投信/}).click()
+  await move('向左换道')
+  await move('前进一步',4)
+  await page.getByRole('button',{name:/投信/}).click()
+  assert.equal(await page.getByRole('status').textContent(),'邮路完成')
+  assert.equal(await page.getByTestId('remaining').textContent(),'2')
+  console.log('Pass: a closed gate rejects movement, its preceding delivery unlocks it, and the three-mail route wins in 16 steps.')
+  await page.getByRole('button',{name:/第 2 步.*出发朝向.*翻面朝向/}).click()
+  assert.equal(await page.getByLabel('风屋待投递').count(),1)
+  await move('返回当前')
+  assert.equal(await page.getByRole('status').textContent(),'邮路完成')
+  console.log('Pass: replay renders real earlier delivery and orientation without altering the live result.')
+  await page.setViewportSize({width:375,height:812})
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth))
+  await page.screenshot({path:new URL('./logs/mobile.png',import.meta.url).pathname,fullPage:true})
+  assert.deepEqual(errors,[])
+} finally {await browser.close()}

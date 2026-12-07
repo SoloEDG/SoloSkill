@@ -1,0 +1,4 @@
+Command: docker compose -p pinru-jdk-068 ps
+NAME                        IMAGE                     COMMAND                  SERVICE     CREATED                  STATUS                  PORTS
+pinru-jdk-068-workspace-1   pinru-jdk-068-workspace   "/docker-entrypoint.…"   workspace   Less than a second ago   Up Less than a second   127.0.0.1:8068->80/tcp
+Exit: 0

@@ -1,0 +1,6 @@
+Command: node /Users/cool/work/self-project/solo/SoloSkill/.pinru-audits/jdk-071/browser.mjs 
+Pass: simulation moves the base, measures phases and freezes a selected baseline comparison.
+Pass: live removal updates the physical ensemble and phase series while both trial configurations remain available.
+Pass: two identical starts under the same base meet the measured in-phase criterion.
+Pass: two equal-rate pendulums with opposing starts meet the measured antiphase criterion.
+Exit: 0

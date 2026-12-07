@@ -1,0 +1,8 @@
+Command: docker compose -p pinru-jdk-068 down
+ Container pinru-jdk-068-workspace-1 Stopping 
+ Container pinru-jdk-068-workspace-1 Stopped 
+ Container pinru-jdk-068-workspace-1 Removing 
+ Container pinru-jdk-068-workspace-1 Removed 
+ Network pinru-jdk-068_default Removing 
+ Network pinru-jdk-068_default Removed 
+Exit: 0

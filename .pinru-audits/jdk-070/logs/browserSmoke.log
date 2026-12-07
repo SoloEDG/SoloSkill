@@ -1,0 +1,5 @@
+Command: node /Users/cool/work/self-project/solo/SoloSkill/.pinru-audits/jdk-070/browser.mjs 
+Pass: a seam crossing flips facing and negates lane in both views.
+Pass: a closed gate rejects movement, its preceding delivery unlocks it, and the three-mail route wins in 16 steps.
+Pass: replay renders real earlier delivery and orientation without altering the live result.
+Exit: 0

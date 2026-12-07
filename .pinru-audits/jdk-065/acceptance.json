@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "projectSha256": "9eaef00dbc8902c67bbd9c08c1d51ce268cf7a496d885999d34e53560ce3cccb",
-  "promptSha256": "acd965548c1cca547fc8d36afc77cac9b3138a74dc300df9d0860a08e0e1c514",
-  "status": "pending-p6-and-file-necessity",
+  "promptSha256": "896ffbadc3c0a0f4b95b485731f632f7179e490dd645b016c442fa98948b94dd",
+  "status": "pending-independent-p6",
   "userOverride": {
     "gen": 10,
     "feature": 5,
@@ -245,66 +245,66 @@
     },
     {
       "id": "gen-02",
-      "goal": "设计稀疏可读标记识别砖型和朝向",
+      "goal": "设计准晶实体拼板的共同墙面挂点",
       "difficulty": "困难",
-      "itemSha256": "688fcfb5dc31ef716c0153eea3895f6dfa5f8e2a204a6f2d3ed85e868f0a954c",
-      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。当前砖直接显示其类型与朝向，没有边缘印记、局部照片输入或不完全观测。本题从同一基线独立开展。",
+      "itemSha256": "ab82351bcb5596af5eed1b708bda1f23381e31ee9209ebcf0ca32aabc536ad02",
+      "categoryEvidence": "增加当前仓库不存在的独立能力，与现有砖片和图案交换真实数据。基线只知平面砖边连接，不含砖重、背面孔位或墙体支撑。本题从同一基线独立开展。",
       "baselineGap": {
-        "quote": "我想给一套实际砖片设计能被相机读取的稀疏边缘标记，之后局部掉砖或被遮住时还能确认砖型和朝向。",
-        "attempt": "在局部画布选择砖并观察三角朝向",
-        "observed": "当前砖直接显示其类型与朝向，没有边缘印记、局部照片输入或不完全观测",
-        "expected": "设计稀疏可读标记识别砖型和朝向",
+        "quote": "我想给准晶图案配一组能真正装上墙的离散挂点。",
+        "attempt": "在画布生长图案并查看各砖连接",
+        "observed": "基线只知平面砖边连接，不含砖重、背面孔位或墙体支撑",
+        "expected": "设计准晶实体拼板的共同墙面挂点",
         "log": "baseline-gaps.md"
       },
       "features": [
         {
           "kind": "多模块整合",
-          "quote": "用一张未参与选标的裁片照片验证识别结果，局部细分后标记随真实子砖继承；报告要说明哪些朝向由砖的边缘信息而不是周围完整图案唯一确定。",
-          "reason": "undefined。缺少此职责时无法完成题面对应的可观察结果。"
+          "quote": "用一张留出的墙面布置核对钻孔位置，导出实物安装尺寸、砖序和未能确认的承重范围。",
+          "reason": "保存整板的墙面安装配置、受力限制及校准的不确定参数。缺少此职责时无法完成题面对应的可观察结果。 记录各砖的质量范围、重心和可用背孔几何。缺少此职责时无法完成题面对应的可观察结果。 细分或回并砖片时同步更新受影响的安装锚点并使旧解失效。缺少此职责时无法完成题面对应的可观察结果。 呈现整板挂点、支撑范围、载荷方向及翻转/滑落风险。缺少此职责时无法完成题面对应的可观察结果。 交付与当前安装方案一致的墙面尺寸图及未确认承重范围。缺少此职责时无法完成题面对应的可观察结果。"
         },
         {
           "kind": "关键设计取舍",
-          "quote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
-          "reason": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合"
+          "quote": "单独看每块都能挂住，不代表挂点合起来会让整板稳定；已有局部细分后，原有吊点也可能不再落在有承载力的砖背。",
+          "reason": "墙挂点、砖片重心和接缝载荷共同决定实体是否稳定"
         },
         {
           "kind": "复杂技术关注点",
-          "quote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
-          "reason": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+          "quote": "单独看每块都能挂住，不代表挂点合起来会让整板稳定；已有局部细分后，原有吊点也可能不再落在有承载力的砖背。",
+          "reason": "每个砖单独可挂，连成图案后所有合法孔位落在重心同侧导致整体翻转"
         }
       ],
       "hardConstraints": [
         {
-          "quote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
-          "reasoning": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合",
-          "failureCase": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+          "quote": "单独看每块都能挂住，不代表挂点合起来会让整板稳定；已有局部细分后，原有吊点也可能不再落在有承载力的砖背。",
+          "reasoning": "墙挂点、砖片重心和接缝载荷共同决定实体是否稳定",
+          "failureCase": "每个砖单独可挂，连成图案后所有合法孔位落在重心同侧导致整体翻转"
         }
       ],
       "designDecision": {
-        "tension": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合",
-        "baselineReuse": "当前砖直接显示其类型与朝向，没有边缘印记、局部照片输入或不完全观测",
-        "simplestApproach": "给有限墨色预算和窄缝只能从一面读取的实际切片",
-        "remainingDecision": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合",
+        "tension": "墙挂点、砖片重心和接缝载荷共同决定实体是否稳定",
+        "baselineReuse": "基线只知平面砖边连接，不含砖重、背面孔位或墙体支撑",
+        "simplestApproach": "砖质量范围、可打孔背板与禁钻区",
+        "remainingDecision": "墙挂点、砖片重心和接缝载荷共同决定实体是否稳定",
         "choice": "在题面允许范围内同时验证几何、共同约束和实际交付过程，保留未决证据。",
-        "correctnessImpact": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆",
+        "correctnessImpact": "每个砖单独可挂，连成图案后所有合法孔位落在重心同侧导致整体翻转",
         "options": [
           {
-            "approach": "给有限墨色预算和窄缝只能从一面读取的实际切片",
+            "approach": "砖质量范围、可打孔背板与禁钻区",
             "validWhen": "局部决策互不改变公共约束且观测完整的子场景",
-            "cost": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+            "cost": "每个砖单独可挂，连成图案后所有合法孔位落在重心同侧导致整体翻转"
           },
           {
             "approach": "联合保留可行状态、真实物理动作和证据域后求满足全部目标的方案",
             "validWhen": "局部相容但全局共享约束仍有多个解释的场景",
-            "cost": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合"
+            "cost": "墙挂点、砖片重心和接缝载荷共同决定实体是否稳定"
           }
         ],
         "counterexample": {
-          "steps": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
-          "expected": "设计稀疏可读标记识别砖型和朝向",
-          "wrongResult": "局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆",
-          "constraintQuote": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
-          "whyRoutineFixFails": "全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合"
+          "steps": "单独看每块都能挂住，不代表挂点合起来会让整板稳定；已有局部细分后，原有吊点也可能不再落在有承载力的砖背。",
+          "expected": "设计准晶实体拼板的共同墙面挂点",
+          "wrongResult": "每个砖单独可挂，连成图案后所有合法孔位落在重心同侧导致整体翻转",
+          "constraintQuote": "单独看每块都能挂住，不代表挂点合起来会让整板稳定；已有局部细分后，原有吊点也可能不再落在有承载力的砖背。",
+          "whyRoutineFixFails": "墙挂点、砖片重心和接缝载荷共同决定实体是否稳定"
         }
       },
       "sourceEvidence": [
@@ -331,35 +331,59 @@
       ],
       "changes": [
         {
-          "path": "src/features/src/shared/document.ts,src/features/tiles/model/tile.ts,src/features/matching/lib/edges.ts,src/features/replacement/model/changePatch.ts,src/features/exhibition/ui/Canvas.tsx",
+          "path": "src/shared/document.ts",
+          "action": "modify",
+          "reason": "保存整板的墙面安装配置、受力限制及校准的不确定参数。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/tiles/model/tile.ts",
           "action": "add",
-          "reason": "undefined。缺少此职责时无法完成题面对应的可观察结果。"
+          "reason": "记录各砖的质量范围、重心和可用背孔几何。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/replacement/model/changePatch.ts",
+          "action": "modify",
+          "reason": "细分或回并砖片时同步更新受影响的安装锚点并使旧解失效。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/ui/PatternCanvas.tsx",
+          "action": "modify",
+          "reason": "呈现整板挂点、支撑范围、载荷方向及翻转/滑落风险。缺少此职责时无法完成题面对应的可观察结果。"
+        },
+        {
+          "path": "src/features/exhibition/lib/exportPng.ts",
+          "action": "modify",
+          "reason": "交付与当前安装方案一致的墙面尺寸图及未确认承重范围。缺少此职责时无法完成题面对应的可观察结果。"
         }
       ],
-      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
+      "minimality": "先允许复用 subdivision、几何接边、画布和 PNG 编码并合并同类计算。墙挂点、砖片重心和接缝载荷共同决定实体是否稳定。计划列出的路径对应不同实际职责，五文件是否真正不可省略仍须独立复核和参考实现。",
       "acceptance": [
         {
           "kind": "normal",
-          "steps": "我想给一套实际砖片设计能被相机读取的稀疏边缘标记，之后局部掉砖或被遮住时还能确认砖型和朝向。",
-          "expected": "设计稀疏可读标记识别砖型和朝向"
+          "steps": "我想给准晶图案配一组能真正装上墙的离散挂点。",
+          "expected": "设计准晶实体拼板的共同墙面挂点"
         },
         {
           "kind": "boundary",
-          "steps": "重复的五角花可能让两个方向在局部窗口中完全一样，逐片选最短标记不保证整套砖都能辨认。",
-          "expected": "识别下述普通方案反例并保留正确结果。局部窗口中两种砖的同色花形一样，某一标记缺失后会与旋转方向混淆"
+          "steps": "单独看每块都能挂住，不代表挂点合起来会让整板稳定；已有局部细分后，原有吊点也可能不再落在有承载力的砖背。",
+          "expected": "识别下述普通方案反例并保留正确结果。每个砖单独可挂，连成图案后所有合法孔位落在重心同侧导致整体翻转"
         }
       ],
       "duplicates": {
-        "nearestHistorical": "#746 斜边标版测方向响应；此题设计印刷识别代码使实物砖的朝向可辨",
-        "historicalLine": 1758,
-        "nearestBatch": "#065/gen-08 是目标级折板相机标定；本题给单砖边标生成高效可读码"
+        "nearestHistorical": "#699 支架翻转板靠止动脚接手；本题为准晶实体拼板定位可拆挂点和墙体布局",
+        "historicalLine": 1605,
+        "nearestBatch": "065/gen-03 站立雕塑核对地面支座，本题是竖直墙面安装的共同挂点与抗翻转力矩"
       },
       "p6Workload": {
         "status": "estimated",
         "necessaryWork": [
-          "undefined。缺少此职责时无法完成题面对应的可观察结果。"
+          "保存整板的墙面安装配置、受力限制及校准的不确定参数。缺少此职责时无法完成题面对应的可观察结果。",
+          "记录各砖的质量范围、重心和可用背孔几何。缺少此职责时无法完成题面对应的可观察结果。",
+          "细分或回并砖片时同步更新受影响的安装锚点并使旧解失效。缺少此职责时无法完成题面对应的可观察结果。",
+          "呈现整板挂点、支撑范围、载荷方向及翻转/滑落风险。缺少此职责时无法完成题面对应的可观察结果。",
+          "交付与当前安装方案一致的墙面尺寸图及未确认承重范围。缺少此职责时无法完成题面对应的可观察结果。"
         ],
-        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。全套编码要能区分所有旋转翻面，并在一个标记缺失时保留歧义集合。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
+        "efficientPathAnalysis": "允许批量读写、共享几何和旧画布及导出入口。墙挂点、砖片重心和接缝载荷共同决定实体是否稳定。必须对普通结果与最小反例做业务及交互核验。未实跑时不能预设有效调用数。",
         "estimate": null,
         "runs": []
       },
@@ -2319,5 +2343,125 @@
         "p6Verdict": "pending"
       }
     }
-  ]
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeCount": 872,
+    "afterCount": 887,
+    "beforeSha256": "6f4c0e017893c8e58368d0a4279db0859314ec432a36d1406c67a08b3630c22c",
+    "afterSha256": "805f73155c426ef2797657e2320f1785211d8ab4eda49009e923cac76cf35168",
+    "range": [
+      873,
+      887
+    ],
+    "archiveStatus": "pending-independent-p6",
+    "semanticReview": "capacity.md",
+    "entries": [
+      {
+        "id": "gen-01",
+        "number": 873,
+        "line": 2175,
+        "category": "0-1代码生成",
+        "bodySha256": "bbceed2d78a7879035fbb8cb3ee7dd0f0c275e620c5c8eee37d7b23ec4eeb8be"
+      },
+      {
+        "id": "gen-02",
+        "number": 874,
+        "line": 2178,
+        "category": "0-1代码生成",
+        "bodySha256": "ab82351bcb5596af5eed1b708bda1f23381e31ee9209ebcf0ca32aabc536ad02"
+      },
+      {
+        "id": "gen-03",
+        "number": 875,
+        "line": 2181,
+        "category": "0-1代码生成",
+        "bodySha256": "4f2b64fd5e67c6fc6cd3ac88299af4a16eccee2124ab483c9336f0a7214e76fe"
+      },
+      {
+        "id": "gen-04",
+        "number": 876,
+        "line": 2184,
+        "category": "0-1代码生成",
+        "bodySha256": "31f714e616b8944598931363dc9337f952eee197c2a214fbe98322e3be2412aa"
+      },
+      {
+        "id": "gen-05",
+        "number": 877,
+        "line": 2187,
+        "category": "0-1代码生成",
+        "bodySha256": "84ab37d13b66894cc36b4660be43fdba1467faa4cb3d30bf95ac1e9aa2feb6e1"
+      },
+      {
+        "id": "gen-06",
+        "number": 878,
+        "line": 2190,
+        "category": "0-1代码生成",
+        "bodySha256": "70c7ef5de03dfb3b31eda5ad8251547f8f7b08fa0e1f256ff77eb927f9d6977f"
+      },
+      {
+        "id": "gen-07",
+        "number": 879,
+        "line": 2193,
+        "category": "0-1代码生成",
+        "bodySha256": "8d912975f06d71614de801e7713a8a02b0dedce4eb28fc068817e7b36efc2ad0"
+      },
+      {
+        "id": "gen-08",
+        "number": 880,
+        "line": 2196,
+        "category": "0-1代码生成",
+        "bodySha256": "6ab0ecb3a948fed3799b7c082b414858112a1ea06510aee4906b6fa1e8ced7a7"
+      },
+      {
+        "id": "gen-09",
+        "number": 881,
+        "line": 2199,
+        "category": "0-1代码生成",
+        "bodySha256": "f9760ad5c9198a291a7120dbe0bd3229ea2ae1d97978bea4c1b92dbd31f41cac"
+      },
+      {
+        "id": "gen-10",
+        "number": 882,
+        "line": 2202,
+        "category": "0-1代码生成",
+        "bodySha256": "e10790eab7abf76c19608a5bbf3e9df822aaac3dc2c73c8481508e437c89af00"
+      },
+      {
+        "id": "feature-01",
+        "number": 883,
+        "line": 2205,
+        "category": "Feature迭代",
+        "bodySha256": "d5e552f7ad5a87bbeabbe600258b3c5758c4eb9a5bc24e0fe7595b523146f77b"
+      },
+      {
+        "id": "feature-02",
+        "number": 884,
+        "line": 2208,
+        "category": "Feature迭代",
+        "bodySha256": "cfe651d85e8d50fb409512ad657def37be24c8f5e198cf59d3482ea8afabc332"
+      },
+      {
+        "id": "feature-03",
+        "number": 885,
+        "line": 2211,
+        "category": "Feature迭代",
+        "bodySha256": "01c988bfd38f290940ca3fed2ecd38279f5fecb6350ca378ceb79809061631ac"
+      },
+      {
+        "id": "feature-04",
+        "number": 886,
+        "line": 2214,
+        "category": "Feature迭代",
+        "bodySha256": "51599e40304244caadfd08d84191741c9083b850db700f2ba93f6ed5a0b0cf43"
+      },
+      {
+        "id": "feature-05",
+        "number": 887,
+        "line": 2217,
+        "category": "Feature迭代",
+        "bodySha256": "29a2acf0b4ffb608a696c58a84dd00831adb247682ed33aaff1b2bc89ac9ebc9"
+      }
+    ]
+  }
 }

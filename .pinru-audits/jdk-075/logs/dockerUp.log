@@ -1,0 +1,10 @@
+Command: docker compose -p solo-jdk-075 up -d --no-build 
+ Network solo-jdk-075_default Creating 
+ Network solo-jdk-075_default Creating 
+ Network solo-jdk-075_default Created 
+ Network solo-jdk-075_default Created 
+ Container solo-jdk-075-workspace-1 Creating 
+ Container solo-jdk-075-workspace-1 Created 
+ Container solo-jdk-075-workspace-1 Starting 
+ Container solo-jdk-075-workspace-1 Started 
+Exit: 0

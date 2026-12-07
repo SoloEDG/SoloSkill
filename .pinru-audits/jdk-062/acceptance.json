@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "projectSha256": "7e8d544b377a6bb80f7c3b7c7350a762402012a5711280e7ad644843cd894b15",
   "promptSha256": "ef7ea8557e8d9cef848fabe57f9998f0ecb8147ed95f4ea340bd8bcff2d2e99a",
-  "status": "pending-independent-and-p6",
+  "status": "pending-independent-p6",
   "checks": {
     "typecheck": {
       "status": "passed",
@@ -2328,5 +2328,125 @@
         "p6Verdict": "pending"
       }
     }
-  ]
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeCount": 827,
+    "afterCount": 842,
+    "beforeSha256": "39068b3e2f5f94e143b93a3dfed27ffb7f9a072b5329739d4297dfa36d4d1e4b",
+    "afterSha256": "99e2c8d6e22c33440b672e0441c458f3545d6de010b2d122f613ddbc04c97a19",
+    "range": [
+      828,
+      842
+    ],
+    "archiveStatus": "pending-independent-p6",
+    "semanticReview": "capacity.md",
+    "entries": [
+      {
+        "id": "gen-01",
+        "number": 828,
+        "line": 2028,
+        "category": "0-1代码生成",
+        "bodySha256": "996323536b6fca2d9eb4eea064f4b5541149572bda02ee32414b1ddcdaf773cf"
+      },
+      {
+        "id": "gen-02",
+        "number": 829,
+        "line": 2031,
+        "category": "0-1代码生成",
+        "bodySha256": "f5fad1e03586cea3d7f3053ad8e17457f969a484d6704611585e34332e8a64aa"
+      },
+      {
+        "id": "gen-03",
+        "number": 830,
+        "line": 2034,
+        "category": "0-1代码生成",
+        "bodySha256": "d7c9203c010ecf2f09e350be76ad3b8056e6baaadd1276776dbc2644f0af28e1"
+      },
+      {
+        "id": "gen-04",
+        "number": 831,
+        "line": 2037,
+        "category": "0-1代码生成",
+        "bodySha256": "edea55a22f2382324d5bf7109d5c6d521117cdc4f912de539d648f2418b45577"
+      },
+      {
+        "id": "gen-05",
+        "number": 832,
+        "line": 2040,
+        "category": "0-1代码生成",
+        "bodySha256": "bf1e69e86a472546ec7bef97f68549f7a36819c0f2e4c1ffb56e0a2fa4cde50f"
+      },
+      {
+        "id": "gen-06",
+        "number": 833,
+        "line": 2043,
+        "category": "0-1代码生成",
+        "bodySha256": "e3f0216f5cf5fc409d55765325015fc752462322c011093935fd3c144178812e"
+      },
+      {
+        "id": "gen-07",
+        "number": 834,
+        "line": 2046,
+        "category": "0-1代码生成",
+        "bodySha256": "d0eae05d5081dd2c6658acf4defec48e716aae8684ae3cce88845e24661bc6b6"
+      },
+      {
+        "id": "gen-08",
+        "number": 835,
+        "line": 2049,
+        "category": "0-1代码生成",
+        "bodySha256": "2c601d504242bc3c9489f9da2383a0a523ec7a0edc0666dcecde0cc4bee683d9"
+      },
+      {
+        "id": "gen-09",
+        "number": 836,
+        "line": 2052,
+        "category": "0-1代码生成",
+        "bodySha256": "574d94493eb777817eecb8e270a249a2e6e98102e31836d01bbcb419b234a0e6"
+      },
+      {
+        "id": "gen-10",
+        "number": 837,
+        "line": 2055,
+        "category": "0-1代码生成",
+        "bodySha256": "a7f726b84b68f73a8f0a843e41eeea5e4fd84899f2d1a5ff4dec0713a04d49db"
+      },
+      {
+        "id": "feature-01",
+        "number": 838,
+        "line": 2058,
+        "category": "Feature迭代",
+        "bodySha256": "feb57f327be1f179444fdd415300b9fbb890de393ee915a4dc1d3634526215e4"
+      },
+      {
+        "id": "feature-02",
+        "number": 839,
+        "line": 2061,
+        "category": "Feature迭代",
+        "bodySha256": "1334403785c343016a3cd69c152160c4bd0be6742883c6a09a1dc0fc19bc293e"
+      },
+      {
+        "id": "feature-03",
+        "number": 840,
+        "line": 2064,
+        "category": "Feature迭代",
+        "bodySha256": "e1b4f7e14ee8848f7e9f4284ca2b2732054377f6eb1495d6f90192c9a96cd35b"
+      },
+      {
+        "id": "feature-04",
+        "number": 841,
+        "line": 2067,
+        "category": "Feature迭代",
+        "bodySha256": "a0350704548309a62c9a5edae5354410be57cae82151042fcb978a5ca6d5fe90"
+      },
+      {
+        "id": "feature-05",
+        "number": 842,
+        "line": 2070,
+        "category": "Feature迭代",
+        "bodySha256": "60da7b135885369fe20526fd9b6b5763530c9262f99300345852a20a31c2c956"
+      }
+    ]
+  }
 }

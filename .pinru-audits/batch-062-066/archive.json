@@ -1,0 +1,84 @@
+{
+  "beforeCount": 827,
+  "beforeSha256": "39068b3e2f5f94e143b93a3dfed27ffb7f9a072b5329739d4297dfa36d4d1e4b",
+  "newCount": 75,
+  "afterCount": 902,
+  "afterSha256": "c4771fc8068c22e5e95d995911165751a3bac1e74fc3ea6056a2b1e9db186df9",
+  "projects": [
+    {
+      "appended": 15,
+      "total": 842,
+      "project": "jdk-062",
+      "promptSha256": "ef7ea8557e8d9cef848fabe57f9998f0ecb8147ed95f4ea340bd8bcff2d2e99a",
+      "bankSha256": "99e2c8d6e22c33440b672e0441c458f3545d6de010b2d122f613ddbc04c97a19",
+      "beforeCount": 827,
+      "beforeSha256": "39068b3e2f5f94e143b93a3dfed27ffb7f9a072b5329739d4297dfa36d4d1e4b",
+      "afterSha256": "99e2c8d6e22c33440b672e0441c458f3545d6de010b2d122f613ddbc04c97a19",
+      "range": [
+        828,
+        842
+      ],
+      "status": "pending-independent-p6"
+    },
+    {
+      "appended": 15,
+      "total": 857,
+      "project": "jdk-063",
+      "promptSha256": "ee53a590b0920652b60b3761dff8e804107d9d9361b92cc5900685cf18e210fe",
+      "bankSha256": "774cf73fbda68277a14a9d027c810401397a5eaad4696c855e11e17fa014818d",
+      "beforeCount": 842,
+      "beforeSha256": "99e2c8d6e22c33440b672e0441c458f3545d6de010b2d122f613ddbc04c97a19",
+      "afterSha256": "774cf73fbda68277a14a9d027c810401397a5eaad4696c855e11e17fa014818d",
+      "range": [
+        843,
+        857
+      ],
+      "status": "pending-independent-p6"
+    },
+    {
+      "appended": 15,
+      "total": 872,
+      "project": "jdk-064",
+      "promptSha256": "99286df3da7c038405dc1bbe1c8c74f83e363766104ac692bdaaa6813d462dde",
+      "bankSha256": "6f4c0e017893c8e58368d0a4279db0859314ec432a36d1406c67a08b3630c22c",
+      "beforeCount": 857,
+      "beforeSha256": "774cf73fbda68277a14a9d027c810401397a5eaad4696c855e11e17fa014818d",
+      "afterSha256": "6f4c0e017893c8e58368d0a4279db0859314ec432a36d1406c67a08b3630c22c",
+      "range": [
+        858,
+        872
+      ],
+      "status": "pending-independent-p6"
+    },
+    {
+      "appended": 15,
+      "total": 887,
+      "project": "jdk-065",
+      "promptSha256": "896ffbadc3c0a0f4b95b485731f632f7179e490dd645b016c442fa98948b94dd",
+      "bankSha256": "805f73155c426ef2797657e2320f1785211d8ab4eda49009e923cac76cf35168",
+      "beforeCount": 872,
+      "beforeSha256": "6f4c0e017893c8e58368d0a4279db0859314ec432a36d1406c67a08b3630c22c",
+      "afterSha256": "805f73155c426ef2797657e2320f1785211d8ab4eda49009e923cac76cf35168",
+      "range": [
+        873,
+        887
+      ],
+      "status": "pending-independent-p6"
+    },
+    {
+      "appended": 15,
+      "total": 902,
+      "project": "jdk-066",
+      "promptSha256": "e11441217095423d8a59c71e4b683e1d5f93f2b2034955cb9da7ec13139e2cb1",
+      "bankSha256": "c4771fc8068c22e5e95d995911165751a3bac1e74fc3ea6056a2b1e9db186df9",
+      "beforeCount": 887,
+      "beforeSha256": "805f73155c426ef2797657e2320f1785211d8ab4eda49009e923cac76cf35168",
+      "afterSha256": "c4771fc8068c22e5e95d995911165751a3bac1e74fc3ea6056a2b1e9db186df9",
+      "range": [
+        888,
+        902
+      ],
+      "status": "pending-independent-p6"
+    }
+  ]
+}

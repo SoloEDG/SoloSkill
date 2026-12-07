@@ -1,0 +1,80 @@
+Command: docker compose -p pinru-jdk069 build
+ Image pinru-jdk069-workspace Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 608B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 267B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.2s
+
+#4 [internal] load metadata for docker.io/library/nginx:alpine
+#4 DONE 0.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 90B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#6 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 9.35kB done
+#7 DONE 0.0s
+
+#8 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#8 resolve docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 0.0s done
+#8 DONE 0.0s
+
+#9 [build 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [build 3/6] COPY package*.json ./
+#10 CACHED
+
+#11 [build 4/6] RUN npm ci
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN npm run build
+#13 0.309 
+#13 0.309 > jdk-069@1.0.0 build
+#13 0.309 > vite build
+#13 0.309 
+#13 0.432 vite v7.3.8 building client environment for production...
+#13 0.496 transforming...
+#13 1.365 ✓ 1770 modules transformed.
+#13 1.444 rendering chunks...
+#13 1.448 computing gzip size...
+#13 1.457 dist/index.html                   0.47 kB │ gzip:  0.33 kB
+#13 1.457 dist/assets/index-D5pRu4fM.css   10.10 kB │ gzip:  3.04 kB
+#13 1.457 dist/assets/index-DW0x4Krm.js   245.40 kB │ gzip: 77.72 kB
+#13 1.457 ✓ built in 1.01s
+#13 DONE 1.5s
+
+#14 [stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#14 CACHED
+
+#15 [stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#15 DONE 0.1s
+
+#16 exporting to image
+#16 exporting layers 0.1s done
+#16 exporting manifest sha256:fd1ff458f9d7f6f4b2ac0b24c5bfe21046763c892cdc817181f31568eff48e8d done
+#16 exporting config sha256:84267e5fbe2fa4281ba86674f761e81b8b344ad39727e985c98aabb127ee8679 done
+#16 exporting attestation manifest sha256:03882722059d1b1f23d45fb03b6c9b2f954c8f4a2f8372562332d7c8d3e06000 done
+#16 exporting manifest list sha256:1cdb949fe52c82975932732b7400b44cd1d0566b18327ccad08e111a112388c0 done
+#16 naming to docker.io/library/pinru-jdk069-workspace:latest done
+#16 unpacking to docker.io/library/pinru-jdk069-workspace:latest 0.0s done
+#16 DONE 0.2s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image pinru-jdk069-workspace Built 
+Exit: 0

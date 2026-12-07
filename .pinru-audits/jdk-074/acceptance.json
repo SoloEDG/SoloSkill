@@ -1,0 +1,205 @@
+{
+  "projectSha256": "28497ca58490879f0eacafe46c88c27f1dd38b83e1e030a5a64e0ae201c1a639",
+  "promptSha256": "3a9978818f864ff4c2e81d2e8c84fc0b7fa927cd7eb3fe9d33113d7ce50784d2",
+  "status": "candidate-pending-p6",
+  "project": "jdk-074",
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck ",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build ",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-focused/scripts/check-cohesion.mjs . ",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p solo-jdk-074 config ",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p solo-jdk-074 build ",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "sh -c docker\\ compose\\ -p\\ \\\"\\$1\\\"\\ ps\\ \\&\\&\\ curl\\ --retry\\ 10\\ --retry-connrefused\\ --retry-delay\\ 1\\ --fail\\ --silent\\ --show-error\\ -o\\ /dev/null\\ -w\\ \\\"HTML\\ status\\ %\\{http_code\\}\\\\n\\\"\\ \\\"\\$2\\\" sh solo-jdk-074 http://127.0.0.1:8074 ",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node /Users/cool/work/self-project/solo/SoloSkill/.pinru-audits/jdk-074/browser.mjs ",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "format": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "log": "logs/prompts.log"
+  },
+  "authorEvidence": "capacity.md",
+  "independentReview": {
+    "status": "pending",
+    "log": null
+  },
+  "officialReview": {
+    "status": "unknown",
+    "weights": null,
+    "threshold": null,
+    "result": null
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "bodySha256": "01fee68d3c3409b0ceecc871dedc13b82db8bf03febc06d37d10ddad8d975ddf",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-02",
+      "bodySha256": "6d1dcb15277cf93e00c7e2a95d4ccb849a5eb4cca3d6c4a69adec03e865add27",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-03",
+      "bodySha256": "c7a12537f3bc1dd1cc0dc8d1a8dbe5cb41d0b2c64258c7af137e5cdbc0f4cc9b",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-04",
+      "bodySha256": "793c680f13a25d2086b7238ab5543222df9eee213d134320fc143477396bc6a3",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-05",
+      "bodySha256": "9c6a75fd29b17b62d5a5c1d0a6376f873f653a938cae7c964fc7a3f4425d5b07",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-06",
+      "bodySha256": "dc84c339118b60fc1e710fd9a716b0a0194a320f9a8b5abab6e515668dcf6787",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-07",
+      "bodySha256": "f38c16af1082527a5696d2a7622f9399119adab6151eaea4c17fed8436f8b875",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-08",
+      "bodySha256": "c57e2e0ef702cd8df3eafe7859e909eff013e007d36f3d9cf01381a4ccb51d05",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-09",
+      "bodySha256": "739646c1e537b5d8d5b9b20f14c1713130734444cb622d3347cab2b479dd9e2f",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-10",
+      "bodySha256": "6d9dd30e04d8a06237d48b6e896403156057331bc8b8f2f56f2661715fe6724c",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-01",
+      "bodySha256": "08b18b8b45cfc3bdbf7c5635c70c67af5f640c8d21f69d764863e822aed53461",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-02",
+      "bodySha256": "6684cf7afe97cd133add637f61c78229110ec9ea860638a21449b0f028f464af",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-03",
+      "bodySha256": "1954881785e20fe24cc681e1e21e3a1ef5fad15d93ce452411fe05a807cf5c5a",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-04",
+      "bodySha256": "32752fa4711a45d89e89b3df27099fbf30b83b122fbb17eb2885b4db5e05e6ae",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-05",
+      "bodySha256": "59c6c95e4f136e972fd02c1ecf1cd0b3e58ad41104d8da443d5f5e87e30b7b27",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "range": [
+      1008,
+      1022
+    ],
+    "status": "pending-independent-p6"
+  }
+}

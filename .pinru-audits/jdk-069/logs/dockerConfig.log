@@ -1,0 +1,19 @@
+Command: docker compose -p pinru-jdk069 config
+name: pinru-jdk069
+services:
+  workspace:
+    build:
+      context: /Users/cool/work/self-project/solo/SoloSkill/origin-project/jdk-069
+      dockerfile: Dockerfile
+    networks:
+      default: null
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 80
+        published: "8069"
+        protocol: tcp
+networks:
+  default:
+    name: pinru-jdk069_default
+Exit: 0

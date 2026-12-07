@@ -1,0 +1,16 @@
+Command: node .pinru-audits/jdk-068/browser.mjs
+review → footage: clicked time axis from stone to wood, exact canvas content changed
+props → performance: cloth drag intensity { soft: 28, loud: 100 }
+footage + props → performance → review: punch events keep wood sample tags and preserve outside sound marks. A/B switches marks, waveform, offset and selected audition
+review + footage → delivery: downloaded selected take B, replay decodes moving 960×540 picture and audible timed PCM {
+  bytes: 3770541,
+  width: 960,
+  height: 540,
+  videoTracks: 1,
+  audioTracks: 1,
+  uniqueFrames: 4,
+  hits: 5
+}
+375px mobile fits viewport
+no browser JavaScript errors
+Exit: 0

@@ -23,9 +23,10 @@ const tasks=items.map((item,i)=>{
  if(id!==item.id)throw Error(id);
  const sentences=item.body.match(/[^。]+。?/gu);
  const quote=sentences[0],constraintQuote=sentences[Math.min(2,sentences.length-1)],deliveryQuote=sentences.at(-1);
- const changes=changesText.split(';').map(change=>{
-   const [tail,reason]=change.split('|'),p='src/features/'+tail;
-   return {path:p,action:fs.existsSync(path.join(root,p))?'modify':'add',reason:reason+'。缺少此职责时无法完成题面对应的可观察结果。'};
+ const changes=changesText.split(/[;,]/).map(change=>{
+   const [tail,reason]=change.split('|');
+   const sourcePath=tail.startsWith('src/')?tail:tail.startsWith('shared/')?'src/'+tail:'src/features/'+tail;
+   return {path:sourcePath,action:fs.existsSync(path.join(root,sourcePath))?'modify':'add',reason:reason+'。缺少此职责时无法完成题面对应的可观察结果。'};
  });
  const nearNumber=+nearest.match(/#(\d+)/)[1];
  return {id,goal,difficulty:'困难',itemSha256:crypto.createHash('sha256').update(item.body).digest('hex'),

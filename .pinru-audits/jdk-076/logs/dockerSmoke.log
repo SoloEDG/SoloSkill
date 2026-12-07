@@ -1,0 +1,5 @@
+Command: sh -c docker\ compose\ -p\ \"\$1\"\ ps\ \&\&\ curl\ --retry\ 10\ --retry-connrefused\ --retry-delay\ 1\ --fail\ --silent\ --show-error\ -o\ /dev/null\ -w\ \"HTML\ status\ %\{http_code\}\\n\"\ \"\$2\" sh solo-jdk-076 http://127.0.0.1:8076 
+NAME                       IMAGE                    COMMAND                  SERVICE     CREATED                  STATUS                  PORTS
+solo-jdk-076-workspace-1   solo-jdk-076-workspace   "/docker-entrypoint.…"   workspace   Less than a second ago   Up Less than a second   127.0.0.1:8076->80/tcp
+HTML status 200
+Exit: 0

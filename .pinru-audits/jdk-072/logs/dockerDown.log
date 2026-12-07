@@ -1,0 +1,8 @@
+Command: docker compose -p solo-jdk-072 down 
+ Container solo-jdk-072-workspace-1 Stopping 
+ Container solo-jdk-072-workspace-1 Stopped 
+ Container solo-jdk-072-workspace-1 Removing 
+ Container solo-jdk-072-workspace-1 Removed 
+ Network solo-jdk-072_default Removing 
+ Network solo-jdk-072_default Removed 
+Exit: 0

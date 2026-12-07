@@ -1,0 +1,5 @@
+Command: node /Users/cool/work/self-project/solo/SoloSkill/.pinru-audits/jdk-076/browser.mjs 
+观察 W2 不移动邮差。携匣跨到不存在的目标格时，邮差和邮匣留在原切片。
+W0、W1 两处触点接通后，W2 联锁门放行，携带同一邮匣抵达并交付。
+回看读取真实的历史联锁状态，下载保留两次跨切片、受阻操作和最终交付。
+Exit: 0

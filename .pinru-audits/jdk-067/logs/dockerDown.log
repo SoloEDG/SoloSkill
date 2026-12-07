@@ -1,0 +1,8 @@
+Command: docker compose -p jdk-067-1207-audit down
+ Container jdk-067-1207-audit-workspace-1 Stopping 
+ Container jdk-067-1207-audit-workspace-1 Stopped 
+ Container jdk-067-1207-audit-workspace-1 Removing 
+ Container jdk-067-1207-audit-workspace-1 Removed 
+ Network jdk-067-1207-audit_default Removing 
+ Network jdk-067-1207-audit_default Removed 
+Exit: 0

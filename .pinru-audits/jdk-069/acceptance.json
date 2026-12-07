@@ -1,0 +1,205 @@
+{
+  "projectSha256": "a0e2794855f26a9c4c1ce5536d632b3c4b1ce3282b2f95d27af827bfe34c1e89",
+  "promptSha256": "ed133dcae936ab491a3a63731e233c78868f323a92255fbb2ab47ab9db676218",
+  "status": "candidate-pending-p6",
+  "project": "jdk-069",
+  "checks": {
+    "typecheck": {
+      "status": "passed",
+      "action": "npm run typecheck",
+      "log": "logs/typecheck.log"
+    },
+    "build": {
+      "status": "passed",
+      "action": "npm run build",
+      "log": "logs/build.log"
+    },
+    "structure": {
+      "status": "passed",
+      "action": "node /Users/cool/.agents/skills/game-media-frontend-prompts-focused/scripts/check-cohesion.mjs .",
+      "log": "logs/structure.log"
+    },
+    "dockerConfig": {
+      "status": "passed",
+      "action": "docker compose -p pinru-jdk069 config",
+      "log": "logs/dockerConfig.log"
+    },
+    "dockerBuild": {
+      "status": "passed",
+      "action": "docker compose -p pinru-jdk069 build",
+      "log": "logs/dockerBuild.log"
+    },
+    "dockerSmoke": {
+      "status": "passed",
+      "action": "docker compose -p pinru-jdk069 ps",
+      "log": "logs/dockerSmoke.log"
+    },
+    "browserSmoke": {
+      "status": "passed",
+      "action": "node /Users/cool/work/self-project/solo/SoloSkill/.pinru-audits/jdk-069/browser.mjs",
+      "log": "logs/browserSmoke.log"
+    }
+  },
+  "format": {
+    "gen": 10,
+    "feature": 5,
+    "bug": 0,
+    "log": "logs/prompts.log"
+  },
+  "authorEvidence": "capacity.md",
+  "independentReview": {
+    "status": "pending",
+    "log": "independent-review.md"
+  },
+  "officialReview": {
+    "status": "unknown",
+    "weights": null,
+    "threshold": null,
+    "result": null
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "bodySha256": "920851848dd316ec5e6d0e02a022dfeb9f9b5fb1328c99379649d3139e562f7a",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-02",
+      "bodySha256": "1d12361ee1f7123476051f8d93a7da2a14d9b4385ee9304fce5590aa3592c9e2",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-03",
+      "bodySha256": "c3f1b8952cd3e6c42d151582c3700b33737c385487b2bdf2baa53d40ef43fa77",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-04",
+      "bodySha256": "4d5bd24088ad87ee43c4493cd93621dbfcb1963a836a0de283c499b524f3c362",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-05",
+      "bodySha256": "293203b6c4b28df7a43a8a748f4f4acb64ad5564dd1640ea12630ca7b199aa95",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-06",
+      "bodySha256": "6070ad478701c15789974f4e261cd557a7dbdee6c6800b4bd77da7d34901e3e4",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-07",
+      "bodySha256": "148e91824d48f7f79ca04fcab38a6e033204c26d8c4bb6dbb5745718eddc2ef2",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-08",
+      "bodySha256": "a2ed68fcf83c10922f8220253a5429bee9f4393118537ebb8749c0a23968fe32",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-09",
+      "bodySha256": "292a2559bd98589f6e881f0002ac48cb3550fdee3d18bdf91dc896b7b3869922",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "gen-10",
+      "bodySha256": "778a5567f023eee4408fa38e6d7c08bcecf0044f6f82d90a3f961802ba8bb0cd",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-01",
+      "bodySha256": "6da90a51827098bee83fb99ba32973d9735c2ae833392038cec0d996b980de9b",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-02",
+      "bodySha256": "f02dc8d3cd558079409d791483c07238b56b4c1d19eb214be4ca693aebd94561",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-03",
+      "bodySha256": "fc1f91b639391f54b7fd5b5b9c73a2cea48c3464bb3bda939e7b887d57a3c753",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-04",
+      "bodySha256": "682e76f83043d0ecb048adabce51e1589dbbb834169fd432ca459ef49a6e26ec",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    },
+    {
+      "id": "feature-05",
+      "bodySha256": "a03d0d288cd20c0fe52d8e339b5b7c1dd6f4cd52da240942ce05e1c90e0aa0dc",
+      "review": "candidate",
+      "p6Workload": {
+        "status": "pending",
+        "runs": []
+      }
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "range": [
+      933,
+      947
+    ],
+    "status": "pending-independent-p6"
+  }
+}

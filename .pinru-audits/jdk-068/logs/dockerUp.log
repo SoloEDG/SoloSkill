@@ -1,0 +1,10 @@
+Command: docker compose -p pinru-jdk-068 up -d
+ Network pinru-jdk-068_default Creating 
+ Network pinru-jdk-068_default Creating 
+ Network pinru-jdk-068_default Created 
+ Network pinru-jdk-068_default Created 
+ Container pinru-jdk-068-workspace-1 Creating 
+ Container pinru-jdk-068-workspace-1 Created 
+ Container pinru-jdk-068-workspace-1 Starting 
+ Container pinru-jdk-068-workspace-1 Started 
+Exit: 0

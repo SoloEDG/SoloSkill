@@ -1,0 +1,6 @@
+Command: node /Users/cool/work/self-project/solo/SoloSkill/.pinru-audits/jdk-074/browser.mjs 
+Pass: drawing changes source, mapped sheet and reflected Canvas pixel buffers, and undo restores the sheet.
+Pass: cylinder/cone, placement and design eye height update ray geometry, while locked-paper observation changes only the reflection.
+Pass: downloaded 816×816 PNG includes its physical scale and the visible print content with placement marks matches all 720×720 artwork pixels.
+Pass: 375px viewport fits and application reports no uncaught errors.
+Exit: 0
