@@ -1,6 +1,6 @@
 {
-  "projectSha256": "a49082671928e0e7c28c6d3d8af55259c55dc8d1413a62957fa710292055d6ab",
-  "promptSha256": "6b17ebade07d8dab8cc9a7fbd2eec62611ba3c74e6d468e92fd9d24aa9d4f70c",
+  "projectSha256": "972e64d0915d2623ec56b281f8d627b0b1b7918f0b7f24b4266bc2199f17d062",
+  "promptSha256": "7eadd711cf94272a2e6f7b14ef313701efb865d34132d9bfb7490b56c6cc181d",
   "status": "candidate-pending-p6",
   "project": "jdk-075",
   "checks": {
@@ -44,7 +44,7 @@
     "gen": 10,
     "feature": 5,
     "bug": 0,
-    "log": "logs/prompts.log"
+    "log": "logs/prompts-revision.md"
   },
   "authorEvidence": "capacity.md",
   "independentReview": {
