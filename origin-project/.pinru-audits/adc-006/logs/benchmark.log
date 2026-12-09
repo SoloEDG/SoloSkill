@@ -1,0 +1,39 @@
+{
+  "node": "v24.18.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "results": [
+    {
+      "draftLength": 2,
+      "runs": 30,
+      "rounds": 200,
+      "medianTokPerSec": 89050.31732524165,
+      "p95TokPerSec": 111952.20387243498,
+      "peakBytes": 491520
+    },
+    {
+      "draftLength": 4,
+      "runs": 30,
+      "rounds": 200,
+      "medianTokPerSec": 52676.333037159784,
+      "p95TokPerSec": 63060.58892914516,
+      "peakBytes": 819200
+    },
+    {
+      "draftLength": 6,
+      "runs": 30,
+      "rounds": 200,
+      "medianTokPerSec": 39389.47495503989,
+      "p95TokPerSec": 41416.097121990555,
+      "peakBytes": 819200
+    },
+    {
+      "draftLength": 8,
+      "runs": 30,
+      "rounds": 200,
+      "medianTokPerSec": 39322.99951121311,
+      "p95TokPerSec": 40205.211419606116,
+      "peakBytes": 819200
+    }
+  ]
+}

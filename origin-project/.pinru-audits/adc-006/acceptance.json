@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-006",
+    "domain": "AI Infra 与底层算法（用户指定主题；超出所用技能白名单）",
+    "subdirection": "推测解码与 KV Cache 回滚实验",
+    "stack": "React 19, TypeScript 5.9, Vite 7, Node.js 24.18.0; macOS arm64",
+    "snapshotSha256": "18a343f55f07fbb9daae59d38a5d4f2604797cf0e5222527a144a35a8146d5a9",
+    "baselineRevision": "initial ADC-006 creation in this task; no Git commit",
+    "capacityLog": ".pinru-audits/adc-006/capacity.md"
+  },
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "environment": "Node.js v24.18.0, macOS arm64",
+      "status": "passed",
+      "log": ".pinru-audits/adc-006/logs/typecheck.log"
+    },
+    {
+      "name": "domain-tests",
+      "command": "npm test",
+      "environment": "Node.js v24.18.0, macOS arm64",
+      "status": "passed",
+      "observed": "3 tests passed: rejection rollback and contiguous positions, released-page reuse, page-capacity reset semantics.",
+      "log": ".pinru-audits/adc-006/logs/test.log"
+    },
+    {
+      "name": "production-build",
+      "command": "npm run build",
+      "environment": "Vite 7.3.8",
+      "status": "passed",
+      "log": ".pinru-audits/adc-006/logs/build.log"
+    },
+    {
+      "name": "browser-smoke",
+      "command": "Playwright Chromium at 1440x1000 and 375x812; click each of five tabs, single-step once, assert cache invariant status",
+      "environment": "Playwright 1.63.0, local Vite server at http://127.0.0.1:5173",
+      "status": "passed",
+      "observed": "All five views opened; rollback invariant passed; mobileOverflow=false; pageErrors=[]",
+      "logs": [".pinru-audits/adc-006/logs/browser-smoke.log", ".pinru-audits/adc-006/logs/desktop.png", ".pinru-audits/adc-006/logs/mobile.png"]
+    },
+    {
+      "name": "baseline-performance-reference",
+      "command": "npx tsx -e 'benchmark lengths 2,4,6,8; 30 runs x 200 rounds; median and p95 throughput plus peak active cache'",
+      "environment": "Node.js v24.18.0, darwin arm64",
+      "status": "passed",
+      "observed": "length 2 median 89,050/p95 111,952 tok/s; length 4 median 52,676/p95 63,061; length 6 median 39,389/p95 41,416; length 8 median 39,323/p95 40,205; peak bytes 491,520/819,200/819,200/819,200. Simulator CPU timing only; short-run variance is visible.",
+      "log": ".pinru-audits/adc-006/logs/benchmark.log"
+    },
+    {
+      "name": "local-prompt-check",
+      "command": "node /Users/cool/.agents/skills/game-media-frontend-prompts-high/scripts/check-prompts.mjs adc-006_提示词_1209.md --counts=10,5,0",
+      "environment": "game-media-frontend-prompts-high scripts; full parsed text bank",
+      "status": "passed",
+      "observed": "10 generation, 5 feature, 0 bug prompts; 1127 TXT entries parsed; no automatic text-level rule-A hit. Semantic review still pending.",
+      "log": ".pinru-audits/adc-006/logs/prompt-check.log"
+    },
+    {
+      "name": "prompt-bank-append-and-batch-similarity",
+      "command": "archive-prompts.mjs --status candidate_pending_acceptance --date 2026-12-09; exact shared-fragment scan >=20 chars",
+      "status": "passed",
+      "observed": "15 entries appended as TXT numbers 1128..1142; 0 repeated exact fragments of 20+ characters across the batch.",
+      "beforeSha256": "ab8fa31281accc13c823c426546fd076fe4b98600d3a6691bf1d6e485561b5fe",
+      "afterSha256": "e89ce5188d5fdedf48acebb5b9f899964de27b5c98fcb3ff0e657d0e3d77f474",
+      "beforeCount": 1127,
+      "afterCount": 1142,
+      "promptSha256": "a14cf2e41d4cbd7f755d03a29ef20ceb4c0aa86adeec62901d47a35eda067963"
+    },
+    {
+      "name": "task-specific-terminal-probes",
+      "command": "Per-task isolated discovery and two causally related probe rounds",
+      "status": "pending",
+      "reason": "No independent isolated solve traces have been run; the user requested topics outside the invoked skill's four approved subdirections."
+    },
+    {
+      "name": "platform-history-dedup",
+      "command": "Inspect all logged-in Pinru submissions, including 2026-12-09 and deprecated tasks",
+      "status": "blocked",
+      "reason": "No Pinru connector or browser-history API is available in this session; platform history and prompt text were not accessible."
+    },
+    {
+      "name": "independent-review-and-p6",
+      "command": "Independent P5 review and a complete returned solve trace for each prompt",
+      "status": "pending",
+      "reason": "No independent reviewer or 15 isolated solve trajectories were available in this run."
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "ab8fa31281accc13c823c426546fd076fe4b98600d3a6691bf1d6e485561b5fe",
+    "beforeCount": 1127,
+    "afterSha256": "e89ce5188d5fdedf48acebb5b9f899964de27b5c98fcb3ff0e657d0e3d77f474",
+    "afterCount": 1142,
+    "newTasks": "gen-01..gen-10, feature-01..feature-05",
+    "semanticRuleA": "Candidate terms were checked against all parsed local records with no automatic text-level match. Manual semantic review covered the recent adc-001..adc-005 batches and direct speculative/KV terminology search; full expert review is pending.",
+    "platformHistory": "not accessible; user requested today's entries and deprecated submissions"
+  },
+  "review": {
+    "author": "primary agent",
+    "reviewer": null,
+    "independent": false,
+    "verdict": "pending",
+    "report": "The requested topic is outside the invoked skill's four subdirections. Project and prompt formatting checks passed; task P5/H1-H3, per-task multi-objective thresholds, independent review, P6, and platform deduplication remain unverified."
+  },
+  "tasks": [
+    {"id":"gen-01","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Interleave independent decode sessions without mixing positions or outputs.","baselineEvidence":{"observed":"UI advances one deterministic sequence; domain state owns one tokens/pages/records set.","command":"npm test; Playwright single-step smoke; source/API inspection","status":"partial"},"promptQuote":"同一轮里需要多个请求交错生成时，当前实验台只能推进一条序列","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"correctness","status":"pending","condition":"Per-session committed token positions equal isolated serial runs."},{"dimension":"performance/resource","status":"pending","condition":"Compare aggregate throughput and per-session cache against the serial reference."}],"terminalProbes":[{"round":1,"status":"pending","reason":"isolated task probe not run"},{"round":2,"status":"pending","reason":"isolated task probe not run"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-02","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Share compatible immutable prompt-prefix cache across requests.","baselineEvidence":{"observed":"No multi-request or shared-prefix flow; cache pages belong to one sequence.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"多个请求带有相同提示前缀时，当前每条序列都从空缓存开始","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"resource","status":"pending","condition":"Shared-group page count no greater than sum of isolated prefill page counts."},{"dimension":"correctness","status":"pending","condition":"Releasing one request leaves remaining shared-prefix content and references valid."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-03","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Cancel and resume before verifier commit with serially equivalent output.","baselineEvidence":{"observed":"runRound completes draft and verification synchronously; no cancellation state is exposed.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"当前一轮草稿会一次完成，用户无法在验证提交前取消或恢复实验","sourceEvidence":["adc-006/src/domain.ts","adc-006/src/App.tsx"],"objectives":[{"dimension":"correctness","status":"pending","condition":"Resumed output equals uninterrupted output and unverified tokens never enter committed context."},{"dimension":"resource","status":"pending","condition":"Peak cache does not exceed the uninterrupted same-configuration run."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-04","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Reject atomic decode rounds when a hard active-page budget cannot contain them.","baselineEvidence":{"observed":"No active-page limit or admission decision exists.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"缓存占用目前随生成增长，没有总页数限制","sourceEvidence":["adc-006/src/domain.ts","adc-006/src/App.tsx"],"objectives":[{"dimension":"resource","status":"pending","condition":"Active pages never exceed the user-configured hard limit."},{"dimension":"correctness","status":"pending","condition":"A rejected admission leaves no partial committed round and can continue after capacity release."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-05","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Load and replay externally supplied verifier decisions.","baselineEvidence":{"observed":"Acceptance pattern is fixed in the domain module; no input workflow exists.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"验证模型的接受位置目前固定，换一组真实运行的判定结果无法重放","sourceEvidence":["adc-006/src/domain.ts","adc-006/src/App.tsx"],"objectives":[{"dimension":"correctness","status":"pending","condition":"Valid profiles replay deterministically; malformed/truncated profiles are rejected without replacing prior runs."},{"dimension":"performance","status":"pending","condition":"Compare profile-application overhead against the same fixed-profile baseline."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-06","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Report sample-level acceptance and throughput intervals with stable sample membership.","baselineEvidence":{"observed":"Only aggregate rates and round rows are shown; no interval or sample-set report exists.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"当前接受率和吞吐只显示聚合值，短暂运行或单个异常轮次可能改变比较顺序","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"correctness","status":"pending","condition":"Sample count, sample rows, and confidence interval membership agree; longer sample runs retain the seeded prefix."},{"dimension":"performance","status":"pending","condition":"Report calculation time is measured against the fixed 200-round baseline."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-07","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Attribute paged KV occupancy to layers with unequal lengths and capacities.","baselineEvidence":{"observed":"There is one page capacity and aggregate cache byte count.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"当前 KV Cache 用统一页容量估算所有层的空间","sourceEvidence":["adc-006/src/domain.ts","adc-006/src/App.tsx"],"objectives":[{"dimension":"resource","status":"pending","condition":"Total bytes equal the sum of active per-layer page allocations."},{"dimension":"correctness","status":"pending","condition":"Extending one layer leaves other layer indexes and ownership unchanged."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-08","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Compare multiple draft branches against a common verifier trace.","baselineEvidence":{"observed":"Only one draft proposal sequence is modeled.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"当前每轮只有一份草稿提议，无法判断另一条草稿分支是否能在相同验证工作下产生更长的已接受前缀","sourceEvidence":["adc-006/src/domain.ts","adc-006/src/App.tsx"],"objectives":[{"dimension":"performance/resource","status":"pending","condition":"Compare branch work and cache against independent serial branch runs."},{"dimension":"correctness","status":"pending","condition":"Candidate order does not change selected committed output; branches do not leak tokens."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-09","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Attribute round duration to draft, verification, and cache stages.","baselineEvidence":{"observed":"Only one total per-round duration is recorded.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"当前轮次只记录一个总耗时，草稿生成、验证和缓存操作哪个拖慢吞吐无法区分","sourceEvidence":["adc-006/src/domain.ts","adc-006/src/App.tsx"],"objectives":[{"dimension":"performance","status":"pending","condition":"Instrumentation overhead is compared against the 200-round frozen baseline."},{"dimension":"correctness","status":"pending","condition":"Reported total equals stage sum and changing one configured delay affects only that stage and timing."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"gen-10","category":"0-1","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Compact active page allocation after repeated rejection and growth.","baselineEvidence":{"observed":"Active pages remain append-ordered; there is no compaction action.","command":"Playwright baseline smoke; source/API inspection","status":"partial"},"promptQuote":"反复拒绝和继续生成后，页内空槽可能散落，当前实验台没有整理缓存的方式","sourceEvidence":["adc-006/src/domain.ts","adc-006/src/App.tsx"],"objectives":[{"dimension":"resource","status":"pending","condition":"Compacted active page count does not exceed the uncompacted state and must decrease when fragmented."},{"dimension":"correctness","status":"pending","condition":"Committed tokens, positions, and page ownership remain unchanged and free pages remain reusable."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"feature-01","category":"Feature","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Repack cache pages when capacity changes while preserving committed context.","baselineEvidence":{"observed":"The page-size selector creates a new empty state and discards committed tokens.","command":"Playwright baseline flow and domain test for setPageSize","status":"observed"},"promptQuote":"当前调整缓存页容量会清空整条已提交序列","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"resource","status":"pending","condition":"Active page count after conversion does not exceed the pages needed at the new capacity."},{"dimension":"correctness","status":"pending","condition":"Empty, partially used, and full page boundaries preserve exact tokens and invariant report."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"feature-02","category":"Feature","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Save and compare named runs with immutable per-run configuration provenance.","baselineEvidence":{"observed":"Only current in-memory state and records exist; settings have no run identity.","command":"Playwright baseline flow and source/API inspection","status":"partial"},"promptQuote":"当前运行记录会随新轮次追加，但修改草稿长度后无法保留多个有来源信息的完整对照","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"performance/resource","status":"pending","condition":"Compare preparation/storage overhead with rerunning the same recorded workload."},{"dimension":"correctness","status":"pending","condition":"Reloaded settings and sample rows remain bound to the saved run after current parameters change."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"feature-03","category":"Feature","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Seek to and resume from an earlier completed round with matching cache state.","baselineEvidence":{"observed":"Only latest round is emphasized; earlier cache state cannot be selected.","command":"Playwright baseline flow and source/API inspection","status":"partial"},"promptQuote":"当前轨迹页只显示最近一轮，发生回滚后很难从历史边界检查当时的缓存状态","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"performance","status":"pending","condition":"Seek latency is measured against replaying from the beginning of the same trace."},{"dimension":"correctness","status":"pending","condition":"Seek and resume at early, middle, and final checkpoints match continuous output and page references."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"feature-04","category":"Feature","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Export and reload a comparison with enough data to reproduce each run.","baselineEvidence":{"observed":"No export or import workflow exists.","command":"Playwright baseline flow and source/API inspection","status":"partial"},"promptQuote":"当前吞吐对比只能留在页面上查看，关闭实验后无法复核各次运行用了哪些参数","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"resource/performance","status":"pending","condition":"Measure artifact size and export duration against the same in-memory record set."},{"dimension":"correctness","status":"pending","condition":"Round data, including incomplete-run state, reloads exactly; malformed input does not replace active data."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"},
+    {"id":"feature-05","category":"Feature","subdirection":"推测解码与 KV Cache 回滚实验","difficulty":"困难候选","status":"candidate_pending_acceptance","goal":"Add separate draft-model and verifier-model token latency profiles to comparisons.","baselineEvidence":{"observed":"Comparison reports local simulator time only and has no model latency controls.","command":"Playwright baseline flow and source/API inspection","status":"partial"},"promptQuote":"当前草稿长度比较只测本地模拟执行时间，无法反映草稿与验证模型耗时明显不同时的实际延迟关系","sourceEvidence":["adc-006/src/App.tsx","adc-006/src/domain.ts"],"objectives":[{"dimension":"performance","status":"pending","condition":"Compare stage-configured ranking and total latency with local execution-time baseline."},{"dimension":"correctness","status":"pending","condition":"Changing latency affects time outputs only; token sequence, rollback index, and cache use remain unchanged."}],"terminalProbes":[{"round":1,"status":"pending"},{"round":2,"status":"pending"}],"hardConstraints":{"H1":"pending","H2":"pending","H3":"pending"},"p6Workload":{"status":"pending","estimate":null,"completeTrace":null},"independentReview":"pending"}
+  ]
+}

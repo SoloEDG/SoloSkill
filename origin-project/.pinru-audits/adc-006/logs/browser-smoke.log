@@ -1,0 +1,5 @@
+Playwright 1.63.0 / Chromium, local Vite dev server
+Desktop viewport: 1440x1000
+Mobile viewport: 375x812
+Actions: load app; single-step one round; assert cache invariant; open draft/verifier, cache, accept/reject, and throughput views; return to trace; capture screenshots.
+Result: five modules loaded; rollback invariant passed; mobileOverflow=false; pageErrors=[]

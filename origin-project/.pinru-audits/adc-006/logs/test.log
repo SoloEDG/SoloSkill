@@ -1,0 +1,17 @@
+
+> adc-006@1.0.0 test
+> tsx --test src/domain.test.ts
+
+▶ speculative decode state
+  ✔ keeps token positions and page references valid across a rejection (1.246208ms)
+  ✔ reuses an empty page after a rejected tail is rolled back (0.244041ms)
+  ✔ starts a clean cache when page capacity changes (0.20175ms)
+✔ speculative decode state (2.225459ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.567625

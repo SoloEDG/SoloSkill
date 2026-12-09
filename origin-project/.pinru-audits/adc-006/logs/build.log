@@ -1,0 +1,13 @@
+
+> adc-006@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1743 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:  0.33 kB
+dist/assets/index-CCT7yyhs.css   15.76 kB │ gzip:  4.40 kB
+dist/assets/index-B6asGaXc.js   246.37 kB │ gzip: 76.84 kB
+✓ built in 798ms
