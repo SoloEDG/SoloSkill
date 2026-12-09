@@ -1,0 +1,135 @@
+{
+  "project": "adc-010",
+  "goal": "G6 real multiprocess expert execution",
+  "status": "research_only",
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "baseline_engine_sha256": "3439b049f4062f55f1a5adc40d532b33e7b588ce94ebbc4c0ead38415f61775c",
+  "probe_sha256": "ba795fa86640d7dcfd09794d2aa05f091ab9fec57a918548eb32ca769cfa775d",
+  "measurement_scope": "same preallocated fixtures; warm persistent four-process pool; includes validation, routing, per-expert serialization and IPC, worker arithmetic, result collection/scatter; excludes pool startup and fixture allocation; 2 warmups + 5 samples",
+  "gap_evidence": {
+    "baseline_backend": "NumPy CPU single process",
+    "worker_pids": [
+      14525,
+      14526,
+      14527
+    ],
+    "actual_worker_output_matches_baseline": true
+  },
+  "failure_probe": {
+    "task_exception": "injected expert failure",
+    "next_request_after_task_exception_matches": true,
+    "worker_crash": "BrokenProcessPool",
+    "same_pool_next_request": "BrokenProcessPool",
+    "fresh_pool_recovery_ms_including_startup": 76.043083,
+    "fresh_pool_output_matches": true
+  },
+  "cases": [
+    {
+      "tokens": 1024,
+      "width": 32,
+      "experts": 4,
+      "input_sha256": "eec49a5d3bf7720212ced381ebe5441b15e321ba984f84452cbb139090e84044",
+      "max_abs_error": 0.0,
+      "worker_pids": [
+        14525,
+        14526,
+        14527
+      ],
+      "single_process": {
+        "samples_ms": [
+          0.94075,
+          0.906584,
+          0.87575,
+          0.871042,
+          0.886542
+        ],
+        "median_ms": 0.886542
+      },
+      "process_pool": {
+        "samples_ms": [
+          0.95225,
+          0.9005,
+          0.916667,
+          0.898709,
+          0.891834
+        ],
+        "median_ms": 0.9005
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "experts": 4,
+      "input_sha256": "58f4cc5bc8c4cabe243fb5ad1820c25fe7b4097426d0fc84ff0b2861c972f1e4",
+      "max_abs_error": 0.0,
+      "worker_pids": [
+        14525,
+        14526,
+        14527,
+        14528
+      ],
+      "single_process": {
+        "samples_ms": [
+          3.261042,
+          3.244334,
+          3.222209,
+          3.013584,
+          3.04
+        ],
+        "median_ms": 3.222209
+      },
+      "process_pool": {
+        "samples_ms": [
+          2.048917,
+          1.990833,
+          2.034625,
+          2.017417,
+          2.058042
+        ],
+        "median_ms": 2.034625
+      }
+    },
+    {
+      "tokens": 8192,
+      "width": 64,
+      "experts": 4,
+      "input_sha256": "3ca451f53c5b895cce6a64c32a459c6aaaa2f8a921a0b1c1282ae3c59dc6715b",
+      "max_abs_error": 0.0,
+      "worker_pids": [
+        14525,
+        14526,
+        14527,
+        14528
+      ],
+      "single_process": {
+        "samples_ms": [
+          10.5985,
+          10.274291,
+          11.014958,
+          10.558792,
+          10.278917
+        ],
+        "median_ms": 10.558792
+      },
+      "process_pool": {
+        "samples_ms": [
+          6.186167,
+          6.1655,
+          6.028083,
+          6.156542,
+          6.059417
+        ],
+        "median_ms": 6.156542
+      }
+    }
+  ]
+}

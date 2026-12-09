@@ -1,0 +1,2186 @@
+{
+  "costMedianOfMediansMs": {
+    "1": 0.221833,
+    "2": 0.225125,
+    "4": 0.234792,
+    "8": 0.229042,
+    "16": 0.224417,
+    "32": 0.22025
+  },
+  "traceSpec": {
+    "burst": {
+      "count": 128,
+      "deadlineMs": 1.0,
+      "arrivalsMs": [
+        0.0,
+        0.025,
+        0.05,
+        0.07500000000000001,
+        0.1,
+        0.125,
+        0.15000000000000002,
+        0.17500000000000002,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.30000000000000004,
+        0.325,
+        0.35000000000000003,
+        0.375,
+        0.4,
+        0.42500000000000004,
+        0.45,
+        0.47500000000000003,
+        0.5,
+        0.525,
+        0.55,
+        0.5750000000000001,
+        0.6000000000000001,
+        0.625,
+        0.65,
+        0.675,
+        0.7000000000000001,
+        0.7250000000000001,
+        0.75,
+        0.775,
+        0.8,
+        0.8250000000000001,
+        0.8500000000000001,
+        0.875,
+        0.9,
+        0.925,
+        0.9500000000000001,
+        0.9750000000000001,
+        1.0,
+        1.0250000000000001,
+        1.05,
+        1.075,
+        1.1,
+        1.125,
+        1.1500000000000001,
+        1.175,
+        1.2000000000000002,
+        1.225,
+        1.25,
+        1.2750000000000001,
+        1.3,
+        1.3250000000000002,
+        1.35,
+        1.375,
+        1.4000000000000001,
+        1.425,
+        1.4500000000000002,
+        1.475,
+        1.5,
+        1.5250000000000001,
+        1.55,
+        1.5750000000000002,
+        1.6,
+        1.625,
+        1.6500000000000001,
+        1.675,
+        1.7000000000000002,
+        1.725,
+        1.75,
+        1.7750000000000001,
+        1.8,
+        1.8250000000000002,
+        1.85,
+        1.875,
+        1.9000000000000001,
+        1.925,
+        1.9500000000000002,
+        1.975,
+        2.0,
+        2.025,
+        2.0500000000000003,
+        2.075,
+        2.1,
+        2.125,
+        2.15,
+        2.1750000000000003,
+        2.2,
+        2.225,
+        2.25,
+        2.275,
+        2.3000000000000003,
+        2.325,
+        2.35,
+        2.375,
+        2.4000000000000004,
+        2.4250000000000003,
+        2.45,
+        2.475,
+        2.5,
+        2.5250000000000004,
+        2.5500000000000003,
+        2.575,
+        2.6,
+        2.625,
+        2.6500000000000004,
+        2.6750000000000003,
+        2.7,
+        2.725,
+        2.75,
+        2.7750000000000004,
+        2.8000000000000003,
+        2.825,
+        2.85,
+        2.875,
+        2.9000000000000004,
+        2.9250000000000003,
+        2.95,
+        2.975,
+        3.0,
+        3.0250000000000004,
+        3.0500000000000003,
+        3.075,
+        3.1,
+        3.125,
+        3.1500000000000004,
+        3.1750000000000003
+      ]
+    },
+    "sparse": {
+      "count": 20,
+      "deadlineMs": 0.5,
+      "arrivalsMs": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0
+      ]
+    },
+    "mixed": {
+      "count": 143,
+      "deadlineMs": 0.7,
+      "arrivalsMs": [
+        0.0,
+        0.025,
+        0.05,
+        0.07500000000000001,
+        0.1,
+        0.125,
+        0.15000000000000002,
+        0.17500000000000002,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.30000000000000004,
+        0.325,
+        0.35000000000000003,
+        0.375,
+        0.4,
+        0.42500000000000004,
+        0.45,
+        0.47500000000000003,
+        0.5,
+        0.525,
+        0.55,
+        0.5750000000000001,
+        0.6000000000000001,
+        0.625,
+        0.65,
+        0.675,
+        0.7,
+        0.7000000000000001,
+        0.7250000000000001,
+        0.75,
+        0.775,
+        1.6,
+        2.5,
+        3.4000000000000004,
+        4.0,
+        4.025,
+        4.05,
+        4.075,
+        4.1,
+        4.125,
+        4.15,
+        4.175,
+        4.2,
+        4.225,
+        4.25,
+        4.275,
+        4.3,
+        4.3,
+        4.325,
+        4.35,
+        4.375,
+        4.4,
+        4.425,
+        4.45,
+        4.475,
+        4.5,
+        4.525,
+        4.55,
+        4.575,
+        4.6,
+        4.625,
+        4.65,
+        4.675,
+        4.7,
+        4.725,
+        4.75,
+        4.775,
+        5.2,
+        6.1000000000000005,
+        7.0,
+        7.9,
+        8.0,
+        8.025,
+        8.05,
+        8.075,
+        8.1,
+        8.125,
+        8.15,
+        8.175,
+        8.2,
+        8.225,
+        8.25,
+        8.275,
+        8.3,
+        8.325,
+        8.35,
+        8.375,
+        8.4,
+        8.425,
+        8.45,
+        8.475,
+        8.5,
+        8.525,
+        8.55,
+        8.575,
+        8.6,
+        8.625,
+        8.65,
+        8.675,
+        8.7,
+        8.725,
+        8.75,
+        8.775,
+        8.799999999999999,
+        9.7,
+        10.6,
+        11.5,
+        12.0,
+        12.025,
+        12.05,
+        12.075,
+        12.1,
+        12.125,
+        12.15,
+        12.175,
+        12.2,
+        12.225,
+        12.25,
+        12.275,
+        12.3,
+        12.325,
+        12.35,
+        12.375,
+        12.4,
+        12.4,
+        12.425,
+        12.45,
+        12.475,
+        12.5,
+        12.525,
+        12.55,
+        12.575,
+        12.6,
+        12.625,
+        12.65,
+        12.675,
+        12.7,
+        12.725,
+        12.75,
+        12.775,
+        13.299999999999999
+      ]
+    }
+  },
+  "model": "discrete event simulation using measured GPU host wall median; optimistic constant service cost; no live arrival or concurrency jitter",
+  "topPolicies": [
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4531680000000001,
+          "p95Ms": 0.4275850000000001,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45058400000000276,
+          "p95Ms": 0.4287510000000001,
+          "misses": 0,
+          "batches": 31,
+          "maxBatchUsed": 11,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4531680000000001,
+          "p95Ms": 0.4275850000000001,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45058400000000276,
+          "p95Ms": 0.4287510000000001,
+          "misses": 0,
+          "batches": 31,
+          "maxBatchUsed": 11,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 0.434209,
+          "p95Ms": 0.4307110000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.2718330000000009,
+          "p95Ms": 0.2718330000000009,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45029199999999925,
+          "p95Ms": 0.43316800000000377,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 0.434209,
+          "p95Ms": 0.4307110000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.2718330000000009,
+          "p95Ms": 0.2718330000000009,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45029199999999925,
+          "p95Ms": 0.43316800000000377,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45342000000000016,
+          "p95Ms": 0.42729300000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3218330000000016,
+          "p95Ms": 0.3218330000000016,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4530010000000022,
+          "p95Ms": 0.427876,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45342000000000016,
+          "p95Ms": 0.42729300000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3218330000000016,
+          "p95Ms": 0.3218330000000016,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4530010000000022,
+          "p95Ms": 0.427876,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45341999999999993,
+          "p95Ms": 0.4272929999999999,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3718330000000005,
+          "p95Ms": 0.3718330000000005,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4428350000000041,
+          "p95Ms": 0.42845900000000015,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45341999999999993,
+          "p95Ms": 0.4272929999999999,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3718330000000005,
+          "p95Ms": 0.3718330000000005,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4428350000000041,
+          "p95Ms": 0.42845900000000015,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 0.42454199999999975,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.42183300000000035,
+          "p95Ms": 0.42183300000000035,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4290419999999999,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 0.42454199999999975,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.42183300000000035,
+          "p95Ms": 0.42183300000000035,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4290419999999999,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4744170000000002,
+          "p95Ms": 0.47441699999999987,
+          "misses": 0,
+          "batches": 12,
+          "maxBatchUsed": 11,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.47183300000000017,
+          "p95Ms": 0.47183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.48479200000000056,
+          "p95Ms": 0.474417,
+          "misses": 0,
+          "batches": 23,
+          "maxBatchUsed": 12,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4744170000000002,
+          "p95Ms": 0.47441699999999987,
+          "misses": 0,
+          "batches": 12,
+          "maxBatchUsed": 11,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.47183300000000017,
+          "p95Ms": 0.47183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.48479200000000056,
+          "p95Ms": 0.474417,
+          "misses": 0,
+          "batches": 23,
+          "maxBatchUsed": 12,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    }
+  ],
+  "allPolicies": [
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4531680000000001,
+          "p95Ms": 0.4275850000000001,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45058400000000276,
+          "p95Ms": 0.4287510000000001,
+          "misses": 0,
+          "batches": 31,
+          "maxBatchUsed": 11,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4531680000000001,
+          "p95Ms": 0.4275850000000001,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45058400000000276,
+          "p95Ms": 0.4287510000000001,
+          "misses": 0,
+          "batches": 31,
+          "maxBatchUsed": 11,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 0.434209,
+          "p95Ms": 0.4307110000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.2718330000000009,
+          "p95Ms": 0.2718330000000009,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45029199999999925,
+          "p95Ms": 0.43316800000000377,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 0.434209,
+          "p95Ms": 0.4307110000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.2718330000000009,
+          "p95Ms": 0.2718330000000009,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.45029199999999925,
+          "p95Ms": 0.43316800000000377,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45342000000000016,
+          "p95Ms": 0.42729300000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3218330000000016,
+          "p95Ms": 0.3218330000000016,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4530010000000022,
+          "p95Ms": 0.427876,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45342000000000016,
+          "p95Ms": 0.42729300000000003,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3218330000000016,
+          "p95Ms": 0.3218330000000016,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4530010000000022,
+          "p95Ms": 0.427876,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45341999999999993,
+          "p95Ms": 0.4272929999999999,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3718330000000005,
+          "p95Ms": 0.3718330000000005,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4428350000000041,
+          "p95Ms": 0.42845900000000015,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 0.45341999999999993,
+          "p95Ms": 0.4272929999999999,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 10,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3718330000000005,
+          "p95Ms": 0.3718330000000005,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4428350000000041,
+          "p95Ms": 0.42845900000000015,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 0.42454199999999975,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.42183300000000035,
+          "p95Ms": 0.42183300000000035,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4290419999999999,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 0.42454199999999975,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 15,
+          "maxBatchUsed": 9,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.42183300000000035,
+          "p95Ms": 0.42183300000000035,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.4290419999999999,
+          "p95Ms": 0.42441700000000004,
+          "misses": 0,
+          "batches": 27,
+          "maxBatchUsed": 10,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4744170000000002,
+          "p95Ms": 0.47441699999999987,
+          "misses": 0,
+          "batches": 12,
+          "maxBatchUsed": 11,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.47183300000000017,
+          "p95Ms": 0.47183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.48479200000000056,
+          "p95Ms": 0.474417,
+          "misses": 0,
+          "batches": 23,
+          "maxBatchUsed": 12,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 0.4744170000000002,
+          "p95Ms": 0.47441699999999987,
+          "misses": 0,
+          "batches": 12,
+          "maxBatchUsed": 11,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.47183300000000017,
+          "p95Ms": 0.47183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.48479200000000056,
+          "p95Ms": 0.474417,
+          "misses": 0,
+          "batches": 23,
+          "maxBatchUsed": 12,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8615050000000011,
+          "p95Ms": 0.7824630000000012,
+          "misses": 0,
+          "batches": 17,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.5477930000000004,
+          "p95Ms": 0.508958999999999,
+          "misses": 0,
+          "batches": 31,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8744640000000015,
+          "p95Ms": 0.7954220000000012,
+          "misses": 0,
+          "batches": 17,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.2718330000000009,
+          "p95Ms": 0.2718330000000009,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.5509599999999999,
+          "p95Ms": 0.5131259999999997,
+          "misses": 0,
+          "batches": 31,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8744640000000015,
+          "p95Ms": 0.7856300000000012,
+          "misses": 0,
+          "batches": 17,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3218330000000016,
+          "p95Ms": 0.3218330000000016,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.55096,
+          "p95Ms": 0.5161679999999986,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8615050000000006,
+          "p95Ms": 0.7646720000000009,
+          "misses": 0,
+          "batches": 17,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3718330000000005,
+          "p95Ms": 0.3718330000000005,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.541293,
+          "p95Ms": 0.5161679999999986,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8396720000000015,
+          "p95Ms": 0.7606300000000012,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.42183300000000035,
+          "p95Ms": 0.42183300000000035,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.5380009999999998,
+          "p95Ms": 0.4911679999999998,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8396720000000015,
+          "p95Ms": 0.7606300000000012,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.47183300000000017,
+          "p95Ms": 0.47183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.5380009999999998,
+          "p95Ms": 0.49116800000000005,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 0
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.3,
+      "traces": {
+        "burst": {
+          "maxMs": 0.5244170000000001,
+          "p95Ms": 0.5244169999999997,
+          "misses": 0,
+          "batches": 10,
+          "maxBatchUsed": 13,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.5218330000000009,
+          "p95Ms": 0.5218330000000009,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.5290420000000005,
+          "p95Ms": 0.524417,
+          "misses": 0,
+          "batches": 22,
+          "maxBatchUsed": 14,
+          "completed": 143
+        }
+      },
+      "totalMisses": 19
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.3,
+      "traces": {
+        "burst": {
+          "maxMs": 0.5244170000000001,
+          "p95Ms": 0.5244169999999997,
+          "misses": 0,
+          "batches": 10,
+          "maxBatchUsed": 13,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.5218330000000009,
+          "p95Ms": 0.5218330000000009,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.5290420000000005,
+          "p95Ms": 0.524417,
+          "misses": 0,
+          "batches": 22,
+          "maxBatchUsed": 14,
+          "completed": 143
+        }
+      },
+      "totalMisses": 19
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0.3,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8396720000000015,
+          "p95Ms": 0.7606300000000012,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.5218330000000009,
+          "p95Ms": 0.5218330000000009,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.5380009999999998,
+          "p95Ms": 0.521833,
+          "misses": 0,
+          "batches": 30,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 19
+    },
+    {
+      "maxBatch": 16,
+      "maxWaitMs": 0.5,
+      "traces": {
+        "burst": {
+          "maxMs": 0.5994170000000001,
+          "p95Ms": 0.5994169999999999,
+          "misses": 0,
+          "batches": 8,
+          "maxBatchUsed": 16,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.7218330000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.7251250000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 12,
+          "batches": 20,
+          "maxBatchUsed": 16,
+          "completed": 143
+        }
+      },
+      "totalMisses": 31
+    },
+    {
+      "maxBatch": 8,
+      "maxWaitMs": 0.5,
+      "traces": {
+        "burst": {
+          "maxMs": 0.8396720000000015,
+          "p95Ms": 0.7606300000000012,
+          "misses": 0,
+          "batches": 16,
+          "maxBatchUsed": 8,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.7218330000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.7251250000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 12,
+          "batches": 28,
+          "maxBatchUsed": 8,
+          "completed": 143
+        }
+      },
+      "totalMisses": 31
+    },
+    {
+      "maxBatch": 32,
+      "maxWaitMs": 0.5,
+      "traces": {
+        "burst": {
+          "maxMs": 0.7202500000000001,
+          "p95Ms": 0.6952500000000001,
+          "misses": 0,
+          "batches": 7,
+          "maxBatchUsed": 21,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.7218330000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 0.7251250000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 17,
+          "batches": 18,
+          "maxBatchUsed": 22,
+          "completed": 143
+        }
+      },
+      "totalMisses": 36
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 4.488343999999996,
+          "p95Ms": 4.278551999999996,
+          "misses": 104,
+          "batches": 32,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3718330000000005,
+          "p95Ms": 0.3718330000000005,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4034610000000036,
+          "p95Ms": 1.2533360000000044,
+          "misses": 76,
+          "batches": 42,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 180
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 4.488343999999996,
+          "p95Ms": 4.278551999999996,
+          "misses": 104,
+          "batches": 32,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.42183300000000035,
+          "p95Ms": 0.42183300000000035,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4034610000000036,
+          "p95Ms": 1.2533360000000044,
+          "misses": 76,
+          "batches": 42,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 180
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 4.488343999999996,
+          "p95Ms": 4.278551999999996,
+          "misses": 104,
+          "batches": 32,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.47183300000000017,
+          "p95Ms": 0.47183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4034610000000036,
+          "p95Ms": 1.2533360000000044,
+          "misses": 76,
+          "batches": 42,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 180
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 4.488343999999996,
+          "p95Ms": 4.278551999999996,
+          "misses": 104,
+          "batches": 32,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3218330000000016,
+          "p95Ms": 0.3218330000000016,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4034610000000036,
+          "p95Ms": 1.2783359999999977,
+          "misses": 78,
+          "batches": 43,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 182
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 4.610176999999997,
+          "p95Ms": 4.303551999999996,
+          "misses": 105,
+          "batches": 33,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.2718330000000009,
+          "p95Ms": 0.2718330000000009,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4752940000000052,
+          "p95Ms": 1.3251690000000043,
+          "misses": 80,
+          "batches": 43,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 185
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 4.610176999999996,
+          "p95Ms": 4.340592999999997,
+          "misses": 107,
+          "batches": 33,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4252940000000063,
+          "p95Ms": 1.3501690000000002,
+          "misses": 86,
+          "batches": 45,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 193
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0.3,
+      "traces": {
+        "burst": {
+          "maxMs": 4.488343999999996,
+          "p95Ms": 4.278551999999996,
+          "misses": 104,
+          "batches": 32,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.5218330000000009,
+          "p95Ms": 0.5218330000000009,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4034610000000036,
+          "p95Ms": 1.2533360000000044,
+          "misses": 76,
+          "batches": 42,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 199
+    },
+    {
+      "maxBatch": 4,
+      "maxWaitMs": 0.5,
+      "traces": {
+        "burst": {
+          "maxMs": 4.488343999999996,
+          "p95Ms": 4.278551999999996,
+          "misses": 104,
+          "batches": 32,
+          "maxBatchUsed": 4,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.7218330000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 1.4502939999999978,
+          "p95Ms": 1.325168999999998,
+          "misses": 87,
+          "batches": 42,
+          "maxBatchUsed": 4,
+          "completed": 143
+        }
+      },
+      "totalMisses": 210
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 11.283000000000008,
+          "p95Ms": 10.732625000000008,
+          "misses": 118,
+          "batches": 64,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.2718330000000009,
+          "p95Ms": 0.2718330000000009,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.2588750000000104,
+          "p95Ms": 3.006500000000006,
+          "misses": 123,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 241
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 11.283000000000008,
+          "p95Ms": 10.732625000000008,
+          "misses": 118,
+          "batches": 64,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3218330000000016,
+          "p95Ms": 0.3218330000000016,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.2588750000000104,
+          "p95Ms": 3.006500000000006,
+          "misses": 123,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 241
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 11.283000000000008,
+          "p95Ms": 10.732625000000008,
+          "misses": 118,
+          "batches": 64,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.3718330000000005,
+          "p95Ms": 0.3718330000000005,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.2588750000000104,
+          "p95Ms": 3.006500000000006,
+          "misses": 123,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 241
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 11.283000000000008,
+          "p95Ms": 10.732625000000008,
+          "misses": 118,
+          "batches": 64,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.42183300000000035,
+          "p95Ms": 0.42183300000000035,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.2588750000000104,
+          "p95Ms": 3.006500000000006,
+          "misses": 123,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 241
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 11.283000000000008,
+          "p95Ms": 10.732625000000008,
+          "misses": 118,
+          "batches": 64,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.47183300000000017,
+          "p95Ms": 0.47183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.2588750000000104,
+          "p95Ms": 3.006500000000006,
+          "misses": 123,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 241
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 11.451541000000008,
+          "p95Ms": 10.754333000000008,
+          "misses": 119,
+          "batches": 65,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.430708000000008,
+          "p95Ms": 3.080458000000009,
+          "misses": 128,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 247
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0.3,
+      "traces": {
+        "burst": {
+          "maxMs": 11.283000000000008,
+          "p95Ms": 10.732625000000008,
+          "misses": 118,
+          "batches": 64,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.5218330000000009,
+          "p95Ms": 0.5218330000000009,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.2588750000000104,
+          "p95Ms": 3.006500000000006,
+          "misses": 123,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 260
+    },
+    {
+      "maxBatch": 2,
+      "maxWaitMs": 0.5,
+      "traces": {
+        "burst": {
+          "maxMs": 11.283000000000008,
+          "p95Ms": 10.732625000000008,
+          "misses": 118,
+          "batches": 64,
+          "maxBatchUsed": 2,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.7218330000000002,
+          "p95Ms": 0.7218330000000002,
+          "misses": 19,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 3.2588750000000104,
+          "p95Ms": 3.006500000000006,
+          "misses": 123,
+          "batches": 72,
+          "maxBatchUsed": 2,
+          "completed": 143
+        }
+      },
+      "totalMisses": 260
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0.05,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0.1,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0.15,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0.2,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0.25,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0.3,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    },
+    {
+      "maxBatch": 1,
+      "maxWaitMs": 0.5,
+      "traces": {
+        "burst": {
+          "maxMs": 25.219624000000017,
+          "p95Ms": 23.841793000000017,
+          "misses": 124,
+          "batches": 128,
+          "maxBatchUsed": 1,
+          "completed": 128
+        },
+        "sparse": {
+          "maxMs": 0.22183300000000017,
+          "p95Ms": 0.22183300000000017,
+          "misses": 0,
+          "batches": 20,
+          "maxBatchUsed": 1,
+          "completed": 20
+        },
+        "mixed": {
+          "maxMs": 18.72528600000002,
+          "p95Ms": 17.347455000000018,
+          "misses": 140,
+          "batches": 143,
+          "maxBatchUsed": 1,
+          "completed": 143
+        }
+      },
+      "totalMisses": 264
+    }
+  ]
+}

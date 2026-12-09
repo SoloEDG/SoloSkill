@@ -1,0 +1,157 @@
+.
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=0, value='10junk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=0, value='1.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=0, value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=0, value='-0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=0, value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=1, value='10junk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=1, value='1.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=1, value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=1, value='-0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=1, value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=2, value='10junk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=2, value='1.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=2, value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=2, value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=3, value='10junk')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=3, value='1.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=3, value='+1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=3, value='-0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_malformed_numeric_fields_are_rejected (__main__.CliTests) (field=3, value=' 1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py", line 15, in test_malformed_numeric_fields_are_rejected
+    self.assertNotEqual(p.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.046s
+
+FAILED (failures=19)

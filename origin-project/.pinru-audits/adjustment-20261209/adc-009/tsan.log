@@ -1,0 +1,6 @@
+
+> adc-009@1.0.0 native:tsan
+> python3 native/run.py --quick --sanitize thread --export public/native-tsan.json
+
+empty/full/wraparound/single-task owner vs 4 thieves: PASS
+PASS 36 exact-once stress cases; 10 benchmark configurations; export public/native-tsan.json

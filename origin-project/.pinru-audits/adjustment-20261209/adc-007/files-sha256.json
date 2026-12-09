@@ -1,0 +1,18 @@
+{
+  ".gitignore": "790e3169bc19b046fe55ba1da6d13b976c28363c8c00462a2195fe5faf260910",
+  "README.md": "b8636c2207663ad458e66850092d84bc1f33c06ae147d65304bc16dc9505b38c",
+  "adc-007_\u63d0\u793a\u8bcd_1209.md": "14ac3c22d4b6bf56fdeb15f03956ff618a1497733a32336ccbd08918044abdf4",
+  "index.html": "60b21bc4bf638c1cceacc955fe5e40b6ba54210553615d2bb7c1ca86cf12c358",
+  "native/benchmark.py": "6e8165c7b552cf366ec26a5e0ea16b294478825c783b1855c02523af262ea499",
+  "native/test_training.py": "2b8493eb1ae77369ae1737e38cb561bd4c398404f3b901203fe65ad0281fcef8",
+  "native/training.py": "ee5b58b034b43127ec7dc8d0d98db86418c99982ff688d832542c89a2d0310dc",
+  "package-lock.json": "802dbba68c8520afe7779c98439b23a1bd12333842e74eb3d85ad2c6eac6fef0",
+  "package.json": "1e120a40d69ca76e38136ce2baa4be4e96b9275dcc2b816a7532f70b6b725e05",
+  "public/training-benchmark.json": "7b296e0e56b1ee20c9f7abb1463cdf1594bb3d2f68e6762e3ee6b8c87d34f559",
+  "src/App.tsx": "084ca7700584424ea57b0d1a19f4d112d886424f7f64c00521ff4bf4500419bf",
+  "src/domain.test.ts": "0438b04b826539b313b227b39c1e1d24d4fdb68fa2f2878342f73e7df9e00def",
+  "src/domain.ts": "740c46cb9e15bec752ffeabb7b4c02cf263ae1631828653417cfe014bfefc98d",
+  "src/main.tsx": "aea9b21c792110c9b08df5081b8a32c10a69da5bf7ea03f58e6e41c3b35c96ab",
+  "src/style.css": "8f5584e54bacc78ccaca5e9001c01ce6eb6525fce7aa57e758363e61df9651f7",
+  "tsconfig.json": "69739d6eadfbbb63297420bd90f3c8dcc43b40d3e7d2a4b94ecf59be497c66f4"
+}

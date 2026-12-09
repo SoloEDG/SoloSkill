@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "xcrun",
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "-fobjc-arc",
+      "-Wno-deprecated-declarations",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "Metal",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g1_probe.mm",
+      "-o",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g1_probe"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "xcrun",
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g4_probe.cpp",
+      "-o",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g4_probe"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

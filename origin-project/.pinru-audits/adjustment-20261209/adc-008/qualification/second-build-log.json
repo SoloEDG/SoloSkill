@@ -1,0 +1,95 @@
+[
+  {
+    "source": "g8_cost.mm",
+    "command": [
+      "xcrun",
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "-fobjc-arc",
+      "-Wno-deprecated-declarations",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "Metal",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g8_cost.mm",
+      "-o",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g8_cost"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "source": "g8_live.mm",
+    "command": [
+      "xcrun",
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "-fobjc-arc",
+      "-Wno-deprecated-declarations",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "Metal",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g8_live.mm",
+      "-o",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g8_live"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "source": "g9_probe.cpp",
+    "command": [
+      "xcrun",
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g9_probe.cpp",
+      "-o",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g9_probe"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "source": "g9_metal.mm",
+    "command": [
+      "xcrun",
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "-fobjc-arc",
+      "-Wno-deprecated-declarations",
+      "-framework",
+      "Foundation",
+      "-framework",
+      "Metal",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g9_metal.mm",
+      "-o",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g9_metal"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "source": "g10_probe.cpp",
+    "command": [
+      "xcrun",
+      "clang++",
+      "-std=c++17",
+      "-O2",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g10_probe.cpp",
+      "-o",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g10_probe"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]

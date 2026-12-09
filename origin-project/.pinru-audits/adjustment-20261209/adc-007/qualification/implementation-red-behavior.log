@@ -1,0 +1,37 @@
+EFEE
+======================================================================
+ERROR: test_interleaved_stages_preserve_hand_calculated_global_update (test_pipeline.PipelineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/native/test_pipeline.py", line 13, in test_interleaved_stages_preserve_hand_calculated_global_update
+    self.assertEqual(result['loss'], 1.)
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_nondivisible_microbatches_match_independent_whole_batch_reference (test_pipeline.PipelineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/native/test_pipeline.py", line 32, in test_nondivisible_microbatches_match_independent_whole_batch_reference
+    self.assertEqual(actual['sample_ids'], list(range(11)))
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_twenty_updates_remain_aligned (test_pipeline.PipelineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/native/test_pipeline.py", line 47, in test_twenty_updates_remain_aligned
+    for got, want in zip(actual['parameters'], expected['parameters']):
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_invalid_microbatch_does_not_start_training (test_pipeline.PipelineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/native/test_pipeline.py", line 57, in test_invalid_microbatch_does_not_start_training
+    train_pipeline_step(p, data, size)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=1, errors=3)

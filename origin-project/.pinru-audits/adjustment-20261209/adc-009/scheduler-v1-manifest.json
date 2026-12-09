@@ -1,0 +1,37 @@
+{
+  "createdAt": "2026-12-09T05:55:47.152122+00:00",
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "logicalCpus": 10,
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "algorithm": "sha256",
+  "scope": "listed source, inputs, final native report and raw verification logs; binaries excluded; this manifest excluded",
+  "files": {
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/queue.hpp": "de9d68441d57f97c64a9bf3dee3d7a1af48512f820a0b1b322d04f33c9e63553",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/scheduler.hpp": "0e419f14cf708d00df793cdaa22fed8f1cc6256f968aa76b12860e7c1de4a683",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/scheduler-test.cpp": "c80ba09f2136689b9bcdf16ae10f770886c896125984dfbba4cd4b9535f3b1ee",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/scheduler-runner.cpp": "f9e604e4c18e28a56595212a24dc5b6d9b510ed9998922e2aeb447a07da7b4e7",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/run.py": "a89919e36c17443790f2fcb58800900a1a5bb7701d54b2bc67a0fb11ef474df9",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/runner.cpp": "6ecf2f3246ae2d41652c8d1efad3b3d5c7fbc10e41c7d946826b4e45b1dddb61",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test.cpp": "28ba81ce500b187015ef8ee18961f09e946276db1b9ccec909893391506c6838",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/test-cli.py": "48574490010d54436fb919fe9d88b215c48a0eedc848915b883826de7ba753e3",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/src/domain.ts": "b899ba4c86cd957f59ce34985431cc8c227119f2e4103127d01be2e6a4de5c03",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/src/domain.test.ts": "3e6e942513a55f349e9aac5e88b578f8163fcfe44416ec81456e46da6ac2bcd2",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/src/SchedulerView.tsx": "4d0a3fe6b18b205fdf73b65ba40b2d4725fab8b6e5e77ece37fb9ca405e8a09a",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/src/App.tsx": "ed9d018ecfc21ed30391a7955457083e100bee1ae1d140d189fd95a15c9269ae",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/src/style.css": "b0124be8a2e9db856accdf7fdbdf3742687c729c371f4a4297527a6ac3a71f97",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/README.md": "560c01eaa57ca5759f963404c89ecfb135733bd477ec1399653196bb992f29ca",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/package.json": "14a44ea3a52a03ed6b3bb2a770e1baacc0bc8bdd6795664de0ade4eaf260c6eb",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/package-lock.json": "c32a6259c4f97cbef70d4034832beef796f0e618280e866f50af000f69840313",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/public/native-results.json": "b69b107bdb5c244936db3a2c21cfb70c65681742715d50c6ab6883f75ea74a81",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/scheduler-v1-check.log": "7b7138cc906afb4f5183fa7025760c755ad6c53da10bdd105959c25f64306f2d",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/scheduler-v1-ui-final.log": "f20b502070c880ad8b7abf18785a01ad7fe558649744157fc7989442e80e3371",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/scheduler-final-asan.log": "4d00eb3971cb7a681d7039bec0269c7349434255b1f7e5fd91c8abd29d495f01",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/scheduler-final-tsan.log": "2271610b99875acb9145d1e62f7f5dd6686694393bb7054860baa8bd4aba2289",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/scheduler-v1-stress.log": "ff6d09525feab536e62c88cd8b022544c383f9a2181e257bedb11176492e5df5",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/scheduler-v1-delivery.md": "d2b915e5197f59ad44d15b9a8c67d04c90c036be95c527e7219e214b35a77fef",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/candidate-goals.json": "30c8a7318899702c3fa0a1ed0ec3db616d2a3081b1384f2feb148c8e50249d7b"
+  }
+}

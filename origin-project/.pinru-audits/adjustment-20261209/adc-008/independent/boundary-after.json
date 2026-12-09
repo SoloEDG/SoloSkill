@@ -1,0 +1,522 @@
+[
+  {
+    "schemaVersion": 1,
+    "backend": "cpu",
+    "device": "arm64",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "CPU repeated kernel batch wall time per invocation (batch >=0.1ms); allocation excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 1,
+        "k": 1,
+        "n": 1,
+        "valid": true,
+        "checksum": 0.5513280034,
+        "unfused": {
+          "samplesMs": [
+            4.947662354e-06,
+            5.317687988e-06
+          ],
+          "medianMs": 5.132675171e-06,
+          "bufferBytes": 24,
+          "passes": 3,
+          "maxAbsError": 1.097631452e-08,
+          "maxScaledError": 7.075431129e-09,
+          "batchIterations": [
+            32768,
+            32768
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            5.463897705e-06,
+            5.421936035e-06
+          ],
+          "medianMs": 5.44291687e-06,
+          "bufferBytes": 16,
+          "passes": 1,
+          "maxAbsError": 1.097631452e-08,
+          "maxScaledError": 7.075431129e-09,
+          "batchIterations": [
+            32768,
+            32768
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 5816320
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "cpu",
+    "device": "arm64",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "CPU repeated kernel batch wall time per invocation (batch >=0.1ms); allocation excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 1,
+        "k": 2048,
+        "n": 1,
+        "valid": true,
+        "checksum": 25.08516693,
+        "unfused": {
+          "samplesMs": [
+            0.001639328125,
+            0.00183071875
+          ],
+          "medianMs": 0.001735023438,
+          "bufferBytes": 16400,
+          "passes": 3,
+          "maxAbsError": 1.278583859e-05,
+          "maxScaledError": 4.901571977e-07,
+          "batchIterations": [
+            64,
+            64
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.001861328125,
+            0.00186196875
+          ],
+          "medianMs": 0.001861648437,
+          "bufferBytes": 16392,
+          "passes": 1,
+          "maxAbsError": 1.278583859e-05,
+          "maxScaledError": 4.901571977e-07,
+          "batchIterations": [
+            64,
+            64
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 5816320
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "cpu",
+    "device": "arm64",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "CPU repeated kernel batch wall time per invocation (batch >=0.1ms); allocation excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 2048,
+        "k": 1,
+        "n": 1,
+        "valid": true,
+        "checksum": 978.3341747,
+        "unfused": {
+          "samplesMs": [
+            0.0074115,
+            0.0074166875
+          ],
+          "medianMs": 0.00741409375,
+          "bufferBytes": 32776,
+          "passes": 3,
+          "maxAbsError": 5.898714051e-08,
+          "maxScaledError": 3.03726817e-08,
+          "batchIterations": [
+            16,
+            16
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.0067760625,
+            0.0067734375
+          ],
+          "medianMs": 0.00677475,
+          "bufferBytes": 16392,
+          "passes": 1,
+          "maxAbsError": 5.898714051e-08,
+          "maxScaledError": 3.03726817e-08,
+          "batchIterations": [
+            16,
+            16
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 5832704
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "cpu",
+    "device": "arm64",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "CPU repeated kernel batch wall time per invocation (batch >=0.1ms); allocation excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 1,
+        "k": 1,
+        "n": 2048,
+        "valid": true,
+        "checksum": 556.3880957,
+        "unfused": {
+          "samplesMs": [
+            0.001591796875,
+            0.001584625
+          ],
+          "medianMs": 0.001588210937,
+          "bufferBytes": 40964,
+          "passes": 3,
+          "maxAbsError": 7.412147518e-08,
+          "maxScaledError": 3.359884654e-08,
+          "batchIterations": [
+            64,
+            64
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.000286703125,
+            0.00026953125
+          ],
+          "medianMs": 0.0002781171875,
+          "bufferBytes": 24580,
+          "passes": 1,
+          "maxAbsError": 7.412147518e-08,
+          "maxScaledError": 3.359884654e-08,
+          "batchIterations": [
+            512,
+            512
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 5849088
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "cpu",
+    "device": "arm64",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "CPU repeated kernel batch wall time per invocation (batch >=0.1ms); allocation excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 17,
+        "k": 31,
+        "n": 19,
+        "valid": true,
+        "checksum": 229.632382,
+        "unfused": {
+          "samplesMs": [
+            0.001880859375,
+            0.00175
+          ],
+          "medianMs": 0.001815429687,
+          "bufferBytes": 8416,
+          "passes": 3,
+          "maxAbsError": 5.893743342e-07,
+          "maxScaledError": 2.093788995e-07,
+          "batchIterations": [
+            64,
+            64
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.00169075,
+            0.00186653125
+          ],
+          "medianMs": 0.001778640625,
+          "bufferBytes": 5832,
+          "passes": 1,
+          "maxAbsError": 5.893743342e-07,
+          "maxScaledError": 2.093788995e-07,
+          "batchIterations": [
+            64,
+            64
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 5816320
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "metal",
+    "device": "Apple M4",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "GPU command buffer; uploads, compilation and readback excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 1,
+        "k": 1,
+        "n": 1,
+        "valid": true,
+        "checksum": 0.5513280034,
+        "unfused": {
+          "samplesMs": [
+            0.006666666195,
+            0.006249999387
+          ],
+          "medianMs": 0.006458332791,
+          "bufferBytes": 24,
+          "passes": 3,
+          "maxAbsError": 1.097631452e-08,
+          "maxScaledError": 7.075431129e-09,
+          "batchIterations": [
+            1,
+            1
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.003125000148,
+            0.003166666829
+          ],
+          "medianMs": 0.003145833489,
+          "bufferBytes": 16,
+          "passes": 1,
+          "maxAbsError": 1.097631452e-08,
+          "maxScaledError": 7.075431129e-09,
+          "batchIterations": [
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 14221312
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "metal",
+    "device": "Apple M4",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "GPU command buffer; uploads, compilation and readback excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 1,
+        "k": 2048,
+        "n": 1,
+        "valid": true,
+        "checksum": 25.08516693,
+        "unfused": {
+          "samplesMs": [
+            0.2448333335,
+            0.2556250001
+          ],
+          "medianMs": 0.2502291668,
+          "bufferBytes": 16400,
+          "passes": 3,
+          "maxAbsError": 1.278583859e-05,
+          "maxScaledError": 4.901571977e-07,
+          "batchIterations": [
+            1,
+            1
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.2366250001,
+            0.2467499999
+          ],
+          "medianMs": 0.2416875,
+          "bufferBytes": 16392,
+          "passes": 1,
+          "maxAbsError": 1.278583859e-05,
+          "maxScaledError": 4.901571977e-07,
+          "batchIterations": [
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 14237696
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "metal",
+    "device": "Apple M4",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "GPU command buffer; uploads, compilation and readback excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 2048,
+        "k": 1,
+        "n": 1,
+        "valid": true,
+        "checksum": 978.3341747,
+        "unfused": {
+          "samplesMs": [
+            0.008375000107,
+            0.007625000762
+          ],
+          "medianMs": 0.008000000435,
+          "bufferBytes": 32776,
+          "passes": 3,
+          "maxAbsError": 5.898714051e-08,
+          "maxScaledError": 3.03726817e-08,
+          "batchIterations": [
+            1,
+            1
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.003749999451,
+            0.003333333552
+          ],
+          "medianMs": 0.003541666501,
+          "bufferBytes": 16392,
+          "passes": 1,
+          "maxAbsError": 5.898714051e-08,
+          "maxScaledError": 3.03726817e-08,
+          "batchIterations": [
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 14270464
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "metal",
+    "device": "Apple M4",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "GPU command buffer; uploads, compilation and readback excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 1,
+        "k": 1,
+        "n": 2048,
+        "valid": true,
+        "checksum": 556.3880957,
+        "unfused": {
+          "samplesMs": [
+            0.007374999768,
+            0.006999999641
+          ],
+          "medianMs": 0.007187499705,
+          "bufferBytes": 40964,
+          "passes": 3,
+          "maxAbsError": 7.412147518e-08,
+          "maxScaledError": 3.359884654e-08,
+          "batchIterations": [
+            1,
+            1
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.005958333531,
+            0.003583333637
+          ],
+          "medianMs": 0.004770833584,
+          "bufferBytes": 24580,
+          "passes": 1,
+          "maxAbsError": 7.412147518e-08,
+          "maxScaledError": 3.359884654e-08,
+          "batchIterations": [
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 14286848
+  },
+  {
+    "schemaVersion": 1,
+    "backend": "metal",
+    "device": "Apple M4",
+    "compiler": "21.0.0 (clang-2100.1.1.101)",
+    "os": "Darwin 25.5.0",
+    "seed": 20261209,
+    "warmups": 3,
+    "repeats": 2,
+    "timingScope": "GPU command buffer; uploads, compilation and readback excluded",
+    "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+    "results": [
+      {
+        "m": 17,
+        "k": 31,
+        "n": 19,
+        "valid": true,
+        "checksum": 229.632382,
+        "unfused": {
+          "samplesMs": [
+            0.01391666683,
+            0.01350000002
+          ],
+          "medianMs": 0.01370833343,
+          "bufferBytes": 8416,
+          "passes": 3,
+          "maxAbsError": 5.893743342e-07,
+          "maxScaledError": 2.093788995e-07,
+          "batchIterations": [
+            1,
+            1
+          ]
+        },
+        "fused": {
+          "samplesMs": [
+            0.01033333319,
+            0.01075
+          ],
+          "medianMs": 0.0105416666,
+          "bufferBytes": 5832,
+          "passes": 1,
+          "maxAbsError": 5.893743342e-07,
+          "maxScaledError": 2.093788995e-07,
+          "batchIterations": [
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "processPeakRssBytes": 14270464
+  }
+]

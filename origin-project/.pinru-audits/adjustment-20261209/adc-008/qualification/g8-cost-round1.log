@@ -1,0 +1,6 @@
+{"goal":"G8","rows":1,"wallMedianMs":0.227875,"gpuMedianMs":0.02187500013,"maxScaledError":1.911603867e-07,"logicalBytes":8704}
+{"goal":"G8","rows":2,"wallMedianMs":0.56525,"gpuMedianMs":0.0352499992,"maxScaledError":3.529116648e-07,"logicalBytes":9088}
+{"goal":"G8","rows":4,"wallMedianMs":0.34325,"gpuMedianMs":0.02700000005,"maxScaledError":3.876260142e-07,"logicalBytes":9856}
+{"goal":"G8","rows":8,"wallMedianMs":0.245708,"gpuMedianMs":0.02137499996,"maxScaledError":3.876260142e-07,"logicalBytes":11392}
+{"goal":"G8","rows":16,"wallMedianMs":0.434625,"gpuMedianMs":0.02812500043,"maxScaledError":5.302714788e-07,"logicalBytes":14464}
+{"goal":"G8","rows":32,"wallMedianMs":0.346292,"gpuMedianMs":0.03270833349,"maxScaledError":5.302714788e-07,"logicalBytes":20608}

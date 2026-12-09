@@ -1,0 +1,56 @@
+{
+  "goal": "g5",
+  "round": "scale",
+  "workload": {
+    "goal": "g5",
+    "round": "scale",
+    "n": 512,
+    "microbatch": 31,
+    "width": 128,
+    "depth": 32,
+    "checkpoint": 6,
+    "repeat": 5
+  },
+  "observations": {
+    "full": {
+      "wall_ms": [
+        13.14,
+        12.99475,
+        13.230667,
+        12.6755,
+        12.86175
+      ],
+      "median_wall_ms": 12.99475,
+      "python_traced_peak_bytes": 25672084
+    },
+    "checkpoint": {
+      "wall_ms": [
+        17.698041,
+        17.162958,
+        16.991958,
+        17.075875,
+        17.166459
+      ],
+      "median_wall_ms": 17.162958,
+      "python_traced_peak_bytes": 15183896
+    },
+    "ordinary_microbatch": {
+      "wall_ms": [
+        26.838,
+        27.479792,
+        26.797375,
+        26.661208,
+        26.749375
+      ],
+      "median_wall_ms": 26.797375,
+      "python_traced_peak_bytes": 21723952
+    },
+    "full_retained_activation_bytes": 16809984,
+    "checkpoint_accounted_peak_activation_bytes": 5799936,
+    "microbatch_accounted_peak_activation_bytes": 1017792,
+    "loss_abs_error": 0.0,
+    "gradient_max_abs_error": 0.0,
+    "parameter_max_abs_error": 0.0,
+    "microbatch_gradient_max_abs_error": 3.469446951953614e-18
+  }
+}

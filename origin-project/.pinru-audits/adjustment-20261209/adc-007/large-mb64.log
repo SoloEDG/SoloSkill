@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "engine": "Python standard library CPU float64, dense tanh + linear, synchronous SGD",
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "workload": {
+    "samples": 1025,
+    "inputs": 8,
+    "hidden": 12,
+    "microbatch": 64,
+    "seed_parameters": 7,
+    "seed_samples": 19,
+    "learning_rate": 0.03
+  },
+  "measurement": {
+    "wall_ms": [
+      18.12925,
+      17.663375,
+      17.84175,
+      17.506042,
+      17.384208,
+      17.921834,
+      17.5415
+    ],
+    "median_wall_ms": 17.663375,
+    "python_traced_peak_bytes": 102320,
+    "python_traced_peak_samples_bytes": [
+      102320,
+      102264,
+      102264,
+      102264,
+      102264,
+      102264,
+      102264
+    ],
+    "memory_scope": "Python allocations of one train_step including returned outputs; excludes interpreter, input and initial parameters; measured separately from wall clock"
+  },
+  "reference_max_abs_error": {
+    "outputs": 6.938893903907228e-17,
+    "gradients": 5.551115123125783e-17,
+    "parameters": 1.3877787807814457e-17
+  },
+  "loss_abs_error": 2.0816681711721685e-17,
+  "source_sha256": {
+    "training.py": "ee5b58b034b43127ec7dc8d0d98db86418c99982ff688d832542c89a2d0310dc",
+    "benchmark.py": "6e8165c7b552cf366ec26a5e0ea16b294478825c783b1855c02523af262ea499"
+  }
+}

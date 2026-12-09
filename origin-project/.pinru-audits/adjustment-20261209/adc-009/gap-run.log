@@ -1,0 +1,24 @@
+Wed Dec  9 05:37:07 UTC 2026
+Darwin cooldeMac-mini.local 25.5.0 Darwin Kernel Version 25.5.0: Tue Jun  9 22:26:22 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8132 arm64
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+de9d68441d57f97c64a9bf3dee3d7a1af48512f820a0b1b322d04f33c9e63553  /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/queue.hpp
+5c3ac8795ac3e1a54cf3a5b6ab46181f859b9ae225c1a8ab4eb5fe466437ca47  probe-gaps.cpp
+command: clang++ -std=c++20 -O2 -pthread -Wall -Wextra -Werror probe-gaps.cpp -o probe-gaps
+sample=1
+G1 child_depends_on_parent: first_steal=1 got=1 ready=0
+G9 two_producers: accepted=10000 drained=7094 duplicates=0 invalid=0 missing=2906
+sample=2
+G1 child_depends_on_parent: first_steal=1 got=1 ready=0
+G9 two_producers: accepted=10000 drained=6367 duplicates=0 invalid=0 missing=3633
+sample=3
+G1 child_depends_on_parent: first_steal=1 got=1 ready=0
+G9 two_producers: accepted=10000 drained=6881 duplicates=0 invalid=0 missing=3119
+sample=4
+G1 child_depends_on_parent: first_steal=1 got=1 ready=0
+G9 two_producers: accepted=10000 drained=5706 duplicates=0 invalid=0 missing=4294
+sample=5
+G1 child_depends_on_parent: first_steal=1 got=1 ready=0
+G9 two_producers: accepted=10000 drained=7054 duplicates=0 invalid=0 missing=2946

@@ -1,0 +1,630 @@
+{
+  "project": "adc-008",
+  "status": "research_register_superseded_by_external_draft",
+  "candidates": [
+    {
+      "id": "G1",
+      "category": "0-1",
+      "goal": "异长小矩阵组成的一次推理请求，输出每个矩阵的 GEMM+Bias+ReLU 结果并降低逐矩阵提交的设备空隙",
+      "baselineGap": "只能执行一个密集矩阵，无法提交异长矩阵列表",
+      "simplestCompleteStrategy": "逐项调用单矩阵 CLI 或一次提交多个直接 kernel",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "GPU小任务提交成本、分组粒度与尾部占比",
+      "probeEvidence": {
+        "id": "G1",
+        "command": "./native/bench --grouped-batch 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --grouped-batch",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G2",
+      "category": "0-1",
+      "goal": "固定二比四结构稀疏权重推理在保持结果契约下避免零乘和冗余权重存储",
+      "baselineGap": "权重始终为密集FP32，不能使用结构稀疏表示",
+      "simplestCompleteStrategy": "解压成密集权重后运行现有核",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "解码成本与稀疏乘加收益的交叉点",
+      "probeEvidence": {
+        "id": "G2",
+        "command": "./native/bench --structured-sparse 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --structured-sparse",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G3",
+      "category": "0-1",
+      "goal": "权重按输出通道量化后的推理直接消费压缩权重，并约束解量化误差和工作内存",
+      "baselineGap": "仅FP32权重，不能执行量化权重推理",
+      "simplestCompleteStrategy": "先全部解量化再执行FP32 GEMM",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "离群通道的误差与分块解码吞吐",
+      "probeEvidence": {
+        "id": "G3",
+        "command": "./native/bench --quantized-weight 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --quantized-weight",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G4",
+      "category": "0-1",
+      "goal": "为真实GEMM+Bias+ReLU训练提供输入、权重和偏置梯度，避免完整中间激活副本",
+      "baselineGap": "只有前向结果，无梯度接口",
+      "simplestCompleteStrategy": "保存所有前向激活并调用两个转置GEMM",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "重新计算与保存激活的实际内存/时间取舍",
+      "probeEvidence": {
+        "id": "G4",
+        "command": "./native/bench --backward 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --backward",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G5",
+      "category": "0-1",
+      "goal": "超过可驻留设备工作集的大矩阵推理以受限驻留内存完成全部输出",
+      "baselineGap": "单次分配完整A/B和所有输出；无法分块供给输入",
+      "simplestCompleteStrategy": "在host依次切块，串行传输、计算、收回",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "块形状、重传权重和设备空闲的实际成本",
+      "probeEvidence": {
+        "id": "G5",
+        "command": "./native/bench --bounded-residency 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --bounded-residency",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G6",
+      "category": "0-1",
+      "goal": "共享同一GEMM结果的两个独立推理分支同时产出结果，避免重复主乘法",
+      "baselineGap": "只支持一个Bias+ReLU输出，无法产出共享前缀的双结果",
+      "simplestCompleteStrategy": "重复执行两次现有GEMM或先保存完整GEMM再做两个后处理",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "中间结果写回和双输出寄存器压力实际阈值",
+      "probeEvidence": {
+        "id": "G6",
+        "command": "./native/bench --branched-output 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --branched-output",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G7",
+      "category": "0-1",
+      "goal": "深度可分批的残差MLP推理在端到端数值一致的同时限制层间工作集",
+      "baselineGap": "只有单层图，不能消费两层权重和残差",
+      "simplestCompleteStrategy": "串联两个现有调用并保留所有层间结果",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "隐藏层尺寸、分块重算与尾部占比的代价",
+      "probeEvidence": {
+        "id": "G7",
+        "command": "./native/bench --residual-mlp 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --residual-mlp",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G8",
+      "category": "0-1",
+      "goal": "大量独立小向量请求连续到达时提供有时限的设备推理服务，保证请求结果身份与尾延迟",
+      "baselineGap": "CLI一次同步执行并退出，不接收连续请求和截止时限",
+      "simplestCompleteStrategy": "固定微批大小的队列服务",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "负载突发下批量吞吐、等待和尾延迟之间的可行区间",
+      "probeEvidence": {
+        "id": "G8",
+        "command": "./native/bench --deadline-serving 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --deadline-serving",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "absorbed_by_current_baseline",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G9",
+      "category": "0-1",
+      "goal": "多个投影共享同一输入时一次执行并输出各自结果，减少重复读取输入的代价",
+      "baselineGap": "只能执行单组权重，无法定义共享输入的多个投影",
+      "simplestCompleteStrategy": "拼接权重并执行单次更宽矩阵或依次调用",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "权重拼接和输出拆分成本是否吞噬共享读取收益",
+      "probeEvidence": {
+        "id": "G9",
+        "command": "./native/bench --multi-projection 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --multi-projection",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G10",
+      "category": "0-1",
+      "goal": "按样本门控选择不同低秩权重增量的推理，避免为每个样本构造完整权重",
+      "baselineGap": "没有基座与适配器输入，也不能按样本选择增量",
+      "simplestCompleteStrategy": "逐样本形成完整有效权重后执行现有核",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "适配器偏斜、缓存复用与小矩阵利用率",
+      "probeEvidence": {
+        "id": "G10",
+        "command": "./native/bench --low-rank-adapters 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --low-rank-adapters",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F1",
+      "category": "Feature",
+      "goal": "改善现有单线程CPU GEMM在跨缓存工作集上的吞吐，同时保留尾部和相同数值误差契约",
+      "baselineGap": "CPU核逐行反复读取完整B，未利用跨行复用；目标为实测优化而非增加形状UI",
+      "simplestCompleteStrategy": "直接调用成熟BLAS或调整编译向量化；若已达预算则淘汰题目",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "跨缓存规模下热点、打包成本与向量尾部",
+      "probeEvidence": {
+        "id": "F1",
+        "command": "./native/bench --cpu-cache-throughput 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --cpu-cache-throughput",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F2",
+      "category": "Feature",
+      "goal": "改善现有Metal GEMM的重复全局读取成本，使中等与大型矩阵均满足测量确定的效率目标",
+      "baselineGap": "GPU每线程独立读取A/B，尚无线程间复用；不是选择子图功能",
+      "simplestCompleteStrategy": "使用系统MPS矩阵乘法；若该常规方案完整满足则淘汰",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "设备工作组大小、共享存储容量与不同形状的吞吐交叉点",
+      "probeEvidence": {
+        "id": "F2",
+        "command": "./native/bench --metal-reuse-throughput 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --metal-reuse-throughput",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F3",
+      "category": "Feature",
+      "goal": "将现有FP32 GPU前向扩展为半精度输入输出且保持独立参考可检验的误差边界",
+      "baselineGap": "CLI拒绝精度模式，只执行FP32",
+      "simplestCompleteStrategy": "host先转FP32运行，再转回FP16",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "输入动态范围、累积精度和转换开销对性能/误差的影响",
+      "probeEvidence": {
+        "id": "F3",
+        "command": "./native/bench --half-precision 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --half-precision",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F4",
+      "category": "Feature",
+      "goal": "现有前向直接消费带行间距的张量视图和转置视图，避免请求级完整拷贝",
+      "baselineGap": "输入生成和kernel只支持连续行主序，无法执行视图",
+      "simplestCompleteStrategy": "每次将视图复制为连续数组后调用现有核",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "步长分布造成的访存损失与复制成本的交叉点",
+      "probeEvidence": {
+        "id": "F4",
+        "command": "./native/bench --strided-views 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --strided-views",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F5",
+      "category": "Feature",
+      "goal": "同一前向在强抵消输入上保持小输出的可用精度，同时约束额外计算和存储",
+      "baselineGap": "仅固定均匀随机数据，无法提供高抵消工作负载或受控精度策略",
+      "simplestCompleteStrategy": "全部使用CPU double参考作为结果；若满足预算则淘汰",
+      "budgetSource": {
+        "available": "benchmark.json：Apple M4，11次采样，3次预热，三种真实矩阵的CPU/GPU基线，逻辑bufferBytes和进程RSS；可用于同输入性能对照",
+        "pending": "该新工作负载或语义需建立常规参考并至少两轮实测，尚无可用于最终题面的阈值；不凭当前单层数据推导任意倍数"
+      },
+      "staticUnknown": "实际误差分布、抵消程度和高精度路径比例",
+      "probeEvidence": {
+        "id": "F5",
+        "command": "./native/bench --cancellation-accuracy 1",
+        "exitCode": 1,
+        "stderr": "unknown option: --cancellation-accuracy",
+        "qualification": "insufficient_for_core_capability_absence"
+      },
+      "probePlan": [
+        "先执行最强常规完整方案，记录实际性能、峰值、数值及边界失效区间",
+        "依据第一轮成本归因调整策略，再覆盖独立规模或尾部/分布负载，联合复测全部预算"
+      ],
+      "qualityGoals": [
+        "目标结果与独立参考一致并满足对应输入语义",
+        "性能/工作内存阈值必须来自对应常规参考实测，目前pending",
+        "对尾部、不利分布及重复执行进行完整数值/身份验证"
+      ],
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending：常规完整方案尚未实跑，不能声称不足",
+      "P6": "pending：无解题实跑；不能用本次重建调用数替代",
+      "dedup": "pending 主控全TXT及同批核对",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "未知CLI参数仅证明该入口不接受参数，不能证明核心能力不存在；尚需候选特定工作流和操作证据"
+      },
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    }
+  ],
+  "draftPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/adc-008_提示词_1209.md",
+    "sha256": "1ba06d9a01eed7ad3bcefd76e6e00913999e173a361820e2b96dea1877e8de01",
+    "status": "root_full_draft_pending_qualification",
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
+  },
+  "qualifiedCount": 0
+}

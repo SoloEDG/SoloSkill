@@ -1,0 +1,136 @@
+{
+  "project": "adc-008",
+  "frozenAt": "2026-12-09T14:14:33.618198+08:00",
+  "algorithm": "SHA256 concatenated sorted UTF-8 relative POSIX path + NUL + bytes + NUL",
+  "snapshotSha256": "8118b75152a6e51a997167d7db26a9c99375876003d772f709a7805dafb8458d",
+  "excludedDirectories": [
+    ".git",
+    "__pycache__",
+    "dist",
+    "node_modules",
+    "*.dSYM"
+  ],
+  "excludedNontextFiles": [
+    "native/bench",
+    "native/service",
+    "native/test-cpu"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 67,
+      "sha256": "350fcfc026185cb4e0002115576b38e61c5354a9c2bc16149e65a576050abc80"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6300,
+      "sha256": "c82e6a2b0847c8fd2707cf1b1ee5c5371fb63cd142ca3c6ef23b19004d5c7bf6"
+    },
+    {
+      "path": "adc-008_提示词_1209.md",
+      "bytes": 7109,
+      "sha256": "1ba06d9a01eed7ad3bcefd76e6e00913999e173a361820e2b96dea1877e8de01"
+    },
+    {
+      "path": "index.html",
+      "bytes": 393,
+      "sha256": "a87c57148e8fd99e2efc8ba0702122007b968389de0f762715967db9d2eb79a3"
+    },
+    {
+      "path": "native/bench.mm",
+      "bytes": 6438,
+      "sha256": "f7517924dad18318af147274d686dc0d342d310d8fb2b6b08cf1e44d822de6af"
+    },
+    {
+      "path": "native/kernels.hpp",
+      "bytes": 2439,
+      "sha256": "f4f3611f0631797648a2307df43c1515eb044e4edf95b28d49a9d71250ef0ed4"
+    },
+    {
+      "path": "native/metal_core.hpp",
+      "bytes": 2017,
+      "sha256": "eb639c12720fd7c09d6054323ce2ab80f6b0744d6d2e31040910f0d97a05a696"
+    },
+    {
+      "path": "native/service.mm",
+      "bytes": 11056,
+      "sha256": "8bf71e705601bb6a2f440847ba595028e84b727529b9819f3916ac1f318a8491"
+    },
+    {
+      "path": "native/test-cpu.cpp",
+      "bytes": 1242,
+      "sha256": "b9d85329cfe70db3a653baa9d7aaa57e18088258428898682ba3b78850271fa7"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 39690,
+      "sha256": "719edd548011eda19067031eedbddaf7e99e23b1be20678ad28ea01afc2b547c"
+    },
+    {
+      "path": "package.json",
+      "bytes": 777,
+      "sha256": "70ba57dba3ffc12d1c588b2e58249a3b5611f0b33fe4edc265a5984fb12bcb30"
+    },
+    {
+      "path": "public/benchmark.json",
+      "bytes": 11475,
+      "sha256": "2dc88d69017f8cc5bea97e4b8dcf07bebdc2e19d529b664f5162047c303b9f12"
+    },
+    {
+      "path": "scripts/benchmark.py",
+      "bytes": 765,
+      "sha256": "70199750fc2626bb232ed9016141a90181090b705b576ba1122898bc213fa220"
+    },
+    {
+      "path": "scripts/build-native.sh",
+      "bytes": 286,
+      "sha256": "b197ecd7085320918a701cdba84fd3e0b5c8281de803cfd53172e1734f21565b"
+    },
+    {
+      "path": "scripts/test-all.sh",
+      "bytes": 247,
+      "sha256": "049aa50c82447eb23a3190a8db23a4d21e1d6c1b29ddaf85251d8bc49046e57e"
+    },
+    {
+      "path": "scripts/test-native.py",
+      "bytes": 2192,
+      "sha256": "4a3fafbf71cb9bed1fb3340385a2e57e95a7df9a888153354681094da73f2b15"
+    },
+    {
+      "path": "scripts/test-service.py",
+      "bytes": 5482,
+      "sha256": "28eb29c38d03180bbe785da30dd4b748906e3b8e35142eb20acc7274e4bd0eec"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 4247,
+      "sha256": "234e01e797d762749d7f121da1047f15e39d865d5dab7b2c8f415551eb0810dd"
+    },
+    {
+      "path": "src/domain.test.ts",
+      "bytes": 821,
+      "sha256": "764b65622113fe8e8fd4eec01349ccf24c00eebb01567132f83e494d5e0373e6"
+    },
+    {
+      "path": "src/domain.ts",
+      "bytes": 856,
+      "sha256": "bd68e53931791bfbdf565d7869f09d6f1a580061d54ee45d5711f7bf8f71a0d4"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 229,
+      "sha256": "aea9b21c792110c9b08df5081b8a32c10a69da5bf7ea03f58e6e41c3b35c96ab"
+    },
+    {
+      "path": "src/style.css",
+      "bytes": 20472,
+      "sha256": "d8b49b86646522a87a1de85a063765cd605e6224e73f5fad1e9c0dea9f969be2"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 338,
+      "sha256": "69739d6eadfbbb63297420bd90f3c8dcc43b40d3e7d2a4b94ecf59be497c66f4"
+    }
+  ],
+  "baselineScope": "native core and frontend; prompt/research/audit evidence external; no current prompt file"
+}

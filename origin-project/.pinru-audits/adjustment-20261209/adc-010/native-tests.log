@@ -1,0 +1,11 @@
+test_empty_input_and_zero_capacity (test_engine.NumericRoutingTests) ... ok
+test_overflow_has_no_computation_or_transfer_and_is_explicit (test_engine.NumericRoutingTests) ... ok
+test_reference_and_grouped_outputs_preserve_input_rows (test_engine.NumericRoutingTests) ... ok
+test_rejects_nonfinite_duplicate_identity_and_invalid_shapes (test_engine.NumericRoutingTests) ... ok
+test_remote_payload_excludes_local_tokens (test_engine.NumericRoutingTests) ... ok
+test_unsorted_scores_and_ties (test_engine.NumericRoutingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.015s
+
+OK

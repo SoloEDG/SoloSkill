@@ -1,0 +1,20 @@
+{
+  "goal": "g1",
+  "round": "gap",
+  "workload": {
+    "goal": "g1",
+    "round": "gap",
+    "n": 64,
+    "microbatch": 7,
+    "width": 64,
+    "depth": 8,
+    "checkpoint": 3,
+    "repeat": 5
+  },
+  "observations": {
+    "baseline_loss": 0.040330174153473466,
+    "reference_loss": 0.07536962076134812,
+    "reference_output_max_abs_from_baseline": 0.383549219778484,
+    "reference_parameter_length": 121
+  }
+}

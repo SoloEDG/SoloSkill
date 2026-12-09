@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "backend": "NumPy CPU float64",
+  "source_sha256": "379399f659f99135a90e6601bce56a0fb59d4eb6315272d40a2893ccba967903",
+  "environment": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "seed": 20261209,
+  "warmup": 2,
+  "repeats": 9,
+  "scope": "Real CPU expert outputs; logical dispatch payload only. No GPU/network timing, backward pass, or multi-expert combine.",
+  "memory_scope": "tracemalloc peak for one execution after fixture allocation; not process RSS or GPU memory",
+  "cases": [
+    {
+      "tokens": 256,
+      "width": 16,
+      "experts": 4,
+      "distribution": "balanced",
+      "capacity": 85,
+      "processed": 256,
+      "overflow": 0,
+      "dispatch_bytes": [
+        0,
+        15872
+      ],
+      "input_sha256": "36f3ec548242b415dec00f62d6fdc48c430cddbb5f1bae98ef57a9914b12a179",
+      "measurements": {
+        "serial": {
+          "median_ms": 0.535541,
+          "p95_ms": 0.613916,
+          "samples_ms": [
+            0.531167,
+            0.536583,
+            0.53225,
+            0.534334,
+            0.533875,
+            0.613916,
+            0.612584,
+            0.541417,
+            0.535541
+          ],
+          "traced_peak_bytes": 37629,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        },
+        "grouped": {
+          "median_ms": 0.17625,
+          "p95_ms": 0.178625,
+          "samples_ms": [
+            0.178625,
+            0.176542,
+            0.176875,
+            0.17625,
+            0.175875,
+            0.175625,
+            0.178208,
+            0.175792,
+            0.175125
+          ],
+          "traced_peak_bytes": 64328,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        }
+      }
+    },
+    {
+      "tokens": 1024,
+      "width": 32,
+      "experts": 4,
+      "distribution": "balanced",
+      "capacity": 341,
+      "processed": 1024,
+      "overflow": 0,
+      "dispatch_bytes": [
+        0,
+        131840
+      ],
+      "input_sha256": "704adb2a50f7f23be00cc5132f5ba621fe649c4e2117a65ba4b1844eb01f8c19",
+      "measurements": {
+        "serial": {
+          "median_ms": 2.232958,
+          "p95_ms": 2.285875,
+          "samples_ms": [
+            2.227083,
+            2.285875,
+            2.230542,
+            2.233291,
+            2.241125,
+            2.232958,
+            2.199542,
+            2.226833,
+            2.237875
+          ],
+          "traced_peak_bytes": 279833,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        },
+        "grouped": {
+          "median_ms": 0.763667,
+          "p95_ms": 0.789042,
+          "samples_ms": [
+            0.755917,
+            0.77325,
+            0.749125,
+            0.78775,
+            0.750542,
+            0.789042,
+            0.763667,
+            0.787708,
+            0.763542
+          ],
+          "traced_peak_bytes": 481592,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        }
+      }
+    },
+    {
+      "tokens": 1024,
+      "width": 32,
+      "experts": 4,
+      "distribution": "hot",
+      "capacity": 341,
+      "processed": 341,
+      "overflow": 683,
+      "dispatch_bytes": [
+        0,
+        0
+      ],
+      "input_sha256": "7477074a69bb7bbe98bc216996206aa7096b70af720c95d558878821648a2205",
+      "measurements": {
+        "serial": {
+          "median_ms": 0.863667,
+          "p95_ms": 0.867208,
+          "samples_ms": [
+            0.859125,
+            0.854333,
+            0.866166,
+            0.867208,
+            0.863917,
+            0.859875,
+            0.858834,
+            0.863875,
+            0.863667
+          ],
+          "traced_peak_bytes": 279805,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        },
+        "grouped": {
+          "median_ms": 0.353,
+          "p95_ms": 0.39475,
+          "samples_ms": [
+            0.350084,
+            0.357916,
+            0.345833,
+            0.346042,
+            0.353,
+            0.3565,
+            0.350916,
+            0.39475,
+            0.391833
+          ],
+          "traced_peak_bytes": 514872,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        }
+      }
+    },
+    {
+      "tokens": 257,
+      "width": 17,
+      "experts": 4,
+      "distribution": "balanced",
+      "capacity": 85,
+      "processed": 257,
+      "overflow": 0,
+      "dispatch_bytes": [
+        0,
+        17000
+      ],
+      "input_sha256": "815b38f2669a1e712ec57906f810fe97916d74c6124d7bc857a1940a457a80dc",
+      "measurements": {
+        "serial": {
+          "median_ms": 0.544625,
+          "p95_ms": 0.553291,
+          "samples_ms": [
+            0.538541,
+            0.549375,
+            0.537875,
+            0.543208,
+            0.547792,
+            0.534708,
+            0.550625,
+            0.544625,
+            0.553291
+          ],
+          "traced_peak_bytes": 39821,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        },
+        "grouped": {
+          "median_ms": 0.187042,
+          "p95_ms": 0.195042,
+          "samples_ms": [
+            0.187042,
+            0.180042,
+            0.180833,
+            0.180458,
+            0.195042,
+            0.193625,
+            0.184208,
+            0.187333,
+            0.189084
+          ],
+          "traced_peak_bytes": 68224,
+          "max_abs_error": 0.0,
+          "assignments_match": true
+        }
+      }
+    }
+  ]
+}
+

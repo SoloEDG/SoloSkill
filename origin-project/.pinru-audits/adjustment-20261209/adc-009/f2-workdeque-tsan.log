@@ -1,0 +1,10 @@
+Wed Dec  9 05:43:36 UTC 2026
+3cccb84346703a4fb6d97ffa71aa5d37649e4badb4eed0d7862c1c3b13658d2c  bench-f2.cpp
+de9d68441d57f97c64a9bf3dee3d7a1af48512f820a0b1b322d04f33c9e63553  /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/queue.hpp
+command: clang++ -std=c++20 -O1 -g -pthread -fsanitize=thread -fno-omit-frame-pointer bench-f2.cpp -o bench-f2-tsan
+mode=busy
+{"mode":"busy","tasks":1600,"gapUs":2000,"workers":4,"burst":16,"wallSeconds":0.200765,"cpuSeconds":0.768098,"p50LatencyUs":2.375,"p99LatencyUs":34.583,"maxLatencyUs":715.083,"peakRssBytes":42369024,"missing":0,"duplicates":0,"exactOnce":true}
+mode=cv
+{"mode":"cv","tasks":1600,"gapUs":2000,"workers":4,"burst":16,"wallSeconds":0.200943,"cpuSeconds":0.034869,"p50LatencyUs":28.416,"p99LatencyUs":73,"maxLatencyUs":163.333,"peakRssBytes":39845888,"missing":0,"duplicates":0,"exactOnce":true}
+mode=hybrid
+{"mode":"hybrid","tasks":1600,"gapUs":2000,"workers":4,"burst":16,"wallSeconds":0.200865,"cpuSeconds":0.039682,"p50LatencyUs":8,"p99LatencyUs":56.083,"maxLatencyUs":189.125,"peakRssBytes":39763968,"missing":0,"duplicates":0,"exactOnce":true}

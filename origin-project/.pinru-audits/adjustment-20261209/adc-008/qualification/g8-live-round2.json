@@ -1,0 +1,206 @@
+[
+  {
+    "batch": 1,
+    "repeat": 1,
+    "rows": [
+      {
+        "goal": "G8",
+        "trace": "burst",
+        "maxBatch": 1,
+        "requests": 128,
+        "arrivalStepMs": 0.025,
+        "illustrativeDeadlineMs": 1,
+        "batches": 128,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 32.91825,
+        "maxLatencyMs": 34.36925,
+        "deadlineMisses": 125,
+        "maxScaledError": 7.62599518e-07
+      },
+      {
+        "goal": "G8",
+        "trace": "sparse",
+        "maxBatch": 1,
+        "requests": 20,
+        "arrivalStepMs": 1,
+        "illustrativeDeadlineMs": 0.5,
+        "batches": 20,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 0.793792,
+        "maxLatencyMs": 0.862917,
+        "deadlineMisses": 11,
+        "maxScaledError": 5.302714784e-07
+      }
+    ]
+  },
+  {
+    "batch": 1,
+    "repeat": 2,
+    "rows": [
+      {
+        "goal": "G8",
+        "trace": "burst",
+        "maxBatch": 1,
+        "requests": 128,
+        "arrivalStepMs": 0.025,
+        "illustrativeDeadlineMs": 1,
+        "batches": 128,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 27.274208,
+        "maxLatencyMs": 29.140916,
+        "deadlineMisses": 124,
+        "maxScaledError": 7.62599518e-07
+      },
+      {
+        "goal": "G8",
+        "trace": "sparse",
+        "maxBatch": 1,
+        "requests": 20,
+        "arrivalStepMs": 1,
+        "illustrativeDeadlineMs": 0.5,
+        "batches": 20,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 1.275917,
+        "maxLatencyMs": 1.802292,
+        "deadlineMisses": 14,
+        "maxScaledError": 5.302714784e-07
+      }
+    ]
+  },
+  {
+    "batch": 1,
+    "repeat": 3,
+    "rows": [
+      {
+        "goal": "G8",
+        "trace": "burst",
+        "maxBatch": 1,
+        "requests": 128,
+        "arrivalStepMs": 0.025,
+        "illustrativeDeadlineMs": 1,
+        "batches": 128,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 27.063041,
+        "maxLatencyMs": 28.750958,
+        "deadlineMisses": 124,
+        "maxScaledError": 7.62599518e-07
+      },
+      {
+        "goal": "G8",
+        "trace": "sparse",
+        "maxBatch": 1,
+        "requests": 20,
+        "arrivalStepMs": 1,
+        "illustrativeDeadlineMs": 0.5,
+        "batches": 20,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 0.685667,
+        "maxLatencyMs": 0.713375,
+        "deadlineMisses": 14,
+        "maxScaledError": 5.302714784e-07
+      }
+    ]
+  },
+  {
+    "batch": 16,
+    "repeat": 1,
+    "rows": [
+      {
+        "goal": "G8",
+        "trace": "burst",
+        "maxBatch": 16,
+        "requests": 128,
+        "arrivalStepMs": 0.025,
+        "illustrativeDeadlineMs": 1,
+        "batches": 16,
+        "maxUsedBatch": 9,
+        "p95LatencyMs": 0.410375,
+        "maxLatencyMs": 0.428334,
+        "deadlineMisses": 0,
+        "maxScaledError": 7.62599518e-07
+      },
+      {
+        "goal": "G8",
+        "trace": "sparse",
+        "maxBatch": 16,
+        "requests": 20,
+        "arrivalStepMs": 1,
+        "illustrativeDeadlineMs": 0.5,
+        "batches": 20,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 1.378209,
+        "maxLatencyMs": 1.888875,
+        "deadlineMisses": 12,
+        "maxScaledError": 5.302714784e-07
+      }
+    ]
+  },
+  {
+    "batch": 16,
+    "repeat": 2,
+    "rows": [
+      {
+        "goal": "G8",
+        "trace": "burst",
+        "maxBatch": 16,
+        "requests": 128,
+        "arrivalStepMs": 0.025,
+        "illustrativeDeadlineMs": 1,
+        "batches": 16,
+        "maxUsedBatch": 10,
+        "p95LatencyMs": 0.437417,
+        "maxLatencyMs": 0.462417,
+        "deadlineMisses": 0,
+        "maxScaledError": 7.62599518e-07
+      },
+      {
+        "goal": "G8",
+        "trace": "sparse",
+        "maxBatch": 16,
+        "requests": 20,
+        "arrivalStepMs": 1,
+        "illustrativeDeadlineMs": 0.5,
+        "batches": 20,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 0.580958,
+        "maxLatencyMs": 0.695708,
+        "deadlineMisses": 13,
+        "maxScaledError": 5.302714784e-07
+      }
+    ]
+  },
+  {
+    "batch": 16,
+    "repeat": 3,
+    "rows": [
+      {
+        "goal": "G8",
+        "trace": "burst",
+        "maxBatch": 16,
+        "requests": 128,
+        "arrivalStepMs": 0.025,
+        "illustrativeDeadlineMs": 1,
+        "batches": 16,
+        "maxUsedBatch": 9,
+        "p95LatencyMs": 0.41975,
+        "maxLatencyMs": 0.428125,
+        "deadlineMisses": 0,
+        "maxScaledError": 7.62599518e-07
+      },
+      {
+        "goal": "G8",
+        "trace": "sparse",
+        "maxBatch": 16,
+        "requests": 20,
+        "arrivalStepMs": 1,
+        "illustrativeDeadlineMs": 0.5,
+        "batches": 20,
+        "maxUsedBatch": 1,
+        "p95LatencyMs": 0.978125,
+        "maxLatencyMs": 1.479,
+        "deadlineMisses": 10,
+        "maxScaledError": 5.302714784e-07
+      }
+    ]
+  }
+]

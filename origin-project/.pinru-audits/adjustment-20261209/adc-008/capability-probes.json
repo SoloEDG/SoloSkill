@@ -1,0 +1,92 @@
+[
+  {
+    "id": "G1",
+    "command": "./native/bench --grouped-batch 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --grouped-batch"
+  },
+  {
+    "id": "G2",
+    "command": "./native/bench --structured-sparse 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --structured-sparse"
+  },
+  {
+    "id": "G3",
+    "command": "./native/bench --quantized-weight 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --quantized-weight"
+  },
+  {
+    "id": "G4",
+    "command": "./native/bench --backward 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --backward"
+  },
+  {
+    "id": "G5",
+    "command": "./native/bench --bounded-residency 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --bounded-residency"
+  },
+  {
+    "id": "G6",
+    "command": "./native/bench --branched-output 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --branched-output"
+  },
+  {
+    "id": "G7",
+    "command": "./native/bench --residual-mlp 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --residual-mlp"
+  },
+  {
+    "id": "G8",
+    "command": "./native/bench --deadline-serving 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --deadline-serving"
+  },
+  {
+    "id": "G9",
+    "command": "./native/bench --multi-projection 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --multi-projection"
+  },
+  {
+    "id": "G10",
+    "command": "./native/bench --low-rank-adapters 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --low-rank-adapters"
+  },
+  {
+    "id": "F1",
+    "command": "./native/bench --cpu-cache-throughput 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --cpu-cache-throughput"
+  },
+  {
+    "id": "F2",
+    "command": "./native/bench --metal-reuse-throughput 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --metal-reuse-throughput"
+  },
+  {
+    "id": "F3",
+    "command": "./native/bench --half-precision 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --half-precision"
+  },
+  {
+    "id": "F4",
+    "command": "./native/bench --strided-views 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --strided-views"
+  },
+  {
+    "id": "F5",
+    "command": "./native/bench --cancellation-accuracy 1",
+    "exitCode": 1,
+    "stderr": "unknown option: --cancellation-accuracy"
+  }
+]

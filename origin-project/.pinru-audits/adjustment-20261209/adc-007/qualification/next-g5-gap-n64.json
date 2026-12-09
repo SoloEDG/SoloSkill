@@ -1,0 +1,22 @@
+{
+  "goal": "g5",
+  "round": "gap",
+  "workload": {
+    "goal": "g5",
+    "round": "gap",
+    "n": 64,
+    "microbatch": 7,
+    "width": 64,
+    "depth": 8,
+    "checkpoint": 3,
+    "repeat": 5
+  },
+  "observations": {
+    "baseline_extended_parameter_attempt": {
+      "type": "ValueError",
+      "message": "invalid parameters"
+    },
+    "reference_depth": 8,
+    "reference_loss": 0.0333731787411396
+  }
+}

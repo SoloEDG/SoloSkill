@@ -1,0 +1,43 @@
+{
+  "goal": "g1",
+  "round": "scale",
+  "workload": {
+    "goal": "g1",
+    "round": "scale",
+    "n": 512,
+    "microbatch": 31,
+    "width": 64,
+    "depth": 8,
+    "checkpoint": 3,
+    "repeat": 5
+  },
+  "observations": {
+    "full": {
+      "wall_ms": [
+        0.130458,
+        0.121125,
+        0.12275,
+        0.1195,
+        0.123708
+      ],
+      "median_wall_ms": 0.12275,
+      "python_traced_peak_bytes": 354780
+    },
+    "global_stream": {
+      "wall_ms": [
+        0.794542,
+        0.789708,
+        0.798917,
+        0.803167,
+        0.799084
+      ],
+      "median_wall_ms": 0.798917,
+      "python_traced_peak_bytes": 37472
+    },
+    "full_intermediate_bytes": 253952,
+    "stream_retained_output_bytes": 8192,
+    "loss_abs_error": 1.3877787807814457e-17,
+    "gradient_max_abs_error": 3.608224830031759e-16,
+    "parameter_max_abs_error": 2.7755575615628914e-17
+  }
+}

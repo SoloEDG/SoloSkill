@@ -1,0 +1,8 @@
+Wed Dec  9 05:42:16 UTC 2026
+command: clang++ -std=c++20 -O1 -g -pthread -fsanitize=thread -fno-omit-frame-pointer bench-f2.cpp -o bench-f2-tsan
+mode=busy
+{"mode":"busy","tasks":1600,"gapUs":2000,"workers":4,"burst":16,"wallSeconds":0.200732,"cpuSeconds":0.781117,"p50LatencyUs":2.625,"p99LatencyUs":23.875,"maxLatencyUs":61.625,"peakRssBytes":42270720,"missing":0,"duplicates":0,"exactOnce":true}
+mode=cv
+{"mode":"cv","tasks":1600,"gapUs":2000,"workers":4,"burst":16,"wallSeconds":0.200363,"cpuSeconds":0.029742,"p50LatencyUs":20.083,"p99LatencyUs":69.083,"maxLatencyUs":87.25,"peakRssBytes":39649280,"missing":0,"duplicates":0,"exactOnce":true}
+mode=hybrid
+{"mode":"hybrid","tasks":1600,"gapUs":2000,"workers":4,"burst":16,"wallSeconds":0.200853,"cpuSeconds":0.036757,"p50LatencyUs":13.584,"p99LatencyUs":60.625,"maxLatencyUs":144.625,"peakRssBytes":40370176,"missing":0,"duplicates":0,"exactOnce":true}

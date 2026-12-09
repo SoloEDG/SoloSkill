@@ -1,0 +1,46 @@
+
+> adc-007@1.0.0 test
+> tsx --test src/domain.test.ts
+
+✔ pipeline respects stage dependency and increasing microbatch count (0.388792ms)
+✖ tail idle is measured after final completion and device sharing serializes (0.342ms)
+✖ rejects invalid simulator inputs (0.300333ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.279459
+
+✖ failing tests:
+
+test at src/domain.test.ts:16:1
+✖ tail idle is measured after final completion and device sharing serializes (0.342ms)
+  TypeError: Cannot read properties of undefined (reading 'at')
+      at TestContext.<anonymous> (/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/src/domain.test.ts:18:31)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at src/domain.test.ts:24:1
+✖ rejects invalid simulator inputs (0.300333ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/src/domain.test.ts:25:45)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

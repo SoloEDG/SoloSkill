@@ -1,0 +1,13 @@
+0,2,3 exit 1 shape requires M,K,N in 1..2048
+2,0,3 exit 1 shape requires M,K,N in 1..2048
+2,3,0 exit 1 shape requires M,K,N in 1..2048
+-1,2,3 exit 1 shape requires M,K,N in 1..2048
+9223372036854775808,2,3 exit 1 shape requires M,K,N in 1..2048
+18446744073709551616,2,3 exit 1 shape requires M,K,N in 1..2048
+2049,1,1 exit 1 shape requires M,K,N in 1..2048
+1,1,1 exit 0 
+unfused [4.2e-05, 4.1e-05] reported median 4.2e-05 actual median 4.15e-05
+fused [0, 0] reported median 0 actual median 0.0
+3,17,5 exit 0 
+unfused [0.000125, 0.000125] reported median 0.000125 actual median 0.000125
+fused [0.000125, 0.000166] reported median 0.000166 actual median 0.0001455

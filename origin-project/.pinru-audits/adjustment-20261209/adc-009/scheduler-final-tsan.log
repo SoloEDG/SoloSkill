@@ -1,0 +1,5 @@
+Wed Dec  9 05:53:16 UTC 2026
+clang++ -std=c++20 -O1 -g -pthread -fsanitize=thread native/scheduler-test.cpp
+shape=independent tasks=10000 workers=4 capacity=128 steals=4559 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=4880 PASS
+dependency/cancel/capacity/close/contention/reference: PASS

@@ -1,0 +1,42 @@
+
+> adc-009@1.0.0 check
+> npm run native && npm run typecheck && npm test && npm run build
+
+
+> adc-009@1.0.0 native
+> python3 native/run.py
+
+empty/full/wraparound/single-task owner vs 4 thieves: PASS
+PASS 36 exact-once stress cases; 10 benchmark configurations; export public/native-results.json
+
+> adc-009@1.0.0 typecheck
+> tsc --noEmit
+
+
+> adc-009@1.0.0 test
+> tsx --test src/domain.test.ts
+
+✔ real native export has exact-once boundaries and comparable workload (0.457584ms)
+✔ reject invented reclamation support (0.155584ms)
+✔ reject lost task hidden behind success label (0.121083ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.306375
+
+> adc-009@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 30 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.50 kB │ gzip:  0.36 kB
+dist/assets/index-BzZgvx-x.css   18.26 kB │ gzip:  4.98 kB
+dist/assets/index-2xdzrAsu.js   227.64 kB │ gzip: 71.94 kB
+✓ built in 377ms

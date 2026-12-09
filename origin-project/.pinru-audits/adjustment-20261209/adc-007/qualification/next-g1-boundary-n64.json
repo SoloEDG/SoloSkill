@@ -1,0 +1,22 @@
+{
+  "goal": "g1",
+  "round": "boundary",
+  "workload": {
+    "goal": "g1",
+    "round": "boundary",
+    "n": 64,
+    "microbatch": 7,
+    "width": 64,
+    "depth": 8,
+    "checkpoint": 3,
+    "repeat": 5
+  },
+  "observations": {
+    "partition_gradient_max_abs_error": 5.551115123125783e-17,
+    "singleton_partition_gradient_max_abs_error": 2.7755575615628914e-17,
+    "shifted_mean_first": -70.53470457483316,
+    "shifted_variance_first": 0.028502238314393174,
+    "shifted_stream_variance_abs_error": 1.0859368959614812e-15,
+    "shifted_stream_gradient_max_abs_error": 7.707502171216962e-12
+  }
+}

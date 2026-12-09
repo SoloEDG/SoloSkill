@@ -1,0 +1,13 @@
+F..
+======================================================================
+FAIL: test_even_median_and_tiny_kernel (__main__.NativeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-native.py", line 23, in test_even_median_and_tiny_kernel
+    self.assertTrue(all(t>0 for t in row['samplesMs']))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.070s
+
+FAILED (failures=1)

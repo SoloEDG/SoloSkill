@@ -1,0 +1,74 @@
+{
+  "workload": {
+    "n": 1025,
+    "microbatch": 64,
+    "repeat": 5
+  },
+  "baseline_loss": 0.04633474067799449,
+  "loss_abs_error": 0.0,
+  "output_max_abs_error": 0.0,
+  "gradient_max_abs_error": 0.0,
+  "parameter_max_abs_error": 0.0,
+  "sample_ids_equal": true,
+  "event_count": 51,
+  "max_pending_activation_microbatches": 2,
+  "parameter_versions": [
+    0
+  ],
+  "event_prefix": [
+    {
+      "event": "F0",
+      "microbatch": 0,
+      "parameter_version": 0
+    },
+    {
+      "event": "F0",
+      "microbatch": 1,
+      "parameter_version": 0
+    },
+    {
+      "event": "F1+B1",
+      "microbatch": 0,
+      "parameter_version": 0
+    },
+    {
+      "event": "B0",
+      "microbatch": 0,
+      "parameter_version": 0
+    },
+    {
+      "event": "F0",
+      "microbatch": 2,
+      "parameter_version": 0
+    },
+    {
+      "event": "F1+B1",
+      "microbatch": 1,
+      "parameter_version": 0
+    },
+    {
+      "event": "B0",
+      "microbatch": 1,
+      "parameter_version": 0
+    },
+    {
+      "event": "F0",
+      "microbatch": 3,
+      "parameter_version": 0
+    },
+    {
+      "event": "F1+B1",
+      "microbatch": 2,
+      "parameter_version": 0
+    }
+  ],
+  "wall_ms": [
+    16.581167,
+    16.954583,
+    17.078041,
+    17.080625,
+    16.878042
+  ],
+  "median_wall_ms": 16.954583,
+  "python_traced_peak_bytes": 133004
+}

@@ -1,0 +1,1962 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T05:05:38.621598+00:00",
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "logicalCpus": 10,
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "flags": [
+      "-std=c++20",
+      "-O2",
+      "-pthread",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ]
+  },
+  "measurement": "Fresh process per sample; startup excluded; timing includes queue operations, deterministic payload, per-worker completion append and shared completion counter, thread join. RSS is whole process high-water including exact-once verification and reserved result buffers; not queue-only memory. Owner publishes in bursts and helps consume. Warmup process discarded; no CPU pinning.",
+  "reclamation": "Fixed atomic ring storage alive until all threads join. Hazard pointers and epoch reclamation are NOT implemented. ABA slot-token fixture is independent of task completion.",
+  "aba": {
+    "fixture": "atomic slot-token A-B-A; no dereference or freeing",
+    "staleCasAccepted": true,
+    "versionedCasAccepted": false,
+    "hazardPointers": false,
+    "epochReclamation": false
+  },
+  "stress": [
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 0,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 1.67e-07,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1409024,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 0,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 3.75e-07,
+      "tasksPerSecond": 2666670.0,
+      "peakRssBytes": 1409024,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 0,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 0.00054025,
+      "tasksPerSecond": 185099000.0,
+      "peakRssBytes": 2342912,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        100000
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 1,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 1.15e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1441792,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 1,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 9.583e-06,
+      "tasksPerSecond": 104351,
+      "peakRssBytes": 1441792,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 1,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 0.00198979,
+      "tasksPerSecond": 50256500.0,
+      "peakRssBytes": 2359296,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        99996,
+        4
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 4,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 2.6083e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1540096,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 4,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 1.8625e-05,
+      "tasksPerSecond": 53691.3,
+      "peakRssBytes": 1540096,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 4,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 0.00539675,
+      "tasksPerSecond": 18529700.0,
+      "peakRssBytes": 2408448,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        99962,
+        12,
+        9,
+        3,
+        14
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 8,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 6.0375e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1589248,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 8,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 7.2542e-05,
+      "tasksPerSecond": 13785.1,
+      "peakRssBytes": 1605632,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 8,
+      "capacity": 1,
+      "work": 0,
+      "seconds": 0.00380408,
+      "tasksPerSecond": 26287500.0,
+      "peakRssBytes": 2523136,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        99991,
+        0,
+        1,
+        2,
+        1,
+        4,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 0,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 2.208e-06,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1409024,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 0,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 2.208e-06,
+      "tasksPerSecond": 452899,
+      "peakRssBytes": 1409024,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 0,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 0.000563625,
+      "tasksPerSecond": 177423000.0,
+      "peakRssBytes": 2342912,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        100000
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 1,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 7.333e-06,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1441792,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 1,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 8.583e-06,
+      "tasksPerSecond": 116509,
+      "peakRssBytes": 1441792,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 1,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 0.00312013,
+      "tasksPerSecond": 32050000.0,
+      "peakRssBytes": 2359296,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        83464,
+        16536
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 4,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 3.175e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1523712,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 4,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 3.1625e-05,
+      "tasksPerSecond": 31620.6,
+      "peakRssBytes": 1523712,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 4,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 0.00444425,
+      "tasksPerSecond": 22501000.0,
+      "peakRssBytes": 2392064,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        87756,
+        4479,
+        2615,
+        2646,
+        2504
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 8,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 4.2292e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1605632,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 8,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 5.5917e-05,
+      "tasksPerSecond": 17883.6,
+      "peakRssBytes": 1605632,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 8,
+      "capacity": 2,
+      "work": 0,
+      "seconds": 0.00587083,
+      "tasksPerSecond": 17033400.0,
+      "peakRssBytes": 2506752,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        84186,
+        2233,
+        1937,
+        1970,
+        1963,
+        2033,
+        1854,
+        1565,
+        2259
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 0,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 1.709e-06,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1409024,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 0,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 1.875e-06,
+      "tasksPerSecond": 533333,
+      "peakRssBytes": 1409024,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 0,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 0.000547583,
+      "tasksPerSecond": 182621000.0,
+      "peakRssBytes": 2342912,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        100000
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 1,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 1.0542e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1441792,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 1,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 5.75e-06,
+      "tasksPerSecond": 173913,
+      "peakRssBytes": 1441792,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 1,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 0.00527008,
+      "tasksPerSecond": 18975000.0,
+      "peakRssBytes": 2359296,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        41184,
+        58816
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 4,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 1.7875e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1540096,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 4,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 3.8083e-05,
+      "tasksPerSecond": 26258.4,
+      "peakRssBytes": 1523712,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 4,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 0.011061,
+      "tasksPerSecond": 9040740.0,
+      "peakRssBytes": 2375680,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        27350,
+        17310,
+        17759,
+        19367,
+        18214
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 0,
+      "thieves": 8,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 7.5917e-05,
+      "tasksPerSecond": 0,
+      "peakRssBytes": 1605632,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 1,
+      "thieves": 8,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 5.9209e-05,
+      "tasksPerSecond": 16889.3,
+      "peakRssBytes": 1605632,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "0",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "atomic",
+      "tasks": 100000,
+      "thieves": 8,
+      "capacity": 64,
+      "work": 0,
+      "seconds": 0.0168566,
+      "tasksPerSecond": 5932400.0,
+      "peakRssBytes": 2523136,
+      "duplicates": 0,
+      "missing": 0,
+      "invalid": 0,
+      "checksum": "4999950000",
+      "exactOnce": true,
+      "atomicsLockFree": true,
+      "completedByWorker": [
+        17695,
+        10855,
+        10122,
+        9544,
+        10286,
+        10033,
+        10226,
+        10533,
+        10706
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "mode": "serial",
+      "thieves": 0,
+      "work": 0,
+      "samples": [
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0003665,
+          "tasksPerSecond": 272851000.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.000354333,
+          "tasksPerSecond": 282220000.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.000346333,
+          "tasksPerSecond": 288739000.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.000411584,
+          "tasksPerSecond": 242964000.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00039175,
+          "tasksPerSecond": 255265000.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 272851000.0
+    },
+    {
+      "mode": "serial",
+      "thieves": 0,
+      "work": 64,
+      "samples": [
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00498325,
+          "tasksPerSecond": 20067200.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00510604,
+          "tasksPerSecond": 19584600.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00501162,
+          "tasksPerSecond": 19953600.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.004986,
+          "tasksPerSecond": 20056200.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        },
+        {
+          "mode": "serial",
+          "tasks": 100000,
+          "thieves": 0,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00512942,
+          "tasksPerSecond": 19495400.0,
+          "peakRssBytes": 2342912,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            100000
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 19953600.0
+    },
+    {
+      "mode": "mutex",
+      "thieves": 1,
+      "work": 0,
+      "samples": [
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00329421,
+          "tasksPerSecond": 30356300.0,
+          "peakRssBytes": 2408448,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            82511,
+            17489
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00433383,
+          "tasksPerSecond": 23074300.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            95307,
+            4693
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.004024,
+          "tasksPerSecond": 24850900.0,
+          "peakRssBytes": 2359296,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            87828,
+            12172
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00409704,
+          "tasksPerSecond": 24407900.0,
+          "peakRssBytes": 2408448,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            84344,
+            15656
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00560467,
+          "tasksPerSecond": 17842300.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            90135,
+            9865
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 24407900.0
+    },
+    {
+      "mode": "mutex",
+      "thieves": 1,
+      "work": 64,
+      "samples": [
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0113103,
+          "tasksPerSecond": 8841500.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            77008,
+            22992
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0121072,
+          "tasksPerSecond": 8259540.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            77040,
+            22960
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.011351,
+          "tasksPerSecond": 8809760.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            57913,
+            42087
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0108295,
+          "tasksPerSecond": 9234070.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            53514,
+            46486
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0116175,
+          "tasksPerSecond": 8607670.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            77394,
+            22606
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 8809760.0
+    },
+    {
+      "mode": "atomic",
+      "thieves": 1,
+      "work": 0,
+      "samples": [
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00502312,
+          "tasksPerSecond": 19907900.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            40017,
+            59983
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00485867,
+          "tasksPerSecond": 20581800.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            43119,
+            56881
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00520621,
+          "tasksPerSecond": 19207800.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            40314,
+            59686
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00465921,
+          "tasksPerSecond": 21462900.0,
+          "peakRssBytes": 2359296,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            45004,
+            54996
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.00516896,
+          "tasksPerSecond": 19346300.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            42052,
+            57948
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 19907900.0
+    },
+    {
+      "mode": "atomic",
+      "thieves": 1,
+      "work": 64,
+      "samples": [
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00875863,
+          "tasksPerSecond": 11417300.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            43122,
+            56878
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00875754,
+          "tasksPerSecond": 11418700.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            43919,
+            56081
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00884517,
+          "tasksPerSecond": 11305600.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            43272,
+            56728
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00897892,
+          "tasksPerSecond": 11137200.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            43010,
+            56990
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 1,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.00842733,
+          "tasksPerSecond": 11866200.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            44653,
+            55347
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 11417300.0
+    },
+    {
+      "mode": "mutex",
+      "thieves": 4,
+      "work": 0,
+      "samples": [
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0105051,
+          "tasksPerSecond": 9519200.0,
+          "peakRssBytes": 2457600,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12504,
+            23701,
+            21519,
+            21691,
+            20585
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0106776,
+          "tasksPerSecond": 9365410.0,
+          "peakRssBytes": 2441216,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12535,
+            22735,
+            21212,
+            21621,
+            21897
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0114687,
+          "tasksPerSecond": 8719350.0,
+          "peakRssBytes": 2424832,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12378,
+            22290,
+            21168,
+            21628,
+            22536
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0096945,
+          "tasksPerSecond": 10315100.0,
+          "peakRssBytes": 2424832,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12427,
+            21357,
+            24179,
+            20724,
+            21313
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.010672,
+          "tasksPerSecond": 9370350.0,
+          "peakRssBytes": 2457600,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12417,
+            24582,
+            21284,
+            22573,
+            19144
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 9370350.0
+    },
+    {
+      "mode": "mutex",
+      "thieves": 4,
+      "work": 64,
+      "samples": [
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0214147,
+          "tasksPerSecond": 4669680.0,
+          "peakRssBytes": 2441216,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12792,
+            21191,
+            22718,
+            21259,
+            22040
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0212048,
+          "tasksPerSecond": 4715910.0,
+          "peakRssBytes": 2408448,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12994,
+            22458,
+            22016,
+            20960,
+            21572
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.020855,
+          "tasksPerSecond": 4795000.0,
+          "peakRssBytes": 2441216,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            13079,
+            22298,
+            22044,
+            20707,
+            21872
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0216081,
+          "tasksPerSecond": 4627900.0,
+          "peakRssBytes": 2408448,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12887,
+            21480,
+            21455,
+            22306,
+            21872
+          ]
+        },
+        {
+          "mode": "mutex",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0210092,
+          "tasksPerSecond": 4759820.0,
+          "peakRssBytes": 2457600,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            12993,
+            21099,
+            21907,
+            20652,
+            23349
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 4715910.0
+    },
+    {
+      "mode": "atomic",
+      "thieves": 4,
+      "work": 0,
+      "samples": [
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0110636,
+          "tasksPerSecond": 9038660.0,
+          "peakRssBytes": 2408448,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            24937,
+            22936,
+            19747,
+            13725,
+            18655
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0111471,
+          "tasksPerSecond": 8970920.0,
+          "peakRssBytes": 2392064,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            23063,
+            17246,
+            20477,
+            20285,
+            18929
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0125138,
+          "tasksPerSecond": 7991180.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            21791,
+            22392,
+            12197,
+            21642,
+            21978
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0119977,
+          "tasksPerSecond": 8334900.0,
+          "peakRssBytes": 2424832,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            22533,
+            20508,
+            23275,
+            20806,
+            12878
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 0,
+          "seconds": 0.0120789,
+          "tasksPerSecond": 8278920.0,
+          "peakRssBytes": 2392064,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "4999950000",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            23722,
+            19755,
+            19360,
+            21880,
+            15283
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 8334900.0
+    },
+    {
+      "mode": "atomic",
+      "thieves": 4,
+      "work": 64,
+      "samples": [
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0134368,
+          "tasksPerSecond": 7442230.0,
+          "peakRssBytes": 2408448,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            20718,
+            19799,
+            19992,
+            18971,
+            20520
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0129934,
+          "tasksPerSecond": 7696200.0,
+          "peakRssBytes": 2375680,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            21604,
+            19652,
+            18367,
+            20414,
+            19963
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.013315,
+          "tasksPerSecond": 7510300.0,
+          "peakRssBytes": 2392064,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            21208,
+            19695,
+            18132,
+            20654,
+            20311
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0125105,
+          "tasksPerSecond": 7993260.0,
+          "peakRssBytes": 2392064,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            22173,
+            19071,
+            19738,
+            19355,
+            19663
+          ]
+        },
+        {
+          "mode": "atomic",
+          "tasks": 100000,
+          "thieves": 4,
+          "capacity": 1024,
+          "work": 64,
+          "seconds": 0.0130591,
+          "tasksPerSecond": 7657480.0,
+          "peakRssBytes": 2392064,
+          "duplicates": 0,
+          "missing": 0,
+          "invalid": 0,
+          "checksum": "13972438112461013767",
+          "exactOnce": true,
+          "atomicsLockFree": true,
+          "completedByWorker": [
+            21233,
+            20056,
+            19560,
+            19955,
+            19196
+          ]
+        }
+      ],
+      "medianTasksPerSecond": 7657480.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:119: RuntimeWarning: divide by zero encountered in matmul
+  z = x @ w.T + b
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:119: RuntimeWarning: overflow encountered in matmul
+  z = x @ w.T + b
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:119: RuntimeWarning: invalid value encountered in matmul
+  z = x @ w.T + b
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:129: RuntimeWarning: divide by zero encountered in matmul
+  gw = dz.T @ x
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:129: RuntimeWarning: overflow encountered in matmul
+  gw = dz.T @ x
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:129: RuntimeWarning: invalid value encountered in matmul
+  gw = dz.T @ x

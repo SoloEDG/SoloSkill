@@ -1,0 +1,142 @@
+{
+  "project": "adc-009",
+  "frozenAt": "2026-12-09T14:14:33.729324+08:00",
+  "algorithm": "SHA256 concatenated sorted UTF-8 relative POSIX path + NUL + bytes + NUL",
+  "snapshotSha256": "db360c5dad51a498188274a2b562c32136cd1be0993a57fbaf7206827dfdfd60",
+  "excludedDirectories": [
+    ".git",
+    "__pycache__",
+    "dist",
+    "node_modules",
+    "*.dSYM"
+  ],
+  "excludedNontextFiles": [
+    "native/runner",
+    "native/scheduler-runner",
+    "native/scheduler-test",
+    "native/test"
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 116,
+      "sha256": "8acd2af597cde15d0662c8b2be4c2ea6936d1c2d1b3309da57f865b40d8fe153"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7589,
+      "sha256": "a016063ddf916fab3f34ca8b21336ae710e94f4434e5fda4b427403a1f0121ba"
+    },
+    {
+      "path": "adc-009_提示词_1209.md",
+      "bytes": 9153,
+      "sha256": "77183bea7b75a402a843963c04db142214fd55de422b18065e82ee36fe0239e7"
+    },
+    {
+      "path": "index.html",
+      "bytes": 399,
+      "sha256": "3399fb6ade1b569715ef1eb8952850338b02e59e133c270a7f4e3a5635788368"
+    },
+    {
+      "path": "native/queue.hpp",
+      "bytes": 2416,
+      "sha256": "de9d68441d57f97c64a9bf3dee3d7a1af48512f820a0b1b322d04f33c9e63553"
+    },
+    {
+      "path": "native/run.py",
+      "bytes": 4497,
+      "sha256": "a89919e36c17443790f2fcb58800900a1a5bb7701d54b2bc67a0fb11ef474df9"
+    },
+    {
+      "path": "native/runner.cpp",
+      "bytes": 4934,
+      "sha256": "6ecf2f3246ae2d41652c8d1efad3b3d5c7fbc10e41c7d946826b4e45b1dddb61"
+    },
+    {
+      "path": "native/scheduler-runner.cpp",
+      "bytes": 4910,
+      "sha256": "f9e604e4c18e28a56595212a24dc5b6d9b510ed9998922e2aeb447a07da7b4e7"
+    },
+    {
+      "path": "native/scheduler-test.cpp",
+      "bytes": 3802,
+      "sha256": "c80ba09f2136689b9bcdf16ae10f770886c896125984dfbba4cd4b9535f3b1ee"
+    },
+    {
+      "path": "native/scheduler.hpp",
+      "bytes": 7248,
+      "sha256": "0e419f14cf708d00df793cdaa22fed8f1cc6256f968aa76b12860e7c1de4a683"
+    },
+    {
+      "path": "native/test-cli.py",
+      "bytes": 1222,
+      "sha256": "48574490010d54436fb919fe9d88b215c48a0eedc848915b883826de7ba753e3"
+    },
+    {
+      "path": "native/test.cpp",
+      "bytes": 902,
+      "sha256": "28ba81ce500b187015ef8ee18961f09e946276db1b9ccec909893391506c6838"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 39690,
+      "sha256": "c32a6259c4f97cbef70d4034832beef796f0e618280e866f50af000f69840313"
+    },
+    {
+      "path": "package.json",
+      "bytes": 859,
+      "sha256": "14a44ea3a52a03ed6b3bb2a770e1baacc0bc8bdd6795664de0ade4eaf260c6eb"
+    },
+    {
+      "path": "public/native-asan.json",
+      "bytes": 34659,
+      "sha256": "670298614f4bf5e8dc74c178c4cf8b35b414ac4a04a75be887cb39f6abf6bc89"
+    },
+    {
+      "path": "public/native-results.json",
+      "bytes": 83591,
+      "sha256": "b69b107bdb5c244936db3a2c21cfb70c65681742715d50c6ab6883f75ea74a81"
+    },
+    {
+      "path": "public/native-tsan.json",
+      "bytes": 34580,
+      "sha256": "92efeb770b183f6a981311adc0caee7058cfa098f64863fb4d10959086f30509"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 3682,
+      "sha256": "ed9d018ecfc21ed30391a7955457083e100bee1ae1d140d189fd95a15c9269ae"
+    },
+    {
+      "path": "src/SchedulerView.tsx",
+      "bytes": 1695,
+      "sha256": "4d0a3fe6b18b205fdf73b65ba40b2d4725fab8b6e5e77ece37fb9ca405e8a09a"
+    },
+    {
+      "path": "src/domain.test.ts",
+      "bytes": 1308,
+      "sha256": "3e6e942513a55f349e9aac5e88b578f8163fcfe44416ec81456e46da6ac2bcd2"
+    },
+    {
+      "path": "src/domain.ts",
+      "bytes": 3205,
+      "sha256": "b899ba4c86cd957f59ce34985431cc8c227119f2e4103127d01be2e6a4de5c03"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 229,
+      "sha256": "aea9b21c792110c9b08df5081b8a32c10a69da5bf7ea03f58e6e41c3b35c96ab"
+    },
+    {
+      "path": "src/style.css",
+      "bytes": 21040,
+      "sha256": "b0124be8a2e9db856accdf7fdbdf3742687c729c371f4a4297527a6ac3a71f97"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 338,
+      "sha256": "69739d6eadfbbb63297420bd90f3c8dcc43b40d3e7d2a4b94ecf59be497c66f4"
+    }
+  ],
+  "baselineScope": "native core and frontend; prompt/research/audit evidence external; no current prompt file"
+}

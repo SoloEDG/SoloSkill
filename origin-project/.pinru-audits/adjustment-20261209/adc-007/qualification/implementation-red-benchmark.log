@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_report_binds_reference_trace_and_actual_measurements (test_pipeline_benchmark.PipelineBenchmarkTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/native/test_pipeline_benchmark.py", line 19, in test_report_binds_reference_trace_and_actual_measurements
+    self.assertEqual(run.returncode, 0, run.stderr)
+AssertionError: 2 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: can't open file '/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/native/pipeline_benchmark.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+FAILED (failures=1)

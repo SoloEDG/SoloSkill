@@ -1,0 +1,11 @@
+{
+  "project": "adc-009",
+  "count": 15,
+  "first": 1173,
+  "last": 1187,
+  "promptSha256": "9218fc356f2c950b2a1e2e8324a70ed1c120880ad878adbcd242b31fc6a08ded",
+  "bankSha256": "00febb41535673864a76bd4a494a35f317c7c8099e14965194a1676196cde0cf",
+  "beforeCount": 1142,
+  "afterCount": 1202,
+  "status": "candidate_pending_acceptance"
+}

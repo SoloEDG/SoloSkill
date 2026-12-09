@@ -1,0 +1,197 @@
+[
+  {
+    "project": "adc-007",
+    "id": "gen-01",
+    "category": "0-1",
+    "oldPromptSha256": "cf78791fd21ca0ef73f6c364343be58ee6bb430f4e0df29101600eaced0b7ba2",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "核心不等时长能力原已存在；旧缺口被运行反证",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-02",
+    "category": "0-1",
+    "oldPromptSha256": "0862fad4e0c52c583d0be0bf28d58ad14f7ee8ec84d1c6101c6f64ff59f43ea3",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "旧事件模型没有训练输出；现已重建，重新选目标",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-03",
+    "category": "0-1",
+    "oldPromptSha256": "c46e3c457f4db4369b0673367a841ffe73985a0be1c9c44c8ee614f91acce632",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "通信事件模型与G6/F2交叠且缺真实预算",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-04",
+    "category": "0-1",
+    "oldPromptSha256": "153cdefe024e2e19c0abe0bf2a61f8293e593f4c3a801b9b26cb220651115e4d",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "生命周期区间累计常规方案未被排除",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-05",
+    "category": "0-1",
+    "oldPromptSha256": "0a767a048752588eadfc7a00447ea498bfa7879a4d54e91b1a8de95292780fa6",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "前驱追溯即可满足旧归因目标，与G1交叠",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-06",
+    "category": "0-1",
+    "oldPromptSha256": "baa336226c23a1e87b7141b9358cb25a112c6ddb45b76857a6c0a1a89609b85a",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与G3/F2通信排队目标交叠",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-07",
+    "category": "0-1",
+    "oldPromptSha256": "2ac507870d64ce609d668e8ce11939fa3f6f19434477d63ae808facd2da18c5a",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "身份传递不足以形成数值训练困难证据",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-08",
+    "category": "0-1",
+    "oldPromptSha256": "9662c55240bab83e09a0c7764f495ebcb320556809a7a902c2c96a769ce11cae",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "填充计数需真实计算和数值约束",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-09",
+    "category": "0-1",
+    "oldPromptSha256": "1e675f4177eb02a8e1c8947300208db9a4dcb8b3a2f155fb685d67e1bc5ee4cf",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "模拟快照不等于训练状态迁移，且历史重复",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "gen-10",
+    "category": "0-1",
+    "oldPromptSha256": "693cfbc3d3afd89d8d944459df979acc082ee6b002d2244ef2c9ca4de34a75a6",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "普通区间统计即可完成",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "feature-01",
+    "category": "Feature",
+    "oldPromptSha256": "b45d16c6c27823876d51650461b725d0c1d07d22fa7f68a0b908f99cc832aa6a",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "旧基线没有真实层计算，须重新验缺口",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "feature-02",
+    "category": "Feature",
+    "oldPromptSha256": "b699335fc519165396f1f173408769cec51db0df4269d3cf1bd13eee9a8d4218",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与G3/G6通信排队目标交叠",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "feature-03",
+    "category": "Feature",
+    "oldPromptSha256": "75b6762e4e3dd2f281a7989ee991faa9c40230c042b6197c479de6136972ca3d",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "优先级调度没有独立预算或公平性边界",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "feature-04",
+    "category": "Feature",
+    "oldPromptSha256": "f200eccead0aea82e82f957f061bf07ed5801bac72636300be293cb2854752ec",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "跨007/008/009/010历史快照目标重复",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-007",
+    "id": "feature-05",
+    "category": "Feature",
+    "oldPromptSha256": "5da775c93a63a0c7c6d5dbff5f30b5c7bd9d8d4f018a63b8240173549a3ad424",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "种子扰动复用现有调度即可完成",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  }
+]

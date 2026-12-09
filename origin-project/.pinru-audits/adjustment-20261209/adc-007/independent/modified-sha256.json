@@ -1,0 +1,9 @@
+{
+  "native/training.py": "b67b5eba02b44e0010cfa35676d76553eb2b46ebb6c27c8d97ebd57de6f73b88",
+  "native/test_training.py": "6d55eb653e71c08bfade1335677ca623c48ba05038758db8d939c5a42da371d5",
+  "native/benchmark.py": "c74178702cd4c76539c6987b28daf488e91bfc14f45eefc52551042d7b738c96",
+  "src/domain.ts": "a04fa5a2bb12f3c774e694ee34c6f716feea8ec7d35ed936ef23b7e11e02f605",
+  "src/domain.test.ts": "9c08e61c48c7a15b1e51c9d9269faf38f999714859f160611caf054842e0aa45",
+  "README.md": "9b6c8edfa19a5a2b5823d5221be9456e48af5895d20912d3b9734422afe496a7",
+  "public/training-benchmark.json": "189a351cbcd8602470c9fff3f280ed004c5fb3e8e6a12ab5cbeed8814e31cbda"
+}

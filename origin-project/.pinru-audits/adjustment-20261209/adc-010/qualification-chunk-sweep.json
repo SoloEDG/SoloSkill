@@ -1,0 +1,285 @@
+{
+  "project": "adc-010",
+  "round": 2,
+  "hypothesis": "grouping within bounded chunks can reduce full-buffer memory while retaining throughput; chunk size may shift the frontier",
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "numpy": "2.0.2"
+  },
+  "source_sha256": "3439b049f4062f55f1a5adc40d532b33e7b588ce94ebbc4c0ead38415f61775c",
+  "probe_sha256": "3a7ee7d0e43412b9d6ca6b00216cb2795f00d196367f57254fe2bfbd6ac48c04",
+  "scope": "input preallocated, full output retained for result equality, two warmups + five wall samples, tracemalloc one separate execution",
+  "results": [
+    {
+      "tokens": 1024,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 8,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          3.089708,
+          3.079083,
+          3.002375,
+          3.001333,
+          3.010292
+        ],
+        "median_ms": 3.010292,
+        "traced_peak_bytes": 278420
+      }
+    },
+    {
+      "tokens": 1024,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 16,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          1.837834,
+          1.832291,
+          1.832375,
+          1.877834,
+          1.972125
+        ],
+        "median_ms": 1.837834,
+        "traced_peak_bytes": 279964
+      }
+    },
+    {
+      "tokens": 1024,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 64,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          0.837333,
+          0.82,
+          0.819583,
+          0.818042,
+          0.827958
+        ],
+        "median_ms": 0.82,
+        "traced_peak_bytes": 295808
+      }
+    },
+    {
+      "tokens": 1024,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 256,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          0.572083,
+          0.577542,
+          0.608292,
+          0.573708,
+          0.575333
+        ],
+        "median_ms": 0.575333,
+        "traced_peak_bytes": 346020
+      }
+    },
+    {
+      "tokens": 1024,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 1024,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          0.57375,
+          0.563334,
+          0.500417,
+          0.499458,
+          0.537167
+        ],
+        "median_ms": 0.537167,
+        "traced_peak_bytes": 535672
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "hot",
+      "chunk_size": 8,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          4.177041,
+          4.264208,
+          4.330209,
+          4.227958,
+          4.272042
+        ],
+        "median_ms": 4.264208,
+        "traced_peak_bytes": 1091568
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "hot",
+      "chunk_size": 16,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          2.586625,
+          2.549416,
+          2.540833,
+          2.558042,
+          2.550917
+        ],
+        "median_ms": 2.550917,
+        "traced_peak_bytes": 1099824
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "hot",
+      "chunk_size": 64,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          1.207,
+          1.192708,
+          1.194333,
+          1.194083,
+          1.199084
+        ],
+        "median_ms": 1.194333,
+        "traced_peak_bytes": 1149360
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "hot",
+      "chunk_size": 256,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          0.819708,
+          0.815958,
+          0.818875,
+          0.819292,
+          0.824209
+        ],
+        "median_ms": 0.819292,
+        "traced_peak_bytes": 1347504
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "hot",
+      "chunk_size": 1024,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          0.724792,
+          0.768917,
+          0.731792,
+          0.763584,
+          0.736667
+        ],
+        "median_ms": 0.736667,
+        "traced_peak_bytes": 1681204
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 8,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          12.468792,
+          12.447875,
+          12.506541,
+          12.427417,
+          12.53275
+        ],
+        "median_ms": 12.468792,
+        "traced_peak_bytes": 1089428
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 16,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          7.626875,
+          7.785583,
+          7.622833,
+          7.687042,
+          7.5215
+        ],
+        "median_ms": 7.626875,
+        "traced_peak_bytes": 1092352
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 64,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          3.377,
+          3.423041,
+          3.639583,
+          3.418125,
+          3.37325
+        ],
+        "median_ms": 3.418125,
+        "traced_peak_bytes": 1108384
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 256,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          2.357292,
+          2.343625,
+          2.38675,
+          2.348542,
+          2.525125
+        ],
+        "median_ms": 2.357292,
+        "traced_peak_bytes": 1157888
+      }
+    },
+    {
+      "tokens": 4096,
+      "width": 32,
+      "distribution": "balanced",
+      "chunk_size": 1024,
+      "max_abs_error": 0.0,
+      "measurements": {
+        "samples_ms": [
+          2.147334,
+          2.064792,
+          2.002291,
+          1.999334,
+          2.008959
+        ],
+        "median_ms": 2.008959,
+        "traced_peak_bytes": 1359188
+      }
+    }
+  ]
+}

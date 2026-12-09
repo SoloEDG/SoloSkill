@@ -1,0 +1,32 @@
+{
+  "g5_full": {
+    "loss_finite": true,
+    "outputs_finite": true,
+    "gradients_finite": true,
+    "parameters_finite": true
+  },
+  "g5_checkpoint": {
+    "loss_finite": true,
+    "outputs_finite": true,
+    "gradients_finite": true,
+    "parameters_finite": true
+  },
+  "g5_microbatch": {
+    "loss_finite": true,
+    "outputs_finite": true,
+    "gradients_finite": true,
+    "parameters_finite": true
+  },
+  "g1_full": {
+    "loss_finite": true,
+    "outputs_finite": true,
+    "gradients_finite": true,
+    "parameters_finite": true
+  },
+  "g1_stream": {
+    "loss_finite": true,
+    "outputs_finite": true,
+    "gradients_finite": true,
+    "parameters_finite": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "platform": "https://solo2.jzxhnh.com/app/submissions",
+  "method": "已登录Chrome平台关键词筛选，只读；搜索匹配平台题面/列表文本",
+  "totalOwnSubmissions": 794,
+  "queries": [
+    {
+      "term": "专家",
+      "count": 0
+    },
+    {
+      "term": "MoE",
+      "count": 0
+    },
+    {
+      "term": "GEMM",
+      "count": 0
+    },
+    {
+      "term": "工作窃取",
+      "count": 0
+    },
+    {
+      "term": "梯度",
+      "count": 2,
+      "observed": "两条分别为温化梯度、光学目标求解，与训练梯度不同"
+    },
+    {
+      "term": "微批",
+      "count": 0
+    },
+    {
+      "term": "矩阵",
+      "count": 1,
+      "observed": "游戏中行列矩阵寻址，与GEMM不同"
+    },
+    {
+      "term": "路由",
+      "count": 2,
+      "observed": "两条音频/MIDI设备路由，与MoE路由不同"
+    },
+    {
+      "term": "分块",
+      "count": 6,
+      "observed": "显示项涉及图像、渲染、游戏存档等；不据此宣称所有分块目标语义不同"
+    }
+  ],
+  "conclusion": "已完成指定关键词定向筛查；关键词无命中不能替代794条全文逐篇语义审查，候选最终去重仍pending。旧ADC-010 TXT题不能因为撤回而复用。",
+  "writes": false
+}

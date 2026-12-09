@@ -1,0 +1,19 @@
+{
+  "goal": "g1",
+  "round": "trajectory",
+  "workload": {
+    "goal": "g1",
+    "round": "trajectory",
+    "n": 64,
+    "microbatch": 7,
+    "width": 64,
+    "depth": 8,
+    "checkpoint": 3,
+    "repeat": 5
+  },
+  "observations": {
+    "steps": 20,
+    "max_step_parameter_error": 2.7755575615628914e-17,
+    "final_loss_abs_error": 3.469446951953614e-18
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "project": "adc-010",
+  "purpose": "qualification research only, no prompt or P6 verdict",
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "source_sha256": "3439b049f4062f55f1a5adc40d532b33e7b588ce94ebbc4c0ead38415f61775c",
+  "probe_sha256": "a3043ae96d4271dc567230bcb4770ba3f4e383d45d41382c6b0d7e8497c28d95",
+  "measurement_scope": "preallocated input; wall time includes entire Python reference; tracemalloc tracks allocations made during one call; 2 warmups and 5 samples",
+  "multi_expert": {
+    "baseline_gap": {
+      "input": "two tokens, two opposing expert transforms, tied scores",
+      "observed_top1_output": [
+        [
+          0.7615941559557649,
+          0.0
+        ],
+        [
+          0.0,
+          0.7615941559557649
+        ]
+      ],
+      "two_expert_weighted_reference": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "status": "observed_missing"
+    },
+    "cases": [
+      {
+        "tokens": 256,
+        "width": 16,
+        "experts": 4,
+        "selected": 2,
+        "input_sha256": "49ce57733afd94229bb9ab07b2adbd9ca2b77241051c769a3d4ee0a9be6ab8d6",
+        "max_abs_error": 0.0,
+        "all_expert_reference": {
+          "samples_ms": [
+            0.267042,
+            0.264083,
+            0.300042,
+            0.2855,
+            0.293625
+          ],
+          "median_ms": 0.2855,
+          "traced_peak_bytes": 543272
+        },
+        "selected_expert_reference": {
+          "samples_ms": [
+            0.136791,
+            0.135792,
+            0.135875,
+            0.156792,
+            0.15275
+          ],
+          "median_ms": 0.136791,
+          "traced_peak_bytes": 93320
+        }
+      },
+      {
+        "tokens": 1024,
+        "width": 32,
+        "experts": 8,
+        "selected": 2,
+        "input_sha256": "14d32b5d0ef84e2b358cd33d35f436818980a8a7b0ac1f90cabe9d6593b764b9",
+        "max_abs_error": 0.0,
+        "all_expert_reference": {
+          "samples_ms": [
+            4.697667,
+            4.621375,
+            4.450708,
+            4.57275,
+            4.615792
+          ],
+          "median_ms": 4.615792,
+          "traced_peak_bytes": 5654248
+        },
+        "selected_expert_reference": {
+          "samples_ms": [
+            0.811333,
+            0.801666,
+            0.77775,
+            0.764875,
+            0.757583
+          ],
+          "median_ms": 0.77775,
+          "traced_peak_bytes": 529144
+        }
+      },
+      {
+        "tokens": 2048,
+        "width": 32,
+        "experts": 8,
+        "selected": 2,
+        "input_sha256": "5edba0a413771a3a9753e63ef2eeca0f57880a9db4e27d7550a82201af3b3f76",
+        "max_abs_error": 0.0,
+        "all_expert_reference": {
+          "samples_ms": [
+            9.425292,
+            9.154583,
+            9.14725,
+            9.3685,
+            9.160125
+          ],
+          "median_ms": 9.160125,
+          "traced_peak_bytes": 11241192
+        },
+        "selected_expert_reference": {
+          "samples_ms": [
+            1.465542,
+            1.448583,
+            1.445167,
+            1.4325,
+            1.44625
+          ],
+          "median_ms": 1.44625,
+          "traced_peak_bytes": 1039928
+        }
+      }
+    ]
+  },
+  "global_capacity": {
+    "baseline_gap": {
+      "input": "10 hot tokens in two 5-token chunks, capacity 3",
+      "observed_independent_chunk_processed": 6,
+      "expected_one_logical_batch_processed": 3,
+      "status": "observed_missing"
+    },
+    "cases": [
+      {
+        "tokens": 1024,
+        "width": 32,
+        "distribution": "hot",
+        "chunk_size": 64,
+        "capacity_per_expert": 256,
+        "max_abs_error": 0.0,
+        "full_buffer_reference": {
+          "samples_ms": [
+            0.316875,
+            0.316833,
+            0.347334,
+            0.357959,
+            0.322458
+          ],
+          "median_ms": 0.322458,
+          "traced_peak_bytes": 470672
+        },
+        "chunk_counter_reference": {
+          "samples_ms": [
+            1.262875,
+            1.254291,
+            1.245333,
+            1.258,
+            1.269208
+          ],
+          "median_ms": 1.258,
+          "traced_peak_bytes": 272820
+        },
+        "chunk_grouped_reference": {
+          "samples_ms": [
+            0.294416,
+            0.3115,
+            0.289666,
+            0.293375,
+            0.326666
+          ],
+          "median_ms": 0.294416,
+          "traced_peak_bytes": 338268
+        }
+      },
+      {
+        "tokens": 1024,
+        "width": 32,
+        "distribution": "balanced",
+        "chunk_size": 64,
+        "capacity_per_expert": 256,
+        "max_abs_error": 0.0,
+        "full_buffer_reference": {
+          "samples_ms": [
+            0.776666,
+            0.753292,
+            0.783041,
+            0.766709,
+            0.768125
+          ],
+          "median_ms": 0.768125,
+          "traced_peak_bytes": 535536
+        },
+        "chunk_counter_reference": {
+          "samples_ms": [
+            3.233292,
+            3.219083,
+            3.2955,
+            3.43375,
+            3.339417
+          ],
+          "median_ms": 3.2955,
+          "traced_peak_bytes": 272904
+        },
+        "chunk_grouped_reference": {
+          "samples_ms": [
+            0.859125,
+            0.833542,
+            0.857208,
+            0.895125,
+            0.924333
+          ],
+          "median_ms": 0.859125,
+          "traced_peak_bytes": 295808
+        }
+      },
+      {
+        "tokens": 4096,
+        "width": 32,
+        "distribution": "hot",
+        "chunk_size": 64,
+        "capacity_per_expert": 1024,
+        "max_abs_error": 0.0,
+        "full_buffer_reference": {
+          "samples_ms": [
+            1.200916,
+            1.290875,
+            1.307625,
+            1.201875,
+            1.190833
+          ],
+          "median_ms": 1.201875,
+          "traced_peak_bytes": 1681040
+        },
+        "chunk_counter_reference": {
+          "samples_ms": [
+            7.207291,
+            6.134791,
+            5.752667,
+            5.52175,
+            5.237208
+          ],
+          "median_ms": 5.752667,
+          "traced_peak_bytes": 1083912
+        },
+        "chunk_grouped_reference": {
+          "samples_ms": [
+            1.33,
+            1.222041,
+            1.180292,
+            1.174417,
+            1.175042
+          ],
+          "median_ms": 1.180292,
+          "traced_peak_bytes": 1149360
+        }
+      }
+    ]
+  }
+}

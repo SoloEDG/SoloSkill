@@ -1,0 +1,21 @@
+{
+  "rowsChecked": 2480,
+  "maxAbsError": 1.6653345369377348e-16,
+  "seeds": 10,
+  "capacities": [
+    0,
+    1,
+    5,
+    50
+  ],
+  "width": 9,
+  "sourceAndTargetDevices": [
+    0,
+    1,
+    2
+  ],
+  "modes": [
+    "serial",
+    "grouped"
+  ]
+}

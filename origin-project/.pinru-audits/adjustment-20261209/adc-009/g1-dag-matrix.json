@@ -1,0 +1,796 @@
+{
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "logicalCpus": 10,
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "flags": "-std=c++20 -O2 -pthread -Wall -Wextra -Werror"
+  },
+  "sourceSha256": {
+    "bench-g1-dag.cpp": "16c1783a9c3293b38a1fe659d85b5749fd10f11068ec30b4765429a1599dc43a",
+    "bench-g1-dag": "60d99e3784cf0d3ff63743716fb43ffc6455adf33da27e36e940bd321b11d1b6"
+  },
+  "measurement": "each fresh process includes thread creation, DAG reference and graph construction occur before timed region; checksum comparison after timing, RSS includes all graph and result buffers; one warmup and five samples per configuration",
+  "cases": [
+    {
+      "shape": "chain",
+      "tasks": 100000,
+      "workers": 4,
+      "work": 0,
+      "modes": {
+        "mutex": {
+          "samples": [
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00578658,
+              "tasksPerSecond": 17281400.0,
+              "peakRssBytes": 11649024,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00644521,
+              "tasksPerSecond": 15515400.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00633988,
+              "tasksPerSecond": 15773200.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00629517,
+              "tasksPerSecond": 15885200.0,
+              "peakRssBytes": 11649024,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00438483,
+              "tasksPerSecond": 22805900.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 15885200.0,
+          "medianPeakRssBytes": 11665408
+        },
+        "mutex-batch": {
+          "samples": [
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.006037,
+              "tasksPerSecond": 16564500.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00680763,
+              "tasksPerSecond": 14689400.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00651021,
+              "tasksPerSecond": 15360500.0,
+              "peakRssBytes": 11649024,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00597821,
+              "tasksPerSecond": 16727400.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00656933,
+              "tasksPerSecond": 15222200.0,
+              "peakRssBytes": 11649024,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 15360500.0,
+          "medianPeakRssBytes": 11665408
+        }
+      }
+    },
+    {
+      "shape": "chain",
+      "tasks": 100000,
+      "workers": 4,
+      "work": 64,
+      "modes": {
+        "mutex": {
+          "samples": [
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0202989,
+              "tasksPerSecond": 4926380.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0200245,
+              "tasksPerSecond": 4993870.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.020137,
+              "tasksPerSecond": 4965990.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0239895,
+              "tasksPerSecond": 4168480.0,
+              "peakRssBytes": 11632640,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0197425,
+              "tasksPerSecond": 5065210.0,
+              "peakRssBytes": 11649024,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 4965990.0,
+          "medianPeakRssBytes": 11665408
+        },
+        "mutex-batch": {
+          "samples": [
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0204218,
+              "tasksPerSecond": 4896720.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0228668,
+              "tasksPerSecond": 4373150.0,
+              "peakRssBytes": 11632640,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0224009,
+              "tasksPerSecond": 4464100.0,
+              "peakRssBytes": 11665408,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0230795,
+              "tasksPerSecond": 4332840.0,
+              "peakRssBytes": 11649024,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "chain",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0235816,
+              "tasksPerSecond": 4240590.0,
+              "peakRssBytes": 11632640,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 4373150.0,
+          "medianPeakRssBytes": 11649024
+        }
+      }
+    },
+    {
+      "shape": "tree",
+      "tasks": 100000,
+      "workers": 4,
+      "work": 0,
+      "modes": {
+        "mutex": {
+          "samples": [
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00410075,
+              "tasksPerSecond": 24385800.0,
+              "peakRssBytes": 11075584,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00494171,
+              "tasksPerSecond": 20235900.0,
+              "peakRssBytes": 11059200,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00472521,
+              "tasksPerSecond": 21163100.0,
+              "peakRssBytes": 11075584,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00498446,
+              "tasksPerSecond": 20062400.0,
+              "peakRssBytes": 11059200,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00540987,
+              "tasksPerSecond": 18484700.0,
+              "peakRssBytes": 11059200,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 20235900.0,
+          "medianPeakRssBytes": 11059200
+        },
+        "mutex-batch": {
+          "samples": [
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00294,
+              "tasksPerSecond": 34013600.0,
+              "peakRssBytes": 11026432,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.0035465,
+              "tasksPerSecond": 28196800.0,
+              "peakRssBytes": 11059200,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00309167,
+              "tasksPerSecond": 32345000.0,
+              "peakRssBytes": 11042816,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00347529,
+              "tasksPerSecond": 28774600.0,
+              "peakRssBytes": 11042816,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00303096,
+              "tasksPerSecond": 32992900.0,
+              "peakRssBytes": 11059200,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 32345000.0,
+          "medianPeakRssBytes": 11042816
+        }
+      }
+    },
+    {
+      "shape": "tree",
+      "tasks": 100000,
+      "workers": 4,
+      "work": 64,
+      "modes": {
+        "mutex": {
+          "samples": [
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0149342,
+              "tasksPerSecond": 6696020.0,
+              "peakRssBytes": 11042816,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0148891,
+              "tasksPerSecond": 6716310.0,
+              "peakRssBytes": 11042816,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0147683,
+              "tasksPerSecond": 6771260.0,
+              "peakRssBytes": 11026432,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0147846,
+              "tasksPerSecond": 6763800.0,
+              "peakRssBytes": 11042816,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0148848,
+              "tasksPerSecond": 6718250.0,
+              "peakRssBytes": 11059200,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 6718250.0,
+          "medianPeakRssBytes": 11042816
+        },
+        "mutex-batch": {
+          "samples": [
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0148859,
+              "tasksPerSecond": 6717760.0,
+              "peakRssBytes": 11026432,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0150299,
+              "tasksPerSecond": 6653400.0,
+              "peakRssBytes": 10993664,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0148177,
+              "tasksPerSecond": 6748680.0,
+              "peakRssBytes": 11042816,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0151735,
+              "tasksPerSecond": 6590440.0,
+              "peakRssBytes": 11010048,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "tree",
+              "tasks": 100000,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0147586,
+              "tasksPerSecond": 6775720.0,
+              "peakRssBytes": 11026432,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 6717760.0,
+          "medianPeakRssBytes": 11026432
+        }
+      }
+    },
+    {
+      "shape": "layered",
+      "tasks": 98304,
+      "workers": 4,
+      "work": 0,
+      "modes": {
+        "mutex": {
+          "samples": [
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.0068395,
+              "tasksPerSecond": 14373000.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00682296,
+              "tasksPerSecond": 14407800.0,
+              "peakRssBytes": 11436032,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00697875,
+              "tasksPerSecond": 14086200.0,
+              "peakRssBytes": 11468800,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00746746,
+              "tasksPerSecond": 13164300.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00632896,
+              "tasksPerSecond": 15532400.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 14373000.0,
+          "medianPeakRssBytes": 11419648
+        },
+        "mutex-batch": {
+          "samples": [
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00634946,
+              "tasksPerSecond": 15482300.0,
+              "peakRssBytes": 11436032,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.004837,
+              "tasksPerSecond": 20323300.0,
+              "peakRssBytes": 11436032,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00505612,
+              "tasksPerSecond": 19442600.0,
+              "peakRssBytes": 11436032,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.0047355,
+              "tasksPerSecond": 20758900.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 0,
+              "seconds": 0.00570763,
+              "tasksPerSecond": 17223300.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 19442600.0,
+          "medianPeakRssBytes": 11436032
+        }
+      }
+    },
+    {
+      "shape": "layered",
+      "tasks": 98304,
+      "workers": 4,
+      "work": 64,
+      "modes": {
+        "mutex": {
+          "samples": [
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.017627,
+              "tasksPerSecond": 5576890.0,
+              "peakRssBytes": 11436032,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.018203,
+              "tasksPerSecond": 5400430.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0170836,
+              "tasksPerSecond": 5754280.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0172795,
+              "tasksPerSecond": 5689070.0,
+              "peakRssBytes": 11386880,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.017547,
+              "tasksPerSecond": 5602340.0,
+              "peakRssBytes": 11403264,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 5602340.0,
+          "medianPeakRssBytes": 11419648
+        },
+        "mutex-batch": {
+          "samples": [
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0170327,
+              "tasksPerSecond": 5771500.0,
+              "peakRssBytes": 11403264,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0181951,
+              "tasksPerSecond": 5402770.0,
+              "peakRssBytes": 11436032,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0157639,
+              "tasksPerSecond": 6236030.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0176246,
+              "tasksPerSecond": 5577660.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            },
+            {
+              "mode": "mutex-batch",
+              "shape": "layered",
+              "tasks": 98304,
+              "workers": 4,
+              "work": 64,
+              "seconds": 0.0170106,
+              "tasksPerSecond": 5778990.0,
+              "peakRssBytes": 11419648,
+              "mismatches": 0
+            }
+          ],
+          "medianTasksPerSecond": 5771500.0,
+          "medianPeakRssBytes": 11419648
+        }
+      }
+    }
+  ]
+}

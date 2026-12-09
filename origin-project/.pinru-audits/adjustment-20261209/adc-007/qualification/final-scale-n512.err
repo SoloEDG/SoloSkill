@@ -1,0 +1,24 @@
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:31: RuntimeWarning: divide by zero encountered in matmul
+  a = np.concatenate([np.tanh(x[i:i + microbatch] @ w[:d * h].reshape(h, d).T + w[d * h:d * h + h])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:31: RuntimeWarning: overflow encountered in matmul
+  a = np.concatenate([np.tanh(x[i:i + microbatch] @ w[:d * h].reshape(h, d).T + w[d * h:d * h + h])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:31: RuntimeWarning: invalid value encountered in matmul
+  a = np.concatenate([np.tanh(x[i:i + microbatch] @ w[:d * h].reshape(h, d).T + w[d * h:d * h + h])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:33: RuntimeWarning: divide by zero encountered in matmul
+  logits = a @ a.T / temperature
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:33: RuntimeWarning: overflow encountered in matmul
+  logits = a @ a.T / temperature
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:33: RuntimeWarning: invalid value encountered in matmul
+  logits = a @ a.T / temperature
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:43: RuntimeWarning: divide by zero encountered in matmul
+  da = (ds + ds.T) @ a / temperature
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:43: RuntimeWarning: overflow encountered in matmul
+  da = (ds + ds.T) @ a / temperature
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:43: RuntimeWarning: invalid value encountered in matmul
+  da = (ds + ds.T) @ a / temperature
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:46: RuntimeWarning: divide by zero encountered in matmul
+  grad[:d * h] = (dz.T @ x).reshape(-1)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:46: RuntimeWarning: overflow encountered in matmul
+  grad[:d * h] = (dz.T @ x).reshape(-1)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/probe.py:46: RuntimeWarning: invalid value encountered in matmul
+  grad[:d * h] = (dz.T @ x).reshape(-1)

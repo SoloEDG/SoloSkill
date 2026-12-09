@@ -1,0 +1,4 @@
+<stdin>:2: RuntimeWarning: divide by zero encountered in matmul
+<stdin>:2: RuntimeWarning: overflow encountered in matmul
+<stdin>:2: RuntimeWarning: invalid value encountered in matmul
+numpy 2.0.2 min 8.0 max 8.0 finite True

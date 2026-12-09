@@ -1,0 +1,355 @@
+{
+  "method": "7 process repeats, each 3 warmups and 11 measurements per size",
+  "runs": [
+    [
+      {
+        "goal": "G8",
+        "rows": 1,
+        "wallMedianMs": 0.513959,
+        "gpuMedianMs": 0.02750000021,
+        "maxScaledError": 1.911603867e-07,
+        "logicalBytes": 8704
+      },
+      {
+        "goal": "G8",
+        "rows": 2,
+        "wallMedianMs": 0.273958,
+        "gpuMedianMs": 0.02649999988,
+        "maxScaledError": 3.529116648e-07,
+        "logicalBytes": 9088
+      },
+      {
+        "goal": "G8",
+        "rows": 4,
+        "wallMedianMs": 0.3585,
+        "gpuMedianMs": 0.026875,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 9856
+      },
+      {
+        "goal": "G8",
+        "rows": 8,
+        "wallMedianMs": 0.231167,
+        "gpuMedianMs": 0.0266666666,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 11392
+      },
+      {
+        "goal": "G8",
+        "rows": 16,
+        "wallMedianMs": 0.237042,
+        "gpuMedianMs": 0.026875,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 14464
+      },
+      {
+        "goal": "G8",
+        "rows": 32,
+        "wallMedianMs": 0.5525,
+        "gpuMedianMs": 0.03479166662,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 20608
+      }
+    ],
+    [
+      {
+        "goal": "G8",
+        "rows": 1,
+        "wallMedianMs": 0.361916,
+        "gpuMedianMs": 0.02337499973,
+        "maxScaledError": 1.911603867e-07,
+        "logicalBytes": 8704
+      },
+      {
+        "goal": "G8",
+        "rows": 2,
+        "wallMedianMs": 0.220125,
+        "gpuMedianMs": 0.02545833286,
+        "maxScaledError": 3.529116648e-07,
+        "logicalBytes": 9088
+      },
+      {
+        "goal": "G8",
+        "rows": 4,
+        "wallMedianMs": 0.23325,
+        "gpuMedianMs": 0.02637500074,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 9856
+      },
+      {
+        "goal": "G8",
+        "rows": 8,
+        "wallMedianMs": 0.218583,
+        "gpuMedianMs": 0.0253749995,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 11392
+      },
+      {
+        "goal": "G8",
+        "rows": 16,
+        "wallMedianMs": 0.230208,
+        "gpuMedianMs": 0.02637499983,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 14464
+      },
+      {
+        "goal": "G8",
+        "rows": 32,
+        "wallMedianMs": 0.239834,
+        "gpuMedianMs": 0.0277500003,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 20608
+      }
+    ],
+    [
+      {
+        "goal": "G8",
+        "rows": 1,
+        "wallMedianMs": 0.218417,
+        "gpuMedianMs": 0.02250000034,
+        "maxScaledError": 1.911603867e-07,
+        "logicalBytes": 8704
+      },
+      {
+        "goal": "G8",
+        "rows": 2,
+        "wallMedianMs": 0.228334,
+        "gpuMedianMs": 0.02491666601,
+        "maxScaledError": 3.529116648e-07,
+        "logicalBytes": 9088
+      },
+      {
+        "goal": "G8",
+        "rows": 4,
+        "wallMedianMs": 0.234792,
+        "gpuMedianMs": 0.02608333307,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 9856
+      },
+      {
+        "goal": "G8",
+        "rows": 8,
+        "wallMedianMs": 0.2205,
+        "gpuMedianMs": 0.02541666709,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 11392
+      },
+      {
+        "goal": "G8",
+        "rows": 16,
+        "wallMedianMs": 0.214292,
+        "gpuMedianMs": 0.02574999962,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 14464
+      },
+      {
+        "goal": "G8",
+        "rows": 32,
+        "wallMedianMs": 0.233125,
+        "gpuMedianMs": 0.02624999979,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 20608
+      }
+    ],
+    [
+      {
+        "goal": "G8",
+        "rows": 1,
+        "wallMedianMs": 0.217917,
+        "gpuMedianMs": 0.02087499979,
+        "maxScaledError": 1.911603867e-07,
+        "logicalBytes": 8704
+      },
+      {
+        "goal": "G8",
+        "rows": 2,
+        "wallMedianMs": 0.220209,
+        "gpuMedianMs": 0.02337499973,
+        "maxScaledError": 3.529116648e-07,
+        "logicalBytes": 9088
+      },
+      {
+        "goal": "G8",
+        "rows": 4,
+        "wallMedianMs": 0.219209,
+        "gpuMedianMs": 0.02349999977,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 9856
+      },
+      {
+        "goal": "G8",
+        "rows": 8,
+        "wallMedianMs": 0.22,
+        "gpuMedianMs": 0.02345833309,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 11392
+      },
+      {
+        "goal": "G8",
+        "rows": 16,
+        "wallMedianMs": 0.209041,
+        "gpuMedianMs": 0.02366666649,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 14464
+      },
+      {
+        "goal": "G8",
+        "rows": 32,
+        "wallMedianMs": 0.210416,
+        "gpuMedianMs": 0.02300000051,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 20608
+      }
+    ],
+    [
+      {
+        "goal": "G8",
+        "rows": 1,
+        "wallMedianMs": 0.221833,
+        "gpuMedianMs": 0.02233333362,
+        "maxScaledError": 1.911603867e-07,
+        "logicalBytes": 8704
+      },
+      {
+        "goal": "G8",
+        "rows": 2,
+        "wallMedianMs": 0.225125,
+        "gpuMedianMs": 0.02570833294,
+        "maxScaledError": 3.529116648e-07,
+        "logicalBytes": 9088
+      },
+      {
+        "goal": "G8",
+        "rows": 4,
+        "wallMedianMs": 0.231041,
+        "gpuMedianMs": 0.02629166738,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 9856
+      },
+      {
+        "goal": "G8",
+        "rows": 8,
+        "wallMedianMs": 0.233,
+        "gpuMedianMs": 0.02624999979,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 11392
+      },
+      {
+        "goal": "G8",
+        "rows": 16,
+        "wallMedianMs": 0.224417,
+        "gpuMedianMs": 0.02616666643,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 14464
+      },
+      {
+        "goal": "G8",
+        "rows": 32,
+        "wallMedianMs": 0.198875,
+        "gpuMedianMs": 0.01516666634,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 20608
+      }
+    ],
+    [
+      {
+        "goal": "G8",
+        "rows": 1,
+        "wallMedianMs": 0.214167,
+        "gpuMedianMs": 0.01400000019,
+        "maxScaledError": 1.911603867e-07,
+        "logicalBytes": 8704
+      },
+      {
+        "goal": "G8",
+        "rows": 2,
+        "wallMedianMs": 0.214834,
+        "gpuMedianMs": 0.0253750004,
+        "maxScaledError": 3.529116648e-07,
+        "logicalBytes": 9088
+      },
+      {
+        "goal": "G8",
+        "rows": 4,
+        "wallMedianMs": 0.23525,
+        "gpuMedianMs": 0.02620833311,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 9856
+      },
+      {
+        "goal": "G8",
+        "rows": 8,
+        "wallMedianMs": 0.232042,
+        "gpuMedianMs": 0.02637499983,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 11392
+      },
+      {
+        "goal": "G8",
+        "rows": 16,
+        "wallMedianMs": 0.233166,
+        "gpuMedianMs": 0.02654166656,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 14464
+      },
+      {
+        "goal": "G8",
+        "rows": 32,
+        "wallMedianMs": 0.210667,
+        "gpuMedianMs": 0.01549999979,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 20608
+      }
+    ],
+    [
+      {
+        "goal": "G8",
+        "rows": 1,
+        "wallMedianMs": 0.224584,
+        "gpuMedianMs": 0.0221249993,
+        "maxScaledError": 1.911603867e-07,
+        "logicalBytes": 8704
+      },
+      {
+        "goal": "G8",
+        "rows": 2,
+        "wallMedianMs": 0.234209,
+        "gpuMedianMs": 0.02674999996,
+        "maxScaledError": 3.529116648e-07,
+        "logicalBytes": 9088
+      },
+      {
+        "goal": "G8",
+        "rows": 4,
+        "wallMedianMs": 0.235459,
+        "gpuMedianMs": 0.02662499992,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 9856
+      },
+      {
+        "goal": "G8",
+        "rows": 8,
+        "wallMedianMs": 0.229042,
+        "gpuMedianMs": 0.02654166656,
+        "maxScaledError": 3.876260142e-07,
+        "logicalBytes": 11392
+      },
+      {
+        "goal": "G8",
+        "rows": 16,
+        "wallMedianMs": 0.220125,
+        "gpuMedianMs": 0.025166667,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 14464
+      },
+      {
+        "goal": "G8",
+        "rows": 32,
+        "wallMedianMs": 0.22025,
+        "gpuMedianMs": 0.02662499992,
+        "maxScaledError": 5.302714788e-07,
+        "logicalBytes": 20608
+      }
+    ]
+  ]
+}

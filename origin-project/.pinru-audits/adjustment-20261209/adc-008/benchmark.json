@@ -1,0 +1,319 @@
+{
+  "generatedAt": "2026-12-09T05:03:03.941428+00:00",
+  "reports": [
+    {
+      "status": "measured",
+      "schemaVersion": 1,
+      "backend": "cpu",
+      "device": "arm64",
+      "compiler": "21.0.0 (clang-2100.1.1.101)",
+      "os": "Darwin 25.5.0",
+      "seed": 20261209,
+      "warmups": 3,
+      "repeats": 11,
+      "timingScope": "CPU kernel wall time; allocation excluded",
+      "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+      "results": [
+        {
+          "m": 32,
+          "k": 64,
+          "n": 48,
+          "valid": true,
+          "checksum": 1545.434675,
+          "unfused": {
+            "samplesMs": [
+              0.024833,
+              0.024083,
+              0.024125,
+              0.024083,
+              0.024708,
+              0.02425,
+              0.024083,
+              0.024584,
+              0.024084,
+              0.024166,
+              0.024084
+            ],
+            "medianMs": 0.024125,
+            "bufferBytes": 39104,
+            "passes": 3,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07
+          },
+          "fused": {
+            "samplesMs": [
+              0.021417,
+              0.021542,
+              0.021583,
+              0.020041,
+              0.018041,
+              0.018041,
+              0.018125,
+              0.018041,
+              0.017958,
+              0.018042,
+              0.017959
+            ],
+            "medianMs": 0.018042,
+            "bufferBytes": 26816,
+            "passes": 1,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07
+          }
+        },
+        {
+          "m": 127,
+          "k": 65,
+          "n": 131,
+          "valid": true,
+          "checksum": 18395.84805,
+          "unfused": {
+            "samplesMs": [
+              0.189833,
+              0.1905,
+              0.1905,
+              0.190708,
+              0.190584,
+              0.190625,
+              0.19075,
+              0.190708,
+              0.190666,
+              0.17275,
+              0.164292
+            ],
+            "medianMs": 0.190584,
+            "bufferBytes": 267248,
+            "passes": 3,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07
+          },
+          "fused": {
+            "samplesMs": [
+              0.139167,
+              0.139958,
+              0.139875,
+              0.139667,
+              0.139792,
+              0.139542,
+              0.14,
+              0.139917,
+              0.139917,
+              0.139959,
+              0.139667
+            ],
+            "medianMs": 0.139875,
+            "bufferBytes": 134152,
+            "passes": 1,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07
+          }
+        },
+        {
+          "m": 256,
+          "k": 256,
+          "n": 256,
+          "valid": true,
+          "checksum": 139449.0258,
+          "unfused": {
+            "samplesMs": [
+              1.436833,
+              1.437,
+              1.438667,
+              1.403833,
+              1.348,
+              1.347708,
+              1.347792,
+              1.332125,
+              1.283792,
+              1.287209,
+              1.284958
+            ],
+            "medianMs": 1.347792,
+            "bufferBytes": 1311744,
+            "passes": 3,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06
+          },
+          "fused": {
+            "samplesMs": [
+              1.185792,
+              1.192625,
+              1.173709,
+              1.140875,
+              1.131292,
+              1.134375,
+              1.145125,
+              1.128959,
+              1.110917,
+              1.101875,
+              1.100584
+            ],
+            "medianMs": 1.134375,
+            "bufferBytes": 787456,
+            "passes": 1,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06
+          }
+        }
+      ],
+      "processPeakRssBytes": 7716864
+    },
+    {
+      "status": "measured",
+      "schemaVersion": 1,
+      "backend": "metal",
+      "device": "Apple M4",
+      "compiler": "21.0.0 (clang-2100.1.1.101)",
+      "os": "Darwin 25.5.0",
+      "seed": 20261209,
+      "warmups": 3,
+      "repeats": 11,
+      "timingScope": "GPU command buffer; uploads, compilation and readback excluded",
+      "memoryScope": "logical tensor buffer bytes per execution, not allocator peak; reference excluded",
+      "results": [
+        {
+          "m": 32,
+          "k": 64,
+          "n": 48,
+          "valid": true,
+          "checksum": 1545.434675,
+          "unfused": {
+            "samplesMs": [
+              0.02937500039,
+              0.02962500002,
+              0.02375000031,
+              0.0292499999,
+              0.02399999994,
+              0.02941666662,
+              0.02374999985,
+              0.02925000035,
+              0.02375000031,
+              0.0238749999,
+              0.5260833336
+            ],
+            "medianMs": 0.0292499999,
+            "bufferBytes": 39104,
+            "passes": 3,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07
+          },
+          "fused": {
+            "samplesMs": [
+              0.02362500027,
+              0.02987499965,
+              0.02362499981,
+              0.03000000015,
+              0.02337499973,
+              0.02037500008,
+              0.02354166645,
+              0.03045833319,
+              0.02350000022,
+              0.02962500002,
+              0.02337499973
+            ],
+            "medianMs": 0.02362499981,
+            "bufferBytes": 26816,
+            "passes": 1,
+            "maxAbsError": 1.983366209e-06,
+            "maxScaledError": 7.50633284e-07
+          }
+        },
+        {
+          "m": 127,
+          "k": 65,
+          "n": 131,
+          "valid": true,
+          "checksum": 18395.84805,
+          "unfused": {
+            "samplesMs": [
+              0.02524999991,
+              0.02962500002,
+              0.0329999998,
+              0.0246249997,
+              0.02941666662,
+              0.0246249997,
+              0.03320833321,
+              0.02445833297,
+              0.02949999998,
+              0.02454166679,
+              0.03225
+            ],
+            "medianMs": 0.02941666662,
+            "bufferBytes": 267248,
+            "passes": 3,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07
+          },
+          "fused": {
+            "samplesMs": [
+              0.02337500018,
+              0.02349999977,
+              0.02350000022,
+              0.02349999977,
+              0.02350000022,
+              0.02350000022,
+              0.0203333334,
+              0.02683333332,
+              0.02029166671,
+              0.02600000016,
+              0.02291666669
+            ],
+            "medianMs": 0.02349999977,
+            "bufferBytes": 134152,
+            "passes": 1,
+            "maxAbsError": 3.348867367e-06,
+            "maxScaledError": 9.375541095e-07
+          }
+        },
+        {
+          "m": 256,
+          "k": 256,
+          "n": 256,
+          "valid": true,
+          "checksum": 139449.0258,
+          "unfused": {
+            "samplesMs": [
+              0.2381666663,
+              0.2317916669,
+              0.22975,
+              0.2325833334,
+              1.7195,
+              0.2807083333,
+              0.2269166666,
+              0.2317083331,
+              0.347875,
+              0.50375,
+              0.2465416669
+            ],
+            "medianMs": 0.2381666663,
+            "bufferBytes": 1311744,
+            "passes": 3,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06
+          },
+          "fused": {
+            "samplesMs": [
+              0.2297083333,
+              0.2204166667,
+              0.2232500001,
+              0.2212499999,
+              0.2226250003,
+              0.2182916664,
+              0.2187499999,
+              0.2207500002,
+              0.2170833332,
+              0.2267916666,
+              0.8343749996
+            ],
+            "medianMs": 0.2212499999,
+            "bufferBytes": 787456,
+            "passes": 1,
+            "maxAbsError": 1.388503919e-05,
+            "maxScaledError": 3.698620273e-06
+          }
+        }
+      ],
+      "processPeakRssBytes": 16973824
+    }
+  ]
+}

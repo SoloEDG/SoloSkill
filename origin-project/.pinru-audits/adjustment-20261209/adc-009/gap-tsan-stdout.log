@@ -1,0 +1,2 @@
+G1 child_depends_on_parent: first_steal=1 got=1 ready=0
+G9 two_producers: accepted=10000 drained=5510 duplicates=0 invalid=0 missing=4490

@@ -1,0 +1,97 @@
+
+> adc-007@1.0.0 test:native
+> python3 -m unittest discover -s native
+
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
+
+> adc-007@1.0.0 benchmark
+> python3 native/benchmark.py
+
+{
+  "schema": 1,
+  "engine": "Python standard library CPU float64, dense tanh + linear, synchronous SGD",
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "workload": {
+    "samples": 129,
+    "inputs": 8,
+    "hidden": 12,
+    "microbatch": 16,
+    "seed_parameters": 7,
+    "seed_samples": 19,
+    "learning_rate": 0.03
+  },
+  "measurement": {
+    "wall_ms": [
+      2.642,
+      2.233916,
+      2.285625,
+      3.803792,
+      3.134,
+      4.621417,
+      2.723125
+    ],
+    "median_wall_ms": 2.723125,
+    "python_traced_peak_bytes": 24088,
+    "python_traced_peak_samples_bytes": [
+      22976,
+      24088,
+      22896,
+      22896,
+      22896,
+      22896,
+      22896
+    ],
+    "memory_scope": "Python allocations of one train_step including returned outputs; excludes interpreter, input and initial parameters; measured separately from wall clock"
+  },
+  "reference_max_abs_error": {
+    "outputs": 5.551115123125783e-17,
+    "gradients": 2.0816681711721685e-17,
+    "parameters": 8.673617379884035e-19
+  },
+  "loss_abs_error": 1.3877787807814457e-17,
+  "source_sha256": {
+    "training.py": "b67b5eba02b44e0010cfa35676d76553eb2b46ebb6c27c8d97ebd57de6f73b88",
+    "benchmark.py": "c74178702cd4c76539c6987b28daf488e91bfc14f45eefc52551042d7b738c96"
+  }
+}
+
+> adc-007@1.0.0 typecheck
+> tsc --noEmit
+
+
+> adc-007@1.0.0 test
+> tsx --test src/domain.test.ts
+
+✔ pipeline respects stage dependency and increasing microbatch count (0.429666ms)
+✔ tail idle is measured after final completion and device sharing serializes (0.090708ms)
+✔ rejects invalid simulator inputs (0.11975ms)
+✔ rejects derived numerical overflow instead of exporting Infinity/NaN (0.07375ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.276792
+
+> adc-007@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1743 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.49 kB │ gzip:  0.35 kB
+dist/assets/index-CVm6FFaf.css   17.64 kB │ gzip:  4.80 kB
+dist/assets/index-yY_v523q.js   233.91 kB │ gzip: 74.06 kB
+✓ built in 731ms

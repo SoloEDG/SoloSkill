@@ -1,0 +1,6 @@
+burst 1 p95 median ms 28.295458 throughput/s 3905.495074 owned Metal peak [8704]
+burst 16 p95 median ms 1.707 throughput/s 35428.03431 owned Metal peak [14464]
+sparse 1 p95 median ms 1.078875 throughput/s 1024.819856 owned Metal peak [8704]
+sparse 16 p95 median ms 1.057542 throughput/s 1024.642656 owned Metal peak [14464]
+verified burst max error 7.62599518e-07
+verified sparse max error 5.302714784e-07

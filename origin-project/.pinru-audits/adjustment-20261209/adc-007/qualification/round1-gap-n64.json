@@ -1,0 +1,24 @@
+{
+  "round": "gap",
+  "workload": {
+    "round": "gap",
+    "n": 64,
+    "microbatch": 7,
+    "repeat": 3
+  },
+  "observations": {
+    "baseline_keys": [
+      "loss",
+      "outputs",
+      "gradients",
+      "parameters",
+      "sample_ids",
+      "microbatches"
+    ],
+    "baseline_loss": 0.040330174153473466,
+    "g2_loss": 4.17215239604553,
+    "g2_grad_max_abs_from_baseline": 0.10651651978750469,
+    "g9_grad_max_abs_from_baseline": 0.07070250722422411,
+    "g9_max_sample_grad_norm": 1.3778482736139173
+  }
+}

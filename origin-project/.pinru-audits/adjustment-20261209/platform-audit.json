@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "platform": "https://solo2.jzxhnh.com/app",
+  "method": "已登录Chrome，通过可见列表与详情页只读核查",
+  "coverage": {
+    "listPages": 8,
+    "uniqueListRows": 794,
+    "discardedListRows": 71,
+    "todayFullDetails": 12,
+    "historicalFullBodySemanticDedup": "pending：其余历史只读列表摘要，不能据此称794篇全文已查重"
+  },
+  "today": [
+    {
+      "id": 52544,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52544",
+      "status": "已废弃",
+      "reason": "P7 缺少可观察现象；P8/P9待取证，不作为处置依据",
+      "localBankNumber": 1053
+    },
+    {
+      "id": 52545,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52545",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1054
+    },
+    {
+      "id": 52546,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52546",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1055
+    },
+    {
+      "id": 52547,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52547",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1056
+    },
+    {
+      "id": 52548,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52548",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1058
+    },
+    {
+      "id": 52549,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52549",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1059
+    },
+    {
+      "id": 52550,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52550",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1060
+    },
+    {
+      "id": 52551,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52551",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1061
+    },
+    {
+      "id": 52552,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52552",
+      "status": "已废弃",
+      "reason": "A-5：与52544公共长片段重复，要求更换目标，改写措辞无效",
+      "localBankNumber": 1062
+    },
+    {
+      "id": 52939,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52939",
+      "status": "待质检",
+      "project": "adc-006",
+      "verdict": "尚无通过结论"
+    },
+    {
+      "id": 52940,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52940",
+      "status": "待质检",
+      "project": "adc-006",
+      "verdict": "尚无通过结论"
+    },
+    {
+      "id": 52941,
+      "url": "https://solo2.jzxhnh.com/app/submissions/52941",
+      "status": "待质检",
+      "project": "adc-006",
+      "verdict": "尚无通过结论"
+    }
+  ],
+  "platformMutations": false
+}

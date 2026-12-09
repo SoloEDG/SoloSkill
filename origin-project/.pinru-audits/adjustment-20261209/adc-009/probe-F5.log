@@ -1,0 +1,4 @@
+command: native/runner yield-work 10 1 4 0
+exit: 1
+stdout: 
+stderr: unsupported mode or serial thieves

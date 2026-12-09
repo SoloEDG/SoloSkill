@@ -1,0 +1,4 @@
+
+> adc-010@1.0.0 typecheck
+> tsc --noEmit
+

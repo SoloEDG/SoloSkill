@@ -1,0 +1,54 @@
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:56: RuntimeWarning: divide by zero encountered in matmul
+  acts.append(np.tanh(acts[-1] @ w.T + b))
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:56: RuntimeWarning: overflow encountered in matmul
+  acts.append(np.tanh(acts[-1] @ w.T + b))
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:56: RuntimeWarning: invalid value encountered in matmul
+  acts.append(np.tanh(acts[-1] @ w.T + b))
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:69: RuntimeWarning: divide by zero encountered in matmul
+  pred = top @ head + out_bias
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:69: RuntimeWarning: overflow encountered in matmul
+  pred = top @ head + out_bias
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:69: RuntimeWarning: invalid value encountered in matmul
+  pred = top @ head + out_bias
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:73: RuntimeWarning: divide by zero encountered in matmul
+  head_grad = top.T @ dy
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:73: RuntimeWarning: overflow encountered in matmul
+  head_grad = top.T @ dy
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:73: RuntimeWarning: invalid value encountered in matmul
+  head_grad = top.T @ dy
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:82: RuntimeWarning: divide by zero encountered in matmul
+  grad_w[j] = dz.T @ acts[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:82: RuntimeWarning: overflow encountered in matmul
+  grad_w[j] = dz.T @ acts[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:82: RuntimeWarning: invalid value encountered in matmul
+  grad_w[j] = dz.T @ acts[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:84: RuntimeWarning: divide by zero encountered in matmul
+  backward = dz @ weights[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:84: RuntimeWarning: overflow encountered in matmul
+  backward = dz @ weights[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:84: RuntimeWarning: invalid value encountered in matmul
+  backward = dz @ weights[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:64: RuntimeWarning: divide by zero encountered in matmul
+  top = np.tanh(top @ w.T + b)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:64: RuntimeWarning: overflow encountered in matmul
+  top = np.tanh(top @ w.T + b)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:64: RuntimeWarning: invalid value encountered in matmul
+  top = np.tanh(top @ w.T + b)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:91: RuntimeWarning: divide by zero encountered in matmul
+  local.append(np.tanh(local[-1] @ weights[j].T + biases[j]))
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:91: RuntimeWarning: overflow encountered in matmul
+  local.append(np.tanh(local[-1] @ weights[j].T + biases[j]))
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:91: RuntimeWarning: invalid value encountered in matmul
+  local.append(np.tanh(local[-1] @ weights[j].T + biases[j]))
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:95: RuntimeWarning: divide by zero encountered in matmul
+  grad_w[j] = dz.T @ local[j-start]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:95: RuntimeWarning: overflow encountered in matmul
+  grad_w[j] = dz.T @ local[j-start]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:95: RuntimeWarning: invalid value encountered in matmul
+  grad_w[j] = dz.T @ local[j-start]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:97: RuntimeWarning: divide by zero encountered in matmul
+  backward = dz @ weights[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:97: RuntimeWarning: overflow encountered in matmul
+  backward = dz @ weights[j]
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-007/qualification/next_probe.py:97: RuntimeWarning: invalid value encountered in matmul
+  backward = dz @ weights[j]

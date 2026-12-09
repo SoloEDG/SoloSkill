@@ -1,0 +1,637 @@
+{
+  "project": "adc-007",
+  "status": "research_register_superseded_by_external_draft",
+  "requested": {
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
+  },
+  "qualified_count": 0,
+  "capacity_shortfall": "15个不同研究目标中0个已证明H3/P6，F4/F5最简正确实现很可能足够；不得认定已满足15条困难题容量。",
+  "candidates": [
+    {
+      "id": "G1",
+      "category": "0-1代码生成",
+      "goal": "全局批统计归一化层在流水线微批训练中的前反向等价",
+      "actual_baseline_gap": "现有隐藏层只有tanh，无法训练依赖整批统计的网络",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "整批收集后统一计算",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "统计同步与缓存占用的交点",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G2",
+      "category": "0-1代码生成",
+      "goal": "跨微批正负样本对的对比学习梯度",
+      "actual_baseline_gap": "当前逐样本MSE，无跨样本目标",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "保留全部嵌入构造完整相似矩阵",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "矩阵分块下梯度数值和内存增长",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G3",
+      "category": "0-1代码生成",
+      "goal": "流水线共享参数多次使用时合并完整反向贡献",
+      "actual_baseline_gap": "当前两层参数无共享",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "单份参数引用与贡献累加",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "多路径共享权重反向顺序和缓存成本",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G4",
+      "category": "0-1代码生成",
+      "goal": "不同分段下随机失活训练的逐步数值一致性",
+      "actual_baseline_gap": "无随机训练层，种子只用于生成数据",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "按样本和训练步固定随机序列",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "重算时随机状态与吞吐的耦合",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G5",
+      "category": "0-1代码生成",
+      "goal": "深层密集训练的受限激活重算",
+      "actual_baseline_gap": "仅单隐藏层，无重算执行",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "整步重跑前向或保存全部激活",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "不同深度下内存峰值与实际重算代价",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G6",
+      "category": "0-1代码生成",
+      "goal": "低精度阶段边界传输时的训练误差反馈",
+      "actual_baseline_gap": "全部内存float64，无传输压缩",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "量化边界并保留全量误差残差",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "长轨迹收敛偏差和残差内存成本",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G7",
+      "category": "0-1代码生成",
+      "goal": "真实1F1B执行下参数版本与前反向一致",
+      "actual_baseline_gap": "模拟仅前向，真实训练串行同步",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "每个在途批保留全部权重副本",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "版本保留成本与同步参考偏差",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G8",
+      "category": "0-1代码生成",
+      "goal": "跨阶段梯度惩罚的二阶训练",
+      "actual_baseline_gap": "只有一阶MSE梯度",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "逐参数有限差分",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "二阶精度对扰动步长的敏感性及规模成本",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G9",
+      "category": "0-1代码生成",
+      "goal": "逐样本隐私裁剪后的密集训练更新",
+      "actual_baseline_gap": "当前直接全局累加一阶梯度",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "物化每样本所有参数梯度再裁剪",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "极值样本梯度范数和逐样本内存增长",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G10",
+      "category": "0-1代码生成",
+      "goal": "跨层残差连接的分段反向训练",
+      "actual_baseline_gap": "当前是单链两层，没有残差输入",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "保存所有节点值后反向遍历",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "长跳连活跃跨度下峰值和重算取舍",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F1",
+      "category": "Feature迭代",
+      "goal": "现有CPU微批训练内核批量化加速且保留float64参考",
+      "actual_baseline_gap": "当前Python嵌套标量循环",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "直接矩阵批量计算",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "小批调用成本与大批中间内存的实际交点",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F2",
+      "category": "Feature迭代",
+      "goal": "现有MSE训练扩展为多目标缺失标签的联合更新",
+      "actual_baseline_gap": "当前每个样本只有一个标量标签",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "各目标分别遍历后求和",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "稀疏标签目标归一化与共享主干开销",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F3",
+      "category": "Feature迭代",
+      "goal": "现有串行微批训练扩展为跨进程流水执行",
+      "actual_baseline_gap": "当前在单Python线程按批执行",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "进程队列传递全部激活和梯度",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "序列化成本是否超过并行收益及峰值复制",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F4",
+      "category": "Feature迭代",
+      "goal": "现有密集训练支持参数子集按训练阶段冻结和解冻",
+      "actual_baseline_gap": "目前一次SGD覆盖所有参数",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "更新时过滤参数掩码",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "该最简方案很可能完整满足，困难容量待否决",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F5",
+      "category": "Feature迭代",
+      "goal": "现有平方损失训练支持极端目标尺度的稳健可导损失",
+      "actual_baseline_gap": "当前平方损失会随巨大目标溢出",
+      "gapEvidence": {
+        "status": "pending",
+        "observed": "已运行基础训练与基准，仅能证实现有单隐藏层MSE流程；本候选专属输入/参考尚未建立。源码支持缺口判断，不能替代运行验证"
+      },
+      "simplest_solution": "逐元素稳定损失及解析导数",
+      "performance_budget_source": {
+        "status": "pending",
+        "available_baseline": "benchmark.log / large-mb1.json / large-mb64.json",
+        "limitation": "现有工作负载不含新增语义，不可直接作为该题预算。需先建立同语义最简参考并测量，不设任意数字"
+      },
+      "static_unknown": "极值覆盖与正常区间梯度误差；可能只是常规实现",
+      "probe_plan": [
+        "建立同语义最简参考和代表负载，测数值/内存/墙钟",
+        "依据首轮瓶颈选择执行策略，复测独立负载与极值/空边界"
+      ],
+      "dedup": {
+        "status": "pending full-bank semantic review",
+        "nearby_history": [
+          1083,
+          1084,
+          1086,
+          1089,
+          1094,
+          1144,
+          1146,
+          1153
+        ],
+        "note": "排除普通分批归约、检查点保存/迁移、运行历史及事件报表目标；本表仅研究槽位，主控尚须核对全部历史和同批"
+      },
+      "H3": "unproven",
+      "P6": "not run",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    }
+  ],
+  "draftPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/adc-007_提示词_1209.md",
+    "sha256": "d8c0750ace4b0905631bc6f9fd5059ea16f90671e96c74f66719c0e005d906ac",
+    "status": "root_full_draft_pending_qualification",
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
+  },
+  "qualifiedCount": 0
+}

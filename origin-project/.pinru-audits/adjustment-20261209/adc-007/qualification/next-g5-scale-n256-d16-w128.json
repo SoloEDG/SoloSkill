@@ -1,0 +1,43 @@
+{
+  "goal": "g5",
+  "round": "scale",
+  "workload": {
+    "goal": "g5",
+    "round": "scale",
+    "n": 256,
+    "microbatch": 31,
+    "width": 128,
+    "depth": 16,
+    "checkpoint": 4,
+    "repeat": 5
+  },
+  "observations": {
+    "full": {
+      "wall_ms": [
+        4.913958,
+        5.569833,
+        3.765666,
+        3.572958,
+        4.104791
+      ],
+      "median_wall_ms": 4.104791,
+      "python_traced_peak_bytes": 8585364
+    },
+    "checkpoint": {
+      "wall_ms": [
+        5.689625,
+        5.257125,
+        5.605333,
+        5.231167,
+        5.099208
+      ],
+      "median_wall_ms": 5.257125,
+      "python_traced_peak_bytes": 6487152
+    },
+    "full_retained_activation_bytes": 4210688,
+    "checkpoint_accounted_peak_activation_bytes": 1851392,
+    "loss_abs_error": 0.0,
+    "gradient_max_abs_error": 0.0,
+    "parameter_max_abs_error": 0.0
+  }
+}

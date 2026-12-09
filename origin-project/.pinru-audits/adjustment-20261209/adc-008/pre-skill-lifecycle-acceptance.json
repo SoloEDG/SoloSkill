@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-008",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "C/C++/Rust 极限性能优化",
+    "stack": "C++/Objective-C++ Metal + React/TypeScript",
+    "snapshotSha256": "ae66d18dddc6878da856327de06621cbc20e9e505bc96be09e3b7db776d15d9b",
+    "baselineRevision": "real-kernel-rebuild-20261209",
+    "capacityLog": ".pinru-audits/adc-008/capacity.md",
+    "fileInventory": [
+      ".gitignore",
+      "README.md",
+      "adc-008_提示词_1209.md",
+      "index.html",
+      "native/bench.mm",
+      "native/kernels.hpp",
+      "native/test-cpu.cpp",
+      "package-lock.json",
+      "package.json",
+      "public/benchmark.json",
+      "scripts/benchmark.py",
+      "scripts/build-native.sh",
+      "scripts/test-all.sh",
+      "scripts/test-native.py",
+      "src/App.tsx",
+      "src/domain.test.ts",
+      "src/domain.ts",
+      "src/main.tsx",
+      "src/style.css",
+      "tsconfig.json"
+    ],
+    "snapshotManifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/final-manifest.json"
+  },
+  "checks": [
+    {
+      "name": "rebuilt engineering verification",
+      "status": "passed",
+      "logs": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008",
+      "detail": "类型检查、领域测试、构建与各原生内核运行已完成；具体命令和覆盖见报告，不复用旧五标签巡检",
+      "command": "npm run test:all; npm run bench:native; npm test; npm run build",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/independent/check-final.log"
+    },
+    {
+      "name": "browser smoke",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/browser-smoke.json",
+      "detail": "四页面实际显示导出数据，关键交互检查；默认桌面窗口，非移动端验收"
+    },
+    {
+      "name": "new prompt P5 / P6",
+      "status": "pending",
+      "detail": "无合格正式新题及完整逐题解题轨迹"
+    },
+    {
+      "name": "platform full-body semantic dedup",
+      "status": "pending",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/platform-audit.json",
+      "detail": "794条列表摘要；今天12条完整详情；其余历史全文未逐篇核查"
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "e89ce5188d5fdedf48acebb5b9f899964de27b5c98fcb3ff0e657d0e3d77f474",
+    "beforeCount": 1142,
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterCount": 1202,
+    "tasks": "gen-01..gen-10, feature-01..feature-05",
+    "status": "withdrawn_baseline_rebuilt",
+    "platformHistory": "partial_read_only_coverage",
+    "promptSha256": "4c9411a9cdd518aec0a4e16b79072a98ddc7026c4bf20921efe0f816961e1607",
+    "archiveRange": "1158-1172",
+    "historicalPromptSha256": "4c9411a9cdd518aec0a4e16b79072a98ddc7026c4bf20921efe0f816961e1607",
+    "currentFileSha256": "2cff83457f72875fd906baabe89d12ccf027053574bad483ca5737519d9c5a97",
+    "statusUpdate": {
+      "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+      "beforeSha256": "00febb41535673864a76bd4a494a35f317c7c8099e14965194a1676196cde0cf",
+      "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+      "beforeCount": 1202,
+      "afterCount": 1202,
+      "appended": 0,
+      "changedStatusCount": 60,
+      "range": [
+        1143,
+        1202
+      ],
+      "status": "withdrawn_baseline_rebuilt",
+      "bodyAndHistoricalHashPreserved": true
+    }
+  },
+  "review": {
+    "scope": "旧题独立预审与新内核工程复核分别记录；工程复核不是题目P5/P6",
+    "independent": true,
+    "verdict": "old_tasks_withdrawn_new_tasks_pending",
+    "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/REPORT.md",
+    "engineeringReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/independent/REVIEW.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前融合基准只覆盖三种固定形状，图中连续算子一旦融合就无法为新形状判断寄存器压力是否抵消了内存流量收益。",
+      "promptSha256": "86700eac7c83e02d7c54b39f687281b2c74ad6d9783568537428dcb0122a1310",
+      "promptQuotes": [
+        "当前融合基准只覆盖三种固定形状，图中连续算子一旦融合就无法为新形状判断寄存器压力是否抵消了内存流量收益。请支持动态行列形状并逐形状显示候选延迟、资源估算和数值差异；形状尾部不足整块时输出仍须与未融合参考相符。比较小、中、大及非整除形状的运行时间与临时存储，并报告相对当前参考图的变化。每种形状的基准均须标出实际元素数量，尾部不整除时不能把缺失元素当作通过数值验证的输出。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与F2同目标，原寄存器/最近档前提不可信"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F2同目标，原寄存器/最近档前提不可信"
+    },
+    {
+      "id": "gen-02",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "融合前后目前只比较一个最终输出，连续多次舍入或激活边界附近的误差无法定位到产生差异的算子。",
+      "promptSha256": "2d2d64bf6ad7e0df3871dec0a4f2d360e7d5d67901b25c877dbe8fa1966c67be",
+      "promptQuotes": [
+        "融合前后目前只比较一个最终输出，连续多次舍入或激活边界附近的误差无法定位到产生差异的算子。请展示逐算子和最终输出的误差摘要，包含最大值与分位数；输入包含零点两侧近邻时不得因汇总平均掩盖错误。用不同动态形状重复比较融合和未融合数值，并测量差异扫描开销相对当前三形状基线。差异明细需保留输入形状和算子上下文；近零处的符号变化即使总体均值很小也要单独展示。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与F5逐算子误差定位同目标"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F5逐算子误差定位同目标"
+    },
+    {
+      "id": "gen-03",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前图只有固定的 GEMM、Bias、ReLU 链，候选融合无法说明减少中间读写后是否因寄存器占用使大形状变慢。",
+      "promptSha256": "8902557a227410a187922849683a2b72ef1dc837684cce80d46cff8feac7e037",
+      "promptQuotes": [
+        "当前图只有固定的 GEMM、Bias、ReLU 链，候选融合无法说明减少中间读写后是否因寄存器占用使大形状变慢。请允许选择连续子图并按形状生成候选成本报告；不相邻算子不能被描述为消除了中间写入。比较小形状与大形状的延迟、估算寄存器量和临时内存，确认每个候选输出与独立参考在既定误差范围内。候选收益应按实际连续覆盖范围统计，每个中间张量只能计算一次读写节省，分配资源按目标形状核算。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与F1连续子图融合同目标；原无真实融合"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F1连续子图融合同目标；原无真实融合"
+    },
+    {
+      "id": "gen-04",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "资源面板现在只给寄存器和 scratch 的单点估计，多个候选同时驻留时无法判断共享资源是否超过设备预算。",
+      "promptSha256": "eccae169a31634cdb3d1b8ec7d3adc654b16245f22ebd129a97c682e59c2a4d6",
+      "promptQuotes": [
+        "资源面板现在只给寄存器和 scratch 的单点估计，多个候选同时驻留时无法判断共享资源是否超过设备预算。请按候选组合报告资源总量和超限原因，预算不足的候选不得显示为可运行。用寄存器受限与共享内存受限两类配置比较可用候选数量、基准延迟与估算误差，并验证改变预算不影响候选数值结果。设备预算边界取值前后都要核验候选状态，超限原因需指明对应资源类别而非笼统标记失败。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与F3资源预算目标重复且原估算不可信"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F3资源预算目标重复且原估算不可信"
+    },
+    {
+      "id": "gen-05",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "现有基准每个形状只测一次，JIT 预热与偶发系统抖动会改变融合候选的排名。",
+      "promptSha256": "26944275b9a619f3ae072f9d56f1586bab28d844608c5245287873271a782b12",
+      "promptQuotes": [
+        "现有基准每个形状只测一次，JIT 预热与偶发系统抖动会改变融合候选的排名。请增加预热、重复样本和延迟分布展示，所有候选必须使用相同输入和测量轮次。用包含一次慢样本的固定运行核对中位数与尾延迟排序，并对比统计开销和当前单轮基线；融合前后的数值校验不能被计时样本筛选跳过。预热轮次不得混进正式样本，融合和参考执行必须共用输入数据并按同一有效样本集合计算排名。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "常规预热采样排序即可完成"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "常规预热采样排序即可完成"
+    },
+    {
+      "id": "gen-06",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "形状改变后当前候选仍沿用上一形状的寄存器估算，窄宽度与长行输入会得到误导性资源结论。",
+      "promptSha256": "ebca9a62dd49bec6bc70d3deeee11c9348849310424fa6ce2222004c3b464074",
+      "promptQuotes": [
+        "形状改变后当前候选仍沿用上一形状的寄存器估算，窄宽度与长行输入会得到误导性资源结论。请每个形状独立关联资源估算与实测结果；切回已见形状时摘要应与先前一致。比较相同元素总数但不同长宽比的输入，核对延迟、寄存器和 scratch 差异，并与同一形状未融合基准对照。长宽比改变但元素总数相同时仍应刷新资源报告，不得只用元素数缓存上一次形状的估算。形状报告还需列出行列维度。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "形状变更沿用旧寄存器估计的前提被反证"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "形状变更沿用旧寄存器估计的前提被反证"
+    },
+    {
+      "id": "gen-07",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "融合边界附近的浮点结果目前只有绝对误差一项，正负大值和接近零的结果无法区分相对偏差与符号翻转。",
+      "promptSha256": "508d9bafe2a0da41cc756fc8ceb9b6cddcef306bfacc0288059708a299bf089d",
+      "promptQuotes": [
+        "融合边界附近的浮点结果目前只有绝对误差一项，正负大值和接近零的结果无法区分相对偏差与符号翻转。请报告可复核的逐元素差异类别和通过状态；超出用户设定容差的候选不得参与性能推荐。使用含大值、接近零值和 ReLU 边界值的输入比较多种容差下的误差结论，并记录校验耗时与基线吞吐变化。参考与候选必须逐元素对应，容差改变只能改变校验结论，不能改写原始输出或性能样本。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "逐元素差异分类缺难度证据"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "逐元素差异分类缺难度证据"
+    },
+    {
+      "id": "gen-08",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前输出缓冲区大小按一个默认形状分配，运行更大形状时资源数据和结果校验可能仍引用旧尺寸。",
+      "promptSha256": "55246bc16df6697ea558aa3a357d291f95322e965563452599c116c36d449ae3",
+      "promptQuotes": [
+        "当前输出缓冲区大小按一个默认形状分配，运行更大形状时资源数据和结果校验可能仍引用旧尺寸。请确保输入形状、输出元素数、scratch 大小和校验样本来自同一运行配置；形状切换后旧基准不能混入新统计。比较连续小大形状切换与每形状独立运行的时间和内存峰值，校验所有输出摘要逐项一致。从大形状切换到小形状时旧缓冲长度不得残留，测量统计须仅关联当前图与当前输入。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "沿用旧缓冲尺寸的前提被反证"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "沿用旧缓冲尺寸的前提被反证"
+    },
+    {
+      "id": "gen-09",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前融合候选与运行结果没有绑定图版本，编辑算子顺序后旧延迟可能被展示为新图的性能。",
+      "promptSha256": "3bec670c8f69bb5e1332dfe7526e43b0815da984c11fae35fe083594e2e74545",
+      "promptQuotes": [
+        "当前融合候选与运行结果没有绑定图版本，编辑算子顺序后旧延迟可能被展示为新图的性能。请对图修改建立可追溯运行记录，候选、输入形状、数值检查和基准样本须属于同一图快照。连续修改后重载旧运行，比较保存和重载开销与重测基线耗时，并验证图摘要和输出误差没有串用。图版本改变后旧候选不能冒充新图结果，历史运行的图摘要、形状和误差明细应保持原样。原图摘要须能从历史记录中恢复。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "不存在图编辑入口且快照目标跨项目重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "不存在图编辑入口且快照目标跨项目重复"
+    },
+    {
+      "id": "gen-10",
+      "category": "0-1",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "融合实验以单个输出为前提，多个消费者共同读取中间值时删除中间结果会改变后续分支。",
+      "promptSha256": "3b61c67d4c78a0292511df30eb7b9d72f14f22f1abababdd31191b3946ec9503",
+      "promptQuotes": [
+        "融合实验以单个输出为前提，多个消费者共同读取中间值时删除中间结果会改变后续分支。请支持有分叉的计算图并标出每个中间结果的消费者；只有所有必要输出都保持等价的候选才可通过数值校验。用单消费者、双消费者与动态形状组合比较内存读写估算、执行延迟和每个分支输出误差，并测量图检查开销。分支输出任一校验失败时整体候选需标为未通过，不能只展示成功分支作为推荐依据。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "分支执行需新真实图与预算，旧题不足"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "分支执行需新真实图与预算，旧题不足"
+    },
+    {
+      "id": "feature-01",
+      "category": "Feature",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前融合开关只能处理整条固定图，用户不能限定只融合连续子图，也看不到候选之间的覆盖冲突。",
+      "promptSha256": "849f30bc11cbaa0f3b9cd34496f66fed79f4a1cf8b2706b55f55808b018a4455",
+      "promptQuotes": [
+        "当前融合开关只能处理整条固定图，用户不能限定只融合连续子图，也看不到候选之间的覆盖冲突。请增加可选融合区间并在计算图上展示每个候选实际覆盖的算子；重叠候选不能重复计入同一份收益。比较不同子图的动态形状延迟、寄存器估计和中间读写量，所有候选输出必须与原图对照。子图边界变化后不得重复扣减读写量，重叠区域的延迟数据须按同一形状独立测量。收益只按实际覆盖节点汇总。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与G3融合目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G3融合目标重复"
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "输入形状只能选预设小中大三档，生产输入中的不规则行数会落到最近档位而使用错误的性能结论。",
+      "promptSha256": "5095e1ccb610514fb9bfd5e181059f7a4882ed4f23e968b2806b1da840af6b81",
+      "promptQuotes": [
+        "输入形状只能选预设小中大三档，生产输入中的不规则行数会落到最近档位而使用错误的性能结论。请支持导入或编辑形状集合，并为每个具体形状单独保存延迟与资源结果。用整除和非整除的尾部形状比较测试耗时及结果完整性；形状列表增删后历史条目不得错配到其他输入。重复或相近形状都要保留各自输入标识，删除一项形状后剩余历史结果不能错位。异常输入要单独给出拒绝原因。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与G1形状目标重复，最近档前提不存在"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G1形状目标重复，最近档前提不存在"
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "资源估算未区分寄存器限制与共享内存限制，候选只显示一个总量，用户无法解释某些形状为何无法运行。",
+      "promptSha256": "33ffebdf0fc8bc42e4ec1beb3d9449f0a58fa1f596da1ce550d207510aa87616",
+      "promptQuotes": [
+        "资源估算未区分寄存器限制与共享内存限制，候选只显示一个总量，用户无法解释某些形状为何无法运行。请增加设备资源配置和逐项可用预算展示，候选超出任一预算时须显示对应原因。用分别受两种资源限制的形状比较可行候选和实测延迟，并验证设备预算变化不改变数值输出及参考误差。设备资源预算变化后需重核可行性，纯预算编辑不应让图输出与参考结果发生变化。预算边界场景也须展示可行性。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与G4资源预算目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G4资源预算目标重复"
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "基准对比当前只有浏览器 CPU 参考执行，用户无法导入真实 GPU 计时并区分来源。",
+      "promptSha256": "5ad6e5c5386f051fa8046b945464b342d49c06f15124ce578d8e24480f1d50b4",
+      "promptQuotes": [
+        "基准对比当前只有浏览器 CPU 参考执行，用户无法导入真实 GPU 计时并区分来源。请允许附加带设备、精度、形状与测量来源的外部样本；缺少关键来源字段的数据不得与本地模拟值合并排序。比较同形状本地与外部结果、报告样本量和延迟分布，并检查导入量较大时报告加载时间与数据完整性。外部计时值与本地计时值分别保留单位和设备来源，来源缺失的记录不能参与合并排行。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "导入校验和分组是常规方案"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "导入校验和分组是常规方案"
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature",
+      "subdirection": "C/C++/Rust 性能优化关联题材（当前实现为浏览器 CPU 参考，GPU 验收未满足）",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "融合前后只展示最终误差，用户希望把误差对照到图上出现差异的具体节点。",
+      "promptSha256": "7e77983771155f067ae1105f7864c8eb5522102ee4531c191fcdf1112b6aa5a9",
+      "promptQuotes": [
+        "融合前后只展示最终误差，用户希望把误差对照到图上出现差异的具体节点。请在每个算子输出处展示参考值与候选值差异，并支持按形状切换；分支图中的一个输出失败时整体候选不能标记通过。用多个输入形状和不同容差检查错误定位稳定性，确认误差面板增加后基准吞吐测量仍与未启用详细诊断的参考一致。定位误差的节点与最终差异须能互相回查，关闭详细诊断时仍要得到一致的候选正确性结论。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/historical/acceptance.json",
+        "reason": "与G2逐算子定位目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G2逐算子定位目标重复"
+    }
+  ],
+  "status": "baseline_rebuilt_old_tasks_withdrawn",
+  "newCapacity": {
+    "requested": {
+      "generation": 10,
+      "feature": 5,
+      "bug": 0
+    },
+    "qualifiedCount": 0,
+    "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/candidate-goals.json",
+    "status": "research_only_not_formal_prompts"
+  }
+}

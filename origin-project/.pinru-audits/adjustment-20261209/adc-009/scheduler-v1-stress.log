@@ -1,0 +1,62 @@
+Wed Dec  9 05:53:46 UTC 2026
+de9d68441d57f97c64a9bf3dee3d7a1af48512f820a0b1b322d04f33c9e63553  native/queue.hpp
+0e419f14cf708d00df793cdaa22fed8f1cc6256f968aa76b12860e7c1de4a683  native/scheduler.hpp
+c80ba09f2136689b9bcdf16ae10f770886c896125984dfbba4cd4b9535f3b1ee  native/scheduler-test.cpp
+f9e604e4c18e28a56595212a24dc5b6d9b510ed9998922e2aeb447a07da7b4e7  native/scheduler-runner.cpp
+a89919e36c17443790f2fcb58800900a1a5bb7701d54b2bc67a0fb11ef474df9  native/run.py
+b69b107bdb5c244936db3a2c21cfb70c65681742715d50c6ab6883f75ea74a81  public/native-results.json
+test-run=1
+shape=independent tasks=10000 workers=4 capacity=128 steals=3482 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3502 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=2
+shape=independent tasks=10000 workers=4 capacity=128 steals=2925 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3330 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=3
+shape=independent tasks=10000 workers=4 capacity=128 steals=3335 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3508 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=4
+shape=independent tasks=10000 workers=4 capacity=128 steals=3098 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3204 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=5
+shape=independent tasks=10000 workers=4 capacity=128 steals=3235 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3311 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=6
+shape=independent tasks=10000 workers=4 capacity=128 steals=3083 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3294 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=7
+shape=independent tasks=10000 workers=4 capacity=128 steals=3148 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3217 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=8
+shape=independent tasks=10000 workers=4 capacity=128 steals=3231 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3204 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=9
+shape=independent tasks=10000 workers=4 capacity=128 steals=3539 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3421 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+test-run=10
+shape=independent tasks=10000 workers=4 capacity=128 steals=3315 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3208 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+{"shape":"independent","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00450683,"cpuSeconds":0.026924,"tasksPerSecond":2.13853e+06,"p99ReadyToClaimUs":119.625,"peakRssBytes":3178496,"completed":9638,"cancelled":602,"rejected":0,"mismatches":0,"steals":3049,"checksum":"10733839878278199714","expectedChecksum":"10733839878278199714","exactOnce":true,"completedByWorker":[2721,2051,2547,2319]}
+{"shape":"independent","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00407254,"cpuSeconds":0.02229,"tasksPerSecond":2.36658e+06,"p99ReadyToClaimUs":98.333,"peakRssBytes":3145728,"completed":9638,"cancelled":602,"rejected":0,"mismatches":0,"steals":2900,"checksum":"10733839878278199714","expectedChecksum":"10733839878278199714","exactOnce":true,"completedByWorker":[2172,2102,2959,2405]}
+{"shape":"independent","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00376938,"cpuSeconds":0.021006,"tasksPerSecond":2.55692e+06,"p99ReadyToClaimUs":94.792,"peakRssBytes":3145728,"completed":9638,"cancelled":602,"rejected":0,"mismatches":0,"steals":2966,"checksum":"10733839878278199714","expectedChecksum":"10733839878278199714","exactOnce":true,"completedByWorker":[2201,3117,2025,2295]}
+{"shape":"independent","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00414962,"cpuSeconds":0.023638,"tasksPerSecond":2.32262e+06,"p99ReadyToClaimUs":95.083,"peakRssBytes":3145728,"completed":9638,"cancelled":602,"rejected":0,"mismatches":0,"steals":3118,"checksum":"10733839878278199714","expectedChecksum":"10733839878278199714","exactOnce":true,"completedByWorker":[2457,2665,2348,2168]}
+{"shape":"independent","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00393483,"cpuSeconds":0.023383,"tasksPerSecond":2.4494e+06,"p99ReadyToClaimUs":84.167,"peakRssBytes":3145728,"completed":9638,"cancelled":602,"rejected":0,"mismatches":0,"steals":2903,"checksum":"10733839878278199714","expectedChecksum":"10733839878278199714","exactOnce":true,"completedByWorker":[2639,2680,2008,2311]}
+{"shape":"tree","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00330421,"cpuSeconds":0.018669,"tasksPerSecond":2.1975e+06,"p99ReadyToClaimUs":92.584,"peakRssBytes":3620864,"completed":7261,"cancelled":2979,"rejected":0,"mismatches":0,"steals":2533,"checksum":"1646555546866812564","expectedChecksum":"1646555546866812564","exactOnce":true,"completedByWorker":[2087,1934,1614,1626]}
+{"shape":"tree","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00341187,"cpuSeconds":0.018022,"tasksPerSecond":2.12816e+06,"p99ReadyToClaimUs":99.917,"peakRssBytes":3588096,"completed":7261,"cancelled":2979,"rejected":0,"mismatches":0,"steals":2310,"checksum":"1646555546866812564","expectedChecksum":"1646555546866812564","exactOnce":true,"completedByWorker":[1792,1603,1944,1922]}
+{"shape":"tree","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.003091,"cpuSeconds":0.012995,"tasksPerSecond":2.34908e+06,"p99ReadyToClaimUs":92.542,"peakRssBytes":3637248,"completed":7261,"cancelled":2979,"rejected":0,"mismatches":0,"steals":2407,"checksum":"1646555546866812564","expectedChecksum":"1646555546866812564","exactOnce":true,"completedByWorker":[1870,1903,1607,1881]}
+{"shape":"tree","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00228629,"cpuSeconds":0.009132,"tasksPerSecond":3.17588e+06,"p99ReadyToClaimUs":51.584,"peakRssBytes":3571712,"completed":7261,"cancelled":2979,"rejected":0,"mismatches":0,"steals":2631,"checksum":"1646555546866812564","expectedChecksum":"1646555546866812564","exactOnce":true,"completedByWorker":[1014,2095,2169,1983]}
+{"shape":"tree","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00486333,"cpuSeconds":0.025828,"tasksPerSecond":1.49301e+06,"p99ReadyToClaimUs":137.625,"peakRssBytes":3620864,"completed":7261,"cancelled":2979,"rejected":0,"mismatches":0,"steals":2968,"checksum":"1646555546866812564","expectedChecksum":"1646555546866812564","exactOnce":true,"completedByWorker":[1903,1985,1663,1710]}
+{"shape":"layered","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.000688,"cpuSeconds":0.002631,"tasksPerSecond":168605,"p99ReadyToClaimUs":28.75,"peakRssBytes":3702784,"completed":116,"cancelled":10124,"rejected":0,"mismatches":0,"steals":45,"checksum":"15438841911866823309","expectedChecksum":"15438841911866823309","exactOnce":true,"completedByWorker":[44,30,18,24]}
+{"shape":"layered","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.000521834,"cpuSeconds":0.002276,"tasksPerSecond":222293,"p99ReadyToClaimUs":62.083,"peakRssBytes":3686400,"completed":116,"cancelled":10124,"rejected":0,"mismatches":0,"steals":41,"checksum":"15438841911866823309","expectedChecksum":"15438841911866823309","exactOnce":true,"completedByWorker":[30,30,49,7]}
+{"shape":"layered","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.00048375,"cpuSeconds":0.001866,"tasksPerSecond":239793,"p99ReadyToClaimUs":33.916,"peakRssBytes":3670016,"completed":116,"cancelled":10124,"rejected":0,"mismatches":0,"steals":33,"checksum":"15438841911866823309","expectedChecksum":"15438841911866823309","exactOnce":true,"completedByWorker":[52,16,15,33]}
+{"shape":"layered","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.000544708,"cpuSeconds":0.002189,"tasksPerSecond":212958,"p99ReadyToClaimUs":36.708,"peakRssBytes":3686400,"completed":116,"cancelled":10124,"rejected":0,"mismatches":0,"steals":35,"checksum":"15438841911866823309","expectedChecksum":"15438841911866823309","exactOnce":true,"completedByWorker":[26,19,30,41]}
+{"shape":"layered","tasks":10240,"workers":4,"capacity":128,"producers":4,"shortWork":0,"longWork":64,"cancelMod":17,"seed":1,"wallSeconds":0.000542625,"cpuSeconds":0.00217,"tasksPerSecond":213776,"p99ReadyToClaimUs":41.834,"peakRssBytes":3702784,"completed":116,"cancelled":10124,"rejected":0,"mismatches":0,"steals":21,"checksum":"15438841911866823309","expectedChecksum":"15438841911866823309","exactOnce":true,"completedByWorker":[16,15,23,62]}

@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 2,
+  "status": "engineering_baseline_ready_draft_prompts_pending_qualification",
+  "project": {
+    "id": "adc-010",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+    "stack": "Python 3 / NumPy Float64 CPU + React/TypeScript",
+    "snapshotSha256": "2914345d19cedf9bd05b26a6f21e6bc7ebdaaccff0aa636bb4d42211713be58b",
+    "baselineRevision": "workflow-expansion-20261209",
+    "capacityLog": ".pinru-audits/adc-010/capacity.md",
+    "fileInventory": [
+      ".gitignore",
+      "README.md",
+      "adc-010_提示词_1209.md",
+      "index.html",
+      "native/engine.py",
+      "native/requirements.txt",
+      "native/service.py",
+      "native/service_benchmark.py",
+      "native/test_engine.py",
+      "native/test_service.py",
+      "package-lock.json",
+      "package.json",
+      "src/App.tsx",
+      "src/domain.test.ts",
+      "src/domain.ts",
+      "src/main.tsx",
+      "src/native-baseline.json",
+      "src/service-baseline.json",
+      "src/style.css",
+      "tsconfig.json"
+    ],
+    "snapshotManifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/final-manifest.json",
+    "scopeNote": "Second-pass executable workflow baseline; task qualification and same-semantic budgets remain pending.",
+    "previousSnapshotSha256": "73f2af36f76766e00b3f5b0bb684365b06b013502c6d3ba098c89d2255a1a1b7"
+  },
+  "requestedCounts": {
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
+  },
+  "currentWrittenCounts": {
+    "generation": 0,
+    "feature": 0,
+    "bug": 0
+  },
+  "qualifiedCounts": {
+    "generation": 0,
+    "feature": 0,
+    "bug": 0
+  },
+  "countShortfall": {
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
+  },
+  "researchGoals": [
+    {
+      "id": "G1",
+      "category": "0-1",
+      "goal": "多专家加权输出与逐Token身份一致性",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "verified_operational",
+      "budgetEvidence": "same_semantics_reference_measured",
+      "P5": "rejected_h3",
+      "P6": "not_executed",
+      "qualificationEvidence": {
+        "report": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md",
+        "finding": "Sparse grouped top-2 exactly matches dense reference and dominates measured latency and traced memory; no remaining design tension."
+      },
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G2",
+      "category": "0-1",
+      "goal": "路由器参数训练及负载辅助目标梯度",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G3",
+      "category": "0-1",
+      "goal": "变长序列填充掩码与有效Token容量守恒",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G4",
+      "category": "0-1",
+      "goal": "同一逻辑批次分块送入时的全局容量与输出一致性",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "verified_operational",
+      "budgetEvidence": "reference_curve_measured_threshold_pending",
+      "P5": "pending_h3",
+      "P6": "not_executed",
+      "qualificationEvidence": {
+        "report": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md",
+        "finding": "Global capacity differs across chunks; ordinary chunked grouping covers tested semantics. No sourced workload threshold separates options."
+      },
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G5",
+      "category": "0-1",
+      "goal": "持续输入下有界驻留与完整输出",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G6",
+      "category": "0-1",
+      "goal": "真实多进程专家执行中的结果回填与失败收敛",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "verified_operational",
+      "budgetEvidence": "reference_curve_measured_recovery_threshold_pending",
+      "P5": "pending_h3",
+      "P6": "not_executed",
+      "qualificationEvidence": {
+        "report": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md",
+        "finding": "Actual process pool is faster at large load; crash breaks pool, fresh-pool retry recovers. Strong ordinary recovery comparison remains."
+      },
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G7",
+      "category": "0-1",
+      "goal": "在线更新专家参数时请求版本一致性",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G8",
+      "category": "0-1",
+      "goal": "稀疏专家训练中未命中专家的优化器状态一致性",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G9",
+      "category": "0-1",
+      "goal": "单专家容量溢出后回退到次优候选",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G10",
+      "category": "0-1",
+      "goal": "保存与重载路由实验",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F1",
+      "category": "Feature",
+      "goal": "提高既有按专家分组前向效率",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F2",
+      "category": "Feature",
+      "goal": "压缩专家权重的量化推理",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F3",
+      "category": "Feature",
+      "goal": "不同专家隐层宽度下的共同输出契约",
+      "status": "research_only_revalidation_pending",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F4",
+      "category": "Feature",
+      "goal": "路由分布统计面板",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F5",
+      "category": "Feature",
+      "goal": "近并列分数扰动下路由变化的数值诊断",
+      "status": "retired_current_formulation",
+      "difficultyVerdict": "not_qualified",
+      "gapEvidence": "pending",
+      "budgetEvidence": "pending",
+      "P5": "pending",
+      "P6": "not_executed",
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    }
+  ],
+  "researchSource": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/candidate-goals.json",
+  "tasks": [],
+  "historicalTasks": [
+    {
+      "id": "gen-01",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与F4同目标且top-k语义含混",
+      "originalPromptSha256": "22723c9d8eaf21ca22f7782965e5dceb88d174f0f7e516cc068034f7e267f4e7",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-02",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与F2容量目标重复且普通求和即可",
+      "originalPromptSha256": "3cf13099b1e54649f2f4271175f2d0f30210568382ceeb68d44433437a3f9fad",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-03",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与F3链路排队目标重复；原流量口径错误",
+      "originalPromptSha256": "eaa25ef41693e9b99569608247f725f43691ff94e9d41a6fb7ffd27ce0b0ca6a",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-04",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "重复执行不稳定的现象不成立",
+      "originalPromptSha256": "f697fbf04f46c651b23dfc6be43b4746f718c67a227d709a0347d20f67e9dd63",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-05",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "已有Token/sample/overflow明细，旧前提部分不成立",
+      "originalPromptSha256": "d63987137a88fdaa3169b334eca51785d46f4971f1ebd6cc17bcad6f62cf2cb2",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-06",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "工作量求和和事件计时可直接满足",
+      "originalPromptSha256": "26331bb3cb799e77d6263d89f8e8f587c40c461c34afd7a3efd408d8eec23096",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-07",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "枚举容量筛预算即可，缺真实内存门槛",
+      "originalPromptSha256": "1697342f6e7b8d32555cd4819589e762df5a0d0d874a6b20d70bf54b93936b70",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-08",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "映射重组常规可解，旧模型无计算输出",
+      "originalPromptSha256": "4f4ebeae2350643d00132403a314d17f7eb60f89d8b4d7979bb69628abf1908e",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-09",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与F5及其他项目历史快照目标重复",
+      "originalPromptSha256": "3c1c27a6ed882f00a7a7cfdc5e2d4bd8ecf3504d628daca2bd9f143b7a5ed18e",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "gen-10",
+      "category": "0-1",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "分组统计可完成大部分目标",
+      "originalPromptSha256": "4e51419767b8811a54356ab5d471732979c8b66f3f297e27572eccd6bb65b517",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "feature-01",
+      "category": "Feature",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "原均衡开关实际改变路由，题面前提失实",
+      "originalPromptSha256": "58066c7932a06172e9709748895046ee8f37fc7ce2c06ce926034492316c0b6c",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与G2容量目标重复",
+      "originalPromptSha256": "ac75d31d6d40d459788cb0bd0b12168bbc1b2b23b5e1ed4c643640455750990d",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与G3链路排队目标重复",
+      "originalPromptSha256": "8fc90500b6cb7821f567e033f7ccea1f339904b1c94eb97ad562ab3542fcac78",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与G1多候选路由目标重复",
+      "originalPromptSha256": "430ea9b7bad55b9c4ac678969bbf3f17cfbf38c01a05d45117ba4a469f311c65",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature",
+      "status": "withdrawn_baseline_rebuilt",
+      "reason": "与G9及其他项目历史快照目标重复",
+      "originalPromptSha256": "b7f6e2119795c903c0308dd76f4fc57cd571895b71d790db153375c8d78e283b",
+      "originalPromptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/adc-010_提示词_1209.md",
+      "originalAcceptancePath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json"
+    }
+  ],
+  "checks": [
+    {
+      "name": "rebuilt engineering verification",
+      "status": "superseded_by_second_pass",
+      "logs": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010",
+      "detail": "类型检查、领域测试、构建与各原生内核运行已完成；具体命令和覆盖见报告，不复用旧五标签巡检",
+      "command": "npm run native:test; npm run native:bench; npm run typecheck; npm test; npm run build",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/independent-green.log",
+      "additionalLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/ui-final.log"
+    },
+    {
+      "name": "browser smoke",
+      "status": "superseded_by_second_pass",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/browser-smoke.json",
+      "detail": "四页面实际显示导出数据，关键交互检查；默认桌面窗口，非移动端验收"
+    },
+    {
+      "name": "new prompt P5 / P6",
+      "status": "not_executed",
+      "detail": "当前未成文题集；P5/P6尚无逐题轨迹，有效调用数为null"
+    },
+    {
+      "name": "platform full-body semantic dedup",
+      "status": "pending",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/platform-audit.json",
+      "detail": "794条列表摘要；今天12条完整详情；其余历史全文未逐篇核查"
+    },
+    {
+      "name": "second-pass engineering verification",
+      "status": "passed",
+      "command": "npm run native:test; npm test; npm run typecheck; npm run build",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/BASELINE_EVOLUTION.md",
+      "detail": "14 native, 4 frontend tests; typecheck/build passed; service replay benchmark and browser display checked"
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "00febb41535673864a76bd4a494a35f317c7c8099e14965194a1676196cde0cf",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "beforeCount": 1202,
+    "afterCount": 1202,
+    "changedStatusCount": 60,
+    "status": "withdrawn_baseline_rebuilt",
+    "currentPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-010/adc-010_提示词_1209.md",
+    "historicalPromptSha256": "41a0005048d82af2aeee09af7e20779c213449ab9d75fdaad6dbfaa291d45126",
+    "projectHistoricalPromptSha256": "41a0005048d82af2aeee09af7e20779c213449ab9d75fdaad6dbfaa291d45126",
+    "newEntries": 0,
+    "platformHistory": "partial_read_only_coverage",
+    "platformAudit": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/platform-audit.json",
+    "currentPromptStatus": "full_draft_not_archived"
+  },
+  "review": {
+    "engineeringIndependent": false,
+    "taskIndependent": false,
+    "verdict": "pending_second_pass_task_qualification",
+    "engineeringReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/independent-review.md",
+    "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/REPORT.md",
+    "P5": "not_executed",
+    "P6": {
+      "status": "not_executed",
+      "effectiveToolCalls": null
+    },
+    "priorEngineeringReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/independent-review.md"
+  },
+  "draftPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-010/adc-010_提示词_1209.md",
+    "sha256": "d9f39fb0f66249cdd06f270782642008b0194c8211e16102c41eea2fcd87cea1",
+    "status": "root_full_draft_pending_qualification",
+    "counts": {
+      "generation": 10,
+      "feature": 5,
+      "bug": 0
+    },
+    "missing": [
+      "same-semantic sourced budgets",
+      "independent P5",
+      "P6 complete solve traces",
+      "platform full-body dedup"
+    ],
+    "P6": {
+      "status": "not_executed",
+      "effectiveToolCalls": null
+    }
+  }
+}

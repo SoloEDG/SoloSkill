@@ -1,0 +1,24 @@
+FE.
+======================================================================
+ERROR: test_steady_service_does_not_time_reference_checker (__main__.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 74, in test_steady_service_does_not_time_reference_checker
+    self.assertFalse(report['verified'])
+KeyError: 'verified'
+
+======================================================================
+FAIL: test_open_arrival_replay_drains_and_reports (__main__.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 56, in test_open_arrival_replay_drains_and_reports
+    rows = run_service(['--mode', 'replay', '--trace', trace, '--batch', '16', '--summary-only', '--verify'])
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 13, in run_service
+    raise AssertionError(f'service exited {result.returncode}: {result.stderr}')
+AssertionError: service exited 1: option needs value: --verify
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.087s
+
+FAILED (failures=1, errors=1)

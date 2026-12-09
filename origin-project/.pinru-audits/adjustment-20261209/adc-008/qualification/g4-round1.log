@@ -1,0 +1,1 @@
+{"goal":"G4","round":1,"shape":[4,7,5],"baselineApi":"forward_output_only","strategy":"reuse_forward_output_mask_and_direct_gradient_accumulation","medianMs":0.000417,"maxFiniteDifferenceScaledError":5.355754556e-06,"logicalLiveBytes":704,"fullPreactivationSavedBytes":80}

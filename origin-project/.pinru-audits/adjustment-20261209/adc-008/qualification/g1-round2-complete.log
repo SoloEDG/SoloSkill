@@ -1,0 +1,1 @@
+{"goal":"G1","round":2,"matrices":8,"serialWallMedianMs":2.71025,"serialGpuMedianMs":0.2959583344,"groupedWallMedianMs":0.599875,"groupedGpuMedianMs":0.2958333334,"maxScaledError":1.734971004e-06,"serialChecksum":1908.602469,"groupedChecksum":1908.602469,"singleStrategyLogicalBytes":177520,"processPeakRssBytes":14909440}

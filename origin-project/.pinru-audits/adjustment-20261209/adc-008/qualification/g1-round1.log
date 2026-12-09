@@ -1,0 +1,1 @@
+{"goal":"G1","round":1,"devices":8,"strategy":"one_fused_dispatch_and_wait_per_matrix","wallMedianMs":1.895583,"sumGpuMedianMs":0.1286249999,"maxScaledError":2.843157055e-07,"checksum":311.4881674,"logicalBytes":37572,"processPeakRssBytes":14417920}

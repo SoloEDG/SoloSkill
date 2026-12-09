@@ -1,0 +1,16 @@
+
+> adc-007@1.0.0 test
+> tsx --test src/domain.test.ts
+
+✔ pipeline respects stage dependency and increasing microbatch count (0.481ms)
+✔ tail idle is measured after final completion and device sharing serializes (0.091417ms)
+✔ rejects invalid simulator inputs (0.121875ms)
+✔ rejects derived numerical overflow instead of exporting Infinity/NaN (0.076333ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.723583

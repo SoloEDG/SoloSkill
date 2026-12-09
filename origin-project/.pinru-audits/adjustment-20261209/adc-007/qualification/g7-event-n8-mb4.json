@@ -1,0 +1,59 @@
+{
+  "workload": {
+    "n": 8,
+    "microbatch": 4,
+    "repeat": 5
+  },
+  "baseline_loss": 0.0375401211244203,
+  "loss_abs_error": 0.0,
+  "output_max_abs_error": 0.0,
+  "gradient_max_abs_error": 0.0,
+  "parameter_max_abs_error": 0.0,
+  "sample_ids_equal": true,
+  "event_count": 6,
+  "max_pending_activation_microbatches": 2,
+  "parameter_versions": [
+    0
+  ],
+  "event_prefix": [
+    {
+      "event": "F0",
+      "microbatch": 0,
+      "parameter_version": 0
+    },
+    {
+      "event": "F0",
+      "microbatch": 1,
+      "parameter_version": 0
+    },
+    {
+      "event": "F1+B1",
+      "microbatch": 0,
+      "parameter_version": 0
+    },
+    {
+      "event": "B0",
+      "microbatch": 0,
+      "parameter_version": 0
+    },
+    {
+      "event": "F1+B1",
+      "microbatch": 1,
+      "parameter_version": 0
+    },
+    {
+      "event": "B0",
+      "microbatch": 1,
+      "parameter_version": 0
+    }
+  ],
+  "wall_ms": [
+    0.16325,
+    0.161875,
+    0.161667,
+    0.160792,
+    0.159792
+  ],
+  "median_wall_ms": 0.161667,
+  "python_traced_peak_bytes": 10352
+}

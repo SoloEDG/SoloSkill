@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '.pinru-audits/adjustment-20261209/adc-009/independent-lifecycle-probe'
+relocations:     []
+...

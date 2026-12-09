@@ -1,0 +1,197 @@
+[
+  {
+    "project": "adc-008",
+    "id": "gen-01",
+    "category": "0-1",
+    "oldPromptSha256": "86700eac7c83e02d7c54b39f687281b2c74ad6d9783568537428dcb0122a1310",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与F2同目标，原寄存器/最近档前提不可信",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-02",
+    "category": "0-1",
+    "oldPromptSha256": "2d2d64bf6ad7e0df3871dec0a4f2d360e7d5d67901b25c877dbe8fa1966c67be",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与F5逐算子误差定位同目标",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-03",
+    "category": "0-1",
+    "oldPromptSha256": "8902557a227410a187922849683a2b72ef1dc837684cce80d46cff8feac7e037",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与F1连续子图融合同目标；原无真实融合",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-04",
+    "category": "0-1",
+    "oldPromptSha256": "eccae169a31634cdb3d1b8ec7d3adc654b16245f22ebd129a97c682e59c2a4d6",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与F3资源预算目标重复且原估算不可信",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-05",
+    "category": "0-1",
+    "oldPromptSha256": "26944275b9a619f3ae072f9d56f1586bab28d844608c5245287873271a782b12",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "常规预热采样排序即可完成",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-06",
+    "category": "0-1",
+    "oldPromptSha256": "ebca9a62dd49bec6bc70d3deeee11c9348849310424fa6ce2222004c3b464074",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "形状变更沿用旧寄存器估计的前提被反证",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-07",
+    "category": "0-1",
+    "oldPromptSha256": "508d9bafe2a0da41cc756fc8ceb9b6cddcef306bfacc0288059708a299bf089d",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "逐元素差异分类缺难度证据",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-08",
+    "category": "0-1",
+    "oldPromptSha256": "55246bc16df6697ea558aa3a357d291f95322e965563452599c116c36d449ae3",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "沿用旧缓冲尺寸的前提被反证",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-09",
+    "category": "0-1",
+    "oldPromptSha256": "3bec670c8f69bb5e1332dfe7526e43b0815da984c11fae35fe083594e2e74545",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "不存在图编辑入口且快照目标跨项目重复",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "gen-10",
+    "category": "0-1",
+    "oldPromptSha256": "3b61c67d4c78a0292511df30eb7b9d72f14f22f1abababdd31191b3946ec9503",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "分支执行需新真实图与预算，旧题不足",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "feature-01",
+    "category": "Feature",
+    "oldPromptSha256": "849f30bc11cbaa0f3b9cd34496f66fed79f4a1cf8b2706b55f55808b018a4455",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与G3融合目标重复",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "feature-02",
+    "category": "Feature",
+    "oldPromptSha256": "5095e1ccb610514fb9bfd5e181059f7a4882ed4f23e968b2806b1da840af6b81",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与G1形状目标重复，最近档前提不存在",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "feature-03",
+    "category": "Feature",
+    "oldPromptSha256": "33ffebdf0fc8bc42e4ec1beb3d9449f0a58fa1f596da1ce550d207510aa87616",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与G4资源预算目标重复",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "feature-04",
+    "category": "Feature",
+    "oldPromptSha256": "5ad6e5c5386f051fa8046b945464b342d49c06f15124ce578d8e24480f1d50b4",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "导入校验和分组是常规方案",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  },
+  {
+    "project": "adc-008",
+    "id": "feature-05",
+    "category": "Feature",
+    "oldPromptSha256": "7e77983771155f067ae1105f7864c8eb5522102ee4531c191fcdf1112b6aa5a9",
+    "status": "withdrawn_baseline_rebuilt",
+    "reason": "与G2逐算子定位目标重复",
+    "sharedReasons": [
+      "旧题未给有来源的性能/资源通过预算",
+      "P5难度反证与P6完整解题轨迹未完成",
+      "旧基线已重建，不继承旧观察结论"
+    ]
+  }
+]

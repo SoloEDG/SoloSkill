@@ -1,0 +1,9 @@
+
+> adc-007@1.0.0 test:native
+> python3 -m unittest discover -s native
+
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

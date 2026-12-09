@@ -1,0 +1,46 @@
+{
+  "round": "scale",
+  "workload": {
+    "round": "scale",
+    "n": 512,
+    "microbatch": 31,
+    "repeat": 5
+  },
+  "observations": {
+    "g2_full": {
+      "wall_ms": [
+        2.34575,
+        2.054208,
+        2.11,
+        1.994,
+        2.114
+      ],
+      "median_wall_ms": 2.11,
+      "python_traced_peak_bytes": 10644888
+    },
+    "g2_array_bytes": 8574864,
+    "g9_materialized": {
+      "wall_ms": [
+        24.184834,
+        23.8645,
+        23.95025,
+        23.773292,
+        23.679417
+      ],
+      "median_wall_ms": 23.8645,
+      "python_traced_peak_bytes": 2103300
+    },
+    "g9_streamed": {
+      "wall_ms": [
+        22.921708,
+        22.7045,
+        22.772667,
+        23.018875,
+        22.584333
+      ],
+      "median_wall_ms": 22.772667,
+      "python_traced_peak_bytes": 61852
+    },
+    "g9_stream_vs_materialized_max_gradient_error": 0.0
+  }
+}

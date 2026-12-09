@@ -1,0 +1,9 @@
+{
+  "n": 8,
+  "microbatch": 4,
+  "lr": 0.03,
+  "same_version_aggregate_max_param_error": 0.0,
+  "per_microbatch_update_max_param_error": 0.00161362075700891,
+  "first_sample_id": 0,
+  "last_sample_id": 7
+}

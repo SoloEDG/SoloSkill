@@ -1,0 +1,122 @@
+{
+  "project": "adc-007",
+  "frozenAt": "2026-12-09T14:14:33.503238+08:00",
+  "algorithm": "SHA256 concatenated sorted UTF-8 relative POSIX path + NUL + bytes + NUL",
+  "snapshotSha256": "465ed3aaef470dffdb0b30d3e6ed2e1322cac03d2b95e90f77ff8dc7c98cbfdf",
+  "excludedDirectories": [
+    ".git",
+    "__pycache__",
+    "dist",
+    "node_modules",
+    "*.dSYM"
+  ],
+  "excludedNontextFiles": [],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 42,
+      "sha256": "701f282088ced61adce3efc81a2a3747b6dff2750295e42b0b55abb2ebb380c6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4239,
+      "sha256": "5782b39415281e500b598c4a642354a18e1800305686e4e34c2efd3fd68a4e6e"
+    },
+    {
+      "path": "adc-007_提示词_1209.md",
+      "bytes": 7554,
+      "sha256": "d8c0750ace4b0905631bc6f9fd5059ea16f90671e96c74f66719c0e005d906ac"
+    },
+    {
+      "path": "index.html",
+      "bytes": 388,
+      "sha256": "60b21bc4bf638c1cceacc955fe5e40b6ba54210553615d2bb7c1ca86cf12c358"
+    },
+    {
+      "path": "native/benchmark.py",
+      "bytes": 2579,
+      "sha256": "c74178702cd4c76539c6987b28daf488e91bfc14f45eefc52551042d7b738c96"
+    },
+    {
+      "path": "native/pipeline.py",
+      "bytes": 2521,
+      "sha256": "4c76c7a2b7a48ce5ea9e06687ea68f37cc43d2fb553d017fd00617c0436940ce"
+    },
+    {
+      "path": "native/pipeline_benchmark.py",
+      "bytes": 3685,
+      "sha256": "ba7eb3c63a8b40d813723bde0a92458c04044cace2c864636297867cfc112ae2"
+    },
+    {
+      "path": "native/test_pipeline.py",
+      "bytes": 2987,
+      "sha256": "5c3668e679071fb7e750ea485853a074bcbf39b9262999fe2883ca1bc52cb238"
+    },
+    {
+      "path": "native/test_pipeline_benchmark.py",
+      "bytes": 1503,
+      "sha256": "77e0cb205bcaf594ef5e514007ed1e1edfa14f129bb6f49dcc5d6b2d93af632a"
+    },
+    {
+      "path": "native/test_training.py",
+      "bytes": 3455,
+      "sha256": "6d55eb653e71c08bfade1335677ca623c48ba05038758db8d939c5a42da371d5"
+    },
+    {
+      "path": "native/training.py",
+      "bytes": 4070,
+      "sha256": "b67b5eba02b44e0010cfa35676d76553eb2b46ebb6c27c8d97ebd57de6f73b88"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 39690,
+      "sha256": "802dbba68c8520afe7779c98439b23a1bd12333842e74eb3d85ad2c6eac6fef0"
+    },
+    {
+      "path": "package.json",
+      "bytes": 707,
+      "sha256": "1d256b3a1656c149298e22fa3cc78964c3f8cdca4741cbe3348d84d8e6d80717"
+    },
+    {
+      "path": "public/pipeline-benchmark.json",
+      "bytes": 20050,
+      "sha256": "94b65a903b8f729236a4648022cd400992e34d5500baab2993785f4bed1357e6"
+    },
+    {
+      "path": "public/training-benchmark.json",
+      "bytes": 18107,
+      "sha256": "189a351cbcd8602470c9fff3f280ed004c5fb3e8e6a12ab5cbeed8814e31cbda"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 8246,
+      "sha256": "9a7b7ecf8f2f9bdb13402cb39a75d67a4ffb5028525660daa1450657eb3bb97e"
+    },
+    {
+      "path": "src/domain.test.ts",
+      "bytes": 1803,
+      "sha256": "9c08e61c48c7a15b1e51c9d9269faf38f999714859f160611caf054842e0aa45"
+    },
+    {
+      "path": "src/domain.ts",
+      "bytes": 2548,
+      "sha256": "a04fa5a2bb12f3c774e694ee34c6f716feea8ec7d35ed936ef23b7e11e02f605"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 229,
+      "sha256": "aea9b21c792110c9b08df5081b8a32c10a69da5bf7ea03f58e6e41c3b35c96ab"
+    },
+    {
+      "path": "src/style.css",
+      "bytes": 20204,
+      "sha256": "8f5584e54bacc78ccaca5e9001c01ce6eb6525fce7aa57e758363e61df9651f7"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 338,
+      "sha256": "69739d6eadfbbb63297420bd90f3c8dcc43b40d3e7d2a4b94ecf59be497c66f4"
+    }
+  ],
+  "baselineScope": "native core and frontend; prompt/research/audit evidence external; no current prompt file"
+}

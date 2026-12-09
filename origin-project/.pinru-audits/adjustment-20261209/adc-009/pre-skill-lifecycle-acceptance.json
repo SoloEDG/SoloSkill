@@ -1,0 +1,994 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-009",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "C/C++/Rust 极限性能优化",
+    "stack": "C++20 atomics/threads + React/TypeScript",
+    "snapshotSha256": "cf781cba546ba4e80e84fc6ced0b4153bfd94d6c6c47d483749e0c3ef13d3b48",
+    "baselineRevision": "real-kernel-rebuild-20261209",
+    "capacityLog": ".pinru-audits/adc-009/capacity.md",
+    "fileInventory": [
+      ".gitignore",
+      "README.md",
+      "adc-009_提示词_1209.md",
+      "index.html",
+      "native/queue.hpp",
+      "native/run.py",
+      "native/runner.cpp",
+      "native/test-cli.py",
+      "native/test.cpp",
+      "package-lock.json",
+      "package.json",
+      "public/native-results.json",
+      "src/App.tsx",
+      "src/domain.test.ts",
+      "src/domain.ts",
+      "src/main.tsx",
+      "src/style.css",
+      "tsconfig.json"
+    ],
+    "snapshotManifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/final-manifest.json"
+  },
+  "checks": [
+    {
+      "name": "rebuilt engineering verification",
+      "status": "passed",
+      "logs": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009",
+      "detail": "类型检查、领域测试、构建与各原生内核运行已完成；具体命令和覆盖见报告，不复用旧五标签巡检",
+      "command": "npm run check",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/after-independent-check.log"
+    },
+    {
+      "name": "browser smoke",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/browser-smoke.json",
+      "detail": "四页面实际显示导出数据，关键交互检查；默认桌面窗口，非移动端验收"
+    },
+    {
+      "name": "new prompt P5 / P6",
+      "status": "pending",
+      "detail": "无合格正式新题及完整逐题解题轨迹"
+    },
+    {
+      "name": "platform full-body semantic dedup",
+      "status": "pending",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/platform-audit.json",
+      "detail": "794条列表摘要；今天12条完整详情；其余历史全文未逐篇核查"
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "e89ce5188d5fdedf48acebb5b9f899964de27b5c98fcb3ff0e657d0e3d77f474",
+    "beforeCount": 1142,
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterCount": 1202,
+    "tasks": "gen-01..gen-10, feature-01..feature-05",
+    "status": "withdrawn_baseline_rebuilt",
+    "platformHistory": "partial_read_only_coverage",
+    "promptSha256": "9218fc356f2c950b2a1e2e8324a70ed1c120880ad878adbcd242b31fc6a08ded",
+    "archiveRange": "1173-1187",
+    "historicalPromptSha256": "9218fc356f2c950b2a1e2e8324a70ed1c120880ad878adbcd242b31fc6a08ded",
+    "currentFileSha256": "765fae77de8d9b9b88ca4d8a2184409004c95e6e9fa655acea79ecf43a5e515c",
+    "statusUpdate": {
+      "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+      "beforeSha256": "00febb41535673864a76bd4a494a35f317c7c8099e14965194a1676196cde0cf",
+      "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+      "beforeCount": 1202,
+      "afterCount": 1202,
+      "appended": 0,
+      "changedStatusCount": 60,
+      "range": [
+        1143,
+        1202
+      ],
+      "status": "withdrawn_baseline_rebuilt",
+      "bodyAndHistoricalHashPreserved": true
+    }
+  },
+  "review": {
+    "scope": "旧题独立预审与新内核工程复核分别记录；工程复核不是题目P5/P6",
+    "independent": true,
+    "verdict": "old_tasks_withdrawn_new_tasks_pending",
+    "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/REPORT.md",
+    "engineeringReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前推演只包含一组固定 ABA 交错，用户无法改变线程停顿位置判断陈旧指针何时变成危险观察。",
+      "promptSha256": "e25a91cb4a8854747f284b83843e0c2cf0bf25ee7c3a1c4a69122570df856bad",
+      "promptQuotes": [
+        "当前推演只包含一组固定 ABA 交错，用户无法改变线程停顿位置判断陈旧指针何时变成危险观察。请允许逐原子步骤安排两个消费者和一个窃取者的操作，并呈现每次比较使用的节点身份；任务不能因重试而重复完成。使用不同暂停点重放同一队列状态，对比任务集合、失败比较次数和轨迹开销，并检查所有节点引用均指向有效状态。线程停顿事件与重试事件应分别记录，完成任务数量按成功领取去重，失败比较不能作为消费成功。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "与F1交错编辑重复；原固定文本夹具不支撑"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F1交错编辑重复；原固定文本夹具不支撑"
+    },
+    {
+      "id": "gen-02",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前队列只有单一 head/tail 快照，没有多个线程各自观察值，释放后地址复用导致的 ABA 条件不可见。",
+      "promptSha256": "ebabeb6b885dcf315f97faf192675595bef58d890778ae6c30000e1724b161c0",
+      "promptQuotes": [
+        "当前队列只有单一 head/tail 快照，没有多个线程各自观察值，释放后地址复用导致的 ABA 条件不可见。请展示节点从可达、退休、回收再分配的完整身份变化；地址相同不能被误认为节点身份相同。构造两种地址复用时序比较重复执行和丢失任务风险，并测量轨迹记录开销与不记录明细的模拟基线。同地址被重新分配时需能区分分配代次；旧观察者恢复后不能将新节点误认作原有任务。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "节点身份生命周期与G6/F3交叠"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "节点身份生命周期与G6/F3交叠"
+    },
+    {
+      "id": "gen-03",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "危险指针策略目前只显示保护成功或失败，尚未体现多个线程保护不同节点时延迟回收数量如何变化。",
+      "promptSha256": "26db9f9627222b3ba93a90a030eb8062fa5ac8561cbb9d3963deb9e57399db63",
+      "promptQuotes": [
+        "危险指针策略目前只显示保护成功或失败，尚未体现多个线程保护不同节点时延迟回收数量如何变化。请按线程保留保护集合并据此报告可回收和滞留节点；仍受保护的节点不得提前释放。用单个保护者与多线程长期暂停对照可回收量和任务正确性，报告内存滞留峰值及相对即时回收基线的运行代价。线程仍保护的退休节点须从可回收数量中排除，保护集合变化后重新计算滞留峰值和安全状态。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "原无真实保护状态，题面基线失效"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "原无真实保护状态，题面基线失效"
+    },
+    {
+      "id": "gen-04",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "纪元回收当前只是固定轨迹中的一句状态说明，线程长期停留在旧纪元时无法解释退休节点为何持续占用。",
+      "promptSha256": "30adc643f065ae225ba10dcfc1249e12cdfe8aa0dc8e1ece38e212e7a79c4579",
+      "promptQuotes": [
+        "纪元回收当前只是固定轨迹中的一句状态说明，线程长期停留在旧纪元时无法解释退休节点为何持续占用。请让线程进入、离开和停留纪元可观察，并逐步展示安全回收边界；活跃线程仍可能引用的节点不得释放。比较短暂停顿与单线程长暂停时的内存滞留、完成任务吞吐和策略切换后的状态一致性。旧纪元线程继续存活期间不得回收其可能引用的节点；它退出后回收量变化需能关联到具体节点。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "原无真实epoch回收，题面基线失效"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "原无真实epoch回收，题面基线失效"
+    },
+    {
+      "id": "gen-05",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "执行轨迹中的失败重试不会更新任务账本，无法判断竞争失败是否只增加尝试次数还是造成任务丢失。",
+      "promptSha256": "08b022164eeeeb567fb708eaa05ce782ffd4acbd5e15b5b364f59eecead4e155",
+      "promptQuotes": [
+        "执行轨迹中的失败重试不会更新任务账本，无法判断竞争失败是否只增加尝试次数还是造成任务丢失。请分别记录逻辑任务身份、成功领取和比较失败；最终每个输入任务只能完成一次，未领取任务必须保留在队列。用高竞争与低竞争交错比较重试次数、吞吐和队列剩余量，结果与串行消费参考核对。任务账本须区分已完成、排队和已拒绝状态，最终三类数量之和应与初始输入数一致。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "与F5任务账本目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F5任务账本目标重复"
+    },
+    {
+      "id": "gen-06",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前内存回收只有节点总数，队列状态页看不到每个节点仍被谁引用，回收错误难以复现。",
+      "promptSha256": "c9ddc986c156c2bdfbcb3963310760d5f4031a77e3b7aa89b7d9111505e447e8",
+      "promptQuotes": [
+        "当前内存回收只有节点总数，队列状态页看不到每个节点仍被谁引用，回收错误难以复现。请展示线程观察、保护记录、退休批次和释放状态的关联；释放节点不得仍处于可达链或有效保护集合。以节点连续复用和延迟释放为负载比较滞留峰值与扫描开销，并核对任务执行清单不增不减。引用明细需包含线程、观察值和节点代次，筛选或排序时释放状态不能被页面展示操作改变。悬空节点要指出首次失效步骤。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "与G2/F3生命周期目标交叠"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G2/F3生命周期目标交叠"
+    },
+    {
+      "id": "gen-07",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "多线程同时从不同端取任务时当前模型没有区分 owner 操作和 thief 操作，单线程 ABA 案例不能解释尾部竞争。",
+      "promptSha256": "15776c5e9c77abcd39659fb4d40109aa2a7af67956ff2a614adeedc11f484323",
+      "promptQuotes": [
+        "多线程同时从不同端取任务时当前模型没有区分 owner 操作和 thief 操作，单线程 ABA 案例不能解释尾部竞争。请加入 owner 与多个 thief 的交错步骤并显示每次获胜与失败；同一任务不可被两个线程同时确认完成。用窄队列和长队列比较竞争失败率、吞吐及最终任务集合，并与同负载的顺序参考结果一致。当多个窃取者在最后一个任务上竞争时最多一个领取成功，其余操作应保留失败原因及耗时。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "原固定文本不能证明并发回收过程"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "原固定文本不能证明并发回收过程"
+    },
+    {
+      "id": "gen-08",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "地址复用和任务复用使用同一标识，重新放入相同任务名时轨迹无法区分是新任务还是旧任务重复执行。",
+      "promptSha256": "cb91a330aa8bd990158075de1272768bb1a01d599136a081462af002dc6a293c",
+      "promptQuotes": [
+        "地址复用和任务复用使用同一标识，重新放入相同任务名时轨迹无法区分是新任务还是旧任务重复执行。请分离任务实例身份与显示名称并关联其进入、领取、完成生命周期。使用相同显示名的不同实例和一次 ABA 重放核对任务计数、重复标记与内存回收记录，并比较身份追踪开销相对当前固定轨迹。实例身份在重复入队后仍唯一，展示名称相同不得导致完成去重时误合并两个不同任务。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "已有node.id和task，旧前提失实"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "已有node.id和task，旧前提失实"
+    },
+    {
+      "id": "gen-09",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "线程崩溃后当前场景会丢失它的活动保护与纪元状态，其他线程是否能安全继续无法观察。",
+      "promptSha256": "63517abba678c392973256eb548dac1ab89b82d5c3ebbe88b1b89fcb24e97468",
+      "promptQuotes": [
+        "线程崩溃后当前场景会丢失它的活动保护与纪元状态，其他线程是否能安全继续无法观察。请加入线程故障和恢复时序，故障线程遗留的观察不得被静默清除；恢复后的队列结果须能说明任务归属。比较不同故障点的可回收节点数、剩余任务吞吐和状态恢复成本，结果与无故障轨迹的已提交任务一致。故障线程恢复后需验证其遗留引用和保护是否仍有效，不能为增加可回收数而直接清掉状态。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "不存在所述崩溃入口和保护状态"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "不存在所述崩溃入口和保护状态"
+    },
+    {
+      "id": "gen-10",
+      "category": "0-1",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前策略演示无法在同一操作序列下比较危险指针和纪元回收，操作差异会混入策略结果。",
+      "promptSha256": "89a66398eece3c7b4d734004988f68ecc43c64c4a8e1abc6a66f80345ddb6148",
+      "promptQuotes": [
+        "当前策略演示无法在同一操作序列下比较危险指针和纪元回收，操作差异会混入策略结果。请让两种策略共享完全相同的事件输入并独立展示保护、退休与释放时间；切换策略不应更改线程操作顺序。对短时与长时线程停顿负载比较任务正确性、峰值滞留节点和轨迹执行时间，并保存相同事件摘要以便复核。两策略使用同一事件顺序与初始节点代次，比较结果中不能因输入顺序不同产生虚假的策略差异。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "原状态模型不支撑真实执行"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "原状态模型不支撑真实执行"
+    },
+    {
+      "id": "feature-01",
+      "category": "Feature",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "目前只有预设两线程交错，用户不能创建线程数不同或插入暂停的故障场景。",
+      "promptSha256": "a7dafac68ff01453b2f330c46d5795a1d4304a766644f5fdfdba4c55a19eb362",
+      "promptQuotes": [
+        "目前只有预设两线程交错，用户不能创建线程数不同或插入暂停的故障场景。请允许编辑线程操作序列并在执行前显示任务初始集合；无效引用或不完整事件序列不能生成看似正常的完成结果。用两个 thief 竞争一个任务和多个任务竞争窄队列的场景比较执行结果与轨迹步数，并确保每次重放确定可复现。编辑交错时队列引用必须保持可达或明确退休，执行到非法操作时应停在可解释的边界状态。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "与G1交错编辑目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G1交错编辑目标重复"
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "回收策略只能切换危险指针或纪元说明，保护记录数量和纪元推进条件不可配置。",
+      "promptSha256": "4b99083bd414d8f54efbd4762fa370e31986ab4b171292f793f14b199ee1a14a",
+      "promptQuotes": [
+        "回收策略只能切换危险指针或纪元说明，保护记录数量和纪元推进条件不可配置。请增加策略参数和逐步回收预览，同时保留原始操作事件；参数修改后旧结果须继续绑定原策略。用保护集合大小和线程停顿长度组合比较滞留节点、任务吞吐与策略开销，并检查回收前仍被引用节点保持存活。策略参数变化后旧场景继续显示原参数，重新运行才生成新轨迹并更新滞留数据。纪元推进前后均保留线程快照。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "旧文本模型不支撑真实回收/并发契约"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "旧文本模型不支撑真实回收/并发契约"
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "执行轨迹只展示文字步骤，用户难以从时间顺序看到一个节点被观察、退休和再次使用的关系。",
+      "promptSha256": "f65bec337c1f5e9d70c14b493e3d182cfd20f9d8262a0350453d11c2ad7c5922",
+      "promptQuotes": [
+        "执行轨迹只展示文字步骤，用户难以从时间顺序看到一个节点被观察、退休和再次使用的关系。请增加可筛选的节点生命周期视图并能定位对应原子步骤；同地址的新节点必须有独立实例身份。用多次复用和两策略重放比较定位延迟、内存状态和任务账本一致性，视图筛选不得更改底层事件序列。节点生命周期过滤不应删掉被过滤事件，关闭过滤后需能重建完全相同的原始事件序列。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "与G2/G6生命周期目标交叠"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G2/G6生命周期目标交叠"
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "一次故障推演完成后不能保存输入事件和策略参数，用户关闭页面后无法复核竞态发生条件。",
+      "promptSha256": "7ee73223230686809b4577e5fc20ffc2cdbe72760b4d3df7c650dcffd4305629",
+      "promptQuotes": [
+        "一次故障推演完成后不能保存输入事件和策略参数，用户关闭页面后无法复核竞态发生条件。请保存可命名场景及其完整线程步骤、回收策略和任务摘要，并能在新会话重放。比较序列化大小和重载耗时与原始内存场景，加载不完整场景不得覆盖当前有效轨迹，重放任务清单应逐项相等。损坏或不完整场景不得覆盖现有轨迹，拒绝原因和已保留场景标识需要可观察。重复名称仍有各自场景编号。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "常规序列化且跨项目历史保存目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "常规序列化且跨项目历史保存目标重复"
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature",
+      "subdirection": "超出所用技能允许领域的无锁并发队列演示",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "队列状态目前只汇总任务完成数，不能按任务追查在哪个线程被窃取或是否因竞争失败重试。",
+      "promptSha256": "f7f99807c9e8a1f5da82964a555f170b8ba2bc11dedc5f035ef8b7fcca7e2de2",
+      "promptQuotes": [
+        "队列状态目前只汇总任务完成数，不能按任务追查在哪个线程被窃取或是否因竞争失败重试。请增加任务生命周期报告并保留所有失败尝试与最终所有者；竞争失败不能被误记为任务完成。使用同一事件序列分别开启和关闭详细轨迹比较结果、吞吐和报告开销，最终完成集合必须与初始任务集合一致。详细报告开启前后任务完成集合必须相同，关闭记录只影响诊断开销而不能改变调度结果。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/historical/acceptance.json",
+        "reason": "与G5任务账本目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G5任务账本目标重复"
+    }
+  ],
+  "status": "baseline_rebuilt_old_tasks_withdrawn",
+  "newCapacity": {
+    "requested": {
+      "generation": 10,
+      "feature": 5,
+      "bug": 0
+    },
+    "qualifiedCount": 0,
+    "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-009/candidate-goals.json",
+    "status": "research_only_not_formal_prompts"
+  }
+}

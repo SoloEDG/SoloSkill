@@ -1,0 +1,28 @@
+Wed Dec  9 05:37:44 UTC 2026
+Darwin cooldeMac-mini.local 25.5.0 Darwin Kernel Version 25.5.0: Tue Jun  9 22:26:22 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8132 arm64
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+ffaee0661d68a807b6e73ee9b660f5a3af90f4392c096f5f997dac90e346ab1c  bench-g1.cpp
+de9d68441d57f97c64a9bf3dee3d7a1af48512f820a0b1b322d04f33c9e63553  /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-009/native/queue.hpp
+{"shape":"tree","tasks":100000,"workers":4,"work":0,"seconds":0.00879758,"tasksPerSecond":1.13668e+07,"peakRssBytes":3342336,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":0,"seconds":0.00603417,"tasksPerSecond":1.65723e+07,"peakRssBytes":3358720,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":0,"seconds":0.0074425,"tasksPerSecond":1.34363e+07,"peakRssBytes":3342336,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":0,"seconds":0.00745333,"tasksPerSecond":1.34168e+07,"peakRssBytes":3325952,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":0,"seconds":0.00628621,"tasksPerSecond":1.59078e+07,"peakRssBytes":3375104,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":64,"seconds":0.0157035,"tasksPerSecond":6.36799e+06,"peakRssBytes":3375104,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":64,"seconds":0.014905,"tasksPerSecond":6.70914e+06,"peakRssBytes":3342336,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":64,"seconds":0.0142165,"tasksPerSecond":7.0341e+06,"peakRssBytes":3342336,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":64,"seconds":0.0139335,"tasksPerSecond":7.17695e+06,"peakRssBytes":3358720,"mismatches":0}
+{"shape":"tree","tasks":100000,"workers":4,"work":64,"seconds":0.0174421,"tasksPerSecond":5.73326e+06,"peakRssBytes":3391488,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":0,"seconds":0.00530483,"tasksPerSecond":1.88507e+07,"peakRssBytes":3145728,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":0,"seconds":0.00387312,"tasksPerSecond":2.58189e+07,"peakRssBytes":3129344,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":0,"seconds":0.00494071,"tasksPerSecond":2.024e+07,"peakRssBytes":3129344,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":0,"seconds":0.00553688,"tasksPerSecond":1.80607e+07,"peakRssBytes":3145728,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":0,"seconds":0.00421375,"tasksPerSecond":2.37318e+07,"peakRssBytes":3145728,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":64,"seconds":0.0226965,"tasksPerSecond":4.40597e+06,"peakRssBytes":3129344,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":64,"seconds":0.0241387,"tasksPerSecond":4.14272e+06,"peakRssBytes":3129344,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":64,"seconds":0.0233279,"tasksPerSecond":4.28672e+06,"peakRssBytes":3129344,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":64,"seconds":0.0238583,"tasksPerSecond":4.19141e+06,"peakRssBytes":3112960,"mismatches":0}
+{"shape":"chain","tasks":100000,"workers":4,"work":64,"seconds":0.0240752,"tasksPerSecond":4.15364e+06,"peakRssBytes":3129344,"mismatches":0}

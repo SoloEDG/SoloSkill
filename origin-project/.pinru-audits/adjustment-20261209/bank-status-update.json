@@ -1,0 +1,15 @@
+{
+  "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+  "beforeSha256": "00febb41535673864a76bd4a494a35f317c7c8099e14965194a1676196cde0cf",
+  "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+  "beforeCount": 1202,
+  "afterCount": 1202,
+  "appended": 0,
+  "changedStatusCount": 60,
+  "range": [
+    1143,
+    1202
+  ],
+  "status": "withdrawn_baseline_rebuilt",
+  "bodyAndHistoricalHashPreserved": true
+}

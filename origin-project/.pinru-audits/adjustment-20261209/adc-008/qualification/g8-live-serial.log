@@ -1,0 +1,2 @@
+{"goal":"G8","trace":"burst","maxBatch":1,"requests":128,"arrivalStepMs":0.025,"illustrativeDeadlineMs":1,"batches":128,"maxUsedBatch":1,"p95LatencyMs":45.616125,"maxLatencyMs":47.53875,"deadlineMisses":128,"maxScaledError":7.62599518e-07}
+{"goal":"G8","trace":"sparse","maxBatch":1,"requests":20,"arrivalStepMs":1,"illustrativeDeadlineMs":0.5,"batches":20,"maxUsedBatch":1,"p95LatencyMs":0.948292,"maxLatencyMs":1.276917,"deadlineMisses":19,"maxScaledError":5.302714784e-07}

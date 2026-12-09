@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_pipeline_entry_exists (test_pipeline.PipelineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-007/native/test_pipeline.py", line 12, in test_pipeline_entry_exists
+    self.assertIsNotNone(train_pipeline_step)
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

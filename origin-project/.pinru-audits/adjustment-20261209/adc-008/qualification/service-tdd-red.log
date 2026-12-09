@@ -1,0 +1,37 @@
+EE
+======================================================================
+ERROR: test_open_arrival_replay_drains_and_reports (__main__.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 56, in test_open_arrival_replay_drains_and_reports
+    rows = run_service(['--mode', 'replay', '--trace', trace, '--batch', '16', '--summary-only'])
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 11, in run_service
+    result = subprocess.run([str(SERVICE), *args], input=records, capture_output=True, text=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1821, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/native/service'
+
+======================================================================
+ERROR: test_stream_preserves_identity_and_numerics (__main__.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 37, in test_stream_preserves_identity_and_numerics
+    rows = run_service(['--mode', 'stdin', '--batch', '4'], ''.join(json.dumps(r) + '\n' for r in requests))
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 11, in run_service
+    result = subprocess.run([str(SERVICE), *args], input=records, capture_output=True, text=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1821, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/native/service'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (errors=2)

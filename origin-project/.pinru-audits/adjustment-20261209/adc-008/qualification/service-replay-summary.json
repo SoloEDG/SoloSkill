@@ -1,0 +1,128 @@
+{
+  "summary": [
+    {
+      "trace": "burst",
+      "batch": 1,
+      "processRepeats": 5,
+      "verified": false,
+      "p95MedianMs": 28.295458,
+      "p95RangeMs": [
+        26.394625,
+        43.631833
+      ],
+      "throughputMedianPerSecond": 3905.495074,
+      "completedAll": true,
+      "rejectedAllZero": true,
+      "modelSha256": [
+        "d72692d4cab2e7181828d2643e8e533f49eb2c1832421a533bcbefafc3734649"
+      ],
+      "inputSha256": [
+        "fb35b404c3a13877c934fdca4894399a4f496b897efbaabc74caf676116c091f"
+      ],
+      "ownedMetalPeakBytes": [
+        8704
+      ],
+      "sampledDevicePeakBytesRange": [
+        475136,
+        475136
+      ],
+      "processPeakRssBytesRange": [
+        14368768,
+        14467072
+      ]
+    },
+    {
+      "trace": "burst",
+      "batch": 16,
+      "processRepeats": 5,
+      "verified": false,
+      "p95MedianMs": 1.707,
+      "p95RangeMs": [
+        1.503459,
+        1.853208
+      ],
+      "throughputMedianPerSecond": 35428.03431,
+      "completedAll": true,
+      "rejectedAllZero": true,
+      "modelSha256": [
+        "d72692d4cab2e7181828d2643e8e533f49eb2c1832421a533bcbefafc3734649"
+      ],
+      "inputSha256": [
+        "fb35b404c3a13877c934fdca4894399a4f496b897efbaabc74caf676116c091f"
+      ],
+      "ownedMetalPeakBytes": [
+        14464
+      ],
+      "sampledDevicePeakBytesRange": [
+        475136,
+        475136
+      ],
+      "processPeakRssBytesRange": [
+        14336000,
+        14450688
+      ]
+    },
+    {
+      "trace": "sparse",
+      "batch": 1,
+      "processRepeats": 5,
+      "verified": false,
+      "p95MedianMs": 1.078875,
+      "p95RangeMs": [
+        0.654292,
+        1.099625
+      ],
+      "throughputMedianPerSecond": 1024.819856,
+      "completedAll": true,
+      "rejectedAllZero": true,
+      "modelSha256": [
+        "d72692d4cab2e7181828d2643e8e533f49eb2c1832421a533bcbefafc3734649"
+      ],
+      "inputSha256": [
+        "c4eb9a0afb2f782a8beb78f5f2fd7f9b2260a7f733806158d4a2f422fc3daa4c"
+      ],
+      "ownedMetalPeakBytes": [
+        8704
+      ],
+      "sampledDevicePeakBytesRange": [
+        475136,
+        475136
+      ],
+      "processPeakRssBytesRange": [
+        14336000,
+        14401536
+      ]
+    },
+    {
+      "trace": "sparse",
+      "batch": 16,
+      "processRepeats": 5,
+      "verified": false,
+      "p95MedianMs": 1.057542,
+      "p95RangeMs": [
+        0.460541,
+        1.35525
+      ],
+      "throughputMedianPerSecond": 1024.642656,
+      "completedAll": true,
+      "rejectedAllZero": true,
+      "modelSha256": [
+        "d72692d4cab2e7181828d2643e8e533f49eb2c1832421a533bcbefafc3734649"
+      ],
+      "inputSha256": [
+        "c4eb9a0afb2f782a8beb78f5f2fd7f9b2260a7f733806158d4a2f422fc3daa4c"
+      ],
+      "ownedMetalPeakBytes": [
+        14464
+      ],
+      "sampledDevicePeakBytesRange": [
+        475136,
+        475136
+      ],
+      "processPeakRssBytesRange": [
+        14319616,
+        14401536
+      ]
+    }
+  ]
+}

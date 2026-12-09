@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "engine": "Python standard library CPU float64, interleaved two-stage numeric training; single process, synchronous SGD",
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "workload": {
+    "samples": 1025,
+    "microbatch": 64,
+    "inputs": 8,
+    "hidden": 12,
+    "seed_parameters": 7,
+    "seed_samples": 19,
+    "learning_rate": 0.03
+  },
+  "measurement": {
+    "wall_ms": [
+      16.502792,
+      16.551292,
+      16.608417,
+      16.518709,
+      16.989959,
+      16.886875,
+      16.092
+    ],
+    "median_wall_ms": 16.551292,
+    "python_traced_peak_samples_bytes": [
+      105204,
+      105148,
+      105148,
+      105148,
+      105148,
+      105148,
+      105148
+    ],
+    "python_traced_peak_bytes": 105204,
+    "memory_scope": "Python allocations of one train_pipeline_step including returned trace; excludes interpreter, input and initial parameters; separately measured from wall clock"
+  },
+  "baseline_measurement": {
+    "wall_ms": [
+      16.469666,
+      16.582208,
+      16.407875,
+      16.369583,
+      16.336958,
+      16.231625,
+      16.512125
+    ],
+    "median_wall_ms": 16.407875,
+    "python_traced_peak_samples_bytes": [
+      102320,
+      102264,
+      102264,
+      102264,
+      102264,
+      102264,
+      102264
+    ],
+    "python_traced_peak_bytes": 102320
+  },
+  "reference_max_abs_error": {
+    "outputs": 6.938893903907228e-17,
+    "gradients": 5.551115123125783e-17,
+    "parameters": 1.3877787807814457e-17
+  },
+  "reference_loss_abs_error": 2.0816681711721685e-17,
+  "baseline_max_abs_error": {
+    "outputs": 0.0,
+    "gradients": 0.0,
+    "parameters": 0.0
+  },
+  "source_sha256": {
+    "training.py": "b67b5eba02b44e0010cfa35676d76553eb2b46ebb6c27c8d97ebd57de6f73b88",
+    "pipeline.py": "4c76c7a2b7a48ce5ea9e06687ea68f37cc43d2fb553d017fd00617c0436940ce",
+    "pipeline_benchmark.py": "ba7eb3c63a8b40d813723bde0a92458c04044cace2c864636297867cfc112ae2"
+  }
+}

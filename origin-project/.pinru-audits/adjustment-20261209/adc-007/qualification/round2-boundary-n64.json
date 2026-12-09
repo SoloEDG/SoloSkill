@@ -1,0 +1,25 @@
+{
+  "round": "boundary",
+  "workload": {
+    "round": "boundary",
+    "n": 64,
+    "microbatch": 7,
+    "repeat": 3
+  },
+  "observations": {
+    "g2_partition_gradient_max_error": 2.7755575615628914e-17,
+    "g2_whole_gradient_max_error": 4.163336342344337e-17,
+    "g2_reversed_gradient_max_error": 7.632783294297951e-17,
+    "g2_finite_difference_abs_errors": [
+      1.293855387413112e-11,
+      4.256054536577736e-11,
+      1.3125816406001078e-11,
+      4.225443953065344e-11
+    ],
+    "g9_partition_gradient_max_error": 0.0,
+    "g9_whole_gradient_max_error": 0.0,
+    "g9_reversed_gradient_max_error": 1.3877787807814457e-17,
+    "g9_extreme_all_finite": true,
+    "g9_extreme_gradient_l2_norm": 0.020051486509533093
+  }
+}

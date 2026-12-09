@@ -1,0 +1,2 @@
+{"gapUs": 200, "summary": {"busy": {"cpuSeconds": 0.376843, "p99LatencyUs": 1.833, "rssBytes": 1507328}, "cv": {"cpuSeconds": 0.00271, "p99LatencyUs": 4.541, "rssBytes": 1540096}, "hybrid": {"cpuSeconds": 0.027611, "p99LatencyUs": 3.666, "rssBytes": 1540096}}}
+{"gapUs": 2000, "summary": {"busy": {"cpuSeconds": 3.9108, "p99LatencyUs": 2.375, "rssBytes": 1507328}, "cv": {"cpuSeconds": 0.014036, "p99LatencyUs": 27.417, "rssBytes": 1540096}, "hybrid": {"cpuSeconds": 0.037471, "p99LatencyUs": 30.959, "rssBytes": 1540096}}}

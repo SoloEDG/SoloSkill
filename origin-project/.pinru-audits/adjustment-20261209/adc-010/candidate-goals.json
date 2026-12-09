@@ -1,0 +1,407 @@
+{
+  "project": "adc-010",
+  "status": "research_register_superseded_by_external_draft",
+  "requestedCounts": {
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
+  },
+  "qualifiedCount": 0,
+  "candidates": [
+    {
+      "id": "G1",
+      "category": "0-1",
+      "goal": "多专家加权输出与逐Token身份一致性",
+      "baselineGap": "现有只执行单专家；区别于旧题的多个候选中回退选择一个",
+      "simplestCompleteStrategy": "按Token逐专家执行并加权求和",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "verified_operational",
+        "source": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "same_semantics_reference_measured"
+      },
+      "P5": "rejected_h3",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "qualificationEvidence": {
+        "report": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md",
+        "finding": "Sparse grouped top-2 exactly matches dense reference and dominates measured latency and traced memory; no remaining design tension."
+      },
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G2",
+      "category": "0-1",
+      "goal": "路由器参数训练及负载辅助目标梯度",
+      "baselineGap": "现有分数是输入，没有可训练路由器",
+      "simplestCompleteStrategy": "独立整批训练参考",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G3",
+      "category": "0-1",
+      "goal": "变长序列填充掩码与有效Token容量守恒",
+      "baselineGap": "现有所有行都当有效Token，没有掩码契约",
+      "simplestCompleteStrategy": "过滤有效行后复用当前执行；可能过简单",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G4",
+      "category": "0-1",
+      "goal": "同一逻辑批次分块送入时的全局容量与输出一致性",
+      "baselineGap": "现有每次execute独立重置容量",
+      "simplestCompleteStrategy": "缓存整个批次后一次执行；需实测证明资源约束张力",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "verified_operational",
+        "source": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "reference_curve_measured_threshold_pending"
+      },
+      "P5": "pending_h3",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "qualificationEvidence": {
+        "report": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md",
+        "finding": "Global capacity differs across chunks; ordinary chunked grouping covers tested semantics. No sourced workload threshold separates options."
+      },
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G5",
+      "category": "0-1",
+      "goal": "持续输入下有界驻留与完整输出",
+      "baselineGap": "现有需要完整输入/输出数组，没有流式消费入口",
+      "simplestCompleteStrategy": "固定块处理；与G4容量语义高度关联，需合并或淘汰",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G6",
+      "category": "0-1",
+      "goal": "真实多进程专家执行中的结果回填与失败收敛",
+      "baselineGap": "逻辑device仅记账，不存在跨进程执行",
+      "simplestCompleteStrategy": "进程池批量执行；不能仅改标签模拟通信",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "verified_operational",
+        "source": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "reference_curve_measured_recovery_threshold_pending"
+      },
+      "P5": "pending_h3",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "qualificationEvidence": {
+        "report": ".pinru-audits/adjustment-20261209/adc-010/qualification/VERDICT.md",
+        "finding": "Actual process pool is faster at large load; crash breaks pool, fresh-pool retry recovers. Strong ordinary recovery comparison remains."
+      },
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G7",
+      "category": "0-1",
+      "goal": "在线更新专家参数时请求版本一致性",
+      "baselineGap": "当前只消费一次不可变参数，没有并发更新入口",
+      "simplestCompleteStrategy": "请求复制整套参数；尚无可信内存预算",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G8",
+      "category": "0-1",
+      "goal": "稀疏专家训练中未命中专家的优化器状态一致性",
+      "baselineGap": "没有反向或优化器状态",
+      "simplestCompleteStrategy": "密集整批参考；需与007训练题及008梯度题语义去重",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G9",
+      "category": "0-1",
+      "goal": "单专家容量溢出后回退到次优候选",
+      "baselineGap": "原010 G1/F4同目标",
+      "simplestCompleteStrategy": "候选依次尝试",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "G10",
+      "category": "0-1",
+      "goal": "保存与重载路由实验",
+      "baselineGap": "跨007 F4/008 G9/009 F4/010 G9 F5重复",
+      "simplestCompleteStrategy": "不可变快照",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F1",
+      "category": "Feature",
+      "goal": "提高既有按专家分组前向效率",
+      "baselineGap": "现有已有分组路径，不能伪称功能不存在",
+      "simplestCompleteStrategy": "成熟矩阵库即可；当前没有困难反证",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F2",
+      "category": "Feature",
+      "goal": "压缩专家权重的量化推理",
+      "baselineGap": "与008 G3候选同类核心目标",
+      "simplestCompleteStrategy": "逐专家解量化调用现有前向",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F3",
+      "category": "Feature",
+      "goal": "不同专家隐层宽度下的共同输出契约",
+      "baselineGap": "现有全部专家共享同一宽度",
+      "simplestCompleteStrategy": "每专家单独计算并回填；缺性能张力",
+      "status": "research_only_revalidation_pending",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F4",
+      "category": "Feature",
+      "goal": "路由分布统计面板",
+      "baselineGap": "旧题属于直接分组统计",
+      "simplestCompleteStrategy": "一次遍历聚合即可",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    },
+    {
+      "id": "F5",
+      "category": "Feature",
+      "goal": "近并列分数扰动下路由变化的数值诊断",
+      "baselineGap": "已有稳定完全平分规则，不存在随机去向故障",
+      "simplestCompleteStrategy": "重跑扰动批次并比较；可能只是报表，不能作为当前困难题",
+      "status": "retired_current_formulation",
+      "gapEvidence": {
+        "status": "pending",
+        "reason": "现有API和源码范围已阅读，但尚无该候选输入契约及操作级完整缺口验证；没有用自造CLI参数拒绝充当能力证据"
+      },
+      "budgetSource": {
+        "baseline": "真实单专家前向benchmark.json可作当前范围对照",
+        "candidateBudget": "pending：新目标须建立对应常规参考和两轮因果探测，不能把现有单专家耗时外推为任意预算"
+      },
+      "P5": "pending",
+      "P6": {
+        "status": "not_executed",
+        "effectiveToolCalls": null
+      },
+      "dedup": "pending full-body semantic review; known overlaps are explicit above",
+      "difficultyVerdict": "not_qualified",
+      "P6ActualEffectiveToolCalls": null,
+      "snapshotRecheck": "pending_after_workflow_expansion"
+    }
+  ],
+  "draftPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-010/adc-010_提示词_1209.md",
+    "sha256": "d9f39fb0f66249cdd06f270782642008b0194c8211e16102c41eea2fcd87cea1",
+    "status": "root_full_draft_pending_qualification",
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
+  }
+}

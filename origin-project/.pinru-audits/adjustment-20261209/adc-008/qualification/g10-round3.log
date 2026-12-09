@@ -1,0 +1,1 @@
+{"goal":"G10","round":3,"M":256,"K":128,"N":128,"rank":4,"adapters":64,"factorizedMedianMs":3.231542,"precomposedMedianMs":2.250625,"maxScaledBetweenStrategies":2.859189729e-06,"precomposedCacheBytes":4194304,"factorBytes":262144}

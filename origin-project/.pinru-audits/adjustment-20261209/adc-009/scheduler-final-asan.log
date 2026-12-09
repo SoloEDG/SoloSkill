@@ -1,0 +1,12 @@
+Wed Dec  9 05:53:07 UTC 2026
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+0e419f14cf708d00df793cdaa22fed8f1cc6256f968aa76b12860e7c1de4a683  native/scheduler.hpp
+c80ba09f2136689b9bcdf16ae10f770886c896125984dfbba4cd4b9535f3b1ee  native/scheduler-test.cpp
+f9e604e4c18e28a56595212a24dc5b6d9b510ed9998922e2aeb447a07da7b4e7  native/scheduler-runner.cpp
+clang++ -std=c++20 -O1 -g -pthread -fsanitize=address,undefined native/scheduler-test.cpp
+shape=independent tasks=10000 workers=4 capacity=128 steals=4499 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=4783 PASS
+dependency/cancel/capacity/close/contention/reference: PASS

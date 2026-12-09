@@ -1,0 +1,51 @@
+
+> adc-009@1.0.0 check
+> npm run native && npm run typecheck && npm test && npm run build
+
+
+> adc-009@1.0.0 native
+> python3 native/run.py
+
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.222s
+
+OK
+empty/full/wraparound/single-task owner vs 4 thieves: PASS
+shape=independent tasks=10000 workers=4 capacity=128 steals=3682 PASS
+shape=tree tasks=10000 workers=4 capacity=128 steals=3853 PASS
+dependency/cancel/capacity/close/contention/reference: PASS
+PASS 36 queue stress cases; 10 queue benchmarks; 2 scheduler detail cases; 3 scheduler benchmarks; export public/native-results.json
+
+> adc-009@1.0.0 typecheck
+> tsc --noEmit
+
+
+> adc-009@1.0.0 test
+> tsx --test src/domain.test.ts
+
+✔ real native export has exact-once boundaries and comparable workload (0.619917ms)
+✔ reject invented reclamation support (0.211042ms)
+✔ reject lost task hidden behind success label (0.170084ms)
+✔ reject scheduler output or accounting mismatch (0.616ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.972458
+
+> adc-009@1.0.0 build
+> vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.50 kB │ gzip:  0.36 kB
+dist/assets/index-MQUVYEBo.css   18.45 kB │ gzip:  5.03 kB
+dist/assets/index-CXMtcvkh.js   230.65 kB │ gzip: 72.56 kB
+✓ built in 296ms

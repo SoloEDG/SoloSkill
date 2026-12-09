@@ -1,0 +1,18 @@
+finite input extreme: loss inf gradient [inf, inf, nan, inf] parameters [-inf, -inf, nan, -inf]
+zero-input metadata accepted: {'loss': 1.0, 'outputs': [1.0], 'gradients': [4.0, 0.0, 2.0], 'parameters': [-0.12, 2.0, 0.94], 'sample_ids': [0], 'microbatches': [[0]]}
+{
+  makespanMs: Infinity,
+  throughput: 0,
+  idleMs: [ NaN ],
+  tailIdleMs: [ NaN ],
+  activationEstimateMb: 1,
+  timeline: [
+    { microbatch: 0, stage: 0, start: 0, end: 1.7976931348623157e+308 },
+    {
+      microbatch: 1,
+      stage: 0,
+      start: 1.7976931348623157e+308,
+      end: Infinity
+    }
+  ]
+}

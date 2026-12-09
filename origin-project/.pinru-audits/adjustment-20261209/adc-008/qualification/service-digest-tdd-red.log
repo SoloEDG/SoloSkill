@@ -1,0 +1,13 @@
+..E..
+======================================================================
+ERROR: test_replay_input_digest_is_independent_of_batch_size (__main__.ServiceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-service.py", line 107, in test_replay_input_digest_is_independent_of_batch_size
+    self.assertEqual(one['modelSha256'], sixteen['modelSha256'])
+KeyError: 'modelSha256'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.288s
+
+FAILED (errors=1)

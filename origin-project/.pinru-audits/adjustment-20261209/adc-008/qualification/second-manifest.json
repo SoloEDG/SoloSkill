@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "os": "macOS-26.5.2-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "sha256": {
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/native/kernels.hpp": "f4f3611f0631797648a2307df43c1515eb044e4edf95b28d49a9d71250ef0ed4",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/native/bench.mm": "0c31abc9f52e5cd2f003a48baf15b1a3198403c437c9e2d8e9c7706886b92f0c",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g8_cost.mm": "5949c1611833495142044e2c5712df882b415ab9822e0a65f59196338fbaa15f",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g8_live.mm": "8c43a1c1b8078a0468d2032da830d358dc77fb9c67a7aea229618a9be32ac642",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g8_frontier.py": "2e7b6dca6da87822c3b2f50ad4d50b37965a1e3bebedbf5764e1e03b0fa1a1aa",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g9_probe.cpp": "13c3bc3887e6f1f276f3107d8b2a9dcd944bc331c54b7cd15a741ed5126a4853",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g9_metal.mm": "89fb1d7f2f6d755c10ebb1fdfa9271f4fd99488a2cffb4501e242c541aff01df",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/g10_probe.cpp": "234cf8cdd2687590e7aa819f4fda2ae836faf695263029885d366d24822cb07f",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/qualification/gap_probe.py": "f59229c03851494899d7d9b80cd88957e4900500882feab705043fcf3803cbb5"
+  },
+  "compileExitCodes": {
+    "g8_cost.mm": 0,
+    "g8_live.mm": 0,
+    "g9_probe.cpp": 0,
+    "g9_metal.mm": 0,
+    "g10_probe.cpp": 0
+  },
+  "logs": [
+    "g10-round2.log",
+    "g1-round2-complete.log",
+    "g10-round3.log",
+    "g10-round1.log",
+    "g8-cost-round1.log",
+    "g9-metal-round2.log",
+    "g9-metal-round1.log",
+    "g8-frontier-round2.log",
+    "g1-round1.log",
+    "g9-round1.log",
+    "g4-round2.log",
+    "g9-round2.log",
+    "g4-round1.log",
+    "g1-round1-complete.log",
+    "g8-cost-round2.json",
+    "g8-live-round2.json",
+    "g8-frontier-round2.json"
+  ]
+}

@@ -1,0 +1,37 @@
+EE
+======================================================================
+ERROR: test_fixed_seed_and_invalid_shape (__main__.NativeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-native.py", line 19, in test_fixed_seed_and_invalid_shape
+    a=json.loads(self.run_bench(*args).stdout); b=json.loads(self.run_bench(*args).stdout)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-native.py", line 6, in run_bench
+    return subprocess.run([str(ROOT/'native/bench'),*args],capture_output=True,text=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1821, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/native/bench'
+
+======================================================================
+ERROR: test_real_paths_and_tail_reference (__main__.NativeTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-native.py", line 9, in test_real_paths_and_tail_reference
+    p=self.run_bench('--backend',backend,'--shape','7,13,11','--repeats','3')
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/scripts/test-native.py", line 6, in run_bench
+    return subprocess.run([str(ROOT/'native/bench'),*args],capture_output=True,text=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1821, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/native/bench'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (errors=2)

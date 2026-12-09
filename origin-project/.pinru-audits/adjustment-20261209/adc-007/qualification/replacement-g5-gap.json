@@ -1,0 +1,1 @@
+{"attempt": "pass a two-hidden-layer parameter extension through current training entry", "error_type": "ValueError", "error": "invalid parameters", "baseline_extra_parameters": 156}

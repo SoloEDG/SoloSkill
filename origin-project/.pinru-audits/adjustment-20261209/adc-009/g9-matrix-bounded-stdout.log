@@ -1,0 +1,9 @@
+{"case": [200000, 4, 4, 0, 1024], "mutex": 9583360.0, "mutexBatch": 27735200.0, "sharded": 11684900.0, "shardedVsStrongSimple": 0.4213021719691944}
+{"case": [200000, 4, 4, 64, 1024], "mutex": 3150120.0, "mutexBatch": 12556300.0, "sharded": 5389350.0, "shardedVsStrongSimple": 0.4292148164666343}
+{"case": [1000000, 1, 4, 0, 1024], "mutex": 9818120.0, "mutexBatch": 27962800.0, "sharded": 8964130.0, "shardedVsStrongSimple": 0.3205734046661994}
+{"case": [1000000, 4, 4, 0, 1024], "mutex": 10576000.0, "mutexBatch": 28416200.0, "sharded": 11961900.0, "shardedVsStrongSimple": 0.42095354058600376}
+{"case": [1000000, 8, 4, 0, 1024], "mutex": 8877080.0, "mutexBatch": 25200600.0, "sharded": 7804460.0, "shardedVsStrongSimple": 0.30969341999793654}
+{"case": [1000000, 4, 8, 0, 1024], "mutex": 10999700.0, "mutexBatch": 26183900.0, "sharded": 9661380.0, "shardedVsStrongSimple": 0.3689817024965723}
+{"case": [1000000, 4, 4, 64, 1024], "mutex": 3102720.0, "mutexBatch": 12481500.0, "sharded": 5361490.0, "shardedVsStrongSimple": 0.4295549413131435}
+{"case": [1000000, 4, 4, 0, 1000000], "mutex": 12498000.0, "mutexBatch": 30528600.0, "sharded": 14826800.0, "shardedVsStrongSimple": 0.4856691757892599}
+{"case": [1000000, 4, 4, 64, 1000000], "mutex": 6711720.0, "mutexBatch": 17268500.0, "sharded": 10980300.0, "shardedVsStrongSimple": 0.6358571966297015}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09",
+  "method": "Chrome CUA visible UI + captured browser console",
+  "viewport": "existing desktop; mobile not checked",
+  "checks": {
+    "adc-007": "实际训练JSON可见；微批次4→6改变模拟19.3→25.5ms，真实训练数据仍独立",
+    "adc-008": "Metal数据可见，切换CPU更新设备、计时范围及实测数值",
+    "adc-009": "真实36用例/10配置数据，ABA标签显示真实CAS结果及无回收机制边界",
+    "adc-010": "真实CPU表可见；按专家排序前后t05仍E3，处理5/溢出1不变"
+  },
+  "capturedConsoleErrors": {
+    "adc-007": [],
+    "adc-008": [],
+    "adc-009": [],
+    "adc-010": []
+  },
+  "note": "007独立复核更新后已重新加载最终快照，页面显示2.723ms、24088B、梯度误差2.08e-17；与最新JSON一致"
+}

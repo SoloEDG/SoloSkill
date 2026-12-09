@@ -1,0 +1,20 @@
+
+> adc-008@1.0.0 build:native
+> sh scripts/build-native.sh
+
+In file included from native/bench.mm:12:
+native/metal_core.hpp:20:222: warning: 'fastMathEnabled' is deprecated: first deprecated in macOS 15.0 - Use mathMode instead [-Wdeprecated-declarations]
+   20 |  MetalContext(){device=MTLCreateSystemDefaultDevice();if(!device)throw std::runtime_error("GPU blocked: no Metal device");queue=[device newCommandQueue];NSError*err=nil;MTLCompileOptions*opts=[MTLCompileOptions new];opts.fastMathEnabled=NO;lib=[device newLibraryWithSource:source options:opts error:&err];if(!lib)throw std::runtime_error([[err description]UTF8String]);}
+      |                                                                                                                                                                                                                              ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework/Headers/MTLLibrary.h:308:39: note: 'fastMathEnabled' has been explicitly marked deprecated here
+  308 | @property (readwrite, nonatomic) BOOL fastMathEnabled API_DEPRECATED("Use mathMode instead", macos(10.11, 15.0), ios(8.0, 18.0));
+      |                                       ^
+1 warning generated.
+In file included from native/service.mm:4:
+native/metal_core.hpp:20:222: warning: 'fastMathEnabled' is deprecated: first deprecated in macOS 15.0 - Use mathMode instead [-Wdeprecated-declarations]
+   20 |  MetalContext(){device=MTLCreateSystemDefaultDevice();if(!device)throw std::runtime_error("GPU blocked: no Metal device");queue=[device newCommandQueue];NSError*err=nil;MTLCompileOptions*opts=[MTLCompileOptions new];opts.fastMathEnabled=NO;lib=[device newLibraryWithSource:source options:opts error:&err];if(!lib)throw std::runtime_error([[err description]UTF8String]);}
+      |                                                                                                                                                                                                                              ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks/Metal.framework/Headers/MTLLibrary.h:308:39: note: 'fastMathEnabled' has been explicitly marked deprecated here
+  308 | @property (readwrite, nonatomic) BOOL fastMathEnabled API_DEPRECATED("Use mathMode instead", macos(10.11, 15.0), ios(8.0, 18.0));
+      |                                       ^
+1 warning generated.

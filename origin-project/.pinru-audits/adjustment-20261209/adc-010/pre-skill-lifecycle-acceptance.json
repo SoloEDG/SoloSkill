@@ -1,0 +1,993 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-010",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "分布式训练数值一致性与训练状态弹性迁移（当前基线为单进程数值训练/批处理实验）",
+    "stack": "Python 3 / NumPy Float64 CPU + React/TypeScript",
+    "snapshotSha256": "5eafd94ef0b168c6c1cc95ce6e71bd22545d1b20ac2d244ef9b5478ead8e6d56",
+    "baselineRevision": "real-kernel-rebuild-20261209",
+    "capacityLog": ".pinru-audits/adc-010/capacity.md",
+    "fileInventory": [
+      ".gitignore",
+      "README.md",
+      "adc-010_提示词_1209.md",
+      "index.html",
+      "native/engine.py",
+      "native/requirements.txt",
+      "native/test_engine.py",
+      "package-lock.json",
+      "package.json",
+      "src/App.tsx",
+      "src/domain.test.ts",
+      "src/domain.ts",
+      "src/main.tsx",
+      "src/native-baseline.json",
+      "src/style.css",
+      "tsconfig.json"
+    ],
+    "snapshotManifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/final-manifest.json"
+  },
+  "checks": [
+    {
+      "name": "rebuilt engineering verification",
+      "status": "passed",
+      "logs": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010",
+      "detail": "类型检查、领域测试、构建与各原生内核运行已完成；具体命令和覆盖见报告，不复用旧五标签巡检",
+      "command": "npm run native:test; npm run native:bench; npm run typecheck; npm test; npm run build",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/independent-green.log",
+      "additionalLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/ui-final.log"
+    },
+    {
+      "name": "browser smoke",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/browser-smoke.json",
+      "detail": "四页面实际显示导出数据，关键交互检查；默认桌面窗口，非移动端验收"
+    },
+    {
+      "name": "new prompt P5 / P6",
+      "status": "pending",
+      "detail": "无合格正式新题及完整逐题解题轨迹"
+    },
+    {
+      "name": "platform full-body semantic dedup",
+      "status": "pending",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/platform-audit.json",
+      "detail": "794条列表摘要；今天12条完整详情；其余历史全文未逐篇核查"
+    }
+  ],
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "e89ce5188d5fdedf48acebb5b9f899964de27b5c98fcb3ff0e657d0e3d77f474",
+    "beforeCount": 1142,
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterCount": 1202,
+    "tasks": "gen-01..gen-10, feature-01..feature-05",
+    "status": "withdrawn_baseline_rebuilt",
+    "platformHistory": "partial_read_only_coverage",
+    "promptSha256": "41a0005048d82af2aeee09af7e20779c213449ab9d75fdaad6dbfaa291d45126",
+    "archiveRange": "1188-1202",
+    "historicalPromptSha256": "41a0005048d82af2aeee09af7e20779c213449ab9d75fdaad6dbfaa291d45126",
+    "currentFileSha256": "84b8adcbecf724e0791b6208d6a63923734750aa263a9fbe1c73496619f4c37a",
+    "statusUpdate": {
+      "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+      "beforeSha256": "00febb41535673864a76bd4a494a35f317c7c8099e14965194a1676196cde0cf",
+      "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+      "beforeCount": 1202,
+      "afterCount": 1202,
+      "appended": 0,
+      "changedStatusCount": 60,
+      "range": [
+        1143,
+        1202
+      ],
+      "status": "withdrawn_baseline_rebuilt",
+      "bodyAndHistoricalHashPreserved": true
+    }
+  },
+  "review": {
+    "scope": "旧题独立预审与新内核工程复核分别记录；工程复核不是题目P5/P6",
+    "independent": true,
+    "verdict": "old_tasks_withdrawn_new_tasks_pending",
+    "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/REPORT.md",
+    "engineeringReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/independent-review.md"
+  },
+  "tasks": [
+    {
+      "id": "gen-01",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前每个 Token 只分配给最高分专家，热门专家容量耗尽时样本被标记溢出，却没有尝试次优候选。",
+      "promptSha256": "22723c9d8eaf21ca22f7782965e5dceb88d174f0f7e516cc068034f7e267f4e7",
+      "promptQuotes": [
+        "当前每个 Token 只分配给最高分专家，热门专家容量耗尽时样本被标记溢出，却没有尝试次优候选。请支持可配置 top-k 路由与溢出策略，并保留每个 Token 的样本身份；溢出处理不得重复计算或静默丢弃样本。用热门专家饱和及候选分数接近两种批次比较吞吐、跨设备通信和专家负载，并核对每个输入 Token 恰有一条最终处理状态。相同批次中的候选列表须保持原始分数，重路由后每个输入 Token 只能有一个最终处理或溢出状态。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与F4同目标且top-k语义含混"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F4同目标且top-k语义含混"
+    },
+    {
+      "id": "gen-02",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "专家容量目前对所有专家相同，设备可用显存不同时统一上限会让空闲设备存在容量浪费，同时热门设备仍溢出。",
+      "promptSha256": "3cf13099b1e54649f2f4271175f2d0f30210568382ceeb68d44433437a3f9fad",
+      "promptQuotes": [
+        "专家容量目前对所有专家相同，设备可用显存不同时统一上限会让空闲设备存在容量浪费，同时热门设备仍溢出。请支持逐专家容量和设备资源限制并关联分配结果；超容量 Token 的状态须明确且样本计数守恒。比较均匀容量与偏斜容量下的处理量、溢出数和跨设备字节数，并以当前统一容量路由作为吞吐基线。容量编辑需立即反映到对应专家而非设备汇总替代，专家增加容量不能使设备总显存预算越界。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与F2容量目标重复且普通求和即可"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F2容量目标重复且普通求和即可"
+    },
+    {
+      "id": "gen-03",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前设备映射固定为专家编号分组，多个热门专家落在同一设备时通信队列未显示争用，等待时间被低估。",
+      "promptSha256": "eaa25ef41693e9b99569608247f725f43691ff94e9d41a6fb7ffd27ce0b0ca6a",
+      "promptQuotes": [
+        "当前设备映射固定为专家编号分组，多个热门专家落在同一设备时通信队列未显示争用，等待时间被低估。请加入设备链路带宽与发送队列，链路未空闲前消息不能同时完成；每条消息须关联来源 Token 批次。用热门专家同设备与跨设备分散两种映射比较端到端延迟、队列等待和设备负载，并核对通信字节与路由记录相符。同链路未完成消息须在队列中保留，完成的跨设备字节与各路由 Token 的实际传输量一致。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与F3链路排队目标重复；原流量口径错误"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F3链路排队目标重复；原流量口径错误"
+    },
+    {
+      "id": "gen-04",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "路由分数目前只影响显示，平分或近似相同的候选在重复运行时没有稳定去向，专家负载差异可能来自顺序而非策略。",
+      "promptSha256": "f697fbf04f46c651b23dfc6be43b4746f718c67a227d709a0347d20f67e9dd63",
+      "promptQuotes": [
+        "路由分数目前只影响显示，平分或近似相同的候选在重复运行时没有稳定去向，专家负载差异可能来自顺序而非策略。请明确分数并列时的可复现处理结果，并保留被选与未选候选。对 Token 输入顺序打乱和分数相同两组运行比较专家负载、输出样本对应与吞吐；相同配置重跑必须产生相同路由摘要。分数并列时需用固定输入顺序重复测试，打乱不同 Token 顺序后仍应能回查各自样本来源。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "重复执行不稳定的现象不成立"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "重复执行不稳定的现象不成立"
+    },
+    {
+      "id": "gen-05",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前溢出 Token 被统计为未处理，但负载报告只给总数，用户看不到它属于哪个样本和候选专家。",
+      "promptSha256": "d63987137a88fdaa3169b334eca51785d46f4971f1ebd6cc17bcad6f62cf2cb2",
+      "promptQuotes": [
+        "当前溢出 Token 被统计为未处理，但负载报告只给总数，用户看不到它属于哪个样本和候选专家。请将溢出、重路由和最终处理状态关联到具体批次 Token；同一样本的输出不能串到另一 Token。用一个样本多 Token 且集中命中单专家的输入核对每样本输入输出数量、溢出率和报告生成成本，并比较容量调整前后的吞吐。溢出处理的明细和总量须逐批次相符，多个批次含同名样本时需以样本实例识别其归属。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "已有Token/sample/overflow明细，旧前提部分不成立"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "已有Token/sample/overflow明细，旧前提部分不成立"
+    },
+    {
+      "id": "gen-06",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "专家负载目前只显示计数，Token 计算量不同的批次可能表现为相同数量却产生完全不同的等待。",
+      "promptSha256": "26331bb3cb799e77d6263d89f8e8f587c40c461c34afd7a3efd408d8eec23096",
+      "promptQuotes": [
+        "专家负载目前只显示计数，Token 计算量不同的批次可能表现为相同数量却产生完全不同的等待。请允许每个 Token 标注工作量并按实际工作量展示专家和设备负载；计数与工作量指标必须区分。用少量大任务与大量小任务比较队列尾延迟、利用率和处理总量，结果须与逐 Token 参考分配一致。工作量总和与输入 Token 工作量一致，专家计数相同不能被误报为设备负载相等。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "工作量求和和事件计时可直接满足"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "工作量求和和事件计时可直接满足"
+    },
+    {
+      "id": "gen-07",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "热门专家过载时，增加容量可能改善排队却会抬高设备内存，当前报告没有显示两者的拐点。",
+      "promptSha256": "1697342f6e7b8d32555cd4819589e762df5a0d0d874a6b20d70bf54b93936b70",
+      "promptQuotes": [
+        "热门专家过载时，增加容量可能改善排队却会抬高设备内存，当前报告没有显示两者的拐点。请在固定输入下扫描容量配置并同时报告溢出处理量、峰值专家内存和吞吐；超过设备内存上限的配置不得推荐。比较容量因子变化与路由均衡变化两类方案，并验证输入样本数在扫描各配置间保持相同。扫描容量时输入样本和候选分数保持冻结，未通过设备预算的结果不能进入最佳吞吐推荐。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "枚举容量筛预算即可，缺真实内存门槛"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "枚举容量筛预算即可，缺真实内存门槛"
+    },
+    {
+      "id": "gen-08",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "批次消息到达次序目前与 Token 显示次序相同，网络拥塞或优先级变化时无法判断乱序返回会否破坏输出对应关系。",
+      "promptSha256": "4f4ebeae2350643d00132403a314d17f7eb60f89d8b4d7979bb69628abf1908e",
+      "promptQuotes": [
+        "批次消息到达次序目前与 Token 显示次序相同，网络拥塞或优先级变化时无法判断乱序返回会否破坏输出对应关系。请支持可配置通信延迟并允许消息乱序完成；输出必须仍能关联原 Token 和样本。用逆序返回、同延迟并列和单设备内路由三种负载比较尾延迟、缓存队列占用和最终输出身份守恒。乱序消息返回后最终输出按原 Token 身份重组，等待时间按真实完成时刻而不是显示顺序计算。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "映射重组常规可解，旧模型无计算输出"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "映射重组常规可解，旧模型无计算输出"
+    },
+    {
+      "id": "gen-09",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "负载对比只有当前一次结果，调整路由策略后旧数据会被新参数覆盖，无法判断吞吐变化是否来自容量或通信映射。",
+      "promptSha256": "3c1c27a6ed882f00a7a7cfdc5e2d4bd8ecf3504d628daca2bd9f143b7a5ed18e",
+      "promptQuotes": [
+        "负载对比只有当前一次结果，调整路由策略后旧数据会被新参数覆盖，无法判断吞吐变化是否来自容量或通信映射。请保存带策略、容量、设备拓扑和样本摘要的独立运行，并显示同批次对照。比较保存和重新载入成本与重跑基线耗时，旧运行的 Token 路由、溢出和设备字节必须不受当前设置影响。运行历史必须绑定完整拓扑和容量参数，切换回旧批次时当次溢出详情不能引用新映射。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与F5及其他项目历史快照目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与F5及其他项目历史快照目标重复"
+    },
+    {
+      "id": "gen-10",
+      "category": "0-1",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前报告按专家汇总处理和溢出总数，无法识别少数样本持续集中到同一专家造成的尾部等待。",
+      "promptSha256": "4e51419767b8811a54356ab5d471732979c8b66f3f297e27572eccd6bb65b517",
+      "promptQuotes": [
+        "当前报告按专家汇总处理和溢出总数，无法识别少数样本持续集中到同一专家造成的尾部等待。请提供批次及样本级拥塞归因，使每条热点路径可回溯到 Token 候选分数、专家和设备；汇总与明细的样本计数必须相符。用热点集中和均匀路由批次比较尾延迟、吞吐及报告计算开销，并检查改策略后样本输出仍一一对应。热点归因从样本到 Token 再到专家、设备逐层可查，汇总样本数与报告明细不得重复累计。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "分组统计可完成大部分目标"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "分组统计可完成大部分目标"
+    },
+    {
+      "id": "feature-01",
+      "category": "Feature",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "当前“均衡视图”只重排候选展示顺序，路由仍按首项执行，用户无法观察真正的负载均衡对热点专家的影响。",
+      "promptSha256": "58066c7932a06172e9709748895046ee8f37fc7ce2c06ce926034492316c0b6c",
+      "promptQuotes": [
+        "当前“均衡视图”只重排候选展示顺序，路由仍按首项执行，用户无法观察真正的负载均衡对热点专家的影响。请增加按运行负载选择候选的策略并保留每个 Token 原始分数；选择结果不能改变样本身份或重复分配。用热门集中与均匀候选输入比较溢出量、跨设备字节和吞吐，同时确认结果报告能追溯策略前后的 Token 去向。实际均衡决策须受容量和候选分数约束，任何没有可行候选的 Token 都需要保留显式溢出。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "原均衡开关实际改变路由，题面前提失实"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "原均衡开关实际改变路由，题面前提失实"
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "专家容量目前只有全局统一设置，不同专家显存与运行时余量差异只能通过溢出间接发现。",
+      "promptSha256": "ac75d31d6d40d459788cb0bd0b12168bbc1b2b23b5e1ed4c643640455750990d",
+      "promptQuotes": [
+        "专家容量目前只有全局统一设置，不同专家显存与运行时余量差异只能通过溢出间接发现。请增加逐专家容量配置及对应设备限制，修改一项后重新评估受影响 Token。用某设备仅有少量可用内存和容量分布不均的批次比较处理量、峰值空间及溢出，并与现有统一容量结果核对样本计数守恒。容量降低后仅影响超限专家的路由结果，未关联专家的 Token 输出和样本身份不得改变。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与G2容量目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G2容量目标重复"
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "设备映射目前固定且通信按字节静态记账，没有可观察的链路排队或传输等待。",
+      "promptSha256": "8fc90500b6cb7821f567e033f7ccea1f339904b1c94eb97ad562ab3542fcac78",
+      "promptQuotes": [
+        "设备映射目前固定且通信按字节静态记账，没有可观察的链路排队或传输等待。请让用户编辑专家到设备映射和链路带宽，并显示各批次消息排队时长；跨设备字节必须按实际路由统计。比较热门专家共置与分散映射的吞吐、尾部等待和队列峰值，修改拓扑后所有 Token 输出仍须对应原样本。设备重映射后通信字节应随实际跨设备路径变化，同设备内路由不能被计为网络传输。零带宽链路应显示为未完成状态。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与G3链路排队目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G3链路排队目标重复"
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "路由策略目前只支持最高分单专家，实验者无法比较保留多个候选时的负载与通信变化。",
+      "promptSha256": "430ea9b7bad55b9c4ac678969bbf3f17cfbf38c01a05d45117ba4a469f311c65",
+      "promptQuotes": [
+        "路由策略目前只支持最高分单专家，实验者无法比较保留多个候选时的负载与通信变化。请加入多候选路由对照并显示每个 Token 的候选专家与最终结果；容量溢出策略须明确且不可重复计数。对同一批次比较单候选与多候选的处理率、通信成本和输出身份，报告样本数与输入逐项相等。多候选模式下同一Token只按最终选定专家统计处理量，其余候选不能重复增加输出数量。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与G1多候选路由目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G1多候选路由目标重复"
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature",
+      "subdirection": "分布式训练/批处理路由及样本身份正确性",
+      "difficulty": "困难候选",
+      "status": "withdrawn_baseline_rebuilt",
+      "goal": "负载报告没有保存历史运行，容量与均衡参数变化后不能复现旧版面中的拥塞来源。",
+      "promptSha256": "b7f6e2119795c903c0308dd76f4fc57cd571895b71d790db153375c8d78e283b",
+      "promptQuotes": [
+        "负载报告没有保存历史运行，容量与均衡参数变化后不能复现旧版面中的拥塞来源。请支持命名运行并固定样本集摘要、策略、容量和设备映射；选择旧运行时显示其独立 Token 去向。比较载入历史与重新计算的耗时，并在多个批次混合时验证每个结果的输入输出数量和设备字节保持一致。重新加载旧运行后再次修改参数，旧批次的设备负载、路由得分和样本摘要需仍可完整复核。"
+      ],
+      "baselineEvidence": {
+        "status": "invalidated_after_rebuild",
+        "historicalRecord": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/historical/acceptance.json",
+        "reason": "与G9及其他项目历史快照目标重复"
+      },
+      "objectives": [
+        {
+          "dimension": "core correctness",
+          "condition": "As specified in prompt; candidate not independently implemented or accepted.",
+          "status": "pending"
+        },
+        {
+          "dimension": "performance/resource",
+          "condition": "Prompt requests comparison with a baseline; candidate-specific workload and threshold calibration remain pending.",
+          "status": "pending"
+        },
+        {
+          "dimension": "correctness/reliability/edge",
+          "condition": "Prompt-specific invariants require a two-round probe and independent verification.",
+          "status": "pending"
+        }
+      ],
+      "terminalProbes": [
+        {
+          "round": 1,
+          "status": "pending",
+          "purpose": "Measure the first described workload and establish the failure boundary."
+        },
+        {
+          "round": 2,
+          "status": "pending",
+          "purpose": "Use the first observation to choose a competing strategy and test an independent boundary."
+        }
+      ],
+      "hardConstraints": {
+        "H1": "pending independent review",
+        "H2": "pending domain/integration review",
+        "H3": "pending simplest-solution and tradeoff review"
+      },
+      "changes": [],
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveToolCalls": null,
+        "completeTrace": null
+      },
+      "independentReview": "旧题预审需撤回；没有新题P5/P6通过结论",
+      "withdrawalReason": "与G9及其他项目历史快照目标重复"
+    }
+  ],
+  "status": "baseline_rebuilt_old_tasks_withdrawn",
+  "newCapacity": {
+    "requested": {
+      "generation": 10,
+      "feature": 5,
+      "bug": 0
+    },
+    "qualifiedCount": 0,
+    "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/candidate-goals.json",
+    "status": "research_only_not_formal_prompts"
+  }
+}

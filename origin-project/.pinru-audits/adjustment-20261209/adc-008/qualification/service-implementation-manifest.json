@@ -1,0 +1,38 @@
+{
+  "environment": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "projectFilesSha256": {
+    ".gitignore": "350fcfc026185cb4e0002115576b38e61c5354a9c2bc16149e65a576050abc80",
+    "README.md": "823db3d8757c3646bc1bc096693d69c622c2bae1af25df535d3ed95f13938e3c",
+    "native/bench.mm": "f7517924dad18318af147274d686dc0d342d310d8fb2b6b08cf1e44d822de6af",
+    "native/metal_core.hpp": "eb639c12720fd7c09d6054323ce2ab80f6b0744d6d2e31040910f0d97a05a696",
+    "native/service.mm": "8bf71e705601bb6a2f440847ba595028e84b727529b9819f3916ac1f318a8491",
+    "native/kernels.hpp": "f4f3611f0631797648a2307df43c1515eb044e4edf95b28d49a9d71250ef0ed4",
+    "scripts/build-native.sh": "b197ecd7085320918a701cdba84fd3e0b5c8281de803cfd53172e1734f21565b",
+    "scripts/test-all.sh": "049aa50c82447eb23a3190a8db23a4d21e1d6c1b29ddaf85251d8bc49046e57e",
+    "scripts/test-service.py": "28eb29c38d03180bbe785da30dd4b748906e3b8e35142eb20acc7274e4bd0eec"
+  },
+  "auditFilesSha256": {
+    "DESIGN.md": "b4e4dbc749851229f88e4c8f841c1118ca3bc051047c444d0c233596f239f6e3",
+    "SERVICE-IMPLEMENTATION.md": "571f4f18f0650d8ca81bb578254574055c5eb5b88c50018e88ab0a4dd1d96715",
+    "measure_service.py": "b3d6b739f219aa4c31c1f9ca852fd9a4de7566955e2fdf6cf5bbab4f09bcc00d",
+    "service-replay-raw.json": "b70642ae9bf7b05f24f142661fc1f11587779d9c372acfa229f261554782145f",
+    "service-replay-summary.json": "46b2e3cee5adf69de3240e671918c108ace65a5489e7de5f535dd142d96ca5cf",
+    "service-reference-verified.json": "e6ece12aafea129163ecca60b632a918ffa38f383838c020ea6a318f973ad4dd",
+    "service-final-full-check.log": "ee8ecce20bf64ea324c9a53cece659caf9e38d7807a11be36c870af77b17d58f"
+  },
+  "checks": {
+    "command": "npm run test:all",
+    "exitCode": 0,
+    "log": "service-final-full-check.log"
+  },
+  "measurements": {
+    "command": "python3 ../.pinru-audits/adjustment-20261209/adc-008/qualification/measure_service.py",
+    "exitCode": 0,
+    "raw": "service-replay-raw.json",
+    "summary": "service-replay-summary.json",
+    "reference": "service-reference-verified.json"
+  }
+}

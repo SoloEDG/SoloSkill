@@ -1,0 +1,38 @@
+[
+  {
+    "project": "adc-007",
+    "snapshotSha256": "a4b603ceb2b963a66a838a6070631bc4f9f6dea464f2f7827110c13eff97b603",
+    "files": 15,
+    "researchGoals": 15,
+    "currentWritten": 0,
+    "qualified": 0,
+    "historicalWithdrawn": 15
+  },
+  {
+    "project": "adc-008",
+    "snapshotSha256": "4627a60c6a4911824d5fd16a45c30b6c8d12cfb59a42ba128b4c666cf4291417",
+    "files": 19,
+    "researchGoals": 15,
+    "currentWritten": 0,
+    "qualified": 0,
+    "historicalWithdrawn": 15
+  },
+  {
+    "project": "adc-009",
+    "snapshotSha256": "2cc81ffbcac8245030297b86361ced1dc31a73d7297f5d30986dfaf2f24bbd32",
+    "files": 17,
+    "researchGoals": 15,
+    "currentWritten": 0,
+    "qualified": 0,
+    "historicalWithdrawn": 15
+  },
+  {
+    "project": "adc-010",
+    "snapshotSha256": "73f2af36f76766e00b3f5b0bb684365b06b013502c6d3ba098c89d2255a1a1b7",
+    "files": 15,
+    "researchGoals": 15,
+    "currentWritten": 0,
+    "qualified": 0,
+    "historicalWithdrawn": 15
+  }
+]
