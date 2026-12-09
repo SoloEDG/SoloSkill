@@ -1,0 +1,18 @@
+{
+  "evidence": "按节点和窗口筛选后累计桶由 6 降到 5，与累计单调性矛盾",
+  "reason": "该窗口的中间桶累计数需与原始节点记录重新核对",
+  "replacements": [
+    {
+      "node": "south",
+      "window": "09:05",
+      "requests": 9,
+      "latency_total_ms": 390,
+      "cumulative": [
+        1,
+        5,
+        7,
+        9
+      ]
+    }
+  ]
+}

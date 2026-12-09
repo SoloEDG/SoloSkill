@@ -1,0 +1,9 @@
+test_cancel_does_not_clear_other_channel (test_parser.ParserTests) ... ok
+test_every_single_cut_and_byte_cut (test_parser.ParserTests) ... ok
+test_message_limit (test_parser.ParserTests) ... ok
+test_truncated_and_cancelled_channel (test_parser.ParserTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

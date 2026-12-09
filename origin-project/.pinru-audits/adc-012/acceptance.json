@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 2,
+  "status": "formatted_prompts_pending_qualification",
+  "project": {
+    "id": "adc-012",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "流式 Parser 任意切分状态机",
+    "stack": "Python 3 standard library",
+    "snapshotSha256": "b623691374ec39c161d10b3eeee0a60fdee695297fd2614052ff9437ce14f3c5",
+    "manifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/manifest.json",
+    "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/capacity.md",
+    "environment": {
+      "system": "macOS-26.5.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "python": "3.9.6",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+    }
+  },
+  "requestedCounts": {
+    "generation": 10,
+    "feature": 10,
+    "bug": 2
+  },
+  "currentWrittenCounts": {
+    "generation": 10,
+    "feature": 10,
+    "bug": 2
+  },
+  "qualifiedCounts": {
+    "generation": 0,
+    "feature": 0,
+    "bug": 0
+  },
+  "qualificationShortfall": {
+    "generation": 10,
+    "feature": 10,
+    "bug": 2
+  },
+  "researchGoals": [],
+  "tasks": [],
+  "historicalTasks": [],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-012/adc-012_提示词_1209.md",
+    "sha256": "50c920660529a00174e2e7b6b9b5d4592bfead4fdc5b6b8cb71dc018b6f44a60",
+    "status": "formatted_pending_qualification",
+    "counts": {
+      "generation": 10,
+      "feature": 10,
+      "bug": 2
+    },
+    "items": [
+      {
+        "id": "0-1代码生成:01",
+        "category": "0-1代码生成",
+        "textSha256": "312cabf38dc5f04e0b1798d406281bec376ffcfe8279d94c048909fdeb6d1d21",
+        "observation": "当前帧只有通道、长度和控制标志，传输中某个载荷字节改变后仍可能被组装为正常消息；交错的其他通道继续输出，使调用方难以确认哪条消息遭到破坏"
+      },
+      {
+        "id": "0-1代码生成:02",
+        "category": "0-1代码生成",
+        "textSha256": "6acf86ec0af5f81194af41e67782a9db69215da7402e43e0d2bd78d7cf6950bc",
+        "observation": "现有解析器只按通道和重开次数标识消息，同一通道内的帧若在上游重试时重复送达，载荷会被重复拼接，最终消息即使字节格式合法也与原输入不同"
+      },
+      {
+        "id": "0-1代码生成:03",
+        "category": "0-1代码生成",
+        "textSha256": "c2545f01fe50f13e70855427ec0bc2040ed120974b678750b14be4b8a2d6d2f9",
+        "observation": "当前一个通道可以连续接收任意多帧，只有累计消息超过固定上限才失败；慢消费者无法提前控制未完成数据，其他通道的消息可能被同一输入流拖住"
+      },
+      {
+        "id": "0-1代码生成:04",
+        "category": "0-1代码生成",
+        "textSha256": "40a5d269eabe20bbb5c185d1c94ff416862b4132ea67acf6c6d3c11bacc132b5",
+        "observation": "现有载荷只作为原始字节返回，用户若把每条消息解释为 UTF-8 文本，非法编码与跨帧字符直到外部解码才暴露，无法关联通道和首次错误位置"
+      },
+      {
+        "id": "0-1代码生成:05",
+        "category": "0-1代码生成",
+        "textSha256": "783be93728748608030f2af1868d1468804860f44ab2c7c1f9bfdbde2aac0df0",
+        "observation": "当前载荷达到帧结束标志就直接产出整条消息，上游若把一条业务记录分布在多个消息中，解析器无法验证记录是否完整，也无法让各通道独立维持应用层边界"
+      },
+      {
+        "id": "0-1代码生成:06",
+        "category": "0-1代码生成",
+        "textSha256": "721500cef08d179c90ce6f338def4b9f94d0f23c9ef30e225966ea4348a1f1d1",
+        "observation": "现有解析器处理完整帧后才检查消息大小，一条宣称极长载荷的帧会先在公共字节缓冲里驻留，恶意通道可占住内存并阻塞其他通道"
+      },
+      {
+        "id": "0-1代码生成:07",
+        "category": "0-1代码生成",
+        "textSha256": "87285c8aba144e8210b421489d5296458660ade98ffc80e5cbcc273fd3b3b08a",
+        "observation": "当前解析状态只活在进程内，传输在一条消息的载荷中间暂停或进程重启后，剩余字节无法与此前通道状态衔接，只能整流重放并可能重复输出"
+      },
+      {
+        "id": "0-1代码生成:08",
+        "category": "0-1代码生成",
+        "textSha256": "9eb9898cd587f5f6e3068f8fecc0cd9f745c6000a16625fb8c33e5f9c4534e02",
+        "observation": "现有帧头一旦出现非法标志，解析器直接失败；在长流中只有一个通道的帧损坏时，调用方无法知道后续合法帧是否还能安全恢复，更无法区分跳过字节和误判载荷为帧头"
+      },
+      {
+        "id": "0-1代码生成:09",
+        "category": "0-1代码生成",
+        "textSha256": "d175535cc67934d9f2a59b84ee283c57a698acefa34dcc9027f9ac3acdc40da3",
+        "observation": "当前一次输入会返回一批完成消息，消费方若在返回前取消通道，已经组装完却尚未交付的消息仍可能被当成有效结果；跨多个输入块时缺少明确的提交顺序"
+      },
+      {
+        "id": "0-1代码生成:10",
+        "category": "0-1代码生成",
+        "textSha256": "e501e4d60aad5c3d7af54873589ec5e6052233fd9423fd36f4661a0e6cdc90a5",
+        "observation": "现有协议允许单个帧承载较长载荷；若上游把长消息放在一个帧里，帧体尚未到齐时后续通道的短消息连帧头都无法被识别，短通道虽然独立却仍被传输顺序拖住"
+      },
+      {
+        "id": "Feature迭代:01",
+        "category": "Feature迭代",
+        "textSha256": "1a3e452d5bc1576f10ca1ae4329121c38fb60b3a110e400a14d3e1115da8a4e1",
+        "observation": "现有取消会清空指定通道，重新开启只增加内部代次，输出却没有说明哪些帧属于旧代次，调用方在重开附近看到晚到消息时难以判断是否应接受"
+      },
+      {
+        "id": "Feature迭代:02",
+        "category": "Feature迭代",
+        "textSha256": "7a2cf5c1834b05b8c923f4e0974fd21b555c894f74d5d2214a61f3ef75813d7f",
+        "observation": "当前完成消息只携带通道、代次和载荷，通道内连续空消息与非空消息交错时没有稳定序号，消费方无法核对是否发生漏交或重复交付"
+      },
+      {
+        "id": "Feature迭代:03",
+        "category": "Feature迭代",
+        "textSha256": "41477e12157da0b77a004cabeaf166de33b32330ff7be14267c9fbc6612cae3a",
+        "observation": "现有切分验证只枚举一个切点与逐字节输入，无法揭示三个以上输入块交错出现空块、突发块和截断时，通道状态何时首次偏离一次性参考"
+      },
+      {
+        "id": "Feature迭代:04",
+        "category": "Feature迭代",
+        "textSha256": "1404a45b5aa99ae06b17c512ff392598d63748590d31086d3fb4b570662bb522",
+        "observation": "现有通道只在收到显式取消时清空部分消息，长连接中某条通道若永久停止发送，未结束载荷会持续占用内存，其他通道仍正常完成而用户难以判断这份驻留何时释放"
+      },
+      {
+        "id": "Feature迭代:05",
+        "category": "Feature迭代",
+        "textSha256": "16f4ef785448e761029775b3d5b889362677f73da6e38d721672470f2cbb8399",
+        "observation": "现有通道只在完整帧解出后改变状态，输入块包含多个通道的控制帧和数据帧时，外部只拿到完成消息，难以重建取消发生前后哪些字节已被接受"
+      },
+      {
+        "id": "Feature迭代:06",
+        "category": "Feature迭代",
+        "textSha256": "8a0348f780aac2ef6e7eba4e458a1adf7a24b9adb83128fd783a0b254608296d",
+        "observation": "现有 1 MiB 限制作用于单通道消息，但大量通道都维持接近上限的未完成消息时，整体资源仍可随通道数增长而耗尽，调用方无法确定哪个通道导致拒绝"
+      },
+      {
+        "id": "Feature迭代:07",
+        "category": "Feature迭代",
+        "textSha256": "b4dd522bd93a6124fbc232b873b30ad05bcc22b03578b1f4b796c736353b95b7",
+        "observation": "当前解析器一次性返回完成消息，若消费方暂时无法接收，调用方只能把结果留在外部队列，解析器内部的通道状态与外部积压难以一起观察"
+      },
+      {
+        "id": "Feature迭代:08",
+        "category": "Feature迭代",
+        "textSha256": "0b8399ace2ca17e1ea5d22c29dbc878862667810a1013de412e4f08e7f6dc08c",
+        "observation": "现有演示夹具只有三个通道的固定交错方式，解析器在真实流中遇到更多通道、偏斜流量或长时间没有结束标志时，验证报告缺少可比较的负载信息"
+      },
+      {
+        "id": "Feature迭代:09",
+        "category": "Feature迭代",
+        "textSha256": "9cdce15d32ba7521fa978e647cfe73e6e38253e36ee1a0096b80794d42015d79",
+        "observation": "当前控制标志只能表达数据结束、取消和重新开启，调用方若需要暂停某个通道并稍后继续，只能取消部分消息，造成有效前缀丢失"
+      },
+      {
+        "id": "Feature迭代:10",
+        "category": "Feature迭代",
+        "textSha256": "07155b257527ee1e323ceb59ba5d206d6ae41e542cde58ebafbcc0ad736facc1",
+        "observation": "现有验证只比较最终完成消息，若一条通道先输出错误消息、随后又被取消，最终集合可能看似一致，实际已经向消费者暴露了错误内容"
+      },
+      {
+        "id": "Bug修复:01",
+        "category": "Bug修复",
+        "textSha256": "9ea5a765c4b7893b3cbcd38e4999f3e0d13e7ab0c33fa7d2fc5d9b66b5369615",
+        "observation": "一条数据帧已经完整到达但未带消息结束标志时，现有传输结束操作只因帧字节缓冲为空就正常返回；调用方会把尚未结束的通道消息当成完整传输处理"
+      },
+      {
+        "id": "Bug修复:02",
+        "category": "Bug修复",
+        "textSha256": "8ad63ab2ac46e85f4040ef706eb9e33cf21baf4f2432a323f12ff4b23b3d272e",
+        "observation": "已有通道正保存部分消息时，输入一个重新开启控制帧会直接清掉这段数据并增加代次，即使此前从未取消；同一传输在不同块边界到达时，调用方很难察觉前缀已经丢失"
+      }
+    ],
+    "missing": [
+      "per-task same-semantic sourced budget",
+      "full semantic TXT and platform history dedup",
+      "independent P5",
+      "per-task P6 complete solve trace"
+    ]
+  },
+  "checks": {
+    "unit": {
+      "command": "python3 -m unittest discover -s tests -v",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/unit.log"
+    },
+    "bench": {
+      "command": "python3 bench.py",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/bench.log"
+    },
+    "promptFormat": {
+      "command": "node check-prompts.mjs adc-012_提示词_1209.md --counts=10,10,2",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/prompt-format.log"
+    }
+  },
+  "defectProbes": {
+    "status": "observed_only_not_task_qualification",
+    "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/defect-probes.log"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "currentCount": 1202,
+    "newEntries": 0,
+    "status": "not_archived_qualification_pending"
+  },
+  "review": {
+    "independent": false,
+    "P5": "not_executed",
+    "P6": {
+      "status": "not_executed",
+      "effectiveToolCalls": null
+    },
+    "verdict": "pending"
+  }
+}

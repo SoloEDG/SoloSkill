@@ -1,0 +1,8 @@
+test_all_partitionings_match_full_batch (test_alignment.AlignmentTests) ... ok
+test_invalid_partition (test_alignment.AlignmentTests) ... ok
+test_short_final_cycle_and_empty_batch (test_alignment.AlignmentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

@@ -1,0 +1,4 @@
+mkdir -p build
+c++ -O3 -std=c++20 -Wall -Wextra -Werror -Isrc src/codec.cpp src/scalar.cpp src/bulk.cpp src/vector.cpp tests/test.cpp -o build/test
+./build/test
+4-bit boundary matrix: 1170 cases passed

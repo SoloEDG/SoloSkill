@@ -1,0 +1,5 @@
+mkdir -p build
+./build/bench
+scalar best_ms=0.625708 million_weights_per_s=1675.82 checksum=-1.25
+bulk best_ms=1.07329 million_weights_per_s=976.972 checksum=-1.25
+vectorized best_ms=0.576042 million_weights_per_s=1820.31 checksum=-1.25

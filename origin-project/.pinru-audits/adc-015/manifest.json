@@ -1,0 +1,72 @@
+{
+  "project": "adc-015",
+  "frozenAt": "2026-12-09T17:20:50.052175+08:00",
+  "snapshotSha256": "fc2fa9d95a612d0aae1a39009b7afcb083af00eb17496dd5f33bd994e41ea251",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1135,
+      "sha256": "06d988f4924a16005d906af41e796db691405fd666c5b933b5971a99c5a9e99a"
+    },
+    {
+      "path": "adc-015_提示词_1209.md",
+      "bytes": 12109,
+      "sha256": "37756822fcdbd18423275c136371b00968a984e55198ebcb9aac90dee10f7c95"
+    },
+    {
+      "path": "adc015/__init__.py",
+      "bytes": 46,
+      "sha256": "1ae2ac4e777cdacc6f64295b2d7103b4e8cdbe2f1e7cd3eeb6340b938625c8b1"
+    },
+    {
+      "path": "adc015/__main__.py",
+      "bytes": 1297,
+      "sha256": "60705b9dc3a4e2af7db3c09c3c89be7d1cda1c3ec929dc6fc5fe5c003579b982"
+    },
+    {
+      "path": "adc015/aggregate.py",
+      "bytes": 553,
+      "sha256": "55be9e8e2b5b6b7d6eabbb754b4d7c076d579823f509095c7a76e0e31dccc824"
+    },
+    {
+      "path": "adc015/buckets.py",
+      "bytes": 735,
+      "sha256": "33ad03c630566df1792baf0e1b4efd8b2a630a839d986ef4d70e63fe52e33fb3"
+    },
+    {
+      "path": "adc015/diagnose.py",
+      "bytes": 514,
+      "sha256": "178b9e4a99068da6f8352394c0791ae7e95e315b55988143f6d44bb866f06f52"
+    },
+    {
+      "path": "adc015/evidence.py",
+      "bytes": 1458,
+      "sha256": "b2347291fa9bd15e79604df28f4b3d0a2f716063a0055995c1ca4b8791391c78"
+    },
+    {
+      "path": "adc015/snapshots.py",
+      "bytes": 606,
+      "sha256": "d0609685267f9501df8c4916996e893a56d903cecc3c569d2632fa069111bea6"
+    },
+    {
+      "path": "bench.py",
+      "bytes": 885,
+      "sha256": "4d38393c8056ccd20b965e5fca2d1fe0be664cbcc61181601801f942226c96fc"
+    },
+    {
+      "path": "tests/test_diagnose.py",
+      "bytes": 1292,
+      "sha256": "2692383b58aa93bb36673858f3f4a19be3e18f3dc51d3c10df87ad8bfdcf3740"
+    }
+  ],
+  "algorithm": "sorted relative POSIX path + NUL + bytes + NUL",
+  "excluded": [
+    "build",
+    "__pycache__"
+  ]
+}

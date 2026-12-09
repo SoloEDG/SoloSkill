@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "status": "formatted_prompts_pending_qualification",
+  "project": {
+    "id": "adc-015",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "无提示统计不变量排障",
+    "stack": "Python 3 standard library",
+    "snapshotSha256": "fc2fa9d95a612d0aae1a39009b7afcb083af00eb17496dd5f33bd994e41ea251",
+    "manifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-015/manifest.json",
+    "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-015/capacity.md",
+    "environment": {
+      "system": "macOS-26.5.2-arm64-arm-64bit",
+      "machine": "arm64",
+      "python": "3.9.6",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+    }
+  },
+  "requestedCounts": {
+    "generation": 10,
+    "feature": 10,
+    "bug": 2
+  },
+  "currentWrittenCounts": {
+    "generation": 10,
+    "feature": 10,
+    "bug": 2
+  },
+  "qualifiedCounts": {
+    "generation": 0,
+    "feature": 0,
+    "bug": 0
+  },
+  "qualificationShortfall": {
+    "generation": 10,
+    "feature": 10,
+    "bug": 2
+  },
+  "researchGoals": [],
+  "tasks": [],
+  "historicalTasks": [],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-015/adc-015_提示词_1209.md",
+    "sha256": "37756822fcdbd18423275c136371b00968a984e55198ebcb9aac90dee10f7c95",
+    "status": "formatted_pending_qualification",
+    "counts": {
+      "generation": 10,
+      "feature": 10,
+      "bug": 2
+    },
+    "items": [
+      {
+        "id": "0-1代码生成:01",
+        "category": "0-1代码生成",
+        "textSha256": "818d9dcf58ed7be2b5ca75f6eb11e1433d90f321f793c4969c63e3e523ebe281",
+        "observation": "当前节点快照只有请求总数、延迟总量和累计桶，若两个节点的相反计数异常在合计后互相抵消，总览仍可能满足单调性，用户无法判断哪一层聚合首次失真"
+      },
+      {
+        "id": "0-1代码生成:02",
+        "category": "0-1代码生成",
+        "textSha256": "8c38728cbd47a2a67a11de5d5e8c4e8354b68a0d3ebd6bc7c69f7f7b0aa281c4",
+        "observation": "现有快照彼此独立，用户比较相邻窗口时只能看各窗口累计桶，无法确认同一节点在窗口切换处是否重复计数或遗漏请求"
+      },
+      {
+        "id": "0-1代码生成:03",
+        "category": "0-1代码生成",
+        "textSha256": "c537dc779b6ff3a393a1a7cced7ee58b36871fcb79cab6045fdc93ba44c3c6f6",
+        "observation": "当前系统只展示累计桶和延迟总量，用户若想判断尾延迟是否异常，只能从桶边界粗略估计，容易把边界附近的值当成精确分位数"
+      },
+      {
+        "id": "0-1代码生成:04",
+        "category": "0-1代码生成",
+        "textSha256": "cd8a1c7d4d0238edd9fce8dbd50c79ec6931aa2475b359a3f46e8cf914fbc11f",
+        "observation": "当前聚合默认各节点快照属于同一窗口，节点时钟若有偏移或某节点迟交一段数据，简单按窗口标签合并会把不同请求集合拼成看似守恒的结果"
+      },
+      {
+        "id": "0-1代码生成:05",
+        "category": "0-1代码生成",
+        "textSha256": "942d6e4e8d1b7c20f0ae31e938a2ab13e17fa3f13135e746c783bf716fd6cb2f",
+        "observation": "现有统计只有汇总计数，遇到总请求数与桶末值不一致时，用户无法追到原始请求是否被某节点重复或丢弃，只能猜测哪条计数链有问题"
+      },
+      {
+        "id": "0-1代码生成:06",
+        "category": "0-1代码生成",
+        "textSha256": "bafa681ee66d4992525b9692bbb0a0880797b28050e6b68eac27777c1b75e633",
+        "observation": "当前节点都使用同一组桶边界，实际服务升级后部分节点可能采用不同延迟分桶，直接按数组位置相加会得到毫无意义但数值上单调的聚合结果"
+      },
+      {
+        "id": "0-1代码生成:07",
+        "category": "0-1代码生成",
+        "textSha256": "49351199e63010c76571ef982c6db54e2d47ec8ac9a9c00569f1638c5be0354c",
+        "observation": "现有候选修正只对给定行重新运行不变量检查，用户若同时修改请求总数与累计桶让它们表面一致，系统无法判断修正是否保留原始请求证据或把异常转移到别的窗口"
+      },
+      {
+        "id": "0-1代码生成:08",
+        "category": "0-1代码生成",
+        "textSha256": "3514df7ab7697d7b8dd61faf7aeb50b1735a252670e2f993ec7f31ed6f83886c",
+        "observation": "当前诊断在全部快照已经存在后一次性聚合，推理服务连续上报时，新的节点窗口可能在旧窗口报告生成过程中到达，调用方无法知道报告基于哪一批输入"
+      },
+      {
+        "id": "0-1代码生成:09",
+        "category": "0-1代码生成",
+        "textSha256": "6e4837b3d53be96397ac4dcabb9139d9fda8a4b8be8b259e09e379702c00ad6a",
+        "observation": "当前不变量只检查累计计数和请求总量，延迟总量即使明显小于所有请求所在桶的最低可能延迟，仍会被报告为正常，用户失去发现跨字段异常的机会"
+      },
+      {
+        "id": "0-1代码生成:10",
+        "category": "0-1代码生成",
+        "textSha256": "b9174063db34b1c183a5ecc74b031464c92cc6f30b7f3e43f834c1a01e993ffb",
+        "observation": "现有样本只有固定的六条节点窗口记录，诊断逻辑在异常被多个节点的正常数据抵消时能否仍找到证据，缺少可重复的压力输入"
+      },
+      {
+        "id": "Feature迭代:01",
+        "category": "Feature迭代",
+        "textSha256": "ad6b61609d3a30eba615e43c889449eff4cff8fd6b5a0ae274445efc296bbe69",
+        "observation": "现有筛选可按单个节点或窗口查看聚合，但遇到总览正常而局部异常时，用户仍需手工尝试大量组合，容易忽略两个节点互相抵消的情况"
+      },
+      {
+        "id": "Feature迭代:02",
+        "category": "Feature迭代",
+        "textSha256": "cb2f711a8367dfa40c832fc40515ff5e8e89aa0719c41c2b8bea04b35aa496e4",
+        "observation": "当前对照只返回某个选择下的聚合与违规项，用户比较两个窗口时无法确认差异来自请求量变化、延迟总量变化还是桶分布的重排"
+      },
+      {
+        "id": "Feature迭代:03",
+        "category": "Feature迭代",
+        "textSha256": "96bb47e35e26590244372276f0a612ee120eb4ef50a04338847ed1729c885a28",
+        "observation": "现有诊断只给出“累计下降”或“末桶不等于总数”的文字结果，没有展示触发矛盾的相邻桶及可核对的原始计数，用户难以提交复现证据"
+      },
+      {
+        "id": "Feature迭代:04",
+        "category": "Feature迭代",
+        "textSha256": "69a78008054e8a492739a64f05df67c79954adf59e3b067b56c2e0da0c1ac09f",
+        "observation": "现有修正验证只能返回候选是否通过局部与聚合检查，两个都通过的候选在修改范围和对原始总量的影响上可能完全不同，用户无法说明为何选择其中一个"
+      },
+      {
+        "id": "Feature迭代:05",
+        "category": "Feature迭代",
+        "textSha256": "c3b33c48114c193d95bb24a7e2e430e6a7edb2c2fe4e727cd336397f218ca63a",
+        "observation": "当前固定样本只有一种累计桶下降的异常，用户很容易学会针对这一例的修补，却无法验证诊断方法对重复上报、请求丢失或跨窗口错配是否有效"
+      },
+      {
+        "id": "Feature迭代:06",
+        "category": "Feature迭代",
+        "textSha256": "204653475e6882ab9ca1024cd02693089754fa4ed7854532d49eaf15523c6ab3",
+        "observation": "当前筛选一次只能指定一个节点和一个窗口，用户若要验证某次部署前后的整个机房变化，必须在外部拼接多个报告，容易把不同输入版本混为一谈"
+      },
+      {
+        "id": "Feature迭代:07",
+        "category": "Feature迭代",
+        "textSha256": "ca6f8ec62594027422a5438f1ea4280250ad8aaaba24a5cfffb089edb1507ffb",
+        "observation": "当前证据报告只包含筛选条件、聚合结果和违规文字，用户无法从报告回到每条节点快照，也不能证明对照窗口之间使用的是同一批原始数据"
+      },
+      {
+        "id": "Feature迭代:08",
+        "category": "Feature迭代",
+        "textSha256": "9372c1a5d52aca875e153683950b45d0ff94b90f5bf6b8ccb4102c8a0ae0d610",
+        "observation": "现有报告只能在终端查看，用户提交修正方案时无法把选择条件、原始统计、候选差异与验证结果作为同一份可重放记录交付给复核者"
+      },
+      {
+        "id": "Feature迭代:09",
+        "category": "Feature迭代",
+        "textSha256": "cb7e5e53e1a0d5abd8d7d939a7e4190955326a349c750a66feda976fc48e1b4e",
+        "observation": "当前只检查单个窗口或全部行的静态快照，若某节点延迟桶长期缓慢漂移但每个窗口仍满足单调与守恒，用户难以发现聚合一致性何时开始改变"
+      },
+      {
+        "id": "Feature迭代:10",
+        "category": "Feature迭代",
+        "textSha256": "74364524c79109b5d425bf816d716d367be2b62ca8227d10dd21f100b32948bc",
+        "observation": "现有保留样本验证只检查候选修正后的单次不变量，用户在调整一个窗口时，另一个未展示窗口可能因此失去跨窗口一致性，结果仍显示“已接受”"
+      },
+      {
+        "id": "Bug修复:01",
+        "category": "Bug修复",
+        "textSha256": "a5e89a4cbcc1bbc073162a27da5b0c2b15f3680a49a5284254cb1b01aaee8f40",
+        "observation": "默认数据中某一节点窗口的累计桶先增后减，但全局相加后仍呈单调；现有总览证据报告只检查聚合结果，因此会输出没有违规项的结论，实际节点异常被其他节点掩盖"
+      },
+      {
+        "id": "Bug修复:02",
+        "category": "Bug修复",
+        "textSha256": "ab605a1a78490908c70120fcb5b92dce8d741b9a1562911e1b94d4d54649b082",
+        "observation": "现有检查只要求累计桶单调且最后一个桶等于请求总数；某窗口若报告了极大的延迟总量，超过所有请求根据桶边界可能达到的范围，也会被接受为一致统计"
+      }
+    ],
+    "missing": [
+      "per-task same-semantic sourced budget",
+      "full semantic TXT and platform history dedup",
+      "independent P5",
+      "per-task P6 complete solve trace"
+    ]
+  },
+  "checks": {
+    "unit": {
+      "command": "python3 -m unittest discover -s tests -v",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-015/unit.log"
+    },
+    "bench": {
+      "command": "python3 bench.py",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-015/bench.log"
+    },
+    "promptFormat": {
+      "command": "node check-prompts.mjs adc-015_提示词_1209.md --counts=10,10,2",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-015/prompt-format.log"
+    },
+    "candidateCli": {
+      "command": "python3 -m adc015 --candidate <audit candidate JSON>",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-015/candidate-cli.log"
+    }
+  },
+  "defectProbes": {
+    "status": "observed_only_not_task_qualification",
+    "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-015/defect-probes.log"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "currentCount": 1202,
+    "newEntries": 0,
+    "status": "not_archived_qualification_pending"
+  },
+  "review": {
+    "independent": false,
+    "P5": "not_executed",
+    "P6": {
+      "status": "not_executed",
+      "effectiveToolCalls": null
+    },
+    "verdict": "pending"
+  }
+}

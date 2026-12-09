@@ -1,0 +1,8 @@
+test_default_summary_is_aggregated (test_diagnose.DiagnoseTests) ... ok
+test_filter_isolates_anomaly (test_diagnose.DiagnoseTests) ... ok
+test_held_out_invariants (test_diagnose.DiagnoseTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

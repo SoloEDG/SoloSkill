@@ -1,0 +1,24 @@
+mkdir -p build
+c++ -O3 -std=c++20 -Wall -Wextra -Werror -Isrc src/workload.cpp src/vector.cpp src/tails.cpp src/bench.cpp -o build/bench
+./build/bench
+vector_width_float=4
+n=3 reference best_ns_per_call=4.15 checksum=-48780
+n=3 scalar_tail best_ns_per_call=5.3042 checksum=-48780
+n=3 masked_tail best_ns_per_call=9.0333 checksum=-48780
+n=3 segmented_tail best_ns_per_call=7.1875 checksum=-48780
+n=15 reference best_ns_per_call=7.5583 checksum=122310
+n=15 scalar_tail best_ns_per_call=6.8333 checksum=122310
+n=15 masked_tail best_ns_per_call=10.6084 checksum=122310
+n=15 segmented_tail best_ns_per_call=8.7708 checksum=122310
+n=64 reference best_ns_per_call=38.0125 checksum=-529560
+n=64 scalar_tail best_ns_per_call=11.2917 checksum=-529560
+n=64 masked_tail best_ns_per_call=11.7125 checksum=-529560
+n=64 segmented_tail best_ns_per_call=17.8375 checksum=-529560
+n=4097 reference best_ns_per_call=3001.92 checksum=-161190
+n=4097 scalar_tail best_ns_per_call=691.25 checksum=-161190
+n=4097 masked_tail best_ns_per_call=664.416 checksum=-161190
+n=4097 segmented_tail best_ns_per_call=457.541 checksum=-161190
+n=1048576 reference best_ns_per_call=518651 checksum=16801.4
+n=1048576 scalar_tail best_ns_per_call=147380 checksum=16801.6
+n=1048576 masked_tail best_ns_per_call=147114 checksum=16801.6
+n=1048576 segmented_tail best_ns_per_call=90505.2 checksum=16801.4
