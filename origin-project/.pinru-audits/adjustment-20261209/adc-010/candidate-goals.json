@@ -1,6 +1,6 @@
 {
   "project": "adc-010",
-  "status": "research_register_superseded_by_external_draft",
+  "status": "formatted_prompts_pending_qualification",
   "requestedCounts": {
     "generation": 10,
     "feature": 5,
@@ -396,12 +396,20 @@
       "snapshotRecheck": "pending_after_workflow_expansion"
     }
   ],
-  "draftPrompt": {
+  "formattedPrompt": {
     "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-010/adc-010_提示词_1209.md",
-    "sha256": "d9f39fb0f66249cdd06f270782642008b0194c8211e16102c41eea2fcd87cea1",
-    "status": "root_full_draft_pending_qualification",
-    "generation": 10,
-    "feature": 5,
-    "bug": 0
+    "sha256": "0c98315dafbb9def9eb41737ed9eea22c9e8b9f43d635039da0786e6e04c53e2",
+    "status": "formatted_pending_qualification",
+    "counts": {
+      "generation": 10,
+      "feature": 5,
+      "bug": 0
+    },
+    "missing": [
+      "sourced same-semantic budgets",
+      "independent P5",
+      "P6 complete solve traces",
+      "platform full-body dedup"
+    ]
   }
 }

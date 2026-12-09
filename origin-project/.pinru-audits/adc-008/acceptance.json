@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "status": "engineering_baseline_ready_draft_prompts_pending_qualification",
+  "status": "formatted_prompts_pending_qualification",
   "project": {
     "id": "adc-008",
     "domain": "AI Infra 与底层算法",
     "subdirection": "C/C++/Rust 极限性能优化",
     "stack": "C++/Objective-C++ Metal + React/TypeScript",
-    "snapshotSha256": "8118b75152a6e51a997167d7db26a9c99375876003d772f709a7805dafb8458d",
+    "snapshotSha256": "2d321de06e1af30929aa1ad47f550ed450286c5e873e64a71bcaa5ae283235b5",
     "baselineRevision": "workflow-expansion-20261209",
     "capacityLog": ".pinru-audits/adc-008/capacity.md",
     "fileInventory": [
@@ -44,8 +44,8 @@
     "bug": 0
   },
   "currentWrittenCounts": {
-    "generation": 0,
-    "feature": 0,
+    "generation": 10,
+    "feature": 5,
     "bug": 0
   },
   "qualifiedCounts": {
@@ -54,8 +54,8 @@
     "bug": 0
   },
   "countShortfall": {
-    "generation": 10,
-    "feature": 5,
+    "generation": 0,
+    "feature": 0,
     "bug": 0
   },
   "researchGoals": [
@@ -427,7 +427,7 @@
     "newEntries": 0,
     "platformHistory": "partial_read_only_coverage",
     "platformAudit": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/platform-audit.json",
-    "currentPromptStatus": "full_draft_not_archived"
+    "currentPromptStatus": "formatted_pending_qualification_not_archived"
   },
   "review": {
     "engineeringIndependent": false,
@@ -442,24 +442,25 @@
     },
     "priorEngineeringReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-008/independent/REVIEW.md"
   },
-  "draftPrompt": {
+  "formattedPrompt": {
     "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-008/adc-008_提示词_1209.md",
-    "sha256": "1ba06d9a01eed7ad3bcefd76e6e00913999e173a361820e2b96dea1877e8de01",
-    "status": "root_full_draft_pending_qualification",
+    "sha256": "55ecf49d1d095c4700239649db9c46c25cac5f36e6bbf492776a8cebfd9262c1",
+    "status": "formatted_pending_qualification",
     "counts": {
       "generation": 10,
       "feature": 5,
       "bug": 0
     },
     "missing": [
-      "same-semantic sourced budgets",
+      "sourced same-semantic budgets",
       "independent P5",
       "P6 complete solve traces",
       "platform full-body dedup"
-    ],
-    "P6": {
-      "status": "not_executed",
-      "effectiveToolCalls": null
-    }
+    ]
+  },
+  "qualificationShortfall": {
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
   }
 }

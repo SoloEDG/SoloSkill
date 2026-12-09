@@ -42,7 +42,7 @@ def snapshot(project):
             'snapshotSha256': digest.hexdigest(),
             'excludedDirectories': ['.git', '__pycache__', 'dist', 'node_modules', '*.dSYM'],
             'excludedNontextFiles': excluded, 'files': files,
-            'baselineScope': 'native core and frontend; prompt/research/audit evidence external; no current prompt file'}
+            'baselineScope': 'native core, frontend, and current root prompt file; research/audit evidence external'}
 
 
 if __name__ == '__main__':

@@ -1,8 +1,8 @@
 {
   "project": "adc-010",
-  "frozenAt": "2026-12-09T14:14:33.917632+08:00",
+  "frozenAt": "2026-12-09T14:40:55.033918+08:00",
   "algorithm": "SHA256 concatenated sorted UTF-8 relative POSIX path + NUL + bytes + NUL",
-  "snapshotSha256": "2914345d19cedf9bd05b26a6f21e6bc7ebdaaccff0aa636bb4d42211713be58b",
+  "snapshotSha256": "27eebe8cae7ceaea4eddbb671ac6b544bd48db65183e5b3e1ec836582c02e443",
   "excludedDirectories": [
     ".git",
     "__pycache__",
@@ -19,13 +19,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3038,
-      "sha256": "2a7bc24f62e5a5af7f6da4093fec864677893121705a206b9a6226c2a2f9043e"
+      "bytes": 2950,
+      "sha256": "f58b3634408f30486f4e388418aa94e3c87e7a4530cc8d87fd5310a4390825d3"
     },
     {
       "path": "adc-010_提示词_1209.md",
-      "bytes": 6674,
-      "sha256": "d9f39fb0f66249cdd06f270782642008b0194c8211e16102c41eea2fcd87cea1"
+      "bytes": 8972,
+      "sha256": "0c98315dafbb9def9eb41737ed9eea22c9e8b9f43d635039da0786e6e04c53e2"
     },
     {
       "path": "index.html",
@@ -113,5 +113,5 @@
       "sha256": "69739d6eadfbbb63297420bd90f3c8dcc43b40d3e7d2a4b94ecf59be497c66f4"
     }
   ],
-  "baselineScope": "native core and frontend; prompt/research/audit evidence external; no current prompt file"
+  "baselineScope": "native core, frontend, and current root prompt file; research/audit evidence external"
 }

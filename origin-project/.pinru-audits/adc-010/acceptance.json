@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "status": "engineering_baseline_ready_draft_prompts_pending_qualification",
+  "status": "formatted_prompts_pending_qualification",
   "project": {
     "id": "adc-010",
     "domain": "AI Infra 与底层算法",
     "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
     "stack": "Python 3 / NumPy Float64 CPU + React/TypeScript",
-    "snapshotSha256": "2914345d19cedf9bd05b26a6f21e6bc7ebdaaccff0aa636bb4d42211713be58b",
+    "snapshotSha256": "27eebe8cae7ceaea4eddbb671ac6b544bd48db65183e5b3e1ec836582c02e443",
     "baselineRevision": "workflow-expansion-20261209",
     "capacityLog": ".pinru-audits/adc-010/capacity.md",
     "fileInventory": [
@@ -41,8 +41,8 @@
     "bug": 0
   },
   "currentWrittenCounts": {
-    "generation": 0,
-    "feature": 0,
+    "generation": 10,
+    "feature": 5,
     "bug": 0
   },
   "qualifiedCounts": {
@@ -51,8 +51,8 @@
     "bug": 0
   },
   "countShortfall": {
-    "generation": 10,
-    "feature": 5,
+    "generation": 0,
+    "feature": 0,
     "bug": 0
   },
   "researchGoals": [
@@ -437,7 +437,7 @@
     "newEntries": 0,
     "platformHistory": "partial_read_only_coverage",
     "platformAudit": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/platform-audit.json",
-    "currentPromptStatus": "full_draft_not_archived"
+    "currentPromptStatus": "formatted_pending_qualification_not_archived"
   },
   "review": {
     "engineeringIndependent": false,
@@ -452,24 +452,25 @@
     },
     "priorEngineeringReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209/adc-010/independent-review.md"
   },
-  "draftPrompt": {
+  "formattedPrompt": {
     "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-010/adc-010_提示词_1209.md",
-    "sha256": "d9f39fb0f66249cdd06f270782642008b0194c8211e16102c41eea2fcd87cea1",
-    "status": "root_full_draft_pending_qualification",
+    "sha256": "0c98315dafbb9def9eb41737ed9eea22c9e8b9f43d635039da0786e6e04c53e2",
+    "status": "formatted_pending_qualification",
     "counts": {
       "generation": 10,
       "feature": 5,
       "bug": 0
     },
     "missing": [
-      "same-semantic sourced budgets",
+      "sourced same-semantic budgets",
       "independent P5",
       "P6 complete solve traces",
       "platform full-body dedup"
-    ],
-    "P6": {
-      "status": "not_executed",
-      "effectiveToolCalls": null
-    }
+    ]
+  },
+  "qualificationShortfall": {
+    "generation": 10,
+    "feature": 5,
+    "bug": 0
   }
 }
