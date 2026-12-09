@@ -1,0 +1,19 @@
+test_drained_state_has_no_pending_receipts (test_consumer.ConsumerTest) ... ok
+test_independent_sink_and_ack_window_is_observable (test_consumer.ConsumerTest) ... ok
+test_cancel_does_not_clear_other_channel (test_parser.ParserTests) ... ok
+test_every_single_cut_and_byte_cut (test_parser.ParserTests) ... ok
+test_message_limit (test_parser.ParserTests) ... ok
+test_truncated_and_cancelled_channel (test_parser.ParserTests) ... ok
+test_completed_payload_and_identity (test_records.RecordSinkTest) ... ok
+test_invalid_payload_does_not_publish_record (test_records.RecordSinkTest) ... ok
+test_any_single_cut_and_channel_isolation (test_session.SessionTests) ... ok
+test_duplicate_frame_and_cancel_only_one_channel (test_session.SessionTests) ... ok
+test_empty_unfinished_message_is_not_complete (test_session.SessionTests) ... ok
+test_reopen_rejects_old_epoch_and_conflicting_retry (test_session.SessionTests) ... ok
+test_restore_at_every_byte_boundary_keeps_pending_and_partial_channels (test_session.SessionTests) ... ok
+test_restore_keeps_acknowledgement_and_cancel_isolation (test_session.SessionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.004s
+
+OK

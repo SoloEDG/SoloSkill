@@ -1,30 +1,47 @@
 {
   "schemaVersion": 2,
-  "status": "formatted_prompts_pending_qualification",
+  "status": "ready_for_user_trial_review_deferred",
   "project": {
     "id": "adc-013",
     "domain": "AI Infra 与底层算法",
     "subdirection": "C/C++/Rust 极限性能优化",
     "stack": "C++20, AArch64 NEON when available",
-    "snapshotSha256": "c22a230a2bb11b2a0eb61372fcd9176ea0e6af2bc41932ce6904dc86a81cc114",
+    "snapshotSha256": "624e510fe20ad7ed25b88fe067dcdae6550eb5512776857613dd993b5e100528",
     "manifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/manifest.json",
     "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/capacity.md",
     "environment": {
       "system": "macOS-26.5.2-arm64-arm-64bit",
-      "machine": "arm64",
-      "python": "3.9.6",
-      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
-    }
+      "machine": "arm64"
+    },
+    "baselineRevision": "p5-workflow-redesign-20261209",
+    "fileInventory": [
+      ".gitignore",
+      "Makefile",
+      "README.md",
+      "src/bench.cpp",
+      "src/bench_layer.cpp",
+      "src/bench_service.cpp",
+      "src/bulk.cpp",
+      "src/codec.cpp",
+      "src/consumer.cpp",
+      "src/consumer.hpp",
+      "src/kernel.hpp",
+      "src/scalar.cpp",
+      "src/service.cpp",
+      "src/service.hpp",
+      "src/vector.cpp",
+      "tests/test.cpp"
+    ]
   },
   "requestedCounts": {
-    "generation": 10,
-    "feature": 10,
-    "bug": 2
+    "generation": 6,
+    "feature": 6,
+    "bug": 0
   },
   "currentWrittenCounts": {
-    "generation": 10,
-    "feature": 10,
-    "bug": 2
+    "generation": 6,
+    "feature": 6,
+    "bug": 0
   },
   "qualifiedCounts": {
     "generation": 0,
@@ -32,183 +49,307 @@
     "bug": 0
   },
   "qualificationShortfall": {
-    "generation": 10,
-    "feature": 10,
-    "bug": 2
+    "generation": 6,
+    "feature": 6,
+    "bug": 0
   },
-  "researchGoals": [],
+  "researchGoals": [
+    {
+      "id": "R1",
+      "status": "research_only_needs_p5_evidence",
+      "p5": "pending",
+      "reason": "权重版本切换期间的层消费一致性"
+    },
+    {
+      "id": "R2",
+      "status": "research_only_needs_p5_evidence",
+      "p5": "pending",
+      "reason": "跨组并行解码与原子输出提交"
+    },
+    {
+      "id": "R3",
+      "status": "research_only_needs_p5_evidence",
+      "p5": "pending",
+      "reason": "异常组的可见结果边界"
+    }
+  ],
   "tasks": [],
-  "historicalTasks": [],
+  "historicalTasks": [
+    {
+      "id": "G1",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "b600d16ad2ccab5764bc7d90c72919dbf0fab4669e9ee412d7e2405cab837b51",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G2",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "6e195cd58b43760e8954a22b5ec7604ffe511f8f5b163ddbdb14ed48c07e324e",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G3",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "e41006893028becab9a9562101e1b385abae1bf3851c86e4c5f6f3abd5039a6a",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G4",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "b1620ed0b1efb89bcdf0dccd9d6643a7aa665d7648841235c8bc972fcd79a7d9",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G5",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "014af582bb0f41506d7f6d7b148c7dfac195a57a3eb9a06aa4796aa4324d652d",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G6",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "25cf752f507f0867c35f4a2f7f7d1e7cdc19b8cc4e5250819303967ec1937025",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G7",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "eb1084dc029a4d0087a8476986bb2652ce40e3f79074372ce47b44767edd2fe9",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G8",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "ec387119bf595e55d0dbc1846e93bba19682c167f65e1ceef22e659eb58f9fde",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G9",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "9c65b178812bb2d416a33c8833612111818b3a9f595b1fb2f76b4cb98e944891",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "G10",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "6715da50a40ae4b88fba9084a9431e6fcee3a47861fb735596a4474d6c21179d",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F1",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "74c51b5f4352417a6c26eb4043073260ce338f358518356d25b15e17580f6618",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F2",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "541cbf576696e4cb67f21c2fb5b155f02ba76a2a83945d153b31fe62942d4283",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F3",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "1f5ee15301b94143aebef6a489665edc3b180fb2e6e7577880079912bc133cbb",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F4",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "b7a9c9851c4802acedfddd20314cd1b2eb271d9d39d007e2b499aac92332b745",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F5",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "cb0a1dd09c86a1cc4b81ab1d8271e7f42b6b09d5fdd2c7db7802572b07854e8b",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F6",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "b2229e862c975a2bfa5f968b854ca94881220fb00844b449ae3a3e5ae32808e8",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F7",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "fbff36dfec1cbb3dd8351971205e3326d7ec12b6dfc6d52630406a1f958758ce",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F8",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "86a9f1639ce88317dcf45771ad338366f2f0a332b4bab91fbb2085a8b8a57642",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F9",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "a60f9a919a314c7272c8b75c2c3c96acd8fbf6a41af98675e0a00adb2c6f5a33",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "F10",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "2d68052eb4d4b17113e2413611e865770f69c87975896e19a4f28af8066288bb",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "B1",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "6f81d48efd48e9e291b1c2053616c942baebab69d2aa1674faa6333558123a10",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    },
+    {
+      "id": "B2",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209.md",
+      "promptSha256": "ea19efaa5b8b3052193daa5b774da6f0c30417fd423f63e961ff8c7ece2bb84b",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-review.json"
+    }
+  ],
   "formattedPrompt": {
     "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-013/adc-013_提示词_1209.md",
-    "sha256": "ed3f52ba49709251ce06c685f50daff583b24254ea4be3ad25c393488719dd1e",
-    "status": "formatted_pending_qualification",
+    "sha256": "daf8785a69b5d5e8890433c0ca7e9ea933cf4f23b0d80b34a36692a2b8d54ab1",
     "counts": {
-      "generation": 10,
-      "feature": 10,
-      "bug": 2
+      "generation": 6,
+      "feature": 6,
+      "bug": 0
     },
-    "items": [
+    "status": "ready_for_user_trial_review_deferred",
+    "entries": [
       {
-        "id": "0-1代码生成:01",
-        "category": "0-1代码生成",
-        "textSha256": "b600d16ad2ccab5764bc7d90c72919dbf0fab4669e9ee412d7e2405cab837b51",
-        "observation": "现有权重编码只支持有符号 4 bit，模型若同时使用 2 bit 与 6 bit 权重，就只能在进入实验台前展开为较宽格式，无法比较原始压缩布局的真实吞吐与带宽"
+        "id": "G1",
+        "category": "generation",
+        "sha256": "5f42c4ae85b05e4ac81cc39c86490d0b588a9e72224f3fa6639ff14a96a600d9"
       },
       {
-        "id": "0-1代码生成:02",
-        "category": "0-1代码生成",
-        "textSha256": "6e195cd58b43760e8954a22b5ec7604ffe511f8f5b163ddbdb14ed48c07e324e",
-        "observation": "当前每组只有一个缩放系数，模型若还给每组提供非零零点，低比特整数到还原数值的对应关系无法表示，直接套用现有解码结果会产生系统偏移"
+        "id": "G2",
+        "category": "generation",
+        "sha256": "a20fe2a2bc6790831d0707914e213c577715c5ced82d8ee5b5ba41c130d354a2"
       },
       {
-        "id": "0-1代码生成:03",
-        "category": "0-1代码生成",
-        "textSha256": "e41006893028becab9a9562101e1b385abae1bf3851c86e4c5f6f3abd5039a6a",
-        "observation": "现有权重按一维连续顺序存放，下游矩阵计算按行访问时，分组可能跨行边界，现有输出无法告诉调用方一行尾部与下一行开头是否误用了同一缩放"
+        "id": "G3",
+        "category": "generation",
+        "sha256": "c61a7b83590c2f8a4f0b8ef103d93d4e02aa0dba80a8aed88fd259b4769bcbc2"
       },
       {
-        "id": "0-1代码生成:04",
-        "category": "0-1代码生成",
-        "textSha256": "b1620ed0b1efb89bcdf0dccd9d6643a7aa665d7648841235c8bc972fcd79a7d9",
-        "observation": "当前优化路径只把压缩权重还原成完整浮点数组，下游若只需要一个矩阵向量结果，全部中间权重都会占用内存和带宽，无法判断解包本身是否仍是瓶颈"
+        "id": "G4",
+        "category": "generation",
+        "sha256": "046531e135786bcfa8e6e5fd5cbc1753d1ca829f313ec3dbcf6ae2a060d009c4"
       },
       {
-        "id": "0-1代码生成:05",
-        "category": "0-1代码生成",
-        "textSha256": "014af582bb0f41506d7f6d7b148c7dfac195a57a3eb9a06aa4796aa4324d652d",
-        "observation": "现有权重只能从一段已经完整驻留的字节序列解码，模型文件按块流入时，块边界可能落在半个权重、分组缩放或机器字之间，调用方必须额外复制和拼接"
+        "id": "G5",
+        "category": "generation",
+        "sha256": "305833f86151e56f7d82619b6993c73b26fb1a48692fec5f5d28b84d6edf6a39"
       },
       {
-        "id": "0-1代码生成:06",
-        "category": "0-1代码生成",
-        "textSha256": "25cf752f507f0867c35f4a2f7f7d1e7cdc19b8cc4e5250819303967ec1937025",
-        "observation": "当前所有分组都使用相同组长，实际量化文件若对不同层或不同区域选用不同组长，解码器只能错误地按统一分组索引读取缩放，结果在边界处跳变"
+        "id": "G6",
+        "category": "generation",
+        "sha256": "9bc281bee96d0e2424ee16fdf2a00d91960b213882266dc8a69da02f6998386a"
       },
       {
-        "id": "0-1代码生成:07",
-        "category": "0-1代码生成",
-        "textSha256": "eb1084dc029a4d0087a8476986bb2652ce40e3f79074372ce47b44767edd2fe9",
-        "observation": "现有向量路径只在编译目标支持对应指令时运行，模型部署到不同机器后可能退回批量路径，报告却没有区分实际执行的计算能力与结果一致性"
+        "id": "F1",
+        "category": "feature",
+        "sha256": "cac80cd425a72ec5802d6ede68a3f94df08dd5dd9c175ccaa9ccc184b06eb7f3"
       },
       {
-        "id": "0-1代码生成:08",
-        "category": "0-1代码生成",
-        "textSha256": "ec387119bf595e55d0dbc1846e93bba19682c167f65e1ceef22e659eb58f9fde",
-        "observation": "当前解包只处理有符号权重，若同一模型的一部分数据用无符号低比特值表示，复用当前符号规则会把最高位区间解释成负数，无法与原模型数值对照"
+        "id": "F2",
+        "category": "feature",
+        "sha256": "8f52ade083663f13739e0b57e5bf309dfc979c67117e2d4e7db33c20b730e31a"
       },
       {
-        "id": "0-1代码生成:09",
-        "category": "0-1代码生成",
-        "textSha256": "9c65b178812bb2d416a33c8833612111818b3a9f595b1fb2f76b4cb98e944891",
-        "observation": "现有测试只验证还原后的数组，模型装载过程中若某一组缩放元数据缺失或长度声明与实际压缩字节不符，错误要到完整解码前才暴露，调用方无法安全保留此前有效权重"
+        "id": "F3",
+        "category": "feature",
+        "sha256": "19d6126f62c0d52878296ed9bd24a57afc1acbcb65eb00c42ac0773ceb74d38f"
       },
       {
-        "id": "0-1代码生成:10",
-        "category": "0-1代码生成",
-        "textSha256": "6715da50a40ae4b88fba9084a9431e6fcee3a47861fb735596a4474d6c21179d",
-        "observation": "当前编码器接受现成的 4 bit 整数，真实浮点权重若要压缩到分组低比特格式，实验台没有可复现的误差和吞吐对照，无法判断编码配置是否满足下游精度要求"
+        "id": "F4",
+        "category": "feature",
+        "sha256": "9cafc8df4b57b662c4498ea04d03c778374d4afa21dd778dd85b35cce9e1ec68"
       },
       {
-        "id": "Feature迭代:01",
-        "category": "Feature迭代",
-        "textSha256": "74c51b5f4352417a6c26eb4043073260ce338f358518356d25b15e17580f6618",
-        "observation": "现有解码入口只能从第一个权重开始输出完整数组，下游只要某一层中间的少量权重时，仍须解码并分配全部前缀，压缩格式的随机访问收益无法测量"
+        "id": "F5",
+        "category": "feature",
+        "sha256": "1d0840b4c49fddfa42fea028c7545b95e6a8346541b340dfd897bbc59c0e1d73"
       },
       {
-        "id": "Feature迭代:02",
-        "category": "Feature迭代",
-        "textSha256": "541cbf576696e4cb67f21c2fb5b155f02ba76a2a83945d153b31fe62942d4283",
-        "observation": "当前所有输出都是浮点数组，批量读取与向量路径即使快速解包，也要为每次调用分配完整结果；重复推理的小批负载难以区分解码成本和分配成本"
-      },
-      {
-        "id": "Feature迭代:03",
-        "category": "Feature迭代",
-        "textSha256": "1f5ee15301b94143aebef6a489665edc3b180fb2e6e7577880079912bc133cbb",
-        "observation": "现有分组缩放只按逻辑权重索引查找，报告无法解释某些组长在向量路径下速度明显下降，是解码、缩放读取还是尾部处理造成"
-      },
-      {
-        "id": "Feature迭代:04",
-        "category": "Feature迭代",
-        "textSha256": "b7a9c9851c4802acedfddd20314cd1b2eb271d9d39d007e2b499aac92332b745",
-        "observation": "当前测试只使用固定的几种未对齐前缀，真实模型文件映射后可能从更多偏移开始，某些路径的整块读取会在页尾碰到不可读区域"
-      },
-      {
-        "id": "Feature迭代:05",
-        "category": "Feature迭代",
-        "textSha256": "cb0a1dd09c86a1cc4b81ab1d8271e7f42b6b09d5fdd2c7db7802572b07854e8b",
-        "observation": "当前每个组都完整参与数值还原，即使某组整数全为零仍要读取缩放并写出整组结果，大模型中大量零组时无法体现稀疏分布对带宽的影响"
-      },
-      {
-        "id": "Feature迭代:06",
-        "category": "Feature迭代",
-        "textSha256": "b2229e862c975a2bfa5f968b854ca94881220fb00844b449ae3a3e5ae32808e8",
-        "observation": "现有基准只测单个连续张量，大量小权重张量连续解码时，启动与分配开销可能超过位操作成本，单张量结果无法预测真实推理加载时间"
-      },
-      {
-        "id": "Feature迭代:07",
-        "category": "Feature迭代",
-        "textSha256": "fbff36dfec1cbb3dd8351971205e3326d7ec12b6dfc6d52630406a1f958758ce",
-        "observation": "当前解码在一个线程内完成，大型权重文件可按段并行处理，但分组跨段时，直接分工会让段首缺少正确缩放和半字节对齐信息"
-      },
-      {
-        "id": "Feature迭代:08",
-        "category": "Feature迭代",
-        "textSha256": "86a9f1639ce88317dcf45771ad338366f2f0a332b4bab91fbb2085a8b8a57642",
-        "observation": "现有性能表对每种方案只输出一个最快耗时，短负载接近计时器分辨率时可能显示零或随环境抖动严重，无法说明哪种路径真正更快"
-      },
-      {
-        "id": "Feature迭代:09",
-        "category": "Feature迭代",
-        "textSha256": "a60f9a919a314c7272c8b75c2c3c96acd8fbf6a41af98675e0a00adb2c6f5a33",
-        "observation": "当前结果只报告还原浮点值，调用方无法核对压缩字节中的每个整数是否按预期进入相应分组；当误差来自编码还是缩放时需要重新手工拆字节"
-      },
-      {
-        "id": "Feature迭代:10",
-        "category": "Feature迭代",
-        "textSha256": "2d68052eb4d4b17113e2413611e865770f69c87975896e19a4f28af8066288bb",
-        "observation": "现有输入要求压缩字节已在普通内存中，模型权重若映射为只读文件且末页后不可访问，部分优化路径的批量读取可能假定可安全跨越逻辑末尾"
-      },
-      {
-        "id": "Bug修复:01",
-        "category": "Bug修复",
-        "textSha256": "6f81d48efd48e9e291b1c2053616c942baebab69d2aa1674faa6333558123a10",
-        "observation": "缩放值本身有限但接近浮点上限时，现有解码校验会放行，非零权重与之相乘后可能得到无穷值，结果仍作为正常浮点数组返回"
-      },
-      {
-        "id": "Bug修复:02",
-        "category": "Bug修复",
-        "textSha256": "ea19efaa5b8b3052193daa5b774da6f0c30417fd423f63e961ff8c7ece2bb84b",
-        "observation": "现有性能报告的校验值只抽取每轮输出中的极少几个位置，即使优化路径在其他权重上解码错误，仍可能给出相同校验值并宣称吞吐结果可比"
+        "id": "F6",
+        "category": "feature",
+        "sha256": "afc7727e21b97b6ff527f6793aad72381f7373238d23f627319cc62f13504c6f"
       }
     ],
     "missing": [
-      "per-task same-semantic sourced budget",
-      "full semantic TXT and platform history dedup",
-      "independent P5",
-      "per-task P6 complete solve trace"
+      "逐题同语义预算来源",
+      "逐题基线缺口实测",
+      "TXT/平台完整语义排重",
+      "独立 P5",
+      "P6 完整实跑"
     ]
   },
   "checks": {
     "unit": {
       "command": "make check",
       "status": "passed",
-      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/unit.log"
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/unit-consumer.log",
+      "scope": "project baseline only; not task P5/P6"
     },
     "bench": {
       "command": "make bench",
       "status": "passed",
-      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/bench.log"
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/bench-consumer.log",
+      "scope": "project baseline only; not task P5/P6"
+    },
+    "sanitizer": {
+      "command": "c++ -fsanitize=address,undefined ... && ./build/test_san",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/sanitizer-consumer.log",
+      "scope": "3/4/5-bit boundary matrix"
+    },
+    "layerBench": {
+      "command": "make layer-bench",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/layer-bench-consumer.log",
+      "scope": "3/4/5-bit packed layer reference versus streaming consumer"
+    },
+    "expandedWorkflowBench": {
+      "command": "make service-bench",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/service-bench.log",
+      "scope": "8 concurrent requests against 131072 packed weights"
     },
     "promptFormat": {
-      "command": "node check-prompts.mjs adc-013_提示词_1209.md --counts=10,10,2",
+      "command": "node check-prompts.mjs adc-013_提示词_1209.md --counts=6,6,0",
       "status": "passed",
-      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/prompt-format.log"
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/prompt-format-user-trial.log",
+      "scope": "format and TXT text precheck only; not P5/P6"
     }
   },
   "defectProbes": {
-    "status": "observed_only_not_task_qualification",
-    "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/defect-probes.log"
+    "status": "historical_before_baseline_repair",
+    "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-013/historical/defect-probes-before-p5.log"
   },
   "promptBank": {
     "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
@@ -218,12 +359,39 @@
     "status": "not_archived_qualification_pending"
   },
   "review": {
-    "independent": false,
-    "P5": "not_executed",
+    "independent": true,
+    "P5": "failed_or_pending_no_pass",
     "P6": {
       "status": "not_executed",
       "effectiveToolCalls": null
     },
-    "verdict": "pending"
-  }
+    "verdict": "deferred_by_user",
+    "report": null,
+    "scope": "User requests complete prompt documents for trial first; old review applies only to archived attempt"
+  },
+  "historicalAttempts": [
+    {
+      "prompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209-p5-10plus5-attempt.md",
+      "sha256": "7642f3be4e4baeae46ffe9a60ce2cda470a4f945c4f0a2268ad6e996fac77482",
+      "counts": {
+        "generation": 10,
+        "feature": 5,
+        "bug": 0
+      },
+      "p5Triage": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-013-p5-10plus5-triage.json",
+      "status": "retired_after_p5_triage"
+    },
+    {
+      "prompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209-p5-6plus6-attempt.md",
+      "sha256": "360bd6bda7599d5e84d3515da0f9e469a0871cf815f6ba0ecad884cf3594af8f",
+      "counts": {
+        "generation": 6,
+        "feature": 6,
+        "bug": 0
+      },
+      "p5Triage": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/p5-6plus6-initial-review.md",
+      "status": "retired_after_p5_triage"
+    }
+  ],
+  "deliveryMode": "user_trial_before_qualification"
 }

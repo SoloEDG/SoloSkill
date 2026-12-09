@@ -1,0 +1,9 @@
+mkdir -p build
+./build/bench
+scalar best_ms=1.10792 million_weights_per_s=946.439 checksum=-131072
+bulk best_ms=0.954875 million_weights_per_s=1098.13 checksum=-131072
+vectorized best_ms=1.00179 million_weights_per_s=1046.7 checksum=-131072
+3-bit scalar best_ms=2.38683 million_weights_per_s=439.317 packed_bytes=393216
+3-bit bulk best_ms=1.89479 million_weights_per_s=553.399 packed_bytes=393216
+5-bit scalar best_ms=1.86775 million_weights_per_s=561.411 packed_bytes=655360
+5-bit bulk best_ms=1.90063 million_weights_per_s=551.701 packed_bytes=655360

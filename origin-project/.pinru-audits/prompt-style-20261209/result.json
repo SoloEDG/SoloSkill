@@ -1,0 +1,37 @@
+[
+  {
+    "project": "adc-011",
+    "rewritten": 12,
+    "sha256": "8245e7032bc3b9e286bb2815933a96589c9992a8889544e49ca950e8f545869f",
+    "format": "passed",
+    "numeric_literals": "unchanged"
+  },
+  {
+    "project": "adc-012",
+    "rewritten": 12,
+    "sha256": "b57bf2f9fd0a64158670f6e78f671f86d9032d3aa6b4cbc1288a1410a65e300b",
+    "format": "passed",
+    "numeric_literals": "unchanged"
+  },
+  {
+    "project": "adc-013",
+    "rewritten": 12,
+    "sha256": "daf8785a69b5d5e8890433c0ca7e9ea933cf4f23b0d80b34a36692a2b8d54ab1",
+    "format": "passed",
+    "numeric_literals": "unchanged"
+  },
+  {
+    "project": "adc-014",
+    "rewritten": 12,
+    "sha256": "d4dd9854b6cdd7e040c44fb4d43a0b8ced19411bfab1f872417973c49c556e24",
+    "format": "passed",
+    "numeric_literals": "unchanged"
+  },
+  {
+    "project": "adc-015",
+    "rewritten": 12,
+    "sha256": "2906f78173f66ef83f4464cec4bc1d3b27cb739fa15f4ca46d2837317363a13d",
+    "format": "passed",
+    "numeric_literals": "unchanged"
+  }
+]

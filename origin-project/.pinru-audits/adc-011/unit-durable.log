@@ -1,0 +1,17 @@
+test_all_partitionings_match_full_batch (test_alignment.AlignmentTests) ... ok
+test_invalid_partition (test_alignment.AlignmentTests) ... ok
+test_short_final_cycle_and_empty_batch (test_alignment.AlignmentTests) ... ok
+test_parallel_submit_is_atomic_and_conflict_is_rejected (test_durable.DurableTests) ... ok
+test_reopen_preserves_admission_and_single_commit (test_durable.DurableTests) ... ok
+test_concurrent_arrival_preserves_full_batch_result (test_submission.SubmissionTests) ... ok
+test_duplicate_and_conflicting_contribution (test_submission.SubmissionTests) ... ok
+test_worker_failure_propagates_without_waiting_for_missing_parts (test_submission.SubmissionTests) ... ok
+test_duplicate_identity_is_rejected (test_training.TrainingTest) ... ok
+test_multistep_partition_reference (test_training.TrainingTest) ... ok
+test_partition_and_empty_device_match_full_batch (test_vector_training.VectorTrainingTest) ... ok
+test_repeated_sample_identity_rejected (test_vector_training.VectorTrainingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.057s
+
+OK

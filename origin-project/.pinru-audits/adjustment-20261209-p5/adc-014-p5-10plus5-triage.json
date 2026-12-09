@@ -1,0 +1,119 @@
+{
+  "project": "adc-014",
+  "reviewType": "independent_read_only_initial_P5_triage",
+  "sourcePromptSha256": "b28ce281d8ce56a920392d87f10a93c9d91f9e9c93591bd7c4e0d7264d264d4d",
+  "historicalPrompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-014_提示词_1209-p5-10plus5-attempt.md",
+  "result": {
+    "fail": 12,
+    "pending": 3,
+    "pass": 0
+  },
+  "notFinalQualification": "No per-task sourced budget, full H1/H2/H3 evidence or P6 trajectory",
+  "items": [
+    {
+      "id": "G1",
+      "category": "generation",
+      "sha256": "b39cd5a45f4cf90e098c02edfdde15b644d402fc5285fda642310d9015b1bff6",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G2",
+      "category": "generation",
+      "sha256": "aac4b23cc91b5b9298530540e74b3dd5e8bf825732adf2b2c393237ab1878200",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G3",
+      "category": "generation",
+      "sha256": "300aa70669278f5fd3d5bbc6bed3816020317a66d571f14b2977daed9e530f20",
+      "p5Triage": "pending",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G4",
+      "category": "generation",
+      "sha256": "d9f7c3c37d9458f45142a32dfa5b68dc9b8166beb3d9121ac7eb92506e242fcb",
+      "p5Triage": "pending",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G5",
+      "category": "generation",
+      "sha256": "d7b7a1d08e5b3c414de095780832c6ed9d4f1f1bc8c74878c5fe9c120347acdd",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G6",
+      "category": "generation",
+      "sha256": "17b2447a3ca814a57ed6032a3248cd13d81f744261057b4534f3c39e56b42d90",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G7",
+      "category": "generation",
+      "sha256": "a919c7f665e931b061d50a0f618e9806a6ce6ad9cf6ddf3ab6e3b97686a8ca14",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G8",
+      "category": "generation",
+      "sha256": "e8c7f61bf09b91f22bd7372f8555b0822d07f7c526aef37d2f8afd21b113e99b",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G9",
+      "category": "generation",
+      "sha256": "a6adde0e8dba5aba1fde74609fe16e4bf03360c8115f06f872f6030a0edb63fa",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "G10",
+      "category": "generation",
+      "sha256": "7ed5b661ded31c0f6cc2a5b4dcb3d34c311acf44c1bad2775909febbd9d64d28",
+      "p5Triage": "pending",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "F1",
+      "category": "feature",
+      "sha256": "b1587d92ea9f33f689197f204bfb8c83ab71a4af6d4ac545c41318da8e66bc6a",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "F2",
+      "category": "feature",
+      "sha256": "587259597dd183bc3c0e8b64779fc1f66658e631e8f1a89a97cac750f8b0c0f6",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "F3",
+      "category": "feature",
+      "sha256": "9d0ae8a55ba6552887665a8b75641b8b9098cd3bd7b70dc82854633a2afcbe68",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "F4",
+      "category": "feature",
+      "sha256": "56bd4b4a26cefb8bba1535a0e65cdda72d6edaa64219d2791474a9412885193a",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    },
+    {
+      "id": "F5",
+      "category": "feature",
+      "sha256": "0e78096f958f5711cd97910c603af1cecd520ea65c8ba984bfdbf95cccb8c5ad",
+      "p5Triage": "fail",
+      "reason": "大部分目标只有直接扩展或测试报告，部分当前现象不实；并行、窗口、版本仍待证"
+    }
+  ]
+}

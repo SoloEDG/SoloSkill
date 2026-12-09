@@ -1,0 +1,119 @@
+{
+  "project": "adc-013",
+  "reviewType": "independent_read_only_initial_P5_triage",
+  "sourcePromptSha256": "7642f3be4e4baeae46ffe9a60ce2cda470a4f945c4f0a2268ad6e996fac77482",
+  "historicalPrompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-013_提示词_1209-p5-10plus5-attempt.md",
+  "result": {
+    "fail": 12,
+    "pending": 3,
+    "pass": 0
+  },
+  "notFinalQualification": "No per-task sourced budget, full H1/H2/H3 evidence or P6 trajectory",
+  "items": [
+    {
+      "id": "G1",
+      "category": "generation",
+      "sha256": "e9b26b13858ee97f752f3518ed67010e4f9814596bdd735e0fdea64068efa941",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G2",
+      "category": "generation",
+      "sha256": "705406ad21dfadad14291d7fe2ca47de6c0823d5e3b560e4eb3ab65aef159388",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G3",
+      "category": "generation",
+      "sha256": "89c8e6b3cad6a3ef86439b2cb67f8679ab4398924a086b8b64af25d37d653868",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G4",
+      "category": "generation",
+      "sha256": "1d0460465c5bd9a869f2714d4c2f43f375889ec0708c768a70e1fd7aa40c25d0",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G5",
+      "category": "generation",
+      "sha256": "3bd93aa5584ce0ceb98d854fbc568d494f0c0acc8bb7120ab096646bf441128e",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G6",
+      "category": "generation",
+      "sha256": "1bb5d68f2ec164afaa7fdc1b90e6f0970e69c273f8d72e542b924b458c9ff7e6",
+      "p5Triage": "pending",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G7",
+      "category": "generation",
+      "sha256": "fb201f475f3d39cc37e42d9e62302a2dfc8826e4bf44f561eaf5f5a3ce5ec679",
+      "p5Triage": "pending",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G8",
+      "category": "generation",
+      "sha256": "550edff28830189c0cafe9d6f7f2a384178ccffa1292a295988bb59dd14ab18f",
+      "p5Triage": "pending",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G9",
+      "category": "generation",
+      "sha256": "b8c861846a3ef0be10a46a78a1335344734dff91fa0aacf101d45942c077f01c",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "G10",
+      "category": "generation",
+      "sha256": "578bc154391ee37971c471ef473793574dc7297b4f94ff55db33c92fb568a063",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "F1",
+      "category": "feature",
+      "sha256": "a3461546fc9b1c7c450b4fbcc0e5e5358eba01323a3b8e0fc9b85ac458fc5ec1",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "F2",
+      "category": "feature",
+      "sha256": "91835bbbbca631d6b258cc3658822c87c047e3791f8fc23ca9b1ac8c17870af1",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "F3",
+      "category": "feature",
+      "sha256": "85d60b9c64e89d09759f261739ce3fb30f30856b7ebd034f6a17fd064e4c03df",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "F4",
+      "category": "feature",
+      "sha256": "680e755ed59e366d02e81aa0c37da60c457dd8ba28395c73acead5532a5e5bdd",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    },
+    {
+      "id": "F5",
+      "category": "feature",
+      "sha256": "1346525cc3fc0690bacd7ab445834c364a5c764ee48ab90116342997feeb22cb",
+      "p5Triage": "fail",
+      "reason": "大部分目标只在局部解包或报告上扩展，H3 不成立；流式、版本、并行仍待真实执行证据"
+    }
+  ]
+}

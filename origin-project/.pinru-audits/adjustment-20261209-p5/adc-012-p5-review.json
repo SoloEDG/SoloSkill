@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "project": "adc-012",
+  "originalPrompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+  "originalPromptSha256": "50c920660529a00174e2e7b6b9b5d4592bfead4fdc5b6b8cb71dc018b6f44a60",
+  "reviewedSnapshotSha256": "b623691374ec39c161d10b3eeee0a60fdee695297fd2614052ff9437ce14f3c5",
+  "reviewer": "independent read-only agent",
+  "rule": "all H1/H2/H3 >= 困难; any fail rejects, unknown stays pending",
+  "baselineGap": "同步 feed 返回元组；帧没有消息序号、代次或损坏后安全同步依据。",
+  "items": [
+    {
+      "id": "G1",
+      "category": "0-1代码生成",
+      "promptSha256": "312cabf38dc5f04e0b1798d406281bec376ffcfe8279d94c048909fdeb6d1d21",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "完整性字段加结束校验即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "G2",
+      "category": "0-1代码生成",
+      "promptSha256": "6acf86ec0af5f81194af41e67782a9db69215da7402e43e0d2bd78d7cf6950bc",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "p5Verdict": "pending",
+      "shortestPathOrGap": "缺片段身份与旧代次边界",
+      "disposition": "research_only_needs_new_baseline"
+    },
+    {
+      "id": "G3",
+      "category": "0-1代码生成",
+      "promptSha256": "c2545f01fe50f13e70855427ec0bc2040ed120974b678750b14be4b8a2d6d2f9",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "单流暂停和无损继续的契约未定",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "G4",
+      "category": "0-1代码生成",
+      "promptSha256": "40a5d269eabe20bbb5c185d1c94ff416862b4132ea67acf6c6d3c11bacc132b5",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "每通道增量文本解码即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "G5",
+      "category": "0-1代码生成",
+      "promptSha256": "783be93728748608030f2af1868d1468804860f44ab2c7c1f9bfdbde2aac0df0",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "p5Verdict": "pending",
+      "shortestPathOrGap": "业务记录格式与边界未定义",
+      "disposition": "research_only_needs_new_baseline"
+    },
+    {
+      "id": "G6",
+      "category": "0-1代码生成",
+      "promptSha256": "721500cef08d179c90ce6f338def4b9f94d0f23c9ef30e225966ea4348a1f1d1",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "p5Verdict": "pending",
+      "shortestPathOrGap": "需验证拒绝后排空和恢复",
+      "disposition": "research_only_needs_new_baseline"
+    },
+    {
+      "id": "G7",
+      "category": "0-1代码生成",
+      "promptSha256": "87285c8aba144e8210b421489d5296458660ade98ffc80e5cbcc273fd3b3b08a",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "p5Verdict": "pending",
+      "shortestPathOrGap": "缺持久交付与重放入口",
+      "disposition": "research_only_needs_new_baseline"
+    },
+    {
+      "id": "G8",
+      "category": "0-1代码生成",
+      "promptSha256": "9eb9898cd587f5f6e3068f8fecc0cd9f745c6000a16625fb8c33e5f9c4534e02",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "坏帧头后无同步锚，安全恢复不可证",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "G9",
+      "category": "0-1代码生成",
+      "promptSha256": "d175535cc67934d9f2a59b84ee283c57a698acefa34dcc9027f9ac3acdc40da3",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "同步返回，无交付取消竞争",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "G10",
+      "category": "0-1代码生成",
+      "promptSha256": "e501e4d60aad5c3d7af54873589ec5e6052233fd9423fd36f4661a0e6cdc90a5",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "已有消息跨交错帧能力",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "F1",
+      "category": "Feature迭代",
+      "promptSha256": "1a3e452d5bc1576f10ca1ae4329121c38fb60b3a110e400a14d3e1115da8a4e1",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "p5Verdict": "pending",
+      "shortestPathOrGap": "帧不携带代次，旧帧无法辨认",
+      "disposition": "research_only_needs_new_baseline"
+    },
+    {
+      "id": "F2",
+      "category": "Feature迭代",
+      "promptSha256": "7a2cf5c1834b05b8c923f4e0974fd21b555c894f74d5d2214a61f3ef75813d7f",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "加通道完成计数即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "F3",
+      "category": "Feature迭代",
+      "promptSha256": "41477e12157da0b77a004cabeaf166de33b32330ff7be14267c9fbc6612cae3a",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "增加切分测试夹具即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "F4",
+      "category": "Feature迭代",
+      "promptSha256": "1404a45b5aa99ae06b17c512ff392598d63748590d31086d3fb4b570662bb522",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "闲置期限只是局部生命周期，半帧归属未定",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "F5",
+      "category": "Feature迭代",
+      "promptSha256": "16f4ef785448e761029775b3d5b889362677f73da6e38d721672470f2cbb8399",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "保存输入偏移和事件即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "F6",
+      "category": "Feature迭代",
+      "promptSha256": "8a0348f780aac2ef6e7eba4e458a1adf7a24b9adb83128fd783a0b254608296d",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "p5Verdict": "pending",
+      "shortestPathOrGap": "全局容量/隔离可能冲突但缺预算与失败语义",
+      "disposition": "research_only_needs_new_baseline"
+    },
+    {
+      "id": "F7",
+      "category": "Feature迭代",
+      "promptSha256": "b4dd522bd93a6124fbc232b873b30ad05bcc22b03578b1f4b796c736353b95b7",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "p5Verdict": "pending",
+      "shortestPathOrGap": "缺消费确认边界",
+      "disposition": "research_only_needs_new_baseline"
+    },
+    {
+      "id": "F8",
+      "category": "Feature迭代",
+      "promptSha256": "0b8399ace2ca17e1ea5d22c29dbc878862667810a1013de412e4f08e7f6dc08c",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "增加随机夹具和基准即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "F9",
+      "category": "Feature迭代",
+      "promptSha256": "9cdce15d32ba7521fa978e647cfe73e6e38253e36ee1a0096b80794d42015d79",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "与通道暂停题同核心且单流无流控",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "F10",
+      "category": "Feature迭代",
+      "promptSha256": "07155b257527ee1e323ceb59ba5d206d6ae41e542cde58ebafbcc0ad736facc1",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "逐前缀对照即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "B1",
+      "category": "Bug修复",
+      "promptSha256": "9ea5a765c4b7893b3cbcd38e4999f3e0d13e7ab0c33fa7d2fc5d9b66b5369615",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "真实缺陷但检查通道残留即可",
+      "disposition": "retired_p5_below_difficult"
+    },
+    {
+      "id": "B2",
+      "category": "Bug修复",
+      "promptSha256": "8ad63ab2ac46e85f4040ef706eb9e33cf21baf4f2432a323f12ff4b23b3d272e",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "shortestPathOrGap": "真实缺陷但拒绝未取消重开即可",
+      "disposition": "retired_p5_below_difficult"
+    }
+  ]
+}

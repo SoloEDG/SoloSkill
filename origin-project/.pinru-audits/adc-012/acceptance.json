@@ -1,30 +1,52 @@
 {
   "schemaVersion": 2,
-  "status": "formatted_prompts_pending_qualification",
+  "status": "ready_for_user_trial_review_deferred",
   "project": {
     "id": "adc-012",
     "domain": "AI Infra 与底层算法",
     "subdirection": "流式 Parser 任意切分状态机",
     "stack": "Python 3 standard library",
-    "snapshotSha256": "b623691374ec39c161d10b3eeee0a60fdee695297fd2614052ff9437ce14f3c5",
+    "snapshotSha256": "e2e5b1db08b6b94ba559b3053abe51cdba44880d05bdea99c647e9b603c8a921",
     "manifest": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/manifest.json",
     "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/capacity.md",
     "environment": {
       "system": "macOS-26.5.2-arm64-arm-64bit",
-      "machine": "arm64",
-      "python": "3.9.6",
-      "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
-    }
+      "machine": "arm64"
+    },
+    "baselineRevision": "p5-workflow-redesign-20261209",
+    "fileInventory": [
+      ".gitignore",
+      "README.md",
+      "adc012/__init__.py",
+      "adc012/__main__.py",
+      "adc012/channels.py",
+      "adc012/consumer.py",
+      "adc012/delivery.py",
+      "adc012/interleave.py",
+      "adc012/protocol.py",
+      "adc012/protocol_v2.py",
+      "adc012/records.py",
+      "adc012/recovery.py",
+      "adc012/session.py",
+      "adc012/validation.py",
+      "bench.py",
+      "bench_records.py",
+      "bench_session.py",
+      "tests/test_consumer.py",
+      "tests/test_parser.py",
+      "tests/test_records.py",
+      "tests/test_session.py"
+    ]
   },
   "requestedCounts": {
-    "generation": 10,
-    "feature": 10,
-    "bug": 2
+    "generation": 6,
+    "feature": 6,
+    "bug": 0
   },
   "currentWrittenCounts": {
-    "generation": 10,
-    "feature": 10,
-    "bug": 2
+    "generation": 6,
+    "feature": 6,
+    "bug": 0
   },
   "qualifiedCounts": {
     "generation": 0,
@@ -32,182 +54,300 @@
     "bug": 0
   },
   "qualificationShortfall": {
-    "generation": 10,
-    "feature": 10,
-    "bug": 2
+    "generation": 6,
+    "feature": 6,
+    "bug": 0
   },
-  "researchGoals": [],
+  "researchGoals": [
+    {
+      "id": "R1",
+      "status": "research_only_needs_p5_evidence",
+      "p5": "pending",
+      "reason": "解析快照与外部消费确认的事务边界"
+    },
+    {
+      "id": "R2",
+      "status": "research_only_needs_p5_evidence",
+      "p5": "pending",
+      "reason": "全流容量与通道隔离"
+    },
+    {
+      "id": "R3",
+      "status": "research_only_needs_p5_evidence",
+      "p5": "pending",
+      "reason": "通道级背压和独立消费进度"
+    }
+  ],
   "tasks": [],
-  "historicalTasks": [],
+  "historicalTasks": [
+    {
+      "id": "G1",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "312cabf38dc5f04e0b1798d406281bec376ffcfe8279d94c048909fdeb6d1d21",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G2",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "6acf86ec0af5f81194af41e67782a9db69215da7402e43e0d2bd78d7cf6950bc",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G3",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "c2545f01fe50f13e70855427ec0bc2040ed120974b678750b14be4b8a2d6d2f9",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G4",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "40a5d269eabe20bbb5c185d1c94ff416862b4132ea67acf6c6d3c11bacc132b5",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G5",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "783be93728748608030f2af1868d1468804860f44ab2c7c1f9bfdbde2aac0df0",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G6",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "721500cef08d179c90ce6f338def4b9f94d0f23c9ef30e225966ea4348a1f1d1",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G7",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "87285c8aba144e8210b421489d5296458660ade98ffc80e5cbcc273fd3b3b08a",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G8",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "9eb9898cd587f5f6e3068f8fecc0cd9f745c6000a16625fb8c33e5f9c4534e02",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G9",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "d175535cc67934d9f2a59b84ee283c57a698acefa34dcc9027f9ac3acdc40da3",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "G10",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "e501e4d60aad5c3d7af54873589ec5e6052233fd9423fd36f4661a0e6cdc90a5",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F1",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "1a3e452d5bc1576f10ca1ae4329121c38fb60b3a110e400a14d3e1115da8a4e1",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F2",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "7a2cf5c1834b05b8c923f4e0974fd21b555c894f74d5d2214a61f3ef75813d7f",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F3",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "41477e12157da0b77a004cabeaf166de33b32330ff7be14267c9fbc6612cae3a",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F4",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "1404a45b5aa99ae06b17c512ff392598d63748590d31086d3fb4b570662bb522",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F5",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "16f4ef785448e761029775b3d5b889362677f73da6e38d721672470f2cbb8399",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F6",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "8a0348f780aac2ef6e7eba4e458a1adf7a24b9adb83128fd783a0b254608296d",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F7",
+      "status": "research_only_needs_new_baseline",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "b4dd522bd93a6124fbc232b873b30ad05bcc22b03578b1f4b796c736353b95b7",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F8",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "0b8399ace2ca17e1ea5d22c29dbc878862667810a1013de412e4f08e7f6dc08c",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F9",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "9cdce15d32ba7521fa978e647cfe73e6e38253e36ee1a0096b80794d42015d79",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "F10",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "07155b257527ee1e323ceb59ba5d206d6ae41e542cde58ebafbcc0ad736facc1",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "B1",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "9ea5a765c4b7893b3cbcd38e4999f3e0d13e7ab0c33fa7d2fc5d9b66b5369615",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    },
+    {
+      "id": "B2",
+      "status": "retired_p5_below_difficult",
+      "originalPromptFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209.md",
+      "promptSha256": "8ad63ab2ac46e85f4040ef706eb9e33cf21baf4f2432a323f12ff4b23b3d272e",
+      "p5Review": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-review.json"
+    }
+  ],
   "formattedPrompt": {
     "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-012/adc-012_提示词_1209.md",
-    "sha256": "50c920660529a00174e2e7b6b9b5d4592bfead4fdc5b6b8cb71dc018b6f44a60",
-    "status": "formatted_pending_qualification",
+    "sha256": "b57bf2f9fd0a64158670f6e78f671f86d9032d3aa6b4cbc1288a1410a65e300b",
     "counts": {
-      "generation": 10,
-      "feature": 10,
-      "bug": 2
+      "generation": 6,
+      "feature": 6,
+      "bug": 0
     },
-    "items": [
+    "status": "ready_for_user_trial_review_deferred",
+    "entries": [
       {
-        "id": "0-1代码生成:01",
-        "category": "0-1代码生成",
-        "textSha256": "312cabf38dc5f04e0b1798d406281bec376ffcfe8279d94c048909fdeb6d1d21",
-        "observation": "当前帧只有通道、长度和控制标志，传输中某个载荷字节改变后仍可能被组装为正常消息；交错的其他通道继续输出，使调用方难以确认哪条消息遭到破坏"
+        "id": "G1",
+        "category": "generation",
+        "sha256": "90aa975bdc0864158404e0bdb6fb172cb4e19672d4b647dd946e3a85f5fd08c5"
       },
       {
-        "id": "0-1代码生成:02",
-        "category": "0-1代码生成",
-        "textSha256": "6acf86ec0af5f81194af41e67782a9db69215da7402e43e0d2bd78d7cf6950bc",
-        "observation": "现有解析器只按通道和重开次数标识消息，同一通道内的帧若在上游重试时重复送达，载荷会被重复拼接，最终消息即使字节格式合法也与原输入不同"
+        "id": "G2",
+        "category": "generation",
+        "sha256": "fa5b180485615ccd251875fbb221dbf9581688a36eeba9d54c4111d0a99eb859"
       },
       {
-        "id": "0-1代码生成:03",
-        "category": "0-1代码生成",
-        "textSha256": "c2545f01fe50f13e70855427ec0bc2040ed120974b678750b14be4b8a2d6d2f9",
-        "observation": "当前一个通道可以连续接收任意多帧，只有累计消息超过固定上限才失败；慢消费者无法提前控制未完成数据，其他通道的消息可能被同一输入流拖住"
+        "id": "G3",
+        "category": "generation",
+        "sha256": "4b1b9a72ab4ddc4ccfdca48f084352db7cf84e4784cd1900f79a61c8b26cc3ae"
       },
       {
-        "id": "0-1代码生成:04",
-        "category": "0-1代码生成",
-        "textSha256": "40a5d269eabe20bbb5c185d1c94ff416862b4132ea67acf6c6d3c11bacc132b5",
-        "observation": "现有载荷只作为原始字节返回，用户若把每条消息解释为 UTF-8 文本，非法编码与跨帧字符直到外部解码才暴露，无法关联通道和首次错误位置"
+        "id": "G4",
+        "category": "generation",
+        "sha256": "f0d276875f157bfad7aa9cf2bf3edf918e50193868aea1523034d7a708c047c5"
       },
       {
-        "id": "0-1代码生成:05",
-        "category": "0-1代码生成",
-        "textSha256": "783be93728748608030f2af1868d1468804860f44ab2c7c1f9bfdbde2aac0df0",
-        "observation": "当前载荷达到帧结束标志就直接产出整条消息，上游若把一条业务记录分布在多个消息中，解析器无法验证记录是否完整，也无法让各通道独立维持应用层边界"
+        "id": "G5",
+        "category": "generation",
+        "sha256": "c294b089dfbf6dec2d9ff353738fe5c318f3ad6940a8ee3445397f8dc7231c02"
       },
       {
-        "id": "0-1代码生成:06",
-        "category": "0-1代码生成",
-        "textSha256": "721500cef08d179c90ce6f338def4b9f94d0f23c9ef30e225966ea4348a1f1d1",
-        "observation": "现有解析器处理完整帧后才检查消息大小，一条宣称极长载荷的帧会先在公共字节缓冲里驻留，恶意通道可占住内存并阻塞其他通道"
+        "id": "G6",
+        "category": "generation",
+        "sha256": "1f32c5899245f8e2025c98dfc53963d8e61c9e1446c01defa17c1710a6702756"
       },
       {
-        "id": "0-1代码生成:07",
-        "category": "0-1代码生成",
-        "textSha256": "87285c8aba144e8210b421489d5296458660ade98ffc80e5cbcc273fd3b3b08a",
-        "observation": "当前解析状态只活在进程内，传输在一条消息的载荷中间暂停或进程重启后，剩余字节无法与此前通道状态衔接，只能整流重放并可能重复输出"
+        "id": "F1",
+        "category": "feature",
+        "sha256": "67f95e777abce29ccf5fd51ea15150e7857abb013822e764b0f72c2fa262b1f9"
       },
       {
-        "id": "0-1代码生成:08",
-        "category": "0-1代码生成",
-        "textSha256": "9eb9898cd587f5f6e3068f8fecc0cd9f745c6000a16625fb8c33e5f9c4534e02",
-        "observation": "现有帧头一旦出现非法标志，解析器直接失败；在长流中只有一个通道的帧损坏时，调用方无法知道后续合法帧是否还能安全恢复，更无法区分跳过字节和误判载荷为帧头"
+        "id": "F2",
+        "category": "feature",
+        "sha256": "4d325c4efd471bdfe218e5a0c3616ab7682ff85b2fb569a58e070a6e6970e3ce"
       },
       {
-        "id": "0-1代码生成:09",
-        "category": "0-1代码生成",
-        "textSha256": "d175535cc67934d9f2a59b84ee283c57a698acefa34dcc9027f9ac3acdc40da3",
-        "observation": "当前一次输入会返回一批完成消息，消费方若在返回前取消通道，已经组装完却尚未交付的消息仍可能被当成有效结果；跨多个输入块时缺少明确的提交顺序"
+        "id": "F3",
+        "category": "feature",
+        "sha256": "bf00691cb93746288f351c5e4c983ca9330498fe6c9134ef55b2603e1c08f6d3"
       },
       {
-        "id": "0-1代码生成:10",
-        "category": "0-1代码生成",
-        "textSha256": "e501e4d60aad5c3d7af54873589ec5e6052233fd9423fd36f4661a0e6cdc90a5",
-        "observation": "现有协议允许单个帧承载较长载荷；若上游把长消息放在一个帧里，帧体尚未到齐时后续通道的短消息连帧头都无法被识别，短通道虽然独立却仍被传输顺序拖住"
+        "id": "F4",
+        "category": "feature",
+        "sha256": "d7300ea8b5b7362c99e71316488f33294349c2f401feadd0ba6c5eef7f0419ba"
       },
       {
-        "id": "Feature迭代:01",
-        "category": "Feature迭代",
-        "textSha256": "1a3e452d5bc1576f10ca1ae4329121c38fb60b3a110e400a14d3e1115da8a4e1",
-        "observation": "现有取消会清空指定通道，重新开启只增加内部代次，输出却没有说明哪些帧属于旧代次，调用方在重开附近看到晚到消息时难以判断是否应接受"
+        "id": "F5",
+        "category": "feature",
+        "sha256": "8865773965779381a0c6a54378a5bf31cce36fcc34a4f48c2cbf451a3e5e64d4"
       },
       {
-        "id": "Feature迭代:02",
-        "category": "Feature迭代",
-        "textSha256": "7a2cf5c1834b05b8c923f4e0974fd21b555c894f74d5d2214a61f3ef75813d7f",
-        "observation": "当前完成消息只携带通道、代次和载荷，通道内连续空消息与非空消息交错时没有稳定序号，消费方无法核对是否发生漏交或重复交付"
-      },
-      {
-        "id": "Feature迭代:03",
-        "category": "Feature迭代",
-        "textSha256": "41477e12157da0b77a004cabeaf166de33b32330ff7be14267c9fbc6612cae3a",
-        "observation": "现有切分验证只枚举一个切点与逐字节输入，无法揭示三个以上输入块交错出现空块、突发块和截断时，通道状态何时首次偏离一次性参考"
-      },
-      {
-        "id": "Feature迭代:04",
-        "category": "Feature迭代",
-        "textSha256": "1404a45b5aa99ae06b17c512ff392598d63748590d31086d3fb4b570662bb522",
-        "observation": "现有通道只在收到显式取消时清空部分消息，长连接中某条通道若永久停止发送，未结束载荷会持续占用内存，其他通道仍正常完成而用户难以判断这份驻留何时释放"
-      },
-      {
-        "id": "Feature迭代:05",
-        "category": "Feature迭代",
-        "textSha256": "16f4ef785448e761029775b3d5b889362677f73da6e38d721672470f2cbb8399",
-        "observation": "现有通道只在完整帧解出后改变状态，输入块包含多个通道的控制帧和数据帧时，外部只拿到完成消息，难以重建取消发生前后哪些字节已被接受"
-      },
-      {
-        "id": "Feature迭代:06",
-        "category": "Feature迭代",
-        "textSha256": "8a0348f780aac2ef6e7eba4e458a1adf7a24b9adb83128fd783a0b254608296d",
-        "observation": "现有 1 MiB 限制作用于单通道消息，但大量通道都维持接近上限的未完成消息时，整体资源仍可随通道数增长而耗尽，调用方无法确定哪个通道导致拒绝"
-      },
-      {
-        "id": "Feature迭代:07",
-        "category": "Feature迭代",
-        "textSha256": "b4dd522bd93a6124fbc232b873b30ad05bcc22b03578b1f4b796c736353b95b7",
-        "observation": "当前解析器一次性返回完成消息，若消费方暂时无法接收，调用方只能把结果留在外部队列，解析器内部的通道状态与外部积压难以一起观察"
-      },
-      {
-        "id": "Feature迭代:08",
-        "category": "Feature迭代",
-        "textSha256": "0b8399ace2ca17e1ea5d22c29dbc878862667810a1013de412e4f08e7f6dc08c",
-        "observation": "现有演示夹具只有三个通道的固定交错方式，解析器在真实流中遇到更多通道、偏斜流量或长时间没有结束标志时，验证报告缺少可比较的负载信息"
-      },
-      {
-        "id": "Feature迭代:09",
-        "category": "Feature迭代",
-        "textSha256": "9cdce15d32ba7521fa978e647cfe73e6e38253e36ee1a0096b80794d42015d79",
-        "observation": "当前控制标志只能表达数据结束、取消和重新开启，调用方若需要暂停某个通道并稍后继续，只能取消部分消息，造成有效前缀丢失"
-      },
-      {
-        "id": "Feature迭代:10",
-        "category": "Feature迭代",
-        "textSha256": "07155b257527ee1e323ceb59ba5d206d6ae41e542cde58ebafbcc0ad736facc1",
-        "observation": "现有验证只比较最终完成消息，若一条通道先输出错误消息、随后又被取消，最终集合可能看似一致，实际已经向消费者暴露了错误内容"
-      },
-      {
-        "id": "Bug修复:01",
-        "category": "Bug修复",
-        "textSha256": "9ea5a765c4b7893b3cbcd38e4999f3e0d13e7ab0c33fa7d2fc5d9b66b5369615",
-        "observation": "一条数据帧已经完整到达但未带消息结束标志时，现有传输结束操作只因帧字节缓冲为空就正常返回；调用方会把尚未结束的通道消息当成完整传输处理"
-      },
-      {
-        "id": "Bug修复:02",
-        "category": "Bug修复",
-        "textSha256": "8ad63ab2ac46e85f4040ef706eb9e33cf21baf4f2432a323f12ff4b23b3d272e",
-        "observation": "已有通道正保存部分消息时，输入一个重新开启控制帧会直接清掉这段数据并增加代次，即使此前从未取消；同一传输在不同块边界到达时，调用方很难察觉前缀已经丢失"
+        "id": "F6",
+        "category": "feature",
+        "sha256": "4360c9c27fafec4fe36a5101e98f9d9ac623cbe34aaa9abe324e6d1bec53e3d6"
       }
     ],
     "missing": [
-      "per-task same-semantic sourced budget",
-      "full semantic TXT and platform history dedup",
-      "independent P5",
-      "per-task P6 complete solve trace"
+      "逐题同语义预算来源",
+      "逐题基线缺口实测",
+      "TXT/平台完整语义排重",
+      "独立 P5",
+      "P6 完整实跑"
     ]
   },
   "checks": {
     "unit": {
       "command": "python3 -m unittest discover -s tests -v",
       "status": "passed",
-      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/unit.log"
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/unit-session-snapshot.log",
+      "scope": "project baseline only; not task P5/P6"
     },
     "bench": {
       "command": "python3 bench.py",
       "status": "passed",
-      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/bench.log"
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/bench-session-snapshot.log",
+      "scope": "project baseline only; not task P5/P6"
+    },
+    "sessionBench": {
+      "command": "python3 bench_session.py",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/session-bench.log",
+      "scope": "400 messages, continuous and restored session equivalence"
+    },
+    "expandedWorkflowBench": {
+      "command": "python3 bench_records.py",
+      "status": "passed",
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/records-bench.log",
+      "scope": "400 completed JSON message receipts"
     },
     "promptFormat": {
-      "command": "node check-prompts.mjs adc-012_提示词_1209.md --counts=10,10,2",
+      "command": "node check-prompts.mjs adc-012_提示词_1209.md --counts=6,6,0",
       "status": "passed",
-      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/prompt-format.log"
+      "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/prompt-format-user-trial.log",
+      "scope": "format and TXT text precheck only; not P5/P6"
     }
   },
   "defectProbes": {
-    "status": "observed_only_not_task_qualification",
+    "status": "retired_prompt_observation_only",
     "log": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-012/defect-probes.log"
   },
   "promptBank": {
@@ -218,12 +358,39 @@
     "status": "not_archived_qualification_pending"
   },
   "review": {
-    "independent": false,
-    "P5": "not_executed",
+    "independent": true,
+    "P5": "failed_or_pending_no_pass",
     "P6": {
       "status": "not_executed",
       "effectiveToolCalls": null
     },
-    "verdict": "pending"
-  }
+    "verdict": "deferred_by_user",
+    "report": null,
+    "scope": "User requests complete prompt documents for trial first; old review applies only to archived attempt"
+  },
+  "historicalAttempts": [
+    {
+      "prompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209-p5-10plus5-attempt.md",
+      "sha256": "9f4a3e9f573f839a938b02ce3af6e477f57878fec9fac01d48a62d49dbd0d132",
+      "counts": {
+        "generation": 10,
+        "feature": 5,
+        "bug": 0
+      },
+      "p5Triage": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/adc-012-p5-10plus5-triage.json",
+      "status": "retired_after_p5_triage"
+    },
+    {
+      "prompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209-p5-6plus6-attempt.md",
+      "sha256": "f205f70c2cfce96114ed2cb219892ad933dad99a5fd84ec551c9d6ba2ceb7e90",
+      "counts": {
+        "generation": 6,
+        "feature": 6,
+        "bug": 0
+      },
+      "p5Triage": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/p5-6plus6-initial-review.md",
+      "status": "retired_after_p5_triage"
+    }
+  ],
+  "deliveryMode": "user_trial_before_qualification"
 }

@@ -1,0 +1,119 @@
+{
+  "project": "adc-015",
+  "reviewType": "independent_read_only_initial_P5_triage",
+  "sourcePromptSha256": "144e91eb2048a3f5cfd146d3007e27a09c3e1fa119037d2689c3b8b793ff4624",
+  "historicalPrompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-015_提示词_1209-p5-10plus5-attempt.md",
+  "result": {
+    "fail": 12,
+    "pending": 3,
+    "pass": 0
+  },
+  "notFinalQualification": "No per-task sourced budget, full H1/H2/H3 evidence or P6 trajectory",
+  "items": [
+    {
+      "id": "G1",
+      "category": "generation",
+      "sha256": "a646db0fd7912aa4fcaaf1fff981ca8fbbaf1bc25ec902d8760da673a9ae3910",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G2",
+      "category": "generation",
+      "sha256": "d29b19bc4381a0843a4ce24faa08e3af17cf6a26d07339497b0573f2ec230dd1",
+      "p5Triage": "pending",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G3",
+      "category": "generation",
+      "sha256": "11f287d61d45e86e789e1f7e0c2eda41925ce2e009b951738b1223e8e9156f68",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G4",
+      "category": "generation",
+      "sha256": "7de48f62570003930f31e4cbe77c837074ebd2bf9b293a437e38b11038f55686",
+      "p5Triage": "pending",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G5",
+      "category": "generation",
+      "sha256": "55412c8b02143241667c4c2bd2c63e34229c9e9e1b37e93b63880cd0732af308",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G6",
+      "category": "generation",
+      "sha256": "0d70d2f9265ea12ed439a30d92b47014d44197c692b2a92d8feee416347db748",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G7",
+      "category": "generation",
+      "sha256": "2fd9543d7c9019b31f0a9379502e753cbdc389a709790c9a40bf553222310a1e",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G8",
+      "category": "generation",
+      "sha256": "f9cebba51a859d2421a8eda7041df8e1a65eb3c62d710329649aaaa17481988d",
+      "p5Triage": "pending",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G9",
+      "category": "generation",
+      "sha256": "b56120e62ba3163d61a4d2001f765337647fd1ce9440aef62a79c72e6107f045",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "G10",
+      "category": "generation",
+      "sha256": "b1072d245c3f6fdd5fa4e0f56f784cfd8d5476eec843b0f52771acccf9a51b45",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "F1",
+      "category": "feature",
+      "sha256": "4ce8ec5cbb3bb782f9c84ec37acaccacc5ea4182a160a6e5150c2f65e224ad19",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "F2",
+      "category": "feature",
+      "sha256": "a3fac9867384195c315982b815a062a89e7713a53cfaa6c77300773917550430",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "F3",
+      "category": "feature",
+      "sha256": "2855a0bcfbf0fc98a6d44cdd0cac83c929512721865657123c7606074446d4b5",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "F4",
+      "category": "feature",
+      "sha256": "d5650cb01277552a4e078cd5e12972fc283d9625edb28cd7522ec6befb600904",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    },
+    {
+      "id": "F5",
+      "category": "feature",
+      "sha256": "d1236ddbbb2d1e93218b395159bf9dba4918ff1d04be4f3732a2fe8a73d49e4a",
+      "p5Triage": "fail",
+      "reason": "直接统计、重复旧核心、现象前提不实；跨窗修订、时间、撤销事件仍待证"
+    }
+  ]
+}

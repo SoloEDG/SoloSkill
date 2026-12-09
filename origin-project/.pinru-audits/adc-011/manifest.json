@@ -1,7 +1,7 @@
 {
   "project": "adc-011",
-  "frozenAt": "2026-12-09T17:20:50.052175+08:00",
-  "snapshotSha256": "e85bd1fe0b83cf6c72fa926271e5f615084ed289b1440658f2b7193d6d9cb28e",
+  "frozenAt": "2026-12-09T23:26:31.015853+08:00",
+  "snapshotSha256": "72229cc9908129ce83c9434e2799cc8bcb3c9a3277074f2f8b53f04ce659ea5d",
   "files": [
     {
       "path": ".gitignore",
@@ -10,13 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 929,
-      "sha256": "4ad7aefd2066b709801c6d6554d3440dc23e27738f8ad5ef9bdf6b53fbd8213f"
-    },
-    {
-      "path": "adc-011_提示词_1209.md",
-      "bytes": 12267,
-      "sha256": "6a1382b960486b4038ccfec841047a7178ec620cd5fd02dad238cb1161915d61"
+      "bytes": 2538,
+      "sha256": "d9dba981ef63ac15fc7785bad0d3fd931f570daf6b9385a0de74331d307332aa"
     },
     {
       "path": "adc011/__init__.py",
@@ -39,6 +34,11 @@
       "sha256": "9720fc30308c7bb8d8a327b9b342d672103931b2497b8b5b93855867515faa4c"
     },
     {
+      "path": "adc011/durable.py",
+      "bytes": 5725,
+      "sha256": "b82b095cc375cf5d6a8391e83b2c0829cd80230ebe8c5b9f42e043d9cc7f4966"
+    },
+    {
       "path": "adc011/loss.py",
       "bytes": 939,
       "sha256": "82893c8e6f6f11edf490effe0450cb9a0568b4fb1a98326d5eea309442d160e9"
@@ -49,9 +49,24 @@
       "sha256": "52cec1a22cd5f8197598c0e52c3b7dc775aadefcebac9c2f25eb8830d2e9e015"
     },
     {
+      "path": "adc011/submission.py",
+      "bytes": 4438,
+      "sha256": "41ed7380121295f1541244a316b417fe7d8460f8fd5a2d851577311ebe7f11c0"
+    },
+    {
+      "path": "adc011/training.py",
+      "bytes": 1619,
+      "sha256": "b4e386b6261f63e7d4e46b6325d94964af622653a0b6b435eb2c87e79e0a0d0f"
+    },
+    {
       "path": "adc011/validation.py",
       "bytes": 1127,
       "sha256": "5872316d7b1bf3768d972a6f7eee94a55f9ee28da3d47a9a736687429f40f148"
+    },
+    {
+      "path": "adc011/vector_training.py",
+      "bytes": 3003,
+      "sha256": "4b9332abba675b59d4734ed39d00e4f9fb25e7737ac6ba0c6de987c260e53eb1"
     },
     {
       "path": "bench.py",
@@ -59,14 +74,46 @@
       "sha256": "f4b12fc99c991e4c1bfaeeaf13ab1594f133dd02e8c1c62429b536bb004d3efa"
     },
     {
+      "path": "bench_durable.py",
+      "bytes": 2281,
+      "sha256": "36ad14c8a2899e066c69fa31ebc064efbec6ca40d039a74be7303329ca09a34f"
+    },
+    {
+      "path": "bench_vector.py",
+      "bytes": 1509,
+      "sha256": "fb97c63342b4ab2f357e2eab9f2f85393d53d88f3e6ee3de08d7071535627e0e"
+    },
+    {
       "path": "tests/test_alignment.py",
       "bytes": 1206,
       "sha256": "369d8860702bac52194bfd782162ea65b980f0c65342ddbd4bc975066d33ac8a"
+    },
+    {
+      "path": "tests/test_durable.py",
+      "bytes": 2719,
+      "sha256": "bb6a3036aa628cfe1516a32fb300a239c4ce430b2cd808d0f1e929120297ac78"
+    },
+    {
+      "path": "tests/test_submission.py",
+      "bytes": 1952,
+      "sha256": "49d30dcde7cf43c308074bea76538dfd3fbff6afb4da6f243c8e99780ce85627"
+    },
+    {
+      "path": "tests/test_training.py",
+      "bytes": 1024,
+      "sha256": "de4ef124baa9aa7303fc1424fc16f9ae04c1d2d7cd7ca1972749b57cc2afe76a"
+    },
+    {
+      "path": "tests/test_vector_training.py",
+      "bytes": 1207,
+      "sha256": "af9a082d57f8e62dc8995810fdff01d86f2d09d7eb9996adcb4590c440f281af"
     }
   ],
   "algorithm": "sorted relative POSIX path + NUL + bytes + NUL",
   "excluded": [
+    ".DS_Store",
+    "__pycache__",
     "build",
-    "__pycache__"
+    "*_提示词_*.md"
   ]
 }

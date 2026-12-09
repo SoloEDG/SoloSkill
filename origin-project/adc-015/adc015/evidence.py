@@ -28,3 +28,20 @@ def verify_correction(rows, replacements):
             "row_violations": {str(key): issues for key, issues in row_issues.items() if issues},
             "aggregate_violations": aggregate_issues,
             "aggregate": asdict(aggregate)}
+
+
+def verify_repair(rows, repair, expected=None):
+    """Check a reusable correction against visible or evaluator-owned rows."""
+    original = tuple(rows)
+    corrected = tuple(repair(original))
+    original_ids = tuple((row.node, row.window) for row in original)
+    corrected_ids = tuple((row.node, row.window) for row in corrected)
+    if len(set(original_ids)) != len(original_ids) or corrected_ids != original_ids:
+        return {"accepted": False, "reason": "row identities or order changed"}
+    result = verify_correction(original, corrected)
+    if expected is not None:
+        reference = tuple(expected)
+        if tuple((row.node, row.window) for row in reference) != original_ids:
+            raise ValueError("held-out reference identities do not match")
+        result["accepted"] = result["accepted"] and corrected == reference
+    return result

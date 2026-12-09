@@ -1,0 +1,10 @@
+test_default_summary_is_aggregated (test_diagnose.DiagnoseTests) ... ok
+test_filter_keeps_window_identity (test_diagnose.DiagnoseTests) ... ok
+test_held_out_invariants (test_diagnose.DiagnoseTests) ... ok
+test_conflicting_same_revision_is_rejected (test_ledger.LedgerTests) ... ok
+test_revisions_deduplicate_and_replay_by_arrival (test_ledger.LedgerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

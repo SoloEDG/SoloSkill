@@ -1,0 +1,72 @@
+{
+  "project": "adc-012",
+  "frozenAt": "2026-12-09T17:20:50.052175+08:00",
+  "snapshotSha256": "b623691374ec39c161d10b3eeee0a60fdee695297fd2614052ff9437ce14f3c5",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 19,
+      "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    },
+    {
+      "path": "README.md",
+      "bytes": 872,
+      "sha256": "762bd507c10e0b7594672f0c1980a2faea0d772d78f5c72dceb7d956b06cfa3b"
+    },
+    {
+      "path": "adc-012_提示词_1209.md",
+      "bytes": 12261,
+      "sha256": "50c920660529a00174e2e7b6b9b5d4592bfead4fdc5b6b8cb71dc018b6f44a60"
+    },
+    {
+      "path": "adc012/__init__.py",
+      "bytes": 44,
+      "sha256": "2ae93915e23b0b4745d04c8a631956cea299d20ef1afef3b6674d83df881ce54"
+    },
+    {
+      "path": "adc012/__main__.py",
+      "bytes": 330,
+      "sha256": "7450f77d71f11a738d2a2110c4675aaba54617450d4618bb02b386874d16df55"
+    },
+    {
+      "path": "adc012/channels.py",
+      "bytes": 1497,
+      "sha256": "760fb3fd3ae6b8b83de3d772fd81c397a5133da8e2763e48859de976d58b0063"
+    },
+    {
+      "path": "adc012/interleave.py",
+      "bytes": 364,
+      "sha256": "56555f1548d0c542c5eaeeae1e0cc1fcbeab447bea1b7823358eefcb081426cf"
+    },
+    {
+      "path": "adc012/protocol.py",
+      "bytes": 1108,
+      "sha256": "cdb3cfd3952e36b4fbcfe79d5f496fea01e00e01c52b3c7e5a778e37dcc59ca5"
+    },
+    {
+      "path": "adc012/recovery.py",
+      "bytes": 672,
+      "sha256": "fa26f68b4b983d5600fd803284d8ef95d079333e8bb86f4e5d382f1b68d9c63f"
+    },
+    {
+      "path": "adc012/validation.py",
+      "bytes": 729,
+      "sha256": "cca78c210065961fcc0140c174de5c18411f27729961ec400a73b242ee498ee9"
+    },
+    {
+      "path": "bench.py",
+      "bytes": 840,
+      "sha256": "203bde1b3300b87ecfdbf58269cd5835477f4795bb089ab4daffb4026f203b93"
+    },
+    {
+      "path": "tests/test_parser.py",
+      "bytes": 1600,
+      "sha256": "3d1e1430cad02c94bd4fd9cd8485c408d199d703d611872f13707ce144e052d1"
+    }
+  ],
+  "algorithm": "sorted relative POSIX path + NUL + bytes + NUL",
+  "excluded": [
+    "build",
+    "__pycache__"
+  ]
+}

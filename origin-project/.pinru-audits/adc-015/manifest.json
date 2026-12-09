@@ -1,7 +1,7 @@
 {
   "project": "adc-015",
-  "frozenAt": "2026-12-09T17:20:50.052175+08:00",
-  "snapshotSha256": "fc2fa9d95a612d0aae1a39009b7afcb083af00eb17496dd5f33bd994e41ea251",
+  "frozenAt": "2026-12-09T23:26:31.049444+08:00",
+  "snapshotSha256": "ea8745b2a0bc8878a32e9cd2ce218f04734a9828bd6926ca2f342f123439ed99",
   "files": [
     {
       "path": ".gitignore",
@@ -10,13 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1135,
-      "sha256": "06d988f4924a16005d906af41e796db691405fd666c5b933b5971a99c5a9e99a"
-    },
-    {
-      "path": "adc-015_提示词_1209.md",
-      "bytes": 12109,
-      "sha256": "37756822fcdbd18423275c136371b00968a984e55198ebcb9aac90dee10f7c95"
+      "bytes": 3066,
+      "sha256": "616648e319844a4adb49dfbab8c97c1b95be876de387cd32d11777d1384467d7"
     },
     {
       "path": "adc015/__init__.py",
@@ -25,8 +20,8 @@
     },
     {
       "path": "adc015/__main__.py",
-      "bytes": 1297,
-      "sha256": "60705b9dc3a4e2af7db3c09c3c89be7d1cda1c3ec929dc6fc5fe5c003579b982"
+      "bytes": 3582,
+      "sha256": "4bef2e3650c482e537f77a496f35709cc5d4580ec9396951e9dd168d0a814e33"
     },
     {
       "path": "adc015/aggregate.py",
@@ -44,9 +39,24 @@
       "sha256": "178b9e4a99068da6f8352394c0791ae7e95e315b55988143f6d44bb866f06f52"
     },
     {
+      "path": "adc015/event_windows.py",
+      "bytes": 603,
+      "sha256": "2d43dd76bedc79f8d181f1eb31cc40a10a51ee727fc1a5a7cfdf13d678c28595"
+    },
+    {
       "path": "adc015/evidence.py",
-      "bytes": 1458,
-      "sha256": "b2347291fa9bd15e79604df28f4b3d0a2f716063a0055995c1ca4b8791391c78"
+      "bytes": 2323,
+      "sha256": "a6aa4ae47bd507d4cde5ff4fbe1c26950db92251dda54d6fe6429d35120d7aa7"
+    },
+    {
+      "path": "adc015/ledger.py",
+      "bytes": 1899,
+      "sha256": "5778e2fb321c2d7e4d4b81136d61acdc8c27b1be3a178a8a687c421ead570081"
+    },
+    {
+      "path": "adc015/provenance.py",
+      "bytes": 3237,
+      "sha256": "536f4ecb5c16be79e90d6dddc723379a06921d9a8f90eabc2a305056daecdbc4"
     },
     {
       "path": "adc015/snapshots.py",
@@ -54,19 +64,61 @@
       "sha256": "d0609685267f9501df8c4916996e893a56d903cecc3c569d2632fa069111bea6"
     },
     {
+      "path": "adc015/timeline.py",
+      "bytes": 1946,
+      "sha256": "63bcd7e14da85bf6bf0ba46ef00d9e1556cd81ac4aa6c49a191d56f344ee50ee"
+    },
+    {
       "path": "bench.py",
       "bytes": 885,
       "sha256": "4d38393c8056ccd20b965e5fca2d1fe0be664cbcc61181601801f942226c96fc"
     },
     {
+      "path": "bench_provenance.py",
+      "bytes": 1051,
+      "sha256": "c273c3f9ac13209e17d53495c5cb2d849ac16ec3ac3d07eb59c353ddeea24241"
+    },
+    {
+      "path": "bench_timeline.py",
+      "bytes": 1238,
+      "sha256": "abd20c931bb3c9c33e585774feeca7a21da3e1f6abaae8a40054e32ecc5f706d"
+    },
+    {
       "path": "tests/test_diagnose.py",
-      "bytes": 1292,
-      "sha256": "2692383b58aa93bb36673858f3f4a19be3e18f3dc51d3c10df87ad8bfdcf3740"
+      "bytes": 1381,
+      "sha256": "347dcc9dcc72e8372c27c8f35d448b4baeec49128129bfb36afe3a5b2b67aef8"
+    },
+    {
+      "path": "tests/test_event_windows.py",
+      "bytes": 700,
+      "sha256": "3d3043a62eecf92dae72d07af492c986a65e98c262c16a162f5cdc1acd1d3937"
+    },
+    {
+      "path": "tests/test_ledger.py",
+      "bytes": 1041,
+      "sha256": "758c548baa540e15f5a73e86882460f23d55033cd906cb255b4ba86b0a05a548"
+    },
+    {
+      "path": "tests/test_provenance.py",
+      "bytes": 1947,
+      "sha256": "0eafc853758c6c4f8e7caf67b82786e8101f8cd710871d6700b900a6052d6e5e"
+    },
+    {
+      "path": "tests/test_repair.py",
+      "bytes": 2455,
+      "sha256": "9c2333fc2540152111b11e0f84ba87abb6be713dc9555bcc1153d0beb5e49f5c"
+    },
+    {
+      "path": "tests/test_timeline.py",
+      "bytes": 1191,
+      "sha256": "47b78c1b5858b8ca0ee6db0d11b6afb99286c874f75fdc8cd73ef7c2634a3c7a"
     }
   ],
   "algorithm": "sorted relative POSIX path + NUL + bytes + NUL",
   "excluded": [
+    ".DS_Store",
+    "__pycache__",
     "build",
-    "__pycache__"
+    "*_提示词_*.md"
   ]
 }

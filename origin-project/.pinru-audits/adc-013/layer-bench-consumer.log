@@ -1,0 +1,8 @@
+mkdir -p build
+./build/bench_layer
+3-bit reference best_ms=0.913334 packed_bytes=196608 dense_intermediate_bytes=2097152
+3-bit streaming best_ms=0.650583 packed_bytes=196608 dense_intermediate_bytes=0
+4-bit reference best_ms=0.812083 packed_bytes=262144 dense_intermediate_bytes=2097152
+4-bit streaming best_ms=0.538916 packed_bytes=262144 dense_intermediate_bytes=0
+5-bit reference best_ms=1.25829 packed_bytes=327680 dense_intermediate_bytes=2097152
+5-bit streaming best_ms=1.04513 packed_bytes=327680 dense_intermediate_bytes=0

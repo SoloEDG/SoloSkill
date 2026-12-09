@@ -1,7 +1,7 @@
 {
   "project": "adc-012",
-  "frozenAt": "2026-12-09T17:20:50.052175+08:00",
-  "snapshotSha256": "b623691374ec39c161d10b3eeee0a60fdee695297fd2614052ff9437ce14f3c5",
+  "frozenAt": "2026-12-09T23:26:31.031939+08:00",
+  "snapshotSha256": "e2e5b1db08b6b94ba559b3053abe51cdba44880d05bdea99c647e9b603c8a921",
   "files": [
     {
       "path": ".gitignore",
@@ -10,13 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 872,
-      "sha256": "762bd507c10e0b7594672f0c1980a2faea0d772d78f5c72dceb7d956b06cfa3b"
-    },
-    {
-      "path": "adc-012_提示词_1209.md",
-      "bytes": 12261,
-      "sha256": "50c920660529a00174e2e7b6b9b5d4592bfead4fdc5b6b8cb71dc018b6f44a60"
+      "bytes": 2471,
+      "sha256": "5f3c4397003c73a9018e20c118a06988161bce354cf89468726b391bd80d1650"
     },
     {
       "path": "adc012/__init__.py",
@@ -34,6 +29,16 @@
       "sha256": "760fb3fd3ae6b8b83de3d772fd81c397a5133da8e2763e48859de976d58b0063"
     },
     {
+      "path": "adc012/consumer.py",
+      "bytes": 795,
+      "sha256": "03a5d2e9dd9b14fb08cc89aa11fb48baa87550c8bbb9e838d27f102f78646165"
+    },
+    {
+      "path": "adc012/delivery.py",
+      "bytes": 2165,
+      "sha256": "d87c7aff6219fecf16c364f0f93fce157a04e0a55736a354b486f3573e9f2f7d"
+    },
+    {
       "path": "adc012/interleave.py",
       "bytes": 364,
       "sha256": "56555f1548d0c542c5eaeeae1e0cc1fcbeab447bea1b7823358eefcb081426cf"
@@ -44,9 +49,24 @@
       "sha256": "cdb3cfd3952e36b4fbcfe79d5f496fea01e00e01c52b3c7e5a778e37dcc59ca5"
     },
     {
+      "path": "adc012/protocol_v2.py",
+      "bytes": 1590,
+      "sha256": "8bf6b87e2cc7193486a93593e4e0cf829be59e95221fe18f46c38d7c9bc7ea66"
+    },
+    {
+      "path": "adc012/records.py",
+      "bytes": 467,
+      "sha256": "4f86515fef591040ce4f4797abc0ce88ce5e8afd53d931a62f1b7a503a32d1b9"
+    },
+    {
       "path": "adc012/recovery.py",
       "bytes": 672,
       "sha256": "fa26f68b4b983d5600fd803284d8ef95d079333e8bb86f4e5d382f1b68d9c63f"
+    },
+    {
+      "path": "adc012/session.py",
+      "bytes": 4831,
+      "sha256": "c26614b0703828a55d83b2084e02100487915e125d20ebe6cdf6c933a8b94be3"
     },
     {
       "path": "adc012/validation.py",
@@ -59,14 +79,41 @@
       "sha256": "203bde1b3300b87ecfdbf58269cd5835477f4795bb089ab4daffb4026f203b93"
     },
     {
+      "path": "bench_records.py",
+      "bytes": 973,
+      "sha256": "b18e9afcd529cee0df404ac63fbb1b5bb1692c270342091ddae8510dbac79a69"
+    },
+    {
+      "path": "bench_session.py",
+      "bytes": 2022,
+      "sha256": "4bec6e209e82ffc6f73d22dbce0cc4bd47a56ea27fb8e0a04712fd464bef3283"
+    },
+    {
+      "path": "tests/test_consumer.py",
+      "bytes": 996,
+      "sha256": "7f64eec175261d4b8b9286cd89436810d6102f58d693fe582117d4bec59d8dc0"
+    },
+    {
       "path": "tests/test_parser.py",
       "bytes": 1600,
       "sha256": "3d1e1430cad02c94bd4fd9cd8485c408d199d703d611872f13707ce144e052d1"
+    },
+    {
+      "path": "tests/test_records.py",
+      "bytes": 686,
+      "sha256": "a68ddc1420603e51902942e396edb41a2134039bbb519af8d3e4013bff9eed03"
+    },
+    {
+      "path": "tests/test_session.py",
+      "bytes": 3716,
+      "sha256": "05393eb6f600efa264ae1ba5451f840cd9221d0a15452f9bdcaadaab1a363841"
     }
   ],
   "algorithm": "sorted relative POSIX path + NUL + bytes + NUL",
   "excluded": [
+    ".DS_Store",
+    "__pycache__",
     "build",
-    "__pycache__"
+    "*_提示词_*.md"
   ]
 }

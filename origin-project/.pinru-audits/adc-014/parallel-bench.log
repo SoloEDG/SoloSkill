@@ -1,0 +1,4 @@
+mkdir -p build
+./build/bench_parallel
+n=4097 workers=4 best_ms=0.082375 max_abs_error=0
+n=1048576 workers=4 best_ms=0.331291 max_abs_error=0

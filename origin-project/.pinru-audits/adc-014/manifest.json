@@ -1,7 +1,7 @@
 {
   "project": "adc-014",
-  "frozenAt": "2026-12-09T17:20:50.052175+08:00",
-  "snapshotSha256": "db604d92e2d09ed40cee01a8ae928335692086029455f9ffe3df49928911cd62",
+  "frozenAt": "2026-12-09T23:26:31.044218+08:00",
+  "snapshotSha256": "25611683374f6ed47c07b7b2304e63953f8f381ea051e0a82c6fb8d7c50610da",
   "files": [
     {
       "path": ".gitignore",
@@ -10,23 +10,33 @@
     },
     {
       "path": "Makefile",
-      "bytes": 472,
-      "sha256": "327dda7c2695d3ae7103f86067be7413fea533ca76f31cae130a1cf23dd721bf"
+      "bytes": 913,
+      "sha256": "119e2b41342c644c4de9ba504b1d0fc1493172f3f4b8bc397ae0c9ad91736a85"
     },
     {
       "path": "README.md",
-      "bytes": 882,
-      "sha256": "d6f65941f9520578d44380ed1aa63552b1161748570aa597dd3b70fb2675b3e9"
+      "bytes": 2581,
+      "sha256": "96ff2e365ca7168845e53561755a35151e3b2f5054bcd45f16838a4410af6a43"
     },
     {
-      "path": "adc-014_提示词_1209.md",
-      "bytes": 12244,
-      "sha256": "4896f597617836b23337f07983fcc803c9d392e083a566af11922943f82a2dc7"
+      "path": "src/batch.cpp",
+      "bytes": 543,
+      "sha256": "b90d7e9fb54546b0976cd4ea93976d8083537594b92d9ace65e2521e13109d24"
     },
     {
       "path": "src/bench.cpp",
-      "bytes": 1533,
-      "sha256": "082bcb0864e88fb4dc1194a41061d2eb2cc711eaa011396caf3658ba95fb61f1"
+      "bytes": 1999,
+      "sha256": "2d6d176fc0886d80fd5ed02ac8b1f7b23f0edb06df2176a5a3e3cf5077c6780f"
+    },
+    {
+      "path": "src/bench_batch.cpp",
+      "bytes": 1200,
+      "sha256": "16434a295da85b0e4094f667ba8a4ccab835917b3afee3ed2beed4389a3a277c"
+    },
+    {
+      "path": "src/bench_parallel.cpp",
+      "bytes": 1248,
+      "sha256": "53f21ced5698ec7c3d0304113a970657a45f1fd5daf7d2c1da3b319b14051bc8"
     },
     {
       "path": "src/guard.cpp",
@@ -34,19 +44,29 @@
       "sha256": "74a80004b61e6402738f4e025e07337806e1886134f3d705eafdc2eb0b31ad3d"
     },
     {
+      "path": "src/parallel.cpp",
+      "bytes": 2186,
+      "sha256": "3c9297b8a1a4259316bfdce55bb56b1653362b8757888a5207c1223a37f682b5"
+    },
+    {
       "path": "src/reduce.hpp",
-      "bytes": 479,
-      "sha256": "f3214844ca76d9c4b641ef5507bbdd5b28aceec12f99d6e18670e3c659f639c5"
+      "bytes": 1315,
+      "sha256": "a8a00671c8189387e94891e723ce31e83452dee6e2e02e293e772c1938a4818b"
     },
     {
       "path": "src/tails.cpp",
-      "bytes": 1326,
-      "sha256": "a9f8707fc18ad97e8156923d2f8e1cfa2c62e096844ca87f01d54d2debc8697e"
+      "bytes": 1515,
+      "sha256": "d50095b9c5d6439ebc1c9abced94e8cb4f778f9ed1c2c25d9eaccf455b3f1cd9"
     },
     {
       "path": "src/vector.cpp",
-      "bytes": 607,
-      "sha256": "e4fe19f682a8873204f6f5065ddbf982283b18e57a37435e82c32dad60282075"
+      "bytes": 751,
+      "sha256": "2c6502d95a78d52c7fcbe1b770c2269f29125be160a4a6945cfa1c54cfd604b2"
+    },
+    {
+      "path": "src/window.cpp",
+      "bytes": 667,
+      "sha256": "d4aeb34832d5d0637800e3f489f931fb225c9b053d448e0875487aee7ffb30a1"
     },
     {
       "path": "src/workload.cpp",
@@ -55,13 +75,15 @@
     },
     {
       "path": "tests/test.cpp",
-      "bytes": 767,
-      "sha256": "4845f7807bb75b49db390236de754c510e4336d39264a19ee13111666e1f3f55"
+      "bytes": 2819,
+      "sha256": "f83b7481a4de96340fb8d57b454e496f370335ea84817b35ea9a0816a2e811c0"
     }
   ],
   "algorithm": "sorted relative POSIX path + NUL + bytes + NUL",
   "excluded": [
+    ".DS_Store",
+    "__pycache__",
     "build",
-    "__pycache__"
+    "*_提示词_*.md"
   ]
 }

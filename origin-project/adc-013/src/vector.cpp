@@ -5,8 +5,9 @@
 
 namespace adc013 {
 std::vector<float> vectorized(std::span<const std::uint8_t> packed, std::size_t count,
-                              std::span<const float> scales, std::size_t group_size) {
-    validate(packed, count, scales, group_size);
+                              std::span<const float> scales, std::size_t group_size, unsigned bits) {
+    if (bits != 4) return scalar(packed, count, scales, group_size, bits);
+    validate(packed, count, scales, group_size, bits);
 #if defined(__aarch64__)
     std::vector<float> out(count);
     std::size_t i = 0;
@@ -22,15 +23,15 @@ std::vector<float> vectorized(std::span<const std::uint8_t> packed, std::size_t 
         vst1q_s8(decoded, vzip1q_s8(lo, hi));
         vst1q_s8(decoded + 16, vzip2q_s8(lo, hi));
         for (std::size_t j = 0; j < 32; ++j)
-            out[i + j] = static_cast<float>(decoded[j]) * scales[(i + j) / group_size];
+            out[i + j] = scaled(decoded[j], scales[(i + j) / group_size]);
     }
     for (; i < count; ++i) {
         const int nibble = (packed[i / 2] >> ((i & 1) * 4)) & 15;
-        out[i] = static_cast<float>(nibble < 8 ? nibble : nibble - 16) * scales[i / group_size];
+        out[i] = scaled(nibble < 8 ? nibble : nibble - 16, scales[i / group_size]);
     }
     return out;
 #else
-    return bulk(packed, count, scales, group_size);
+    return bulk(packed, count, scales, group_size, bits);
 #endif
 }
 }

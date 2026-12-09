@@ -11,11 +11,13 @@ class DiagnoseTests(unittest.TestCase):
         self.assertEqual(aggregate.cumulative[-1], 51)
         self.assertEqual(issues, ())
 
-    def test_filter_isolates_anomaly(self):
-        _, issues = compare(samples(), node="south", window="09:05")
-        self.assertIn("cumulative count decreased", issues)
-        _, clean_issues = compare(samples(), node="north", window="09:05")
-        self.assertEqual(clean_issues, ())
+    def test_filter_keeps_window_identity(self):
+        rows = (Snapshot("a", "early", 2, 20, (1, 2, 2, 2)),
+                Snapshot("a", "late", 3, 40, (1, 2, 3, 3)),
+                Snapshot("b", "late", 4, 50, (2, 3, 4, 4)))
+        selected, issues = compare(rows, node="a", window="late")
+        self.assertEqual(selected.requests, 3)
+        self.assertEqual(issues, ())
 
     def test_held_out_invariants(self):
         held_out = (Snapshot("a", "later", 5, 45, (1, 3, 5, 5)),

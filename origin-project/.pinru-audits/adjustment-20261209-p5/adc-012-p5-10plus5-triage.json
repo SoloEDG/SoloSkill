@@ -1,0 +1,119 @@
+{
+  "project": "adc-012",
+  "reviewType": "independent_read_only_initial_P5_triage",
+  "sourcePromptSha256": "9f4a3e9f573f839a938b02ce3af6e477f57878fec9fac01d48a62d49dbd0d132",
+  "historicalPrompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-012_提示词_1209-p5-10plus5-attempt.md",
+  "result": {
+    "fail": 10,
+    "pending": 5,
+    "pass": 0
+  },
+  "notFinalQualification": "No per-task sourced budget, full H1/H2/H3 evidence or P6 trajectory",
+  "items": [
+    {
+      "id": "G1",
+      "category": "generation",
+      "sha256": "d2fff3882b907d9a4fe52d530cc88b4b02bfc88aa05451cfb66dd1f17b068b92",
+      "p5Triage": "pending",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G2",
+      "category": "generation",
+      "sha256": "2b14deff1a0deb4795222c01e90b650956bdfe937670c379c70859c9a668909f",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G3",
+      "category": "generation",
+      "sha256": "39337e7bf5564bd46f0e57cfdbd0259a986d3a405ff552e0102f7e9d30c749b2",
+      "p5Triage": "pending",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G4",
+      "category": "generation",
+      "sha256": "f3d92be795b19b220af9f192bb95664bcac90459fcf6183b1dc7a3ff30a5dfd5",
+      "p5Triage": "pending",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G5",
+      "category": "generation",
+      "sha256": "290ae249571aa5f76359172028ad92443613336881d513d775d4fc0f441af940",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G6",
+      "category": "generation",
+      "sha256": "136a02c96918f15b7602e8ca0fe05a7098a913c481266a1e17677315639f5746",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G7",
+      "category": "generation",
+      "sha256": "79ae7ccc6686178a8e65ac5e27102fbc1eff11860992cbe2e3c55f0b0be5d058",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G8",
+      "category": "generation",
+      "sha256": "be26f5d8388f0b6914e85e7e873894c72ceeaac78684fe8fd6745231d958ee56",
+      "p5Triage": "pending",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G9",
+      "category": "generation",
+      "sha256": "360a8b3d0c72d895a0146869c33db441c07bfb6fdfe882bdb11d0469e6e8a810",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "G10",
+      "category": "generation",
+      "sha256": "131984df6f0813a84ace1e1ff13b3b3c1f656f505c0815d0fb62b00fe95cd04d",
+      "p5Triage": "pending",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "F1",
+      "category": "feature",
+      "sha256": "d61d94375a95604ba075054ce7a324ebf1c671353f3ce4a5bb3ddd78d4f0f209",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "F2",
+      "category": "feature",
+      "sha256": "7fa1cc2f5006289eb104ab9495b34f076edcd0fd2cbafdb495bfe21e0954848b",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "F3",
+      "category": "feature",
+      "sha256": "d96049eadc6fa04d8eee2916ac4ea8782d293b982affa07df443533910ba9ff4",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "F4",
+      "category": "feature",
+      "sha256": "20042774953a4baafc4a7e3352c968fa68b1cda28f61f9a3179ded4fdf04a9c9",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    },
+    {
+      "id": "F5",
+      "category": "feature",
+      "sha256": "ec6a320f83eca249f110b5a58997a3ee8fbb52642a7842f45b58043589467f24",
+      "p5Triage": "fail",
+      "reason": "部分现象已由 epoch/确认身份处理，其余有简单方案、语义缺口或重复"
+    }
+  ]
+}

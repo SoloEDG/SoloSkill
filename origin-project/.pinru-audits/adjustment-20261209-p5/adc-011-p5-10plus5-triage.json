@@ -1,0 +1,119 @@
+{
+  "project": "adc-011",
+  "reviewType": "independent_read_only_initial_P5_triage",
+  "sourcePromptSha256": "42fefcefcc7b8c97ca8e6a29959fc029001df03eb9c8e7845723d58b29d9a60d",
+  "historicalPrompt": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adjustment-20261209-p5/historical/adc-011_提示词_1209-p5-10plus5-attempt.md",
+  "result": {
+    "fail": 9,
+    "pending": 6,
+    "pass": 0
+  },
+  "notFinalQualification": "No per-task sourced budget, full H1/H2/H3 evidence or P6 trajectory",
+  "items": [
+    {
+      "id": "G1",
+      "category": "generation",
+      "sha256": "0402335bf150bd0203eb34bbe28fcbcc1e519350fc7c43856e9809080ab255bf",
+      "p5Triage": "pending",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G2",
+      "category": "generation",
+      "sha256": "49369d9eea71b2d2988116fcd50e6b145a86eda2df81f42bc390d60d54d613f6",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G3",
+      "category": "generation",
+      "sha256": "9f0f22daa7c406709a5285d5ab9201a469f562a052f67771e3db0c198f7f3d15",
+      "p5Triage": "pending",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G4",
+      "category": "generation",
+      "sha256": "462e5479118994012f97b5ae981c8aa2c962205d4dae7cb9bc9efe8d3d6ec71b",
+      "p5Triage": "pending",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G5",
+      "category": "generation",
+      "sha256": "55f29a2dceb8ee3c3920b28ea170b54d60501e02ff829d9500d4be3fc566fad9",
+      "p5Triage": "pending",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G6",
+      "category": "generation",
+      "sha256": "32040d90628bce3845d674b54c8e4e1e7281442b3a3e91fef1174e700db78e91",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G7",
+      "category": "generation",
+      "sha256": "cd9404bdc3032ffc5c89ea2657d6ffe4aca2f9005ed4a3b9e4171098572e3033",
+      "p5Triage": "pending",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G8",
+      "category": "generation",
+      "sha256": "b0330d5c956b6d9fef5f59b4eeb82ac134e89b27babd6003b0ac653011b1d538",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G9",
+      "category": "generation",
+      "sha256": "b8bea9452c5dc257044c7ce71520f67860c536fe8e3a81ca90e615d46fe9a527",
+      "p5Triage": "pending",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "G10",
+      "category": "generation",
+      "sha256": "9668b4b7da546f2e6d427f88407ac7f17a5f302f83e204070e3e0bd5852b570b",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "F1",
+      "category": "feature",
+      "sha256": "17bfbe86861c7aef06572224d534777d2d636550591f1cbd1c9452cd98b036ac",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "F2",
+      "category": "feature",
+      "sha256": "864bda14ad1d26346e7b66596d18dcd179d57f6a8024a294e30b7fc6fb95a59b",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "F3",
+      "category": "feature",
+      "sha256": "e8a072c0e671851cee7d1c7de8a4662b67cfdbb370e2d98cd4741dd9e1ae8804",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "F4",
+      "category": "feature",
+      "sha256": "367a599bd3e5ff460cd579ab7fd65fde2ad7f034e4230de6d1de0e5c1c1d8a71",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    },
+    {
+      "id": "F5",
+      "category": "feature",
+      "sha256": "74d3097233c8b670d6c504c963441260205b654c7acacc36b143d67f1c343028",
+      "p5Triage": "fail",
+      "reason": "简单正确方案、目标未定义或同批重复；其余目标仍缺两条正确路线与同语义预算"
+    }
+  ]
+}

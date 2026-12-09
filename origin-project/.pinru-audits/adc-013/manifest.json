@@ -1,7 +1,7 @@
 {
   "project": "adc-013",
-  "frozenAt": "2026-12-09T17:20:50.052175+08:00",
-  "snapshotSha256": "c22a230a2bb11b2a0eb61372fcd9176ea0e6af2bc41932ce6904dc86a81cc114",
+  "frozenAt": "2026-12-09T23:26:31.037980+08:00",
+  "snapshotSha256": "624e510fe20ad7ed25b88fe067dcdae6550eb5512776857613dd993b5e100528",
   "files": [
     {
       "path": ".gitignore",
@@ -10,58 +10,85 @@
     },
     {
       "path": "Makefile",
-      "bytes": 455,
-      "sha256": "5aaa6eeea71665c881fd8d8bf7e97427a7ed89ce6046e94352df7e2b6ee3af2a"
+      "bytes": 876,
+      "sha256": "e21a3e458bacd1aa2ba4d889c033042801bd17ef1ed3e70205e2f60789ea1129"
     },
     {
       "path": "README.md",
-      "bytes": 795,
-      "sha256": "8344f1ae9c04cdd02149f2d65f4403340d62abd407ab422dfd2c3d89e7c1316b"
-    },
-    {
-      "path": "adc-013_提示词_1209.md",
-      "bytes": 12286,
-      "sha256": "ed3f52ba49709251ce06c685f50daff583b24254ea4be3ad25c393488719dd1e"
+      "bytes": 2231,
+      "sha256": "5f4654cb8a9ae07446cd2cbfab66af17d31f06706bc10bc8d044ff62ba3feef1"
     },
     {
       "path": "src/bench.cpp",
-      "bytes": 1275,
-      "sha256": "a9b09f15a0318139db83c0e5849ed41030f903f0399074024d7162d6aa64c216"
+      "bytes": 2894,
+      "sha256": "fd6da3f484b29972c9068ac1376db759dcbfab480bf2443ca67ad443e53f63e6"
+    },
+    {
+      "path": "src/bench_layer.cpp",
+      "bytes": 1944,
+      "sha256": "b2a97ff33a63b1116a02e075b35d9b245ae6e555d01fed547c8c536a667df910"
+    },
+    {
+      "path": "src/bench_service.cpp",
+      "bytes": 1644,
+      "sha256": "b075e4c66eb95657682044703a5baa6bb497abc04ea950319155c8995b050d82"
     },
     {
       "path": "src/bulk.cpp",
-      "bytes": 827,
-      "sha256": "11e0b7b63309dde0813f9e9885e9891d63ca80b2498b11ad9d96ce481f1afb09"
+      "bytes": 2440,
+      "sha256": "a70afc9fd372fdbd26c1522141cfbd6c8bbdec5a1dd280bffd93b6e8323fe3d1"
     },
     {
       "path": "src/codec.cpp",
-      "bytes": 912,
-      "sha256": "bb02708dda1d18bb82aefaa4e2f080d3229178c56cfc353f791e425fea644326"
+      "bytes": 1975,
+      "sha256": "0d592e48d4652b5d2bd8497eb17efcb65df250fb6f5a6c9e705a4e2f0d2921d0"
+    },
+    {
+      "path": "src/consumer.cpp",
+      "bytes": 3244,
+      "sha256": "9abd7e85ed949d13812e83ac6ec85be0a40c7e6734b73a018ceea4540f8a30a6"
+    },
+    {
+      "path": "src/consumer.hpp",
+      "bytes": 995,
+      "sha256": "b5251bb1ffddb44051c8f3c562040b5be59246a2ac55783d30a4e2013ae3637d"
     },
     {
       "path": "src/kernel.hpp",
-      "bytes": 980,
-      "sha256": "e65fce82cdde0948a283b016bfbca32c7dacff7a3a5eea50db581d775559c1a7"
+      "bytes": 1119,
+      "sha256": "c31d55f132ab9d4ac027c8260aa46a4520574b39c62ea10a3dcece00d2c8c470"
     },
     {
       "path": "src/scalar.cpp",
-      "bytes": 527,
-      "sha256": "7ecab33033ac913bfd48bfc17b0ff89c9ce530ef4c740d0548a9bb22d1630f0b"
+      "bytes": 809,
+      "sha256": "de56f76188817571a8bb7bd673ce831ab6699c0f5d8b12011632779fe224be5f"
+    },
+    {
+      "path": "src/service.cpp",
+      "bytes": 1227,
+      "sha256": "dbf8e8ab670764a0afb725c19cc4d27642227d6a24e88928216c7bd69a138962"
+    },
+    {
+      "path": "src/service.hpp",
+      "bytes": 514,
+      "sha256": "f8e8c34de1ff62a49cd3fcdf5964803976c9e53d101c7c66c9d5100fbb615700"
     },
     {
       "path": "src/vector.cpp",
-      "bytes": 1487,
-      "sha256": "d40a458941fa56176dd05a2bccd66f81ec8252304c2e58e09b9bf7fb40c543e8"
+      "bytes": 1563,
+      "sha256": "6533c426760028de94929677d0b5cdcd3f637e8e2804f8462923a64bb0894cfe"
     },
     {
       "path": "tests/test.cpp",
-      "bytes": 1452,
-      "sha256": "a01c3ce501837b48ddab4a42f00a64c96dcbdc9d6e30a8672fcfe74aea4fb425"
+      "bytes": 4442,
+      "sha256": "98a3e47b433b9431dea445e0f797edf0a078cbc84011b95abb3e4c8850978524"
     }
   ],
   "algorithm": "sorted relative POSIX path + NUL + bytes + NUL",
   "excluded": [
+    ".DS_Store",
+    "__pycache__",
     "build",
-    "__pycache__"
+    "*_提示词_*.md"
   ]
 }

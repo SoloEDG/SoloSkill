@@ -1,0 +1,7 @@
+mkdir -p build
+c++ -O3 -std=c++20 -Wall -Wextra -Werror -Isrc src/codec.cpp src/scalar.cpp src/bulk.cpp src/vector.cpp src/bench.cpp -o build/bench
+./build/bench
+scalar best_ms=0.985084 million_weights_per_s=1064.45 checksum=-131072
+bulk best_ms=1.30533 million_weights_per_s=803.302 checksum=-131072
+vectorized best_ms=1.13842 million_weights_per_s=921.083 checksum=-131072
+3-bit scalar_cross_word count=1048576 packed_bytes=393216 checksum=-131072

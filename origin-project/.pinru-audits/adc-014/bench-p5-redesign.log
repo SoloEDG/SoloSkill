@@ -1,0 +1,23 @@
+mkdir -p build
+./build/bench
+vector_width_float=4
+n=3 reference best_ns_per_call=1.8625 checksum=-48780
+n=3 scalar_tail best_ns_per_call=3.925 checksum=-48780
+n=3 masked_tail best_ns_per_call=4.1708 checksum=-48780
+n=3 segmented_tail best_ns_per_call=5.4208 checksum=-48780
+n=15 reference best_ns_per_call=2.9291 checksum=122310
+n=15 scalar_tail best_ns_per_call=5.775 checksum=122310
+n=15 masked_tail best_ns_per_call=2.4584 checksum=122310
+n=15 segmented_tail best_ns_per_call=3.7875 checksum=122310
+n=64 reference best_ns_per_call=10.375 checksum=-529560
+n=64 scalar_tail best_ns_per_call=6.1917 checksum=-529560
+n=64 masked_tail best_ns_per_call=12.6667 checksum=-529560
+n=64 segmented_tail best_ns_per_call=20.375 checksum=-529560
+n=4097 reference best_ns_per_call=3203.46 checksum=-161190
+n=4097 scalar_tail best_ns_per_call=671.458 checksum=-161190
+n=4097 masked_tail best_ns_per_call=676.375 checksum=-161190
+n=4097 segmented_tail best_ns_per_call=411.75 checksum=-161190
+n=1048576 reference best_ns_per_call=622880 checksum=16801.4
+n=1048576 scalar_tail best_ns_per_call=180750 checksum=16801.4
+n=1048576 masked_tail best_ns_per_call=184922 checksum=16801.4
+n=1048576 segmented_tail best_ns_per_call=102484 checksum=16801.4

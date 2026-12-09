@@ -1,0 +1,11 @@
+test_all_partitionings_match_full_batch (test_alignment.AlignmentTests) ... ok
+test_invalid_partition (test_alignment.AlignmentTests) ... ok
+test_short_final_cycle_and_empty_batch (test_alignment.AlignmentTests) ... ok
+test_concurrent_arrival_preserves_full_batch_result (test_submission.SubmissionTests) ... ok
+test_duplicate_and_conflicting_contribution (test_submission.SubmissionTests) ... ok
+test_worker_failure_propagates_without_waiting_for_missing_parts (test_submission.SubmissionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.049s
+
+OK
