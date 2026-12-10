@@ -1,0 +1,122 @@
+{
+  "gen-01": {
+    "times_ns": [
+      36875084,
+      37654334,
+      37153458
+    ],
+    "median_ns": 37153458,
+    "result_digest": "bda8e4a52561fbda1b64575b388919b4546f04abc0b0766cbc17ffd5de99f708",
+    "budget_ns": 74306916
+  },
+  "gen-02": {
+    "times_ns": [
+      6917,
+      1709,
+      1417
+    ],
+    "median_ns": 1709,
+    "result_digest": "c060fa2eace907a0c2653fef0bc1167063185cac38e8f9ee569bbb1f8913bba6",
+    "budget_ns": 3418
+  },
+  "gen-03": {
+    "times_ns": [
+      4468292,
+      4490792,
+      4584666
+    ],
+    "median_ns": 4490792,
+    "result_digest": "a7270a6983c43949dc7ee8564b8a4f3558153224fcbe37d9cee84791dcda3074",
+    "budget_ns": 8981584
+  },
+  "gen-04": {
+    "times_ns": [
+      1237500,
+      734875,
+      672541
+    ],
+    "median_ns": 734875,
+    "result_digest": "0aeb4493d2d89dec5f4d6dc999c4a5c6bf999bdb4be4b5184aeb19534662eea9",
+    "budget_ns": 1469750
+  },
+  "gen-05": {
+    "times_ns": [
+      45378583,
+      44975334,
+      45224459
+    ],
+    "median_ns": 45224459,
+    "result_digest": "b972bba9c7d81fed8fe3a1b668c60de6ad6ae83a49a8984a50f55542653b2efe",
+    "budget_ns": 90448918
+  },
+  "gen-06": {
+    "times_ns": [
+      578833,
+      490625,
+      488208
+    ],
+    "median_ns": 490625,
+    "result_digest": "d9c5c1203bc469f3ea691a44c66dafb53b18de3907cab9d0559db64189fb9c29",
+    "budget_ns": 981250
+  },
+  "feature-01": {
+    "times_ns": [
+      74631708,
+      73854292,
+      73826042
+    ],
+    "median_ns": 73854292,
+    "result_digest": "2abe6b1fc8224dcd60ed2f54833e80bf7e7833cd964d89eeca2f4eceaf19857d",
+    "budget_ns": 147708584
+  },
+  "feature-02": {
+    "times_ns": [
+      523958,
+      424584,
+      425834
+    ],
+    "median_ns": 425834,
+    "result_digest": "4a326f40c9d933295de01826d2af17886dfb70d5f240903568b3d29b640fb137",
+    "budget_ns": 851668
+  },
+  "feature-03": {
+    "times_ns": [
+      823667,
+      513291,
+      533083
+    ],
+    "median_ns": 533083,
+    "result_digest": "13990c6e634db39fb1dccb394d9065a6a38be5fe15f968effdf6722082d2faa3",
+    "budget_ns": 1066166
+  },
+  "feature-04": {
+    "times_ns": [
+      9631709,
+      10047958,
+      9861583
+    ],
+    "median_ns": 9861583,
+    "result_digest": "c3c6e86e3e4bd2b1d1256baec2801bb84953b82c651cbe61ba3dc552d62f414b",
+    "budget_ns": 19723166
+  },
+  "feature-05": {
+    "times_ns": [
+      1376042,
+      1288666,
+      1273625
+    ],
+    "median_ns": 1288666,
+    "result_digest": "bd1ca2516075aa602a6a808c7df33f39790058aa01854f814f32bb7a7a1933d1",
+    "budget_ns": 2577332
+  },
+  "feature-06": {
+    "times_ns": [
+      493625,
+      487500,
+      486083
+    ],
+    "median_ns": 487500,
+    "result_digest": "539068e79031b9f5f3acfdbcd1f963ee8cea5379fb8d6fbd0c264f9e7c5529be",
+    "budget_ns": 975000
+  }
+}

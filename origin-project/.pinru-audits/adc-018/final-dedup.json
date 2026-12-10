@@ -1,0 +1,401 @@
+{
+  "rootSha256": "b2ec2c7c90de600d57285f0b3b71b8f167e8815c5cc8515e885db7aa44cc3721",
+  "pairs": [
+    {
+      "first": "gen-01",
+      "second": "feature-05",
+      "sharedCodepoints": 18,
+      "fragment": "固定种子1824与20点两维正则03"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-01",
+      "sharedCodepoints": 12,
+      "fragment": "固定种子182420两维"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-06",
+      "sharedCodepoints": 12,
+      "fragment": "固定种子182420两维"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-06",
+      "sharedCodepoints": 12,
+      "fragment": "固定种子182420两维"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-01",
+      "sharedCodepoints": 10,
+      "fragment": "更新固定种子1824"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-04",
+      "sharedCodepoints": 8,
+      "fragment": "更新固定种子18"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-05",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-06",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-06",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-01",
+      "sharedCodepoints": 8,
+      "fragment": "误差不超过1e7"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-01",
+      "sharedCodepoints": 8,
+      "fragment": "更新固定种子18"
+    },
+    {
+      "first": "gen-05",
+      "second": "gen-06",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-05",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-01",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-05",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-06",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-05",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "feature-05",
+      "second": "feature-06",
+      "sharedCodepoints": 8,
+      "fragment": "固定种子1824"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-02",
+      "sharedCodepoints": 7,
+      "fragment": "求解三轮中位限"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-04",
+      "sharedCodepoints": 7,
+      "fragment": "更新误差限1e"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-02",
+      "sharedCodepoints": 7,
+      "fragment": "求解三轮中位限"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-04",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-03",
+      "sharedCodepoints": 6,
+      "fragment": "一致到1e8"
+    },
+    {
+      "first": "gen-04",
+      "second": "gen-05",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-04",
+      "second": "gen-06",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-02",
+      "sharedCodepoints": 6,
+      "fragment": "成本尺度更新"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-05",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-06",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-04",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-02",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-04",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-02",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-04",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-04",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-05",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-06",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "feature-03",
+      "second": "feature-04",
+      "sharedCodepoints": 6,
+      "fragment": "三轮中位限1"
+    },
+    {
+      "first": "feature-04",
+      "second": "feature-05",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "feature-04",
+      "second": "feature-06",
+      "sharedCodepoints": 6,
+      "fragment": "固定种子18"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-03",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-03",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-03",
+      "second": "gen-04",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-03",
+      "second": "gen-05",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-03",
+      "second": "gen-06",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-02",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-03",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-04",
+      "sharedCodepoints": 5,
+      "fragment": "未收敛不能"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-05",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-06",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-03",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-03",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-03",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-03",
+      "sharedCodepoints": 5,
+      "fragment": "请扩展现有"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-03",
+      "sharedCodepoints": 5,
+      "fragment": "已读文本的"
+    },
+    {
+      "first": "feature-03",
+      "second": "feature-05",
+      "sharedCodepoints": 5,
+      "fragment": "请扩展现有"
+    },
+    {
+      "first": "feature-03",
+      "second": "feature-06",
+      "sharedCodepoints": 5,
+      "fragment": "三轮中位限"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-02",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-03",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-04",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-05",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-06",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-02",
+      "sharedCodepoints": 4,
+      "fragment": "完整问题"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-04",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-05",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-06",
+      "sharedCodepoints": 4,
+      "fragment": "三轮中位"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-01",
+      "sharedCodepoints": 3,
+      "fragment": "时现有"
+    }
+  ]
+}

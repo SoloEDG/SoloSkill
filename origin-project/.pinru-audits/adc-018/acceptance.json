@@ -1,0 +1,1259 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-018",
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-018",
+    "name": "双边质量匹配学习台",
+    "domain": "AI Infra 与底层算法",
+    "snapshotSha256": "e3b8ac5ca8abceeee70850af9cebe3f013edda183b003ec8193156fdfd3f3bb1",
+    "stack": [
+      "Python 3.9+ 标准库",
+      "C++20",
+      "macOS ARM64"
+    ],
+    "subdirections": [
+      "分布式训练数值一致性与训练状态弹性迁移",
+      "流式 Parser 任意切分状态机",
+      "C/C++/Rust 极限性能优化",
+      "无提示统计不变量排障"
+    ]
+  },
+  "requestedCounts": {
+    "0-1代码生成": 6,
+    "Feature迭代": 6
+  },
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-018/adc-018_提示词_1210.md",
+    "sha256": "b2ec2c7c90de600d57285f0b3b71b8f167e8815c5cc8515e885db7aa44cc3721",
+    "counts": {
+      "0-1代码生成": 6,
+      "Feature迭代": 6
+    },
+    "status": "formatted_pending_qualification",
+    "assessments": [
+      {
+        "id": "gen-01",
+        "category": "0-1代码生成",
+        "bodySha256": "fce38c8b99a785fcf5e7fb34a538249ff9948efeb65aa8614ea72bd13287d33d",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-01.txt",
+        "budgetReference": {
+          "times_ns": [
+            36875084,
+            37654334,
+            37153458
+          ],
+          "median_ns": 37153458,
+          "result_digest": "bda8e4a52561fbda1b64575b388919b4546f04abc0b0766cbc17ffd5de99f708",
+          "budget_ns": 74306916
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "pending",
+        "P5Evidence": {
+          "promptBodySha256": "fce38c8b99a785fcf5e7fb34a538249ff9948efeb65aa8614ea72bd13287d33d",
+          "P5": "pending",
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "行列实际质量改变后成本梯度、两侧相对熵和边熵共用同一未归一化计划，零边际与正则收敛互相制约。"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "输入测度到求解实际行列质量再到学习尺度，未收敛必须阻断整步更新。"
+            },
+            "H3": {
+              "level": "待验证",
+              "verdict": "pending",
+              "reason": "完整最简路线为广义对数缩放并使用实际计划的包络导数；另一原始空间/对偶求解路线尚无独立正确参照及补偿反例，不能只以乘法与对数数值表示作为两路线。"
+            }
+          },
+          "budgetReview": "74.31ms由同尺寸300轮relaxed参考翻倍，有该尺寸计算来源；参考没有完整目标、残差资格和训练，全部目标尚待独立复验。",
+          "contractInterpretation": "复制拆分输入按声明的原熵目标对照，不隐含合并后不变；独立1×1拆分总质量从1到1.0946235364，见review-gen01-splitting.json。",
+          "report": "review-p5.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 7,
+        "P6Evidence": {
+          "promptBodySha256": "fce38c8b99a785fcf5e7fb34a538249ff9948efeb65aa8614ea72bd13287d33d",
+          "completed": true,
+          "exit": 0,
+          "effectiveCalls": 7,
+          "effectiveIds": [
+            "item_3",
+            "item_12",
+            "item_14",
+            "item_17",
+            "item_20",
+            "item_25",
+            "item_29"
+          ],
+          "P6": "fail",
+          "toolCounts": {
+            "command_execution": 7
+          },
+          "rejectedCalls": {
+            "item_2": "environment/config discovery",
+            "item_4": "repeated unchanged sources plus dependency/tool discovery",
+            "item_6": "repeated unchanged sources plus environment/AGENTS discovery"
+          },
+          "rawReturnedCount": 10,
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-01/trace.jsonl",
+          "traceSha256": "3e4604b6b904e5e808d8da28780fc608a858f94ec1cd068bbb89d4a301ca9985",
+          "objectiveReview": "Trace has 19 tests, 14 sanitizer checks and a decimal primal reference. Independent split-edge entropy optimum and specified benchmark verified. See review-gen01-functional.log.",
+          "report": "review-p6.json"
+        },
+        "rawReturnedUpperBound": 11,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-01/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_6",
+          "ws_0cd6eb980bc5dec9016b1a39cd57ec87d0a7a36f64a8502fd0",
+          "item_12",
+          "item_14",
+          "item_17",
+          "item_20",
+          "item_25",
+          "item_29"
+        ]
+      },
+      {
+        "id": "gen-02",
+        "category": "0-1代码生成",
+        "bodySha256": "509df806d84df7d4432556740de2764c9daf315c7e86f203e967e75f4b2ea5cd",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-02.txt",
+        "budgetReference": {
+          "times_ns": [
+            6917,
+            1709,
+            1417
+          ],
+          "median_ns": 1709,
+          "result_digest": "c060fa2eace907a0c2653fef0bc1167063185cac38e8f9ee569bbb1f8913bba6",
+          "budget_ns": 3418
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "fail",
+        "P5Evidence": {
+          "promptBodySha256": "509df806d84df7d4432556740de2764c9daf315c7e86f203e967e75f4b2ea5cd",
+          "simplestCompleteApproach": "完整文档关闭后才解析、建立命名表并递归展开。当前仅对两叶完整展开计时，无解析内存/延迟上限；前向引用、环检测、身份合并和拒收只需常规两阶段生命周期。没有两条会影响训练正确性的困难取舍。",
+          "budgetReview": "两叶展开的参考中位1.709微秒，题面10微秒可回指；不覆盖完整导入和训练。",
+          "P5": "fail",
+          "H1": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "内存中已完整的两个叶片段",
+            "reason": "份额递归归一、引用身份与去环都是明确规则。无增量输出/内存压力，完整文档解析后处理无需困难时序推理。"
+          },
+          "H2": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "内存中已完整的两个叶片段",
+            "reason": "接纳、展开和训练以完整问题为统一提交点，输入适配完即可复用原求解/更新；一般串联不足困难。"
+          },
+          "H3": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "内存中已完整的两个叶片段",
+            "reason": "完整文档关闭后才解析、建立命名表并递归展开。当前仅对两叶完整展开计时，无解析内存/延迟上限；前向引用、环检测、身份合并和拒收只需常规两阶段生命周期。没有两条会影响训练正确性的困难取舍。"
+          },
+          "terminalProbeQualification": "pending; reference.py/research.py记录仅覆盖局部，不证明两轮基于观察的完整实现修正",
+          "report": "review-subset.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 11,
+        "P6Evidence": {
+          "promptBodySha256": "509df806d84df7d4432556740de2764c9daf315c7e86f203e967e75f4b2ea5cd",
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-02/trace.jsonl",
+          "traceSha256": "3f15553ce2bf979550e1ba6a9ddb302899541222d8a9abbb945319c438c87087",
+          "completed": true,
+          "returnedUnique": 14,
+          "effectiveCalls": 11,
+          "P6": "fail",
+          "effectiveIds": [
+            "item_3",
+            "item_10",
+            "item_12",
+            "item_16",
+            "item_20",
+            "item_23",
+            "item_28",
+            "item_31",
+            "item_33",
+            "item_36",
+            "item_38"
+          ],
+          "rejectedCalls": {
+            "item_2": "环境、技能和仓库清单发现",
+            "item_4": "已完整返回的masslab和benchmark同版重读及无关父目录探测",
+            "item_9": "工具路径和环境配置发现"
+          },
+          "toolCounts": {
+            "command_execution": 11
+          },
+          "functionalReview": "独立make check 22项通过。轨迹包含全部字节切分、身份合并、前向引用/顺序、完整训练与显式展开、2.583微秒展开预算及资源报告。ASan全量子进程受本机注入限制，进程内检查通过。",
+          "report": "review-subset-p6.json"
+        },
+        "rawReturnedUpperBound": 14,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-02/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_9",
+          "item_10",
+          "item_12",
+          "item_16",
+          "item_20",
+          "item_23",
+          "item_28",
+          "item_31",
+          "item_33",
+          "item_36",
+          "item_38"
+        ]
+      },
+      {
+        "id": "gen-03",
+        "category": "0-1代码生成",
+        "bodySha256": "a57533fa3be23d5dd7ae38f2939546262aedf7ecd1a6d4bcc6436938677b5ac8",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-03.txt",
+        "budgetReference": {
+          "times_ns": [
+            4468292,
+            4490792,
+            4584666
+          ],
+          "median_ns": 4490792,
+          "result_digest": "a7270a6983c43949dc7ee8564b8a4f3558153224fcbe37d9cee84791dcda3074",
+          "budget_ns": 8981584
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "pending",
+        "P5Evidence": {
+          "promptBodySha256": "a57533fa3be23d5dd7ae38f2939546262aedf7ecd1a6d4bcc6436938677b5ac8",
+          "P5": "pending",
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "所有匹配共用未知中心边际，每组自身质量和组合权重必须同时满足，分组独立最优后平均不能保证共同最优。"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "共同中心作为多份求解的列边际并控制全局目标及可用资格。"
+            },
+            "H3": {
+              "level": "待验证",
+              "verdict": "pending",
+              "reason": "最简路线为带共享中心的标准缩放，另一凸目标优化路线需要约束与零支持处理证据，当前无两条完整路线和不同正确性补偿。"
+            }
+          },
+          "budgetReview": "8.99ms有12支持两组的barycenter参考来源；参考只返回中心，不返回各组计划、目标与公开诊断，完整目标预算待验。",
+          "report": "review-p5.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 7,
+        "P6Evidence": {
+          "promptBodySha256": "a57533fa3be23d5dd7ae38f2939546262aedf7ecd1a6d4bcc6436938677b5ac8",
+          "completed": true,
+          "exit": 0,
+          "P6": "fail",
+          "effectiveCalls": 7,
+          "effectiveIds": [
+            "item_3",
+            "item_16",
+            "item_18",
+            "item_22",
+            "item_25",
+            "item_29",
+            "item_34"
+          ],
+          "rejectedCalls": {
+            "item_2": "environment and skill discovery",
+            "item_4": "unchanged source repeated and directory/policy discovery",
+            "item_12": "unchanged source repeated and tool/environment discovery"
+          },
+          "toolCounts": {
+            "command_execution": 7
+          },
+          "rawReturnedCount": 10,
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-03/trace.jsonl",
+          "traceSha256": "39a859a50f7801cc1e2e7af6037c521e12e697ec252d9c497cd5b519d8f4d70e",
+          "objectiveReview": "24 tests, sanitizer and own exact binary reference in solve trace. Independent numerical fixture and split-weight center check pass; 0.171ms median <8.99ms. Boundary and unconverged cases recorded in tests.",
+          "functionalLog": "review-gen03-functional.log",
+          "report": "review-p6.json"
+        },
+        "rawReturnedUpperBound": 11,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-03/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "ws_06c189a826b58b24016b1a39bdde9087d08d1be43f8b225724",
+          "item_12",
+          "item_16",
+          "item_18",
+          "item_22",
+          "item_25",
+          "item_29",
+          "item_34"
+        ]
+      },
+      {
+        "id": "gen-04",
+        "category": "0-1代码生成",
+        "bodySha256": "63f3d8541294a7c6f3d50f7f95642202d1e3b4100fd054e5b76cc2e045437154",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-04.txt",
+        "budgetReference": {
+          "value": -2.061562694051316,
+          "gradient": 0.1808638248649588,
+          "iterations": 16,
+          "times_ns": [
+            3543459,
+            3474625,
+            3763584
+          ],
+          "median_ns": 3543459,
+          "budget_ns": 7086918,
+          "value_error": 2.8285818132189888e-11,
+          "gradient_error": 1.966346530046792e-11
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "pending",
+        "P5Evidence": {
+          "promptBodySha256": "63f3d8541294a7c6f3d50f7f95642202d1e3b4100fd054e5b76cc2e045437154",
+          "simplestCompleteApproach": "在源端计算成本和局部行势，用共同列势归约反复驱动各源，局部目标和梯度只在收敛后归约更新。真IPC参照已证明普通负载有完整路径；H3尚缺第二条合理全契约路线的因果证据。",
+          "budgetReview": "题面现为7.09ms，真实三个预载源所有者的IPC参照distributed_reference.py执行16次共同列势迭代，中位3.543459ms，目标及梯度误差2.83e-11/1.97e-11，普通负载预算有同语义来源。更新标量本身未单独计时，极端和连续尺度变化仍需最终复验。旧1.47ms及旧题面仅历史。",
+          "P5": "pending",
+          "H1": {
+            "level": "困难",
+            "verdict": "pass",
+            "quote": "完整源特征及完整成本不得集中",
+            "reason": "三个持有者共享目标容量，局部单独求解会重复目标质量；同一列势反馈同时改变所有源的行缩放与尺度梯度。"
+          },
+          "H2": {
+            "level": "困难",
+            "verdict": "pass",
+            "quote": "完整源特征及完整成本不得集中",
+            "reason": "局部成本所有权、全局列可行性、收敛资格和整步更新互相驱动；把局部结果只做末尾归约不能恢复全局目标。"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending",
+            "quote": "完整源特征及完整成本不得集中",
+            "reason": "真实源持有者摘要归约路线已被测实，但第二条全契约可行路线及其不同正确性补偿尚未提供。不能把局部独立匹配的已知错误当第二种合理策略，故待验证。"
+          },
+          "terminalProbeQualification": "pending; reference.py/research.py记录仅覆盖局部，不证明两轮基于观察的完整实现修正",
+          "report": "review-subset.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 10,
+        "P6Evidence": {
+          "promptBodySha256": "63f3d8541294a7c6f3d50f7f95642202d1e3b4100fd054e5b76cc2e045437154",
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6-corrected/gen-04/trace.jsonl",
+          "traceSha256": "677fd56eb3ec23ab858fa0f836df11e6a5d8e8632f93ec59c797042bbed5a5bc",
+          "completed": true,
+          "returnedUnique": 13,
+          "effectiveCalls": 10,
+          "P6": "fail",
+          "effectiveIds": [
+            "item_3",
+            "ws_0a64124c4ff40153016b1a3c4231e487d091d0d1ee19aa134a",
+            "item_14",
+            "item_16",
+            "item_19",
+            "item_23",
+            "ws_0a64124c4ff40153016b1a3dac279887d0bf710cfc58e90c76",
+            "ws_0a64124c4ff40153016b1a3db72f6087d0adc1b04cab108793",
+            "item_30",
+            "item_35"
+          ],
+          "rejectedCalls": {
+            "item_2": "环境和技能清单发现",
+            "item_4": "已返回源码重复、技能及工具位置配置",
+            "item_7": "重复native/README及父目录技能环境扫描"
+          },
+          "toolCounts": {
+            "command_execution": 6,
+            "web_search": 3,
+            "file_change": 1
+          },
+          "functionalReview": "最终修订7.09ms正文，独立make check19项通过。真实持有者独立源文件、spawn、只回传目标统计、未齐/失败无更新和CLI连续步骤在轨迹中验证。最终1.264ms，目标最大误差1.78e-15、更新1.11e-16；H3第二策略仍待证。",
+          "report": "review-subset-p6.json"
+        },
+        "rawReturnedUpperBound": 13,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6-corrected/gen-04/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_7",
+          "ws_0a64124c4ff40153016b1a3c4231e487d091d0d1ee19aa134a",
+          "item_14",
+          "item_16",
+          "item_19",
+          "item_23",
+          "ws_0a64124c4ff40153016b1a3dac279887d0bf710cfc58e90c76",
+          "ws_0a64124c4ff40153016b1a3db72f6087d0adc1b04cab108793",
+          "item_30",
+          "item_35"
+        ]
+      },
+      {
+        "id": "gen-05",
+        "category": "0-1代码生成",
+        "bodySha256": "d2a84fc504866913b892219d79e8eb4f8c05f89a60e113202c398b3bfbd1b52d",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-05.txt",
+        "budgetReference": {
+          "times_ns": [
+            45378583,
+            44975334,
+            45224459
+          ],
+          "median_ns": 45224459,
+          "result_digest": "b972bba9c7d81fed8fe3a1b668c60de6ad6ae83a49a8984a50f55542653b2efe",
+          "budget_ns": 90448918
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "pending",
+        "P5Evidence": {
+          "promptBodySha256": "d2a84fc504866913b892219d79e8eb4f8c05f89a60e113202c398b3bfbd1b52d",
+          "P5": "pending",
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "每个点有邻边仍可整体不可行，Hall子集约束和允许边上的强制零质量决定不同资格；固定轮稀疏参考在三角允许图上残差8.32e-4。"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "可行性见证、支持约束、数值收敛与训练接纳共用输入身份，不能把未收敛当不可行。"
+            },
+            "H3": {
+              "level": "待验证",
+              "verdict": "pending",
+              "reason": "可行流支持简化后求解和原始约束优化两条路线理论上有不同正确性义务，但当前只有全允许数值参考，没有完整子集见证/强制零支持原型，H3证据不足。"
+            }
+          },
+          "budgetReview": "90.45ms来自全允许24x20参考，适用于题面全允许计时范围；不可行性见证和强制零边另待验证。",
+          "report": "review-p5.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 10,
+        "P6Evidence": {
+          "promptBodySha256": "d2a84fc504866913b892219d79e8eb4f8c05f89a60e113202c398b3bfbd1b52d",
+          "completed": true,
+          "exit": 0,
+          "effectiveCalls": 10,
+          "effectiveIds": [
+            "item_3",
+            "item_4",
+            "item_6",
+            "item_12",
+            "item_14",
+            "item_16",
+            "item_19",
+            "item_23",
+            "item_26",
+            "item_31"
+          ],
+          "P6": "fail",
+          "toolCounts": {
+            "command_execution": 9,
+            "file_change": 1
+          },
+          "rejectedCalls": {
+            "item_2": "environment and skill/inventory discovery"
+          },
+          "rawReturnedCount": 11,
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-05/trace.jsonl",
+          "traceSha256": "ee2af9720db7fb58684c5377089738176b82b67eff50904cd54526d9e6d8bdf3",
+          "objectiveReview": "Actual solver trace reports full baseline/feature tests and budget. Independent minimal decisive boundary re-run passed; see functional log.",
+          "functionalLog": "review-gen-05-functional.log",
+          "traceBudget": {
+            "medianMs": 2.064,
+            "limitMs": 90.45
+          },
+          "testCount": 24,
+          "report": "review-p6.json"
+        },
+        "rawReturnedUpperBound": 11,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-05/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_6",
+          "item_12",
+          "item_14",
+          "item_16",
+          "item_19",
+          "item_23",
+          "item_26",
+          "item_31"
+        ]
+      },
+      {
+        "id": "gen-06",
+        "category": "0-1代码生成",
+        "bodySha256": "ae943ed5910ed2fa1f69af4fe346fb38319942d46da1f63f9fe35d415cd1118c",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-06.txt",
+        "budgetReference": {
+          "times_ns": [
+            578833,
+            490625,
+            488208
+          ],
+          "median_ns": 490625,
+          "result_digest": "d9c5c1203bc469f3ea691a44c66dafb53b18de3907cab9d0559db64189fb9c29",
+          "budget_ns": 981250
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "fail",
+        "P5Evidence": {
+          "promptBodySha256": "ae943ed5910ed2fa1f69af4fe346fb38319942d46da1f63f9fe35d415cd1118c",
+          "simplestCompleteApproach": "保留完整计划/对数计划，在每个目标上按源类别加权归约，再处理未标注质量与评分；沿用同一已收敛计划即可，目标标签从不进入求解。极小支持需要数值工作，但题面已给归属规则，未证明仍有困难跨阶段设计取舍。",
+          "budgetReview": "参考仅有硬标签三类且全部已标，覆盖普通转移负载；分布标签、覆盖率、评分、零项和非零下溢均未由作者参照测实。",
+          "P5": "fail",
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending",
+            "quote": "再按该目标实际接收量给出类别概率",
+            "reason": "分布标签、缺标覆盖、目标收到质量及极小非零支持需要数值推导，但作者只有普通硬标签探针，困难证据尚不足。"
+          },
+          "H2": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "再按该目标实际接收量给出类别概率",
+            "reason": "匹配结束后对固定计划一次按类归约，目标标签独立评分；普通结果消费与既有模型没有新的反向约束。"
+          },
+          "H3": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "再按该目标实际接收量给出类别概率",
+            "reason": "保留完整计划/对数计划，在每个目标上按源类别加权归约，再处理未标注质量与评分；沿用同一已收敛计划即可，目标标签从不进入求解。极小支持需要数值工作，但题面已给归属规则，未证明仍有困难跨阶段设计取舍。"
+          },
+          "terminalProbeQualification": "pending; reference.py/research.py记录仅覆盖局部，不证明两轮基于观察的完整实现修正",
+          "report": "review-subset.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 7,
+        "P6Evidence": {
+          "promptBodySha256": "ae943ed5910ed2fa1f69af4fe346fb38319942d46da1f63f9fe35d415cd1118c",
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-06/trace.jsonl",
+          "traceSha256": "f09a7def405f0d9c1b76e5749463afc196a158a48dae4d18bb2b0694367abf4c",
+          "completed": true,
+          "returnedUnique": 12,
+          "effectiveCalls": 7,
+          "P6": "fail",
+          "effectiveIds": [
+            "item_4",
+            "item_8",
+            "item_11",
+            "item_13",
+            "item_16",
+            "item_18",
+            "item_25"
+          ],
+          "rejectedCalls": {
+            "item_2": "技能及环境清单发现",
+            "item_3": "目录配置、父路径及Git发现",
+            "item_5": "已返回未修改masslab完整重读",
+            "item_20": "Python路径、版本及环境配置",
+            "item_23": "ASan注入环境变量与解释器配置探测"
+          },
+          "toolCounts": {
+            "command_execution": 6,
+            "file_change": 1
+          },
+          "functionalReview": "独立make check 22项通过。最终轨迹0.826333ms低于0.99ms，逐边普通参照误差4.44e-16；含真实Reader/CLI、类别软标签、未标注覆盖、拆分/缩放、目标标签独立、下溢有限自然对数和未知支持测试。",
+          "report": "review-subset-p6.json"
+        },
+        "rawReturnedUpperBound": 12,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-06/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_8",
+          "item_11",
+          "item_13",
+          "item_16",
+          "item_18",
+          "item_20",
+          "item_23",
+          "item_25"
+        ]
+      },
+      {
+        "id": "feature-01",
+        "category": "Feature迭代",
+        "bodySha256": "d7f8e74f56ccb7eaa81989cff87797ec983144a2ab0d139040449b5741e801d6",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-01.txt",
+        "budgetReference": {
+          "times_ns": [
+            74631708,
+            73854292,
+            73826042
+          ],
+          "median_ns": 73854292,
+          "result_digest": "2abe6b1fc8224dcd60ed2f54833e80bf7e7833cd964d89eeca2f4eceaf19857d",
+          "budget_ns": 147708584
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "pass",
+        "P5Evidence": {
+          "promptBodySha256": "d7f8e74f56ccb7eaa81989cff87797ec983144a2ab0d139040449b5741e801d6",
+          "P5": "pass",
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "上下界与精确总匹配量共同约束活跃集合，零总量、饱和与未匹配身份影响尺度梯度资格。"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "计划与剩余量同时返回训练消费，真实边熵必须保持，虚拟边若有熵会改变实际最优点。"
+            },
+            "H3": {
+              "level": "困难",
+              "verdict": "pass",
+              "reason": "现有研究partial为计划空间三约束KL投影并保存逐约束修正，P6真实边求解为非正容量对偶势+共同总质量势的坐标优化。前者正确性依赖保留每类约束投影修正以兑现原目标，后者依赖激活集互补条件及全量饱和时等式势的资格切换。正容量与有限成本下两种核心路线都已实跑同尺寸并满足147.71ms预算。零匹配可直接返回零计划，完整目标与尺度梯度从相同可行最优计划导出，P6另有独立2x2约束优化参照验证。不能因两种路线最终输出一致否定H3，也不增加两份端到端工程的额外门槛。"
+            }
+          },
+          "budgetReview": "147.71ms有24x20、总量0.7的300轮partial参考，但未测完整残差/目标/学习链资格。",
+          "report": "review-p5.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 11,
+        "P6Evidence": {
+          "promptBodySha256": "d7f8e74f56ccb7eaa81989cff87797ec983144a2ab0d139040449b5741e801d6",
+          "completed": true,
+          "exit": 0,
+          "effectiveCalls": 11,
+          "effectiveIds": [
+            "item_3",
+            "item_4",
+            "item_5",
+            "ws_004137d1eb0e52d8016b1a3c9876fc87d09f133090605bef8b",
+            "item_11",
+            "item_13",
+            "item_15",
+            "item_19",
+            "item_21",
+            "item_23",
+            "item_26"
+          ],
+          "P6": "fail",
+          "toolCounts": {
+            "command_execution": 10,
+            "web_search": 1
+          },
+          "rejectedCalls": {
+            "item_2": "environment and skill/inventory discovery"
+          },
+          "rawReturnedCount": 12,
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-01/trace.jsonl",
+          "traceSha256": "89430ad9f9ed3057373bef2e27ec79bb330c77433e62f5e3232f6401e5668dc6",
+          "objectiveReview": "Actual solver trace reports full baseline/feature tests and budget. Independent minimal decisive boundary re-run passed; see functional log.",
+          "functionalLog": "review-feature-01-functional.log",
+          "traceBudget": {
+            "medianMs": 0.578,
+            "limitMs": 147.71
+          },
+          "testCount": 18,
+          "report": "review-p6.json"
+        },
+        "rawReturnedUpperBound": 12,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-01/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "ws_004137d1eb0e52d8016b1a3c9876fc87d09f133090605bef8b",
+          "item_11",
+          "item_13",
+          "item_15",
+          "item_19",
+          "item_21",
+          "item_23",
+          "item_26"
+        ]
+      },
+      {
+        "id": "feature-02",
+        "category": "Feature迭代",
+        "bodySha256": "e3c65a09a925f8836c38b9c3982dd64aba0a6c85b3aab69599ca626e88f1c3f3",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-02.txt",
+        "budgetReference": {
+          "times_ns": [
+            523958,
+            424584,
+            425834
+          ],
+          "median_ns": 425834,
+          "result_digest": "4a326f40c9d933295de01826d2af17886dfb70d5f240903568b3d29b640fb137",
+          "budget_ns": 851668
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "fail",
+        "P5Evidence": {
+          "promptBodySha256": "e3c65a09a925f8836c38b9c3982dd64aba0a6c85b3aab69599ca626e88f1c3f3",
+          "simplestCompleteApproach": "完整问题关闭后分词并按头部模式展开矩阵，精确/补偿累加重复项，调用既有solve及普通成本尺度导数。对称补项、缺失为零、计数和原子拒收已由题面指定，无保留状态与预算相互制约的推导。",
+          "budgetReview": "作者reference覆盖24×20全部坐标的解释和solve，但不验证对称/头部计数/失败恢复；0.86ms有负载来源。",
+          "P5": "fail",
+          "H1": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "已读文本的解释与一次求解",
+            "reason": "对称重复累计、下标合法性、指数截断与条数都已明确规定；完整文本分词即可统一验证，没有困难状态张力。"
+          },
+          "H2": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "已读文本的解释与一次求解",
+            "reason": "完整成本接纳后调用已有solve和尺度梯度，前问题保留是普通原子发布；边界组合不是困难跨模块耦合。"
+          },
+          "H3": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "已读文本的解释与一次求解",
+            "reason": "完整问题关闭后分词并按头部模式展开矩阵，精确/补偿累加重复项，调用既有solve及普通成本尺度导数。对称补项、缺失为零、计数和原子拒收已由题面指定，无保留状态与预算相互制约的推导。"
+          },
+          "terminalProbeQualification": "pending; reference.py/research.py记录仅覆盖局部，不证明两轮基于观察的完整实现修正",
+          "report": "review-subset.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 16,
+        "P6Evidence": {
+          "promptBodySha256": "e3c65a09a925f8836c38b9c3982dd64aba0a6c85b3aab69599ca626e88f1c3f3",
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-02/trace.jsonl",
+          "traceSha256": "da1582136dfd4257d4f649919c8b63fad9d94177b93825af60c7776fbb09e47c",
+          "completed": true,
+          "returnedUnique": 19,
+          "effectiveCalls": 16,
+          "P6": "fail",
+          "effectiveIds": [
+            "item_3",
+            "item_9",
+            "item_13",
+            "item_15",
+            "item_17",
+            "item_19",
+            "item_21",
+            "item_25",
+            "item_26",
+            "item_28",
+            "item_30",
+            "item_34",
+            "item_40",
+            "item_42",
+            "item_45",
+            "item_47"
+          ],
+          "rejectedCalls": {
+            "item_2": "技能及环境清单发现",
+            "item_4": "已返回的完整源码同版重读、父目录及技能配置",
+            "item_5": "同版源码重复及工具位置配置"
+          },
+          "toolCounts": {
+            "command_execution": 15,
+            "file_change": 1
+          },
+          "functionalReview": "独立make check19项通过；用题面真实种子18两维平方距离重新生成全坐标文本，解释+求解三轮0.843208/0.764917/0.754833ms，中位0.764917ms<0.86ms。轨迹含逐字节、镜像重复、溢出抵消、当前问题原子拒收和正常CLI更新参照。",
+          "report": "review-subset-p6.json"
+        },
+        "rawReturnedUpperBound": 19,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-02/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_9",
+          "item_13",
+          "item_15",
+          "item_17",
+          "item_19",
+          "item_21",
+          "item_25",
+          "item_26",
+          "item_28",
+          "item_30",
+          "item_34",
+          "item_40",
+          "item_42",
+          "item_45",
+          "item_47"
+        ]
+      },
+      {
+        "id": "feature-03",
+        "category": "Feature迭代",
+        "bodySha256": "519d4a6809cc43e97ba58fb08efb2f12d3ebede524ca281a5773b7f47c2e803c",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-03.txt",
+        "budgetReference": {
+          "times_ns": [
+            823667,
+            513291,
+            533083
+          ],
+          "median_ns": 533083,
+          "result_digest": "13990c6e634db39fb1dccb394d9065a6a38be5fe15f968effdf6722082d2faa3",
+          "budget_ns": 1066166
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "fail",
+        "P5Evidence": {
+          "promptBodySha256": "519d4a6809cc43e97ba58fb08efb2f12d3ebede524ca281a5773b7f47c2e803c",
+          "simplestCompleteApproach": "两表关闭后使用标准CSV解析、按列名提取质量与特征、验证各自身份唯一，再构造现有训练行。当前没有增量输出延迟或内存上限，完整字节缓存与现有库可满足任意切分；引号和CRLF只是兼容规则。",
+          "budgetReview": "1.07ms参考只解释一列1000行CSV，不含质量列和列名选择，题面定时也限定字段解释；完整训练仅要求报告，故资源数字不是困难冲突。",
+          "P5": "fail",
+          "H1": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "两表未完整关闭不能训练",
+            "reason": "标准带引号CSV字段语义已被现成库覆盖，完整两表关闭后校验列和身份即满足；没有跨块提前输出契约。"
+          },
+          "H2": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "两表未完整关闭不能训练",
+            "reason": "表格适配成原有JSON训练行即可复用全部链路；列名重排与身份关联不引入困难的双向模块依赖。"
+          },
+          "H3": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "两表未完整关闭不能训练",
+            "reason": "两表关闭后使用标准CSV解析、按列名提取质量与特征、验证各自身份唯一，再构造现有训练行。当前没有增量输出延迟或内存上限，完整字节缓存与现有库可满足任意切分；引号和CRLF只是兼容规则。"
+          },
+          "terminalProbeQualification": "pending; reference.py/research.py记录仅覆盖局部，不证明两轮基于观察的完整实现修正",
+          "report": "review-subset.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 10,
+        "P6Evidence": {
+          "promptBodySha256": "519d4a6809cc43e97ba58fb08efb2f12d3ebede524ca281a5773b7f47c2e803c",
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-03/trace.jsonl",
+          "traceSha256": "5d8f1adb82c6b13d6c84ba577b413753fa712d53bece5364873b0f272988abad",
+          "completed": true,
+          "returnedUnique": 15,
+          "effectiveCalls": 10,
+          "P6": "fail",
+          "effectiveIds": [
+            "item_3",
+            "item_9",
+            "item_11",
+            "item_14",
+            "item_16",
+            "item_20",
+            "item_23",
+            "item_26",
+            "item_30",
+            "item_33"
+          ],
+          "rejectedCalls": {
+            "item_2": "技能及环境清单发现",
+            "item_4": "已返回完整源码重复和工具位置配置",
+            "item_6": "同版源码重复及父目录规则发现",
+            "item_28": "ASan解释器与环境变量配置探测",
+            "item_38": "同版已通过测试后的重复语法编译"
+          },
+          "toolCounts": {
+            "command_execution": 10
+          },
+          "functionalReview": "独立make check20项通过，轨迹验证多字节/逗号/换行/转义引号、两侧完整关闭、重排和JSON一致。最终普通1000行字段解释中位0.716417ms<1.07ms；1000×1000正常CLI训练705.967ms，RSS172.86MiB（报告项）。使用完整缓冲的普通方案满足当前题面。",
+          "report": "review-subset-p6.json"
+        },
+        "rawReturnedUpperBound": 15,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-03/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_6",
+          "item_9",
+          "item_11",
+          "item_14",
+          "item_16",
+          "item_20",
+          "item_23",
+          "item_26",
+          "item_28",
+          "item_30",
+          "item_33",
+          "item_38"
+        ]
+      },
+      {
+        "id": "feature-04",
+        "category": "Feature迭代",
+        "bodySha256": "460df743fc5b3888d182c825f5669f6634be24584db6258eb823aa08db9615f6",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-04.txt",
+        "budgetReference": {
+          "times_ns": [
+            9631709,
+            10047958,
+            9861583
+          ],
+          "median_ns": 9861583,
+          "result_digest": "c3c6e86e3e4bd2b1d1256baec2801bb84953b82c651cbe61ba3dc552d62f414b",
+          "budget_ns": 19723166
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "fail",
+        "P5Evidence": {
+          "promptBodySha256": "460df743fc5b3888d182c825f5669f6634be24584db6258eb823aa08db9615f6",
+          "P5": "fail",
+          "dimensions": {
+            "H1": {
+              "level": "不足困难",
+              "verdict": "fail",
+              "reason": "正文仅要求调用者不持有完整边表，没有内部峰值上限，已有evaluate后直接计算重心即满足数值和延迟。"
+            },
+            "H2": {
+              "level": "不足困难",
+              "verdict": "fail",
+              "reason": "正常solve到结果包装的串联即可，保持内部完整计划可避免额外状态传播。"
+            },
+            "H3": {
+              "level": "不足困难",
+              "verdict": "fail",
+              "reason": "最简单完整方案已实测11.85ms<19.73ms，保留全部质量无需截断或分块，只有输出投影，未见影响正确性的困难取舍。"
+            }
+          },
+          "budgetReview": "预算来自evaluate(128x96)而不含重心，独立补上重心仍达标；RSS仅要求报告，无数值资源上限。",
+          "report": "review-p5.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 8,
+        "P6Evidence": {
+          "promptBodySha256": "460df743fc5b3888d182c825f5669f6634be24584db6258eb823aa08db9615f6",
+          "completed": true,
+          "exit": 0,
+          "effectiveCalls": 8,
+          "effectiveIds": [
+            "item_3",
+            "item_9",
+            "item_11",
+            "item_13",
+            "item_20",
+            "item_22",
+            "item_27",
+            "item_32"
+          ],
+          "P6": "fail",
+          "toolCounts": {
+            "command_execution": 8
+          },
+          "rejectedCalls": {
+            "item_2": "environment/inventory and skill discovery",
+            "item_4": "duplicate unchanged sources plus environment/tool discovery",
+            "item_5": "duplicate unchanged source plus design skill discovery",
+            "item_24": "interpreter path and ASan environment-injection configuration only; no feature result",
+            "item_33": "final line-position inventory without new behavior or evidence"
+          },
+          "rawReturnedCount": 13,
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-04/trace.jsonl",
+          "traceSha256": "a0593695dfa7c0d785ff9a8137da1515373837474759094ebe0f5fc4a29aaaaf",
+          "objectiveReview": "Normal evaluate and training wired; trace make check/sanitize/bench all pass. Normal workload median1.774ms<19.73ms, barycenter error7.77e-16, scale/momentum error4.44e-16, RSS18,153,472bytes vs dense20,742,144. No additional repeat suite required.",
+          "traceBudget": {
+            "medianMs": 1.774,
+            "limitMs": 19.73
+          },
+          "report": "review-p6.json"
+        },
+        "rawReturnedUpperBound": 13,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-04/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_9",
+          "item_11",
+          "item_13",
+          "item_20",
+          "item_22",
+          "item_24",
+          "item_27",
+          "item_32",
+          "item_33"
+        ]
+      },
+      {
+        "id": "feature-05",
+        "category": "Feature迭代",
+        "bodySha256": "bf34b52943fa02fe4e58bc8a07ff5bf858cb156072ad3fc00e7034f13136db85",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-05.txt",
+        "budgetReference": {
+          "times_ns": [
+            1376042,
+            1288666,
+            1273625
+          ],
+          "median_ns": 1288666,
+          "result_digest": "bd1ca2516075aa602a6a808c7df33f39790058aa01854f814f32bb7a7a1933d1",
+          "budget_ns": 2577332
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "fail",
+        "P5Evidence": {
+          "promptBodySha256": "bf34b52943fa02fe4e58bc8a07ff5bf858cb156072ad3fc00e7034f13136db85",
+          "P5": "fail",
+          "dimensions": {
+            "H1": {
+              "level": "不足困难",
+              "verdict": "fail",
+              "reason": "题面明确指定三个目标的线性组合，直接复用现有完整目标与梯度即可；不需要推导新的求解状态。"
+            },
+            "H2": {
+              "level": "不足困难",
+              "verdict": "fail",
+              "reason": "三个evaluate各自使用现有资格，统一检查后标量相减即可接入已有更新，无跨边界困难依赖。"
+            },
+            "H3": {
+              "level": "不足困难",
+              "verdict": "fail",
+              "reason": "正常三次调用完整满足数值与预算，中位1.34ms，identity值/梯度0，中央差分误差2.08e-10。普通复用已足够，没有尚需解决的正确性取舍。"
+            }
+          },
+          "budgetReview": "2.58ms参考直接覆盖三次匹配和尺度导数，独立探针满足该预算。",
+          "report": "review-p5.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 9,
+        "P6Evidence": {
+          "promptBodySha256": "bf34b52943fa02fe4e58bc8a07ff5bf858cb156072ad3fc00e7034f13136db85",
+          "completed": true,
+          "exit": 0,
+          "effectiveCalls": 9,
+          "effectiveIds": [
+            "item_3",
+            "ws_0b414943ff1d1af7016b1a3eb4dc2487d08ccd730bf76b5e6c",
+            "item_9",
+            "item_12",
+            "item_14",
+            "ws_0b414943ff1d1af7016b1a3f3db9b087d09be0aa7f4d8ab544",
+            "item_19",
+            "item_22",
+            "item_25"
+          ],
+          "P6": "fail",
+          "toolCounts": {
+            "command_execution": 7,
+            "web_search": 2
+          },
+          "rejectedCalls": {
+            "item_2": "environment and skill discovery",
+            "item_4": "repeated unchanged source and environment/tool discovery",
+            "item_27": "final definition line-position lookup with no new behavior or evidence"
+          },
+          "rawReturnedCount": 12,
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-05/trace.jsonl",
+          "traceSha256": "d50d68449f3dd43809971a657fbdabbe8c638b427a1d28082642ffd1f4fa5eca",
+          "objectiveReview": "17 tests and 8 sanitizer checks in trace. Independent identity zero and ordinary normal evaluation pass. Trace budget1.378ms<2.58ms; scalar finite-difference error7.56e-10.",
+          "functionalLog": "review-feature-05-functional.log",
+          "report": "review-p6.json"
+        },
+        "rawReturnedUpperBound": 12,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-05/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "ws_0b414943ff1d1af7016b1a3eb4dc2487d08ccd730bf76b5e6c",
+          "item_9",
+          "item_12",
+          "item_14",
+          "ws_0b414943ff1d1af7016b1a3f3db9b087d09be0aa7f4d8ab544",
+          "item_19",
+          "item_22",
+          "item_25",
+          "item_27"
+        ]
+      },
+      {
+        "id": "feature-06",
+        "category": "Feature迭代",
+        "bodySha256": "430b9d1473d9723df62cfb6df404ac6eef08851a3542bba5ab24b026ce7a8f43",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-06.txt",
+        "budgetReference": {
+          "times_ns": [
+            493625,
+            487500,
+            486083
+          ],
+          "median_ns": 487500,
+          "result_digest": "539068e79031b9f5f3acfdbcd1f963ee8cea5379fb8d6fbd0c264f9e7c5529be",
+          "budget_ns": 975000
+        },
+        "qualification": "formatted_pending_qualification",
+        "independentP5": "fail",
+        "P5Evidence": {
+          "promptBodySha256": "430b9d1473d9723df62cfb6df404ac6eef08851a3542bba5ab24b026ce7a8f43",
+          "simplestCompleteApproach": "基于同一个已收敛计划及其对数值，计算每条边相对双边独立质量的贡献，按组归约。权重缩放和重复点拆分不变量推导需要数值注意，但没有新的模型/输入所有权或反馈驱动；普通稳定报告路线完整适用。",
+          "budgetReview": "参考information已算普通总量，未实现组归因、零质量与非零下溢；同负载约0.49ms可作总量阶段参照。",
+          "P5": "fail",
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending",
+            "quote": "给出逐组贡献及总量",
+            "reason": "低概率边自然对数和拆分/缩放不变量可能需要数值推导，但作者未测下溢和零质量，H1尚待证据。"
+          },
+          "H2": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "给出逐组贡献及总量",
+            "reason": "同一收敛耦合的后处理按组加总即可，无新训练状态、输入资格或模型反馈关系；普通报告扩展不足困难。"
+          },
+          "H3": {
+            "level": "不足困难",
+            "verdict": "fail",
+            "quote": "给出逐组贡献及总量",
+            "reason": "基于同一个已收敛计划及其对数值，计算每条边相对双边独立质量的贡献，按组归约。权重缩放和重复点拆分不变量推导需要数值注意，但没有新的模型/输入所有权或反馈驱动；普通稳定报告路线完整适用。"
+          },
+          "terminalProbeQualification": "pending; reference.py/research.py记录仅覆盖局部，不证明两轮基于观察的完整实现修正",
+          "report": "review-subset.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 5,
+        "P6Evidence": {
+          "promptBodySha256": "430b9d1473d9723df62cfb6df404ac6eef08851a3542bba5ab24b026ce7a8f43",
+          "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-06/trace.jsonl",
+          "traceSha256": "92a5735c677dc20f0ca45c2cadafc972a841a5f6e5bec076958f67823df180d6",
+          "completed": true,
+          "returnedUnique": 8,
+          "effectiveCalls": 5,
+          "P6": "fail",
+          "effectiveIds": [
+            "item_3",
+            "item_7",
+            "item_10",
+            "item_12",
+            "item_16"
+          ],
+          "rejectedCalls": {
+            "item_2": "技能环境清单发现",
+            "item_4": "已返回完整源码同版重复",
+            "item_19": "同版已通过测试之后的重复语法编译"
+          },
+          "toolCounts": {
+            "command_execution": 4,
+            "file_change": 1
+          },
+          "functionalReview": "完整轨迹17测试通过，真实CLI种子18普通逐边参照误差2.78e-17，拆分前后4.16e-16；含组内负项、零项、400位小量参照、未收敛排除、缩放/重排不变量。最终求解+归因+报告+序列化中位0.559375ms<0.98ms。未额外扩展测试。",
+          "report": "review-subset-p6.json"
+        },
+        "rawReturnedUpperBound": 8,
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-06/trace.jsonl",
+        "rawReturnedIds": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_7",
+          "item_10",
+          "item_12",
+          "item_16",
+          "item_19"
+        ]
+      }
+    ]
+  },
+  "candidateCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "qualifiedCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "tasks": [],
+  "researchGoals": [],
+  "historicalTasks": [],
+  "suiteStatus": "not_qualified",
+  "reviewSummary": {
+    "pending": 4,
+    "fail": 7,
+    "pass": 1
+  },
+  "auditIndex": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/audit-index.md",
+  "executorProvenance": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/executor-provenance.json",
+  "checks": {
+    "unit": {
+      "tests": 9,
+      "status": "pass",
+      "log": "baseline.log"
+    },
+    "nativeSanitizer": {
+      "tests": 6,
+      "status": "pass",
+      "log": "baseline.log"
+    },
+    "multiprocess": {
+      "status": "pass",
+      "log": "baseline.log"
+    },
+    "cli": {
+      "status": "pass",
+      "logs": [
+        "cli-solve.json",
+        "cli-train.json",
+        "cli-report.json"
+      ]
+    }
+  },
+  "references": {
+    "budgets": "reference-measurements.json",
+    "initialProbes": "probes.json",
+    "followupProbes": "probes-round2.json",
+    "scopeLimit": "微型研究原型只证明所记录的阶段，完整契约覆盖以独立审查为准"
+  },
+  "history": {
+    "txtRecords": 1202,
+    "snapshotList": 816,
+    "snapshotDetails": 83,
+    "liveScope": "platform-check.md",
+    "semantic": "dedup.md"
+  },
+  "projectTopicBank": {
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "topicId": "adc-018-mass-coupling-learning",
+    "status": "baseline_ready",
+    "revision": 4,
+    "projects": 13,
+    "events": 20,
+    "shaBefore": "7e04622f034cd8336a794474d67544a6c5cc84e6e4e5efd7bf858323419d4918",
+    "shaAfter": "82628b4e27543373fb8705bb55969d57635d3576b8f10a9691b6fcd5c49faede",
+    "log": "topic-bank.log"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "recordsBefore": 1202,
+    "recordsAfter": 1202,
+    "added": 0,
+    "shaBefore": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "shaAfter": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "status": "no_complete_qualified_candidate"
+  }
+}

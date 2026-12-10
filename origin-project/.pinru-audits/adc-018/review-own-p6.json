@@ -1,0 +1,203 @@
+{
+  "baselineSha256": "e3b8ac5ca8abceeee70850af9cebe3f013edda183b003ec8193156fdfd3f3bb1",
+  "independent": true,
+  "tasks": {
+    "gen-01": {
+      "promptBodySha256": "fce38c8b99a785fcf5e7fb34a538249ff9948efeb65aa8614ea72bd13287d33d",
+      "completed": true,
+      "exit": 0,
+      "effectiveCalls": 7,
+      "effectiveIds": [
+        "item_3",
+        "item_12",
+        "item_14",
+        "item_17",
+        "item_20",
+        "item_25",
+        "item_29"
+      ],
+      "P6": "fail",
+      "toolCounts": {
+        "command_execution": 7
+      },
+      "rejectedCalls": {
+        "item_2": "environment/config discovery",
+        "item_4": "repeated unchanged sources plus dependency/tool discovery",
+        "item_6": "repeated unchanged sources plus environment/AGENTS discovery"
+      },
+      "rawReturnedCount": 10,
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-01/trace.jsonl",
+      "traceSha256": "3e4604b6b904e5e808d8da28780fc608a858f94ec1cd068bbb89d4a301ca9985",
+      "objectiveReview": "Trace has 19 tests, 14 sanitizer checks and a decimal primal reference. Independent split-edge entropy optimum and specified benchmark verified. See review-gen01-functional.log."
+    },
+    "gen-03": {
+      "promptBodySha256": "a57533fa3be23d5dd7ae38f2939546262aedf7ecd1a6d4bcc6436938677b5ac8",
+      "completed": true,
+      "exit": 0,
+      "P6": "fail",
+      "effectiveCalls": 7,
+      "effectiveIds": [
+        "item_3",
+        "item_16",
+        "item_18",
+        "item_22",
+        "item_25",
+        "item_29",
+        "item_34"
+      ],
+      "rejectedCalls": {
+        "item_2": "environment and skill discovery",
+        "item_4": "unchanged source repeated and directory/policy discovery",
+        "item_12": "unchanged source repeated and tool/environment discovery"
+      },
+      "toolCounts": {
+        "command_execution": 7
+      },
+      "rawReturnedCount": 10,
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-03/trace.jsonl",
+      "traceSha256": "39a859a50f7801cc1e2e7af6037c521e12e697ec252d9c497cd5b519d8f4d70e",
+      "objectiveReview": "24 tests, sanitizer and own exact binary reference in solve trace. Independent numerical fixture and split-weight center check pass; 0.171ms median <8.99ms. Boundary and unconverged cases recorded in tests.",
+      "functionalLog": "review-gen03-functional.log"
+    },
+    "gen-05": {
+      "promptBodySha256": "d2a84fc504866913b892219d79e8eb4f8c05f89a60e113202c398b3bfbd1b52d",
+      "completed": true,
+      "exit": 0,
+      "effectiveCalls": 10,
+      "effectiveIds": [
+        "item_3",
+        "item_4",
+        "item_6",
+        "item_12",
+        "item_14",
+        "item_16",
+        "item_19",
+        "item_23",
+        "item_26",
+        "item_31"
+      ],
+      "P6": "fail",
+      "toolCounts": {
+        "command_execution": 9,
+        "file_change": 1
+      },
+      "rejectedCalls": {
+        "item_2": "environment and skill/inventory discovery"
+      },
+      "rawReturnedCount": 11,
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-05/trace.jsonl",
+      "traceSha256": "ee2af9720db7fb58684c5377089738176b82b67eff50904cd54526d9e6d8bdf3",
+      "objectiveReview": "Actual solver trace reports full baseline/feature tests and budget. Independent minimal decisive boundary re-run passed; see functional log.",
+      "functionalLog": "review-gen-05-functional.log",
+      "traceBudget": {
+        "medianMs": 2.064,
+        "limitMs": 90.45
+      },
+      "testCount": 24
+    },
+    "feature-01": {
+      "promptBodySha256": "d7f8e74f56ccb7eaa81989cff87797ec983144a2ab0d139040449b5741e801d6",
+      "completed": true,
+      "exit": 0,
+      "effectiveCalls": 11,
+      "effectiveIds": [
+        "item_3",
+        "item_4",
+        "item_5",
+        "ws_004137d1eb0e52d8016b1a3c9876fc87d09f133090605bef8b",
+        "item_11",
+        "item_13",
+        "item_15",
+        "item_19",
+        "item_21",
+        "item_23",
+        "item_26"
+      ],
+      "P6": "fail",
+      "toolCounts": {
+        "command_execution": 10,
+        "web_search": 1
+      },
+      "rejectedCalls": {
+        "item_2": "environment and skill/inventory discovery"
+      },
+      "rawReturnedCount": 12,
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-01/trace.jsonl",
+      "traceSha256": "89430ad9f9ed3057373bef2e27ec79bb330c77433e62f5e3232f6401e5668dc6",
+      "objectiveReview": "Actual solver trace reports full baseline/feature tests and budget. Independent minimal decisive boundary re-run passed; see functional log.",
+      "functionalLog": "review-feature-01-functional.log",
+      "traceBudget": {
+        "medianMs": 0.578,
+        "limitMs": 147.71
+      },
+      "testCount": 18
+    },
+    "feature-04": {
+      "promptBodySha256": "460df743fc5b3888d182c825f5669f6634be24584db6258eb823aa08db9615f6",
+      "completed": true,
+      "exit": 0,
+      "effectiveCalls": 8,
+      "effectiveIds": [
+        "item_3",
+        "item_9",
+        "item_11",
+        "item_13",
+        "item_20",
+        "item_22",
+        "item_27",
+        "item_32"
+      ],
+      "P6": "fail",
+      "toolCounts": {
+        "command_execution": 8
+      },
+      "rejectedCalls": {
+        "item_2": "environment/inventory and skill discovery",
+        "item_4": "duplicate unchanged sources plus environment/tool discovery",
+        "item_5": "duplicate unchanged source plus design skill discovery",
+        "item_24": "interpreter path and ASan environment-injection configuration only; no feature result",
+        "item_33": "final line-position inventory without new behavior or evidence"
+      },
+      "rawReturnedCount": 13,
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-04/trace.jsonl",
+      "traceSha256": "a0593695dfa7c0d785ff9a8137da1515373837474759094ebe0f5fc4a29aaaaf",
+      "objectiveReview": "Normal evaluate and training wired; trace make check/sanitize/bench all pass. Normal workload median1.774ms<19.73ms, barycenter error7.77e-16, scale/momentum error4.44e-16, RSS18,153,472bytes vs dense20,742,144. No additional repeat suite required.",
+      "traceBudget": {
+        "medianMs": 1.774,
+        "limitMs": 19.73
+      }
+    },
+    "feature-05": {
+      "promptBodySha256": "bf34b52943fa02fe4e58bc8a07ff5bf858cb156072ad3fc00e7034f13136db85",
+      "completed": true,
+      "exit": 0,
+      "effectiveCalls": 9,
+      "effectiveIds": [
+        "item_3",
+        "ws_0b414943ff1d1af7016b1a3eb4dc2487d08ccd730bf76b5e6c",
+        "item_9",
+        "item_12",
+        "item_14",
+        "ws_0b414943ff1d1af7016b1a3f3db9b087d09be0aa7f4d8ab544",
+        "item_19",
+        "item_22",
+        "item_25"
+      ],
+      "P6": "fail",
+      "toolCounts": {
+        "command_execution": 7,
+        "web_search": 2
+      },
+      "rejectedCalls": {
+        "item_2": "environment and skill discovery",
+        "item_4": "repeated unchanged source and environment/tool discovery",
+        "item_27": "final definition line-position lookup with no new behavior or evidence"
+      },
+      "rawReturnedCount": 12,
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-05/trace.jsonl",
+      "traceSha256": "d50d68449f3dd43809971a657fbdabbe8c638b427a1d28082642ffd1f4fa5eca",
+      "objectiveReview": "17 tests and 8 sanitizer checks in trace. Independent identity zero and ordinary normal evaluation pass. Trace budget1.378ms<2.58ms; scalar finite-difference error7.56e-10.",
+      "functionalLog": "review-feature-05-functional.log"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+python3 -m unittest discover -s tests -v
+test_cancellation_and_resource_limits (test_coordinates.Coordinates) ... ok
+test_cli_solve_report_and_train (test_coordinates.Coordinates) ... ok
+test_dense_reference_training_and_gradient (test_coordinates.Coordinates) ... ok
+test_direct_cost_multiprocess (test_coordinates.Coordinates) ... ok
+test_general_duplicates_and_zero_edges (test_coordinates.Coordinates) ... ok
+test_multiple_problems_and_failure_every_cut (test_coordinates.Coordinates) ... ok
+test_reject_current_preserve_previous (test_coordinates.Coordinates) ... ok
+test_symmetric_both_halves_and_diagonal (test_coordinates.Coordinates) ... ok
+test_whitespace_comments_and_exponent_every_cut (test_coordinates.Coordinates) ... ok
+test_zero_declared_entries (test_coordinates.Coordinates) ... ok
+test_analytic (test_pipeline.Pipeline) ... ok
+test_cost_offsets (test_pipeline.Pipeline) ... ok
+test_cut_matrix (test_pipeline.Pipeline) ... ok
+test_gradient (test_pipeline.Pipeline) ... ok
+test_limit (test_pipeline.Pipeline) ... ok
+test_nonfinite_internal_rejected (test_pipeline.Pipeline) ... ok
+test_reject (test_pipeline.Pipeline) ... ok
+test_train_restore (test_pipeline.Pipeline) ... ok
+test_truncated_and_duplicate (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.338s
+
+OK

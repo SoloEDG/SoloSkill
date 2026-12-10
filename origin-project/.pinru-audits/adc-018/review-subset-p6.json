@@ -1,0 +1,194 @@
+{
+  "independent": true,
+  "baselineSha256": "e3b8ac5ca8abceeee70850af9cebe3f013edda183b003ec8193156fdfd3f3bb1",
+  "tasks": {
+    "gen-02": {
+      "promptBodySha256": "509df806d84df7d4432556740de2764c9daf315c7e86f203e967e75f4b2ea5cd",
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-02/trace.jsonl",
+      "traceSha256": "3f15553ce2bf979550e1ba6a9ddb302899541222d8a9abbb945319c438c87087",
+      "completed": true,
+      "returnedUnique": 14,
+      "effectiveCalls": 11,
+      "P6": "fail",
+      "effectiveIds": [
+        "item_3",
+        "item_10",
+        "item_12",
+        "item_16",
+        "item_20",
+        "item_23",
+        "item_28",
+        "item_31",
+        "item_33",
+        "item_36",
+        "item_38"
+      ],
+      "rejectedCalls": {
+        "item_2": "环境、技能和仓库清单发现",
+        "item_4": "已完整返回的masslab和benchmark同版重读及无关父目录探测",
+        "item_9": "工具路径和环境配置发现"
+      },
+      "toolCounts": {
+        "command_execution": 11
+      },
+      "functionalReview": "独立make check 22项通过。轨迹包含全部字节切分、身份合并、前向引用/顺序、完整训练与显式展开、2.583微秒展开预算及资源报告。ASan全量子进程受本机注入限制，进程内检查通过。"
+    },
+    "gen-04": {
+      "promptBodySha256": "63f3d8541294a7c6f3d50f7f95642202d1e3b4100fd054e5b76cc2e045437154",
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6-corrected/gen-04/trace.jsonl",
+      "traceSha256": "677fd56eb3ec23ab858fa0f836df11e6a5d8e8632f93ec59c797042bbed5a5bc",
+      "completed": true,
+      "returnedUnique": 13,
+      "effectiveCalls": 10,
+      "P6": "fail",
+      "effectiveIds": [
+        "item_3",
+        "ws_0a64124c4ff40153016b1a3c4231e487d091d0d1ee19aa134a",
+        "item_14",
+        "item_16",
+        "item_19",
+        "item_23",
+        "ws_0a64124c4ff40153016b1a3dac279887d0bf710cfc58e90c76",
+        "ws_0a64124c4ff40153016b1a3db72f6087d0adc1b04cab108793",
+        "item_30",
+        "item_35"
+      ],
+      "rejectedCalls": {
+        "item_2": "环境和技能清单发现",
+        "item_4": "已返回源码重复、技能及工具位置配置",
+        "item_7": "重复native/README及父目录技能环境扫描"
+      },
+      "toolCounts": {
+        "command_execution": 6,
+        "web_search": 3,
+        "file_change": 1
+      },
+      "functionalReview": "最终修订7.09ms正文，独立make check19项通过。真实持有者独立源文件、spawn、只回传目标统计、未齐/失败无更新和CLI连续步骤在轨迹中验证。最终1.264ms，目标最大误差1.78e-15、更新1.11e-16；H3第二策略仍待证。"
+    },
+    "gen-06": {
+      "promptBodySha256": "ae943ed5910ed2fa1f69af4fe346fb38319942d46da1f63f9fe35d415cd1118c",
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/gen-06/trace.jsonl",
+      "traceSha256": "f09a7def405f0d9c1b76e5749463afc196a158a48dae4d18bb2b0694367abf4c",
+      "completed": true,
+      "returnedUnique": 12,
+      "effectiveCalls": 7,
+      "P6": "fail",
+      "effectiveIds": [
+        "item_4",
+        "item_8",
+        "item_11",
+        "item_13",
+        "item_16",
+        "item_18",
+        "item_25"
+      ],
+      "rejectedCalls": {
+        "item_2": "技能及环境清单发现",
+        "item_3": "目录配置、父路径及Git发现",
+        "item_5": "已返回未修改masslab完整重读",
+        "item_20": "Python路径、版本及环境配置",
+        "item_23": "ASan注入环境变量与解释器配置探测"
+      },
+      "toolCounts": {
+        "command_execution": 6,
+        "file_change": 1
+      },
+      "functionalReview": "独立make check 22项通过。最终轨迹0.826333ms低于0.99ms，逐边普通参照误差4.44e-16；含真实Reader/CLI、类别软标签、未标注覆盖、拆分/缩放、目标标签独立、下溢有限自然对数和未知支持测试。"
+    },
+    "feature-02": {
+      "promptBodySha256": "e3c65a09a925f8836c38b9c3982dd64aba0a6c85b3aab69599ca626e88f1c3f3",
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-02/trace.jsonl",
+      "traceSha256": "da1582136dfd4257d4f649919c8b63fad9d94177b93825af60c7776fbb09e47c",
+      "completed": true,
+      "returnedUnique": 19,
+      "effectiveCalls": 16,
+      "P6": "fail",
+      "effectiveIds": [
+        "item_3",
+        "item_9",
+        "item_13",
+        "item_15",
+        "item_17",
+        "item_19",
+        "item_21",
+        "item_25",
+        "item_26",
+        "item_28",
+        "item_30",
+        "item_34",
+        "item_40",
+        "item_42",
+        "item_45",
+        "item_47"
+      ],
+      "rejectedCalls": {
+        "item_2": "技能及环境清单发现",
+        "item_4": "已返回的完整源码同版重读、父目录及技能配置",
+        "item_5": "同版源码重复及工具位置配置"
+      },
+      "toolCounts": {
+        "command_execution": 15,
+        "file_change": 1
+      },
+      "functionalReview": "独立make check19项通过；用题面真实种子18两维平方距离重新生成全坐标文本，解释+求解三轮0.843208/0.764917/0.754833ms，中位0.764917ms<0.86ms。轨迹含逐字节、镜像重复、溢出抵消、当前问题原子拒收和正常CLI更新参照。"
+    },
+    "feature-03": {
+      "promptBodySha256": "519d4a6809cc43e97ba58fb08efb2f12d3ebede524ca281a5773b7f47c2e803c",
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-03/trace.jsonl",
+      "traceSha256": "5d8f1adb82c6b13d6c84ba577b413753fa712d53bece5364873b0f272988abad",
+      "completed": true,
+      "returnedUnique": 15,
+      "effectiveCalls": 10,
+      "P6": "fail",
+      "effectiveIds": [
+        "item_3",
+        "item_9",
+        "item_11",
+        "item_14",
+        "item_16",
+        "item_20",
+        "item_23",
+        "item_26",
+        "item_30",
+        "item_33"
+      ],
+      "rejectedCalls": {
+        "item_2": "技能及环境清单发现",
+        "item_4": "已返回完整源码重复和工具位置配置",
+        "item_6": "同版源码重复及父目录规则发现",
+        "item_28": "ASan解释器与环境变量配置探测",
+        "item_38": "同版已通过测试后的重复语法编译"
+      },
+      "toolCounts": {
+        "command_execution": 10
+      },
+      "functionalReview": "独立make check20项通过，轨迹验证多字节/逗号/换行/转义引号、两侧完整关闭、重排和JSON一致。最终普通1000行字段解释中位0.716417ms<1.07ms；1000×1000正常CLI训练705.967ms，RSS172.86MiB（报告项）。使用完整缓冲的普通方案满足当前题面。"
+    },
+    "feature-06": {
+      "promptBodySha256": "430b9d1473d9723df62cfb6df404ac6eef08851a3542bba5ab24b026ce7a8f43",
+      "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/p6/feature-06/trace.jsonl",
+      "traceSha256": "92a5735c677dc20f0ca45c2cadafc972a841a5f6e5bec076958f67823df180d6",
+      "completed": true,
+      "returnedUnique": 8,
+      "effectiveCalls": 5,
+      "P6": "fail",
+      "effectiveIds": [
+        "item_3",
+        "item_7",
+        "item_10",
+        "item_12",
+        "item_16"
+      ],
+      "rejectedCalls": {
+        "item_2": "技能环境清单发现",
+        "item_4": "已返回完整源码同版重复",
+        "item_19": "同版已通过测试之后的重复语法编译"
+      },
+      "toolCounts": {
+        "command_execution": 4,
+        "file_change": 1
+      },
+      "functionalReview": "完整轨迹17测试通过，真实CLI种子18普通逐边参照误差2.78e-17，拆分前后4.16e-16；含组内负项、零项、400位小量参照、未收敛排除、缩放/重排不变量。最终求解+归因+报告+序列化中位0.559375ms<0.98ms。未额外扩展测试。"
+    }
+  }
+}

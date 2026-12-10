@@ -1,0 +1,12 @@
+{
+  "snapshotSha256": "e3b8ac5ca8abceeee70850af9cebe3f013edda183b003ec8193156fdfd3f3bb1",
+  "files": {
+    ".gitignore": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+    "Makefile": "f73c9894a190106fc7918038e574956e9839eda03bd6b165a894d9a69f0ff54e",
+    "README.md": "1c8d57b42dfb61b2037af12af77c0c26fd692904777ac6ca8b2f85d08f8ff21c",
+    "benchmark.py": "2437961d7752153ae60d368cb26b28e36ce4a6d3d6d44bf5f8e3d8740bb7d34d",
+    "masslab.py": "0d820512eb543d2e6e377707ca3c194569c93841240921420b6f3506d073c812",
+    "native.cpp": "16b08c673ac63db1127e639512614909e928c72a35bf93c143e5bcde92aeb889",
+    "tests/test_pipeline.py": "55993348e93243ce32ded17a6ab7d45a3a08ece542edd74ecaa6b4318cfbf96e"
+  }
+}

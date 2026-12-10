@@ -1,0 +1,25 @@
+python3 -m unittest discover -s tests -v
+test_arrival_order_and_membership_barrier (test_coupled.Coupled) ... ok
+test_cli_manifest_and_restore (test_coupled.Coupled) ... ok
+test_cluster_only_and_empty_holders (test_coupled.Coupled) ... ok
+test_nonunit_nonuniform_mass (test_coupled.Coupled) ... ok
+test_only_target_statistics_return_to_coordinator (test_coupled.Coupled) ... ok
+test_unconverged_and_mass_mismatch_do_not_update (test_coupled.Coupled) ... ok
+test_unequal_continuous_steps (test_coupled.Coupled) ... ok
+test_validation_and_cleanup (test_coupled.Coupled) ... ok
+test_worker_failure_cannot_update (test_coupled.Coupled) ... ok
+test_zero_cost_and_singleton_owners (test_coupled.Coupled) ... ok
+test_analytic (test_pipeline.Pipeline) ... ok
+test_cost_offsets (test_pipeline.Pipeline) ... ok
+test_cut_matrix (test_pipeline.Pipeline) ... ok
+test_gradient (test_pipeline.Pipeline) ... ok
+test_limit (test_pipeline.Pipeline) ... ok
+test_nonfinite_internal_rejected (test_pipeline.Pipeline) ... ok
+test_reject (test_pipeline.Pipeline) ... ok
+test_train_restore (test_pipeline.Pipeline) ... ok
+test_truncated_and_duplicate (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.934s
+
+OK

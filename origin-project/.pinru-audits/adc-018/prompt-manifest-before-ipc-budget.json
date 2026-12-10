@@ -1,0 +1,209 @@
+{
+  "sha256": "7db351ae39594c50eef9ca641c91ef46141a320f84f6429d92e4c5ce2657c822",
+  "tasks": [
+    {
+      "id": "gen-01",
+      "category": "0-1代码生成",
+      "bodySha256": "fce38c8b99a785fcf5e7fb34a538249ff9948efeb65aa8614ea72bd13287d33d",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-01.txt",
+      "budgetReference": {
+        "times_ns": [
+          36875084,
+          37654334,
+          37153458
+        ],
+        "median_ns": 37153458,
+        "result_digest": "bda8e4a52561fbda1b64575b388919b4546f04abc0b0766cbc17ffd5de99f708",
+        "budget_ns": 74306916
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "gen-02",
+      "category": "0-1代码生成",
+      "bodySha256": "509df806d84df7d4432556740de2764c9daf315c7e86f203e967e75f4b2ea5cd",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-02.txt",
+      "budgetReference": {
+        "times_ns": [
+          6917,
+          1709,
+          1417
+        ],
+        "median_ns": 1709,
+        "result_digest": "c060fa2eace907a0c2653fef0bc1167063185cac38e8f9ee569bbb1f8913bba6",
+        "budget_ns": 3418
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "gen-03",
+      "category": "0-1代码生成",
+      "bodySha256": "a57533fa3be23d5dd7ae38f2939546262aedf7ecd1a6d4bcc6436938677b5ac8",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-03.txt",
+      "budgetReference": {
+        "times_ns": [
+          4468292,
+          4490792,
+          4584666
+        ],
+        "median_ns": 4490792,
+        "result_digest": "a7270a6983c43949dc7ee8564b8a4f3558153224fcbe37d9cee84791dcda3074",
+        "budget_ns": 8981584
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "gen-04",
+      "category": "0-1代码生成",
+      "bodySha256": "d3cdf2efc40480d4a94cd654fba0cfa39bac2e49cc9c6201e9f9e7877c8ecefa",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-04.txt",
+      "budgetReference": {
+        "times_ns": [
+          1237500,
+          734875,
+          672541
+        ],
+        "median_ns": 734875,
+        "result_digest": "0aeb4493d2d89dec5f4d6dc999c4a5c6bf999bdb4be4b5184aeb19534662eea9",
+        "budget_ns": 1469750
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "gen-05",
+      "category": "0-1代码生成",
+      "bodySha256": "d2a84fc504866913b892219d79e8eb4f8c05f89a60e113202c398b3bfbd1b52d",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-05.txt",
+      "budgetReference": {
+        "times_ns": [
+          45378583,
+          44975334,
+          45224459
+        ],
+        "median_ns": 45224459,
+        "result_digest": "b972bba9c7d81fed8fe3a1b668c60de6ad6ae83a49a8984a50f55542653b2efe",
+        "budget_ns": 90448918
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "gen-06",
+      "category": "0-1代码生成",
+      "bodySha256": "ae943ed5910ed2fa1f69af4fe346fb38319942d46da1f63f9fe35d415cd1118c",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/gen-06.txt",
+      "budgetReference": {
+        "times_ns": [
+          578833,
+          490625,
+          488208
+        ],
+        "median_ns": 490625,
+        "result_digest": "d9c5c1203bc469f3ea691a44c66dafb53b18de3907cab9d0559db64189fb9c29",
+        "budget_ns": 981250
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "feature-01",
+      "category": "Feature迭代",
+      "bodySha256": "d7f8e74f56ccb7eaa81989cff87797ec983144a2ab0d139040449b5741e801d6",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-01.txt",
+      "budgetReference": {
+        "times_ns": [
+          74631708,
+          73854292,
+          73826042
+        ],
+        "median_ns": 73854292,
+        "result_digest": "2abe6b1fc8224dcd60ed2f54833e80bf7e7833cd964d89eeca2f4eceaf19857d",
+        "budget_ns": 147708584
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature迭代",
+      "bodySha256": "e3c65a09a925f8836c38b9c3982dd64aba0a6c85b3aab69599ca626e88f1c3f3",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-02.txt",
+      "budgetReference": {
+        "times_ns": [
+          523958,
+          424584,
+          425834
+        ],
+        "median_ns": 425834,
+        "result_digest": "4a326f40c9d933295de01826d2af17886dfb70d5f240903568b3d29b640fb137",
+        "budget_ns": 851668
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature迭代",
+      "bodySha256": "519d4a6809cc43e97ba58fb08efb2f12d3ebede524ca281a5773b7f47c2e803c",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-03.txt",
+      "budgetReference": {
+        "times_ns": [
+          823667,
+          513291,
+          533083
+        ],
+        "median_ns": 533083,
+        "result_digest": "13990c6e634db39fb1dccb394d9065a6a38be5fe15f968effdf6722082d2faa3",
+        "budget_ns": 1066166
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature迭代",
+      "bodySha256": "460df743fc5b3888d182c825f5669f6634be24584db6258eb823aa08db9615f6",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-04.txt",
+      "budgetReference": {
+        "times_ns": [
+          9631709,
+          10047958,
+          9861583
+        ],
+        "median_ns": 9861583,
+        "result_digest": "c3c6e86e3e4bd2b1d1256baec2801bb84953b82c651cbe61ba3dc552d62f414b",
+        "budget_ns": 19723166
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature迭代",
+      "bodySha256": "bf34b52943fa02fe4e58bc8a07ff5bf858cb156072ad3fc00e7034f13136db85",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-05.txt",
+      "budgetReference": {
+        "times_ns": [
+          1376042,
+          1288666,
+          1273625
+        ],
+        "median_ns": 1288666,
+        "result_digest": "bd1ca2516075aa602a6a808c7df33f39790058aa01854f814f32bb7a7a1933d1",
+        "budget_ns": 2577332
+      },
+      "qualification": "formatted_pending_qualification"
+    },
+    {
+      "id": "feature-06",
+      "category": "Feature迭代",
+      "bodySha256": "430b9d1473d9723df62cfb6df404ac6eef08851a3542bba5ab24b026ce7a8f43",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-018/drafts/feature-06.txt",
+      "budgetReference": {
+        "times_ns": [
+          493625,
+          487500,
+          486083
+        ],
+        "median_ns": 487500,
+        "result_digest": "539068e79031b9f5f3acfdbcd1f963ee8cea5379fb8d6fbd0c264f9e7c5529be",
+        "budget_ns": 975000
+      },
+      "qualification": "formatted_pending_qualification"
+    }
+  ]
+}

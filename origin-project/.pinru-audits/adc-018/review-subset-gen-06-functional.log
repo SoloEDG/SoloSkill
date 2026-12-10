@@ -1,0 +1,28 @@
+python3 -m unittest discover -s tests -v
+test_analytic (test_pipeline.Pipeline) ... ok
+test_cost_offsets (test_pipeline.Pipeline) ... ok
+test_cut_matrix (test_pipeline.Pipeline) ... ok
+test_gradient (test_pipeline.Pipeline) ... ok
+test_limit (test_pipeline.Pipeline) ... ok
+test_nonfinite_internal_rejected (test_pipeline.Pipeline) ... ok
+test_reject (test_pipeline.Pipeline) ... ok
+test_train_restore (test_pipeline.Pipeline) ... ok
+test_truncated_and_duplicate (test_pipeline.Pipeline) ... ok
+test_cli_and_chunked_labels (test_transfer.CategoryTransfer) ... ok
+test_distributed_labels_split_and_scale (test_transfer.CategoryTransfer) ... ok
+test_edge_mass_not_source_vote (test_transfer.CategoryTransfer) ... ok
+test_independent_distributed_reference (test_transfer.CategoryTransfer) ... ok
+test_invalid_labels_and_edges (test_transfer.CategoryTransfer) ... ok
+test_matching_and_training_ignore_target_labels (test_transfer.CategoryTransfer) ... ok
+test_no_support_is_not_silently_excluded (test_transfer.CategoryTransfer) ... ok
+test_rename_split_and_rescale_invariants (test_transfer.CategoryTransfer) ... ok
+test_report_weights_across_records (test_transfer.CategoryTransfer) ... ok
+test_soft_target_and_missing_target (test_transfer.CategoryTransfer) ... ok
+test_solver_underflow_retains_log_support (test_transfer.CategoryTransfer) ... ok
+test_tiny_support_without_clipping_or_underflow (test_transfer.CategoryTransfer) ... ok
+test_unavailable_unknown_and_unsupported (test_transfer.CategoryTransfer) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.166s
+
+OK

@@ -1,0 +1,159 @@
+{
+  "gen-01": {
+    "unequal_plan": [
+      [
+        0.6521025554290976,
+        0.0008298877539791355
+      ],
+      [
+        0.0008298877539791355,
+        0.6521025554290976
+      ]
+    ],
+    "normalized_balanced_plan": [
+      [
+        0.4910068950189542,
+        0.008993104981045781
+      ],
+      [
+        0.008993104981045781,
+        0.4910068950189542
+      ]
+    ],
+    "judgment": "mass normalization changes objective, require explicit KL and stationarity"
+  },
+  "gen-02": {
+    "cycle_rejected": true,
+    "reference_scope": "two-leaf full expression only, streaming resolution remains unverified"
+  },
+  "gen-03": {
+    "arithmetic": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.06666666666666667,
+      0.06666666666666667,
+      0.06666666666666667,
+      0.06666666666666667,
+      0.06666666666666667,
+      0.06666666666666667
+    ],
+    "joint_center": [
+      0.07759069884022415,
+      0.0884372770108207,
+      0.09425954411774719,
+      0.0966515113450011,
+      0.09643703813686004,
+      0.09391442412236044,
+      0.0889405889587526,
+      0.0842745106014766,
+      0.07955360409540566,
+      0.07423967340795044,
+      0.06752953805592608,
+      0.058171591307474964
+    ],
+    "maximum_difference": 0.022409301159775852
+  },
+  "gen-04": {
+    "global_gradient": 0.14675083244314763,
+    "independent_local_average": 0.15345307224136068,
+    "absolute_bias": 0.00670223979821305
+  },
+  "gen-05": {
+    "masses_source": [
+      0.6,
+      0.4
+    ],
+    "masses_target": [
+      0.5,
+      0.5
+    ],
+    "edges": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "witness_source": [
+      0
+    ],
+    "reachable_target": [
+      0
+    ],
+    "demand": 0.6,
+    "supply": 0.5,
+    "judgment": "no isolated vertex yet globally infeasible"
+  },
+  "gen-06": {
+    "sum_per_target": [
+      0.9999999999999998,
+      1.0000000000000002,
+      0.9999999999999993
+    ],
+    "judgment": "target reception is probability denominator, unlabelled mass cannot be silently renormalized away"
+  },
+  "feature-01": {
+    "plan": [
+      [
+        0.34955514430792145,
+        0.00044485569207847533
+      ],
+      [
+        0.00044485569207847533,
+        0.34955514430792145
+      ]
+    ],
+    "total": 0.6999999999999998,
+    "judgment": "capacity upper bounds and exact matched mass coexist"
+  },
+  "feature-02": {
+    "duplicate_ref": [
+      [
+        3.0
+      ]
+    ],
+    "judgment": "linear duplicate accumulation versus overwrite must be differentiated; incremental symmetric parsing not verified"
+  },
+  "feature-03": {
+    "quoted_identity": [
+      [
+        "a,b"
+      ],
+      [
+        [
+          1.0
+        ]
+      ]
+    ],
+    "judgment": "complete-record CSV reference, cut/truncation normal integration remains pending"
+  },
+  "feature-04": {
+    "dense_reference_residual": 2.5328315833572645e-11,
+    "judgment": "full dense numerical envelope measured, lazy consumer resource profile still pending"
+  },
+  "feature-05": {
+    "self_gradient": 0.07108951861576171,
+    "debiased": {
+      "value": 0.0,
+      "gradient": 0.0
+    },
+    "judgment": "correcting displayed value only retains a spurious learning signal"
+  },
+  "feature-06": {
+    "before": 0.033715324401618105,
+    "after_split": 0.03371532440161823,
+    "difference": 1.249000902703301e-16,
+    "judgment": "raw entropy changes under atom splitting, joint-to-marginal dependence preserves interpretation"
+  }
+}

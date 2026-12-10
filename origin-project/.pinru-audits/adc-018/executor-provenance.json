@@ -1,0 +1,11 @@
+{
+  "observedAt": "2026-12-10T13:59:11.780046+08:00",
+  "configurationObservedDuringRun": {
+    "model": "gpt-6.1-sol",
+    "model_reasoning_effort": "high",
+    "model_provider": "cc-switch-official"
+  },
+  "executor": "codex exec --json --ephemeral --sandbox workspace-write",
+  "explicitModelOverride": false,
+  "scope": "local configured model identity; raw per-run launch and thread ID retained in meta/trace"
+}

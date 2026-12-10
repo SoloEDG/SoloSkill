@@ -1,0 +1,26 @@
+python3 -m unittest discover -s tests -v
+test_analytic (test_pipeline.Pipeline) ... ok
+test_cost_offsets (test_pipeline.Pipeline) ... ok
+test_cut_matrix (test_pipeline.Pipeline) ... ok
+test_gradient (test_pipeline.Pipeline) ... ok
+test_limit (test_pipeline.Pipeline) ... ok
+test_nonfinite_internal_rejected (test_pipeline.Pipeline) ... ok
+test_reject (test_pipeline.Pipeline) ... ok
+test_train_restore (test_pipeline.Pipeline) ... ok
+test_truncated_and_duplicate (test_pipeline.Pipeline) ... ok
+test_cli_normal_chain_and_invalid_input (test_tables.Tables) ... ok
+test_each_side_failure_blocks_pair (test_tables.Tables) ... ok
+test_every_byte_cut (test_tables.Tables) ... ok
+test_explicit_json_reference (test_tables.Tables) ... ok
+test_failed_reader_and_unequal_mass (test_tables.Tables) ... ok
+test_independent_column_names (test_tables.Tables) ... ok
+test_interleaved_single_bytes_and_final_gate (test_tables.Tables) ... ok
+test_invalid_tables (test_tables.Tables) ... ok
+test_permutations_preserve_identity_and_update (test_tables.Tables) ... ok
+test_quoted_fields_exhaustive (test_tables.Tables) ... ok
+test_zero_and_empty_identity_preservation (test_tables.Tables) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.686s
+
+OK

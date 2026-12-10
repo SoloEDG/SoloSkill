@@ -1,0 +1,15 @@
+gen-01 pending fail 7 completed
+gen-02 fail fail 11 completed
+gen-03 pending fail 7 completed
+gen-04 pending fail 10 completed
+gen-05 pending fail 10 completed
+gen-06 fail fail 7 completed
+feature-01 pass fail 11 completed
+feature-02 fail fail 16 completed
+feature-03 fail fail 10 completed
+feature-04 fail fail 8 completed
+feature-05 fail fail 9 completed
+feature-06 fail fail 5 completed
+Verified 6+6 final bodies; one frozen baseline; 12 exact-hash completed independent P6 audits.
+P5 pass/fail/pending = 1/7/4; P6 pass = 0; TXT additions = 0.
+Project bank projects/events = 13/20; all historical bytes preserved.

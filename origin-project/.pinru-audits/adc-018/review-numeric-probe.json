@@ -1,0 +1,28 @@
+{
+  "feature-05": {
+    "times_ns": [
+      1889667,
+      1339334,
+      1295708
+    ],
+    "median_ns": 1339334,
+    "result": {
+      "value": 0.006587753765743054,
+      "gradient": 0.01350549701781148
+    }
+  },
+  "feature-04": {
+    "times_ns": [
+      11831000,
+      11881417,
+      11853459
+    ],
+    "median_ns": 11853459,
+    "result": "128x2 barycenters"
+  },
+  "debiased_identity": {
+    "value": 0.0,
+    "gradient": 0.0
+  },
+  "debiased_gradient_error": 2.0802673646180825e-10
+}

@@ -1,0 +1,48 @@
+python3 -m unittest discover -s tests -v
+test_analytic (test_pipeline.Pipeline) ... ok
+test_cost_offsets (test_pipeline.Pipeline) ... ok
+test_cut_matrix (test_pipeline.Pipeline) ... ok
+test_gradient (test_pipeline.Pipeline) ... ok
+test_limit (test_pipeline.Pipeline) ... ok
+test_nonfinite_internal_rejected (test_pipeline.Pipeline) ... ok
+test_reject (test_pipeline.Pipeline) ... ok
+test_train_restore (test_pipeline.Pipeline) ... ok
+test_truncated_and_duplicate (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.056s
+
+OK
+python3 benchmark.py
+{
+  "shape": [
+    128,
+    96
+  ],
+  "times_ns": [
+    10167833,
+    9879416,
+    9748209,
+    9778334,
+    9830750
+  ],
+  "median_ns": 9830750,
+  "residual": 2.5328315833572645e-11,
+  "converged": true,
+  "rss_bytes": 19087360,
+  "multiprocess_exact": true
+}
+mkdir -p build
+c++ -O1 -g -std=c++20 -fsanitize=address,undefined -fPIC -shared native.cpp -o build/libmass-sanitize.dylib
+ASAN_OPTIONS=detect_leaks=0 DYLD_INSERT_LIBRARIES=/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib MASSLAB_LIB=build/libmass-sanitize.dylib python3.11 -m unittest discover -s tests -v -k analytic -k cost_offsets -k limit -k reject -k gradient
+test_analytic (test_pipeline.Pipeline.test_analytic) ... ok
+test_cost_offsets (test_pipeline.Pipeline.test_cost_offsets) ... ok
+test_gradient (test_pipeline.Pipeline.test_gradient) ... ok
+test_limit (test_pipeline.Pipeline.test_limit) ... ok
+test_nonfinite_internal_rejected (test_pipeline.Pipeline.test_nonfinite_internal_rejected) ... ok
+test_reject (test_pipeline.Pipeline.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.372s
+
+OK

@@ -1,0 +1,28 @@
+python3 -m unittest discover -s tests -v
+test_complete_problem_only_and_mixed_dense (test_hierarchy.Hierarchy) ... ok
+test_empty_and_zero_shares (test_hierarchy.Hierarchy) ... ok
+test_every_utf8_split (test_hierarchy.Hierarchy) ... ok
+test_forward_reference_preserves_problem_order (test_hierarchy.Hierarchy) ... ok
+test_graph_errors_even_zero_or_unused (test_hierarchy.Hierarchy) ... ok
+test_limits (test_hierarchy.Hierarchy) ... ok
+test_normal_cli_and_atomic_training (test_hierarchy.Hierarchy) ... ok
+test_reference_contributions_and_explicit_identity (test_hierarchy.Hierarchy) ... ok
+test_relative_scale_invariance (test_hierarchy.Hierarchy) ... ok
+test_truncated_nested_declaration_never_published (test_hierarchy.Hierarchy) ... ok
+test_truncated_nested_problem_never_published (test_hierarchy.Hierarchy) ... ok
+test_two_levels_and_training (test_hierarchy.Hierarchy) ... ok
+test_validation (test_hierarchy.Hierarchy) ... ok
+test_analytic (test_pipeline.Pipeline) ... ok
+test_cost_offsets (test_pipeline.Pipeline) ... ok
+test_cut_matrix (test_pipeline.Pipeline) ... ok
+test_gradient (test_pipeline.Pipeline) ... ok
+test_limit (test_pipeline.Pipeline) ... ok
+test_nonfinite_internal_rejected (test_pipeline.Pipeline) ... ok
+test_reject (test_pipeline.Pipeline) ... ok
+test_train_restore (test_pipeline.Pipeline) ... ok
+test_truncated_and_duplicate (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.659s
+
+OK

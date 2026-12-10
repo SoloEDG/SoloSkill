@@ -1,0 +1,103 @@
+{
+  "baseline_unequal": {
+    "result": null,
+    "error": "invalid or unrepresentable transport problem"
+  },
+  "baseline_sparse": {
+    "result": null,
+    "error": "nonfinite cost"
+  },
+  "baseline_hierarchy": {
+    "result": null,
+    "error": "byte 0: record fields must be id,x,y,a,b,epsilon"
+  },
+  "baseline_coordinates": {
+    "result": null,
+    "error": "byte 0: Expecting value: line 1 column 1 (char 0)"
+  },
+  "baseline_csv": {
+    "result": null,
+    "error": "byte 0: Expecting value: line 1 column 1 (char 0)"
+  },
+  "baseline_outputs": [
+    "plan",
+    "value",
+    "source_potential",
+    "target_potential",
+    "converged",
+    "iterations",
+    "residual",
+    "gradient",
+    "id"
+  ],
+  "pairwise_same_measure": -0.8659185279943657,
+  "debiased_same_measure": {
+    "value": 0.0,
+    "gradient": 0.0
+  },
+  "relaxed_unequal": [
+    [
+      0.6521025554290976,
+      0.0008298877539791355
+    ],
+    [
+      0.0008298877539791355,
+      0.6521025554290976
+    ]
+  ],
+  "partial": [
+    [
+      0.34955514430792145,
+      0.00044485569207847533
+    ],
+    [
+      0.00044485569207847533,
+      0.34955514430792145
+    ]
+  ],
+  "sparse_feasible": [
+    [
+      0.5,
+      0.0
+    ],
+    [
+      0.0,
+      0.5
+    ]
+  ],
+  "label_target_sums": [
+    1.0,
+    1.0
+  ],
+  "information_split": [
+    0.008332773123875236,
+    0.00833277312387523
+  ],
+  "raw_entropy_split": [
+    1.78342669610418,
+    2.0144757562904676
+  ],
+  "global_vs_local": [
+    -0.8894126900128854,
+    -0.6024902353326713
+  ],
+  "cycle": {
+    "result": null,
+    "error": "cycle"
+  },
+  "duplicate_coordinate": [
+    [
+      3.0
+    ]
+  ],
+  "quoted_csv": [
+    [
+      "a,b"
+    ],
+    [
+      [
+        1.0
+      ]
+    ]
+  ]
+}
