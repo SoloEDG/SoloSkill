@@ -1,0 +1,3 @@
+{"status": "reserved", "seq": 21, "revision": 1, "shaBefore": "82628b4e27543373fb8705bb55969d57635d3576b8f10a9691b6fcd5c49faede", "shaAfter": "315716299391785811e60a344140e3e30c356b6fbe1170c8cf51964a097bddab"}
+{"status": "building", "seq": 22, "revision": 2, "shaBefore": "315716299391785811e60a344140e3e30c356b6fbe1170c8cf51964a097bddab", "shaAfter": "bcbf80b08daf9518d98c933388d68af0683d2097e5a13304772f5b7a5f451042"}
+{"status": "baseline_ready", "seq": 23, "revision": 3, "shaBefore": "bcbf80b08daf9518d98c933388d68af0683d2097e5a13304772f5b7a5f451042", "shaAfter": "089b304038b395f94cceddf97e0d6f0679ac877e2364cdf016e59def9efa16d0"}

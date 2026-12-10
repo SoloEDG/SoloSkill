@@ -1,0 +1,73 @@
+{
+  "before": "62ddcadb47ae56c0eb8ce4a084224b4a6dd133846f18975734356e7872a0bf64",
+  "after": "a063140eb7532fc1e1fce3ed0405ac5a8650a70c8e4aeffc3143caf4f45ee4df",
+  "projects": 15,
+  "events": 26,
+  "event": {
+    "topicId": "adc-020-competing-risk-survival-learning",
+    "projectId": "adc-020",
+    "name": "竞争风险生存训练台",
+    "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-020",
+    "domain": "AI Infra 与底层算法",
+    "subdirections": [
+      "分布式训练数值一致性与训练状态弹性迁移",
+      "无提示统计不变量排障",
+      "流式 Parser 任意切分状态机"
+    ],
+    "stack": "Python 3.9 标准库，macOS ARM64 CPU",
+    "purpose": "按延迟入组及右删失的风险暴露学习互斥事件发生强度，联合预测无事件生存和各事件累计发生概率",
+    "inputs": [
+      "入组时间、退出时间、事件类型、观察权重",
+      "时间分段及各风险的对数强度"
+    ],
+    "outputs": [
+      "条件似然与梯度、训练状态",
+      "生存与各事件的累计概率、暴露诊断"
+    ],
+    "workflow": [
+      "字节记录接纳",
+      "观察验证及队列发布",
+      "编译暴露区间",
+      "似然训练",
+      "联合风险预测及校准"
+    ],
+    "capabilities": [
+      "增量记录解析",
+      "版本化队列接纳",
+      "时间暴露编译",
+      "生存似然数值核",
+      "多进程训练",
+      "竞争事件概率预测",
+      "风险暴露诊断",
+      "模型检查点"
+    ],
+    "contracts": [
+      "竞争事件互斥且共享同一生存质量",
+      "入组之前不计暴露",
+      "删失只终止观察不构成事件",
+      "分片结果与统一观察口径绑定"
+    ],
+    "sources": [
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/capacity.md",
+      "https://lifelines.readthedocs.io/en/latest/fitters/univariate/PiecewiseExponentialFitter.html",
+      "https://lifelines.readthedocs.io/en/latest/fitters/univariate/AalenJohansenFitter.html"
+    ],
+    "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020",
+    "relatedTopicIds": [],
+    "dedup": {
+      "sha256": "089b304038b395f94cceddf97e0d6f0679ac877e2364cdf016e59def9efa16d0",
+      "coveredThrough": 23,
+      "closest": [
+        "adc-016-delayed-feedback-training-replay",
+        "adc-019-gaussian-posterior-learning",
+        "adc-017-monotone-alignment-training"
+      ],
+      "conclusion": "风险暴露/删失及竞争事件联合概率；非时点特征关联、参数后验或符号路径对齐。全库23事件14身份已核对，独立初审同意项目级不同；逐题不继承。"
+    },
+    "seq": 26,
+    "revision": 3,
+    "status": "baseline_ready",
+    "reason": "冻结快照项目级运行验证完成；题集仍未合格",
+    "updatedAt": "2026-12-10T22:06:42.303333+08:00"
+  }
+}

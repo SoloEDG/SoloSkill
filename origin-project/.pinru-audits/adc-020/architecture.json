@@ -1,0 +1,66 @@
+[
+  {
+    "module": "observations",
+    "interface": "parse / Cohort.publish / snapshot",
+    "responsibility": "完整观察验证与修订批次发布",
+    "stateOwnership": "Cohort私有版本集合；返回不可变Observation",
+    "dependencies": "无；stream发布，timeline消费",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  },
+  {
+    "module": "stream",
+    "interface": "RecordStream.feed / finish",
+    "responsibility": "任意字节切分UTF8 NDJSON与长度/截断失败边界",
+    "stateOwnership": "尚未完成记录及closed/failed",
+    "dependencies": "observations",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  },
+  {
+    "module": "timeline",
+    "interface": "Grid.duration / compile",
+    "responsibility": "真实时间暴露、事件分段归属",
+    "stateOwnership": "不可变时间网格；返回编译观察",
+    "dependencies": "观察只读",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  },
+  {
+    "module": "objective",
+    "interface": "evaluate",
+    "responsibility": "条件竞争风险似然、梯度、权重和身份贡献",
+    "stateOwnership": "无可变全局状态；Contribution不可变",
+    "dependencies": "timeline编译观察",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  },
+  {
+    "module": "training",
+    "interface": "State / train_step",
+    "responsibility": "真实进程分派、数值汇合、动量单步发布",
+    "stateOwnership": "父进程持有不可变State；worker只读副本",
+    "dependencies": "timeline,objective",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  },
+  {
+    "module": "prediction",
+    "interface": "predict",
+    "responsibility": "条件起点的联合竞争原因概率",
+    "stateOwnership": "只读模型，独立返回概率",
+    "dependencies": "State,Grid",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  },
+  {
+    "module": "diagnostics",
+    "interface": "exposure_report",
+    "responsibility": "加权暴露、事件计数及分段MLE",
+    "stateOwnership": "只读观察与网格；返回诊断",
+    "dependencies": "timeline",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  },
+  {
+    "module": "checkpoint",
+    "interface": "save / load",
+    "responsibility": "训练状态与网格完整性及语义一致恢复",
+    "stateOwnership": "原子文件内容；恢复出新State/Grid",
+    "dependencies": "training.State,timeline.Grid",
+    "e2eLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/baseline-final-demo.log"
+  }
+]

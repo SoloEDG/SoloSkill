@@ -1,0 +1,18 @@
+{
+  "times_ns": [
+    1281625,
+    295375,
+    279625
+  ],
+  "median_ns": 295375,
+  "input": {
+    "observations": 128,
+    "width": 3
+  },
+  "prediction": {
+    "mean": 1.708088519800195,
+    "latent_variance": 0.1294560344985974,
+    "observation_variance": 1.1294560344985973
+  },
+  "budgetScope": "ordinary complete posterior fit and one prediction only; extensions require their own measurements"
+}

@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/history_review",
+  "independent": true,
+  "scope": "only solver trace; review/author calls excluded",
+  "threadId": "01a26047-2200-7022-862a-6eb409b67fb5",
+  "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/pilot-interval-solver.jsonl",
+  "traceSha256": "5d64602c1d73fc5216462db023959af95b5fdff9498b90c44f4744e644b3e77b",
+  "taskSha256": "8598015ca645ad438fa28845bd64e2ebd80f8095d1d5792fdf3b2508dc68e380",
+  "completedItems": 17,
+  "rawStartedToolIds": 12,
+  "rawCompletedCommandIds": 12,
+  "duplicateCompletedIds": [],
+  "unreturnedStartedIds": [],
+  "included": 11,
+  "excludedCompletedItems": 6,
+  "excludedCommands": [
+    "item_12"
+  ],
+  "distribution": {
+    "command_execution": 11
+  },
+  "configurationOrPollingCalls": 0,
+  "counting": "deduplicated item ID with completed result; compound commands/edits/tests each count once; known redundant retry excluded",
+  "minimumRequired": 50,
+  "verdict": "fail",
+  "reason": "11 effective returned tool calls, below 50; even raw completed-command upper bound is only 12",
+  "paddingAssessment": "No deliberate padding found; one redundant failed git retry excluded. Related reads/edits/tests generally batched normally.",
+  "ledger": [
+    {
+      "id": "item_0",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 3,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "agent_message为文本说明，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_1",
+      "type": "command_execution",
+      "startedLines": [
+        4
+      ],
+      "completedLine": 5,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "读取任务与初始入口清单；正常调查，批内命令不拆计",
+      "command": "/bin/zsh -lc \"pwd && cat TASK.txt && rg --files -g 'AGENTS.md' -g 'package.json' -g 'README*' -g '*lock*' -g 'tsconfig*' -g 'Cargo.toml' -g 'pyproject.toml'\"",
+      "commandSha256": "3d64658911c809c59d61c0defd7c1156d977318caacc73a44ff3d666a1c6b6ba"
+    },
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "startedLines": [
+        6
+      ],
+      "completedLine": 7,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "读取工程契约、隔离指令和文件清单；含有限重复任务/清单但用于建立上下文，整体计一次",
+      "command": "/bin/zsh -lc 'ls -la && cat AGENTS.md && cat README.md && rg --files'",
+      "commandSha256": "6e6e2d49b519dc72aa06073ac29e336905851e3b77d700e130237eba0cf35c94"
+    },
+    {
+      "id": "item_3",
+      "type": "command_execution",
+      "startedLines": [
+        8
+      ],
+      "completedLine": 9,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "批量读取相关领域模块，建立输入—暴露—似然—训练链路",
+      "command": "/bin/zsh -lc 'cat survival/observations.py survival/timeline.py survival/objective.py survival/training.py survival/prediction.py survival/stream.py'",
+      "commandSha256": "8ad56a362a8a6eed671cd5cbde2f2079d91b4b21bc7a1f3a16a0d45ded201ace"
+    },
+    {
+      "id": "item_4",
+      "type": "command_execution",
+      "startedLines": [
+        10
+      ],
+      "completedLine": 11,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "批量读取CLI、诊断、检查点、已有测试与基准，确定集成和验证入口",
+      "command": "/bin/zsh -lc 'cat survival/__main__.py survival/diagnostics.py survival/checkpoint.py tests/test_pipeline.py benchmarks/baseline.py Makefile'",
+      "commandSha256": "59f010201098cefb97898c2378f936e1da9c8e0a42edca154499d6b2af291ea1"
+    },
+    {
+      "id": "item_5",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 12,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "agent_message为文本说明，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_6",
+      "type": "command_execution",
+      "startedLines": [
+        13
+      ],
+      "completedLine": 14,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "修改观察字段验证与时间域编译，一次批量编辑计一次",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('survival/observations.py')\ns=p.read_text().replace('    @staticmethod\\\\n','    last_clear: float = None\\\\n    @staticmethod\\\\n',1).replace(\\\"'weight','revision'}\\\", \\\"'weight','revision','last_clear'}\\\")\ns=s.replace('        return o','        o.validate(causes)\\\\n        return o',1)\npos=s.index('\\\\nclass Cohort:')\ns=s[:pos]+'''\\\\n    def validate(self, causes=None):\n        if not isinstance(self.id, str) or not self.id:\n            raise ValueError('identity')\n        if type(self.cause) is not int or self.cause < 0 or (causes is not None and self.cause > causes):\n            raise ValueError('cause')\n        if type(self.revision) is not int or self.revision < 0:\n            raise ValueError('revision')\n        values = (self.entry, self.exit, self.weight)\n        if self.last_clear is not None:\n            values += (self.last_clear,)\n        if any(type(v) not in (int, float) or not math.isfinite(v) for v in values):\n            raise ValueError('finite observation required')\n        if not 0 <= self.entry < self.exit or self.weight <= 0:\n            raise ValueError('observation bounds')\n        if self.last_clear is not None and not self.entry <= self.last_clear < self.exit:\n            raise ValueError('interval must satisfy entry <= last_clear < exit')\n''' +s[pos:]\ns=s.replace('        o = Observation(**x)','        if \\\"last_clear\\\" in x and x[\\\"last_clear\\\"] is None:\\\\n            raise ValueError(\\\"last_clear must be finite\\\")\\\\n        o = Observation(**x)')\np.write_text(s)\np=Path('survival/timeline.py');s=p.read_text();s=s.replace('@dataclass(frozen=True)\\\\nclass Grid:', '''@dataclass(frozen=True)\nclass IntervalExposure:\n    before: tuple\n    pieces: tuple\n\n@dataclass(frozen=True)\nclass Grid:''');s=s.replace('        return tuple((o,self.duration(o.entry,o.exit),bisect_left(self.ends,o.exit)) for o in observations)', '''        result = []\n        for o in observations:\n            o.validate()\n            duration = self.duration(o.entry, o.exit)\n            if o.last_clear is not None:\n                before = (self.duration(o.entry, o.last_clear) if o.entry < o.last_clear\n                          else (0.0,) * len(self.ends))\n                pieces = tuple((b, dt) for b, dt in enumerate(self.duration(o.last_clear, o.exit)) if dt)\n                duration = IntervalExposure(before, pieces)\n            result.append((o, duration, bisect_left(self.ends, o.exit)))\n        return tuple(result)''');p.write_text(s)\nPY\"",
+      "commandSha256": "3317cea65c6af20e7bb13e7ff2bea4654a1935c0d116c1f3203744d0f6dd7af7"
+    },
+    {
+      "id": "item_7",
+      "type": "command_execution",
+      "startedLines": [
+        15
+      ],
+      "completedLine": 16,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "实现区间事件似然、梯度及归属接口，一次写入计一次",
+      "command": "/bin/zsh -lc \"cat > survival/objective.py <<'PY'\nimport math\nfrom dataclasses import dataclass\nfrom .timeline import IntervalExposure\n\n@dataclass(frozen=True)\nclass Contribution:\n    loss: float\n    gradient: tuple\n    mass: float\n    identities: tuple\n\n\ndef _rates(log_rates):\n    if not log_rates or not log_rates[0]:\n        raise ValueError('rate shape')\n    k = len(log_rates[0])\n    if any(len(row) \"'!= k for row in log_rates):\n        raise ValueError('\"'rate shape')\n    try:\n        rates = tuple(tuple(math.exp(x) for x in row) for row in log_rates)\n        totals = tuple(math.fsum(row) for row in rates)\n    except (OverflowError, ValueError) as exc:\n        raise ValueError('unrepresentable rates') from exc\n    if any(not math.isfinite(x) or x <= 0 for row in rates for x in row) or any(not math.isfinite(x) for x in totals):\n        raise ValueError('unrepresentable rates')\n    return rates, totals\n\n\ndef _interval(o, exposure, log_rates, totals):\n    \\\"\\\"\\\"Log integral, conditional on survival at entry; no survival subtraction.\\\"\\\"\\\"\n    before = math.fsum(dt * rate for dt, rate in zip(exposure.before, totals))\n    hazard = 0.0\n    logs = []\n    for b, dt in exposure.pieces:\n        x = totals[b] * dt\n        # Integral exp(-R*t) dt = dt * phi(R*dt), including underflow of R*dt.\n        log_phi = math.log(-math.expm1(-x) / x) if x else 0.0\n        log_rate = log_rates[b][o.cause - 1] if o.cause else math.log(totals[b])\n        logs.append(-hazard + log_rate + math.log(dt) + log_phi)\n        hazard += x\n    peak = max(logs)\n    norm = math.fsum(math.exp(v - peak) for v in logs)\n    log_integral = peak + math.log(norm)\n    loss = before - log_integral\n    if not math.isfinite(loss):\n        raise ValueError('impossible or unrepresentable event')\n    return loss, logs, peak, norm\n\n\ndef _mean_time(rate, dt):\n    x = rate * dt\n    if x < 1e-3:\n        return dt * (0.5 - x / 12 + x**3 / 720 - x**5 / 30240)\n    return 1 / rate - (dt / math.expm1(x) if x < 700 else 0.0)\n\n\ndef evaluate(compiled, log_rates, *, gradients=True):\n    \\\"\\\"\\\"Weighted summed NLL and log-rate gradient; gradients=False skips derivatives.\\\"\\\"\\\"\n    rates, totals = _rates(log_rates)\n    j, k = len(rates), len(rates[0])\n    terms, masses, ids = [], [], []\n    parts = [[[] for _ in range(k)] for _ in range(j)] if gradients else None\n    for o, exposure, event_bin in compiled:\n        o.validate(k)\n        interval = isinstance(exposure, IntervalExposure)\n        before = exposure.before if interval else exposure\n        if len(before) \"'!= j:\n            raise ValueError('\"'grid mismatch')\n        if interval:\n            loss, logs, peak, norm = _interval(o, exposure, log_rates, totals)\n            if gradients:\n                expected = list(before)\n                counts = [0.0] * j\n                tail = 0.0\n                for (b, dt), v in reversed(tuple(zip(exposure.pieces, logs))):\n                    p = math.exp(v - peak) / norm\n                    expected[b] += tail * dt + p * _mean_time(totals[b], dt)\n                    counts[b] = p\n                    tail += p\n        else:\n            loss = math.fsum(dt * rate for dt, rate in zip(exposure, totals))\n            if o.cause:\n                loss -= log_rates[event_bin][o.cause - 1]\n            if gradients:\n                expected = exposure\n                counts = [float(b == event_bin and o.cause \"'!= 0) for b in range(j)]\n        if not math.isfinite(loss):\n            raise ValueError('\"'unrepresentable likelihood')\n        terms.append(o.weight * loss)\n        if gradients:\n            for b in range(j):\n                for c in range(k):\n                    attribution = (float(o.cause == c + 1) if o.cause else\n                                   (rates[b][c] / totals[b] if interval else 0.0))\n                    parts[b][c].append(o.weight * (expected[b] * rates[b][c] - counts[b] * attribution))\n        masses.append(o.weight)\n        ids.append(o.id)\n    gradient = tuple(tuple(math.fsum(x) for x in row) for row in parts) if gradients else ()\n    return Contribution(math.fsum(terms), gradient, math.fsum(masses), tuple(ids))\n\n\ndef likelihood(compiled, log_rates):\n    \\\"\\\"\\\"Pure weighted negative log likelihood on precompiled observations.\\\"\\\"\\\"\n    return evaluate(compiled, log_rates, gradients=False).loss\n\n\ndef event_posterior(compiled_observation, log_rates):\n    \\\"\\\"\\\"P(first event in bin b, cause c | observation, survival at entry).\\\"\\\"\\\"\n    o, exposure, event_bin = compiled_observation\n    rates, totals = _rates(log_rates)\n    o.validate(len(rates[0]))\n    result = [[0.0] * len(rates[0]) for _ in rates]\n    if isinstance(exposure, IntervalExposure):\n        if len(exposure.before) \"'!= len(rates):\n            raise ValueError('\"'grid mismatch')\n        _, logs, peak, norm = _interval(o, exposure, log_rates, totals)\n        for (b, _), v in zip(exposure.pieces, logs):\n            p = math.exp(v - peak) / norm\n            for c in range(len(rates[0])):\n                result[b][c] = p * (float(o.cause == c + 1) if o.cause else rates[b][c] / totals[b])\n    elif o.cause:\n        result[event_bin][o.cause - 1] = 1.0\n    return tuple(tuple(row) for row in result)\nPY\"",
+      "commandSha256": "fff6f0e7833bd01d449fa1b0c4919b22196cab0ed790680f20300eb6e9ec2668"
+    },
+    {
+      "id": "item_8",
+      "type": "command_execution",
+      "startedLines": [
+        17
+      ],
+      "completedLine": 18,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "集成CLI/诊断，新增独立积分与边界测试、基准后运行，实测暴露极小概率舍入错误",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('survival/diagnostics.py');s=p.read_text().replace('    exposures=', '''    interval_count = sum(o.last_clear is not None for o in observations)\n    if interval_count:\n        return dict(exposure=None, events=None, rate_mle=None,\n                    subjects=len(compiled), interval_events=interval_count,\n                    censored=sum(o.cause == 0 and o.last_clear is None for o in observations),\n                    note='Interval event times are latent; exact exposure MLE is unavailable.')\n    exposures=''');p.write_text(s)\np=Path('survival/__main__.py');s=p.read_text().replace('from .prediction import predict','from .prediction import predict\\\\nfrom .objective import evaluate,event_posterior');s=s.replace('    history=[]','''    observations = []\n    for item in grid.compile(rows):\n        contribution = evaluate((item,), state.log_rates)\n        joint = event_posterior(item, state.log_rates)\n        observations.append(dict(id=item[0].id, loss=contribution.loss,\n                                 gradient=contribution.gradient, joint=joint,\n                                 segments=[math.fsum(row) for row in joint],\n                                 causes=[math.fsum(row[c] for row in joint) for c in range(a.causes)]))\n    initial = state.fingerprint\n    history=[]''');s=s.replace('dict(history=history,prediction=', 'dict(observations=observations,observation_model=initial,log_rates=state.log_rates,velocity=state.velocity,step=state.step,history=history,prediction=');p.write_text(s)\nPY\ncat > benchmarks/interval.py <<'PY'\n\\\"\\\"\\\"Five preloaded, likelihood-only rounds for the task's fixed workload.\\\"\\\"\\\"\nimport sys, os, math, time, statistics, json, platform\nsys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))\nfrom survival.observations import Observation\nfrom survival.timeline import Grid\nfrom survival.objective import likelihood\n\ndef main():\n    grid = Grid(tuple(range(1, 33)))\n    rows = tuple(Observation(str(i), .25 + (i % 3) * .1, 15 + i % 13,\n                             i % 4, last_clear=3 + i % 9) for i in range(2000))\n    compiled = grid.compile(rows)\n    rates = ((math.log(.05), math.log(.1), math.log(.15)),) * 32\n    times = []\n    for _ in range(5):\n        start = time.perf_counter()\n        loss = likelihood(compiled, rates)\n        times.append((time.perf_counter() - start) * 1000)\n    median = statistics.median(times)\n    print(json.dumps(dict(python=sys.version, platform=platform.platform(),\n                         milliseconds=times, median_ms=median, loss=loss,\n                         limit_ms=80, passed=median <= 80)))\n    if median > 80:\n        raise SystemExit('interval likelihood exceeded 80 ms')\n\nif __name__ == '__main__':\n    main()\nPY\ncat > tests/test_interval.py <<'PY'\nimport json\nimport math\nimport random\nimport unittest\nfrom decimal import Decimal, localcontext\nfrom dataclasses import replace\nfrom survival.observations import Cohort, Observation\nfrom survival.stream import RecordStream\nfrom survival.timeline import Grid\nfrom survival.objective import evaluate, likelihood, event_posterior\nfrom survival.training import State, train_step\nfrom survival.diagnostics import exposure_report\n\n\ndef quadrature(grid, o, logs):\n    \\\"\\\"\\\"Independent 50-digit composite Simpson with Richardson extrapolation.\n\n    Evaluate first-event density directly at each quadrature node. No production\n    exposure compiler, analytic interval integral, or likelihood code is used.\n    \\\"\\\"\\\"\n    with localcontext() as ctx:\n        ctx.prec = 50\n        D = lambda x: Decimal.from_float(float(x))\n        ends = [Decimal(0)] + list(map(D, grid.ends))\n        rates = [[D(x).exp() for x in row] for row in logs]\n        totals = [sum(row) for row in rates]\n        probability = Decimal(0)\n        for b in range(len(logs)):\n            lo, hi = max(D(o.last_clear), ends[b]), min(D(o.exit), ends[b+1])\n            if lo >= hi:\n                continue\n            prefix = sum(totals[a] * max(Decimal(0), min(lo, ends[a+1]) - max(D(o.entry), ends[a]))\n                         for a in range(len(logs)))\n            rate = rates[b][o.cause-1] if o.cause else totals[b]\n            def simpson(n):\n                step = (hi-lo) / n\n                value = Decimal(0)\n                for i in range(n+1):\n                    density = rate * (-prefix-totals[b]*step*i).exp()\n                    value += density * (1 if i in (0,n) else (4 if i % 2 else 2))\n                return value * step / 3\n            coarse, fine = simpson(64), simpson(128)\n            probability += (16*fine-coarse)/15\n        return float(-probability.ln())\n\n\nclass Interval(unittest.TestCase):\n    def setUp(self):\n        self.g = Grid((1., 2., 4.))\n        self.logs = tuple(tuple(math.log(x) for x in row) for row in\n                          ((.07,.19,.11),(.31,.05,.13),(.17,.23,.03)))\n        self.state = State(self.logs, ((0.,0.,0.),)*3)\n\n    def test_quadrature_and_independent_perturbation(self):\n        max_loss_error = max_gradient_error = 0.0\n        for cause in (0, 2):\n            o = Observation('x', .25, 3.7, cause, last_clear=.6)\n            compiled = self.g.compile((o,))\n            r = evaluate(compiled, self.logs)\n            max_loss_error = max(max_loss_error, abs(r.loss-quadrature(self.g,o,self.logs)))\n            for b in range(3):\n                for c in range(3):\n                    h = 1e-5\n                    plus, minus = [list(row) for row in self.logs], [list(row) for row in self.logs]\n                    plus[b][c] += h\n                    minus[b][c] -= h\n                    derivative = (quadrature(self.g,o,plus)-quadrature(self.g,o,minus))/(2*h)\n                    max_gradient_error = max(max_gradient_error, abs(derivative-r.gradient[b][c]))\n        print('interval oracle errors:', dict(loss=max_loss_error, gradient=max_gradient_error))\n        self.assertLessEqual(max_loss_error, 1e-10)\n        self.assertLessEqual(max_gradient_error, 1e-6)\n\n    def test_tiny_intervals_and_probabilities(self):\n        for lo, hi, logs in ((1.-5e-9,1.+5e-9,self.logs), (2.,2.+1e-8,self.logs),\n                              (.5,3.,((-700.,-701.,-702.),)*3),\n                              (.5,.5+1e-8,((-740.,-740.,-740.),)*3)):\n            for cause in (0, 1):\n                o = Observation('x', .1, hi, cause, last_clear=lo)\n                compiled = self.g.compile((o,))\n                r = evaluate(compiled, logs)\n                self.assertLessEqual(abs(r.loss-quadrature(self.g,o,logs)),1e-10)\n                joint = event_posterior(compiled[0],logs)\n                self.assertAlmostEqual(math.fsum(v for row in joint for v in row),1.,places=14)\n                for b in range(3):\n                    for c in range(3):\n                        plus, minus = [list(row) for row in logs], [list(row) for row in logs]\n                        plus[b][c] += 1e-4; minus[b][c] -= 1e-4\n                        # Subnormal exp rounding is not differentiable; use the independent oracle.\n                        d = (quadrature(self.g,o,plus)-quadrature(self.g,o,minus))/2e-4\n                        self.assertLessEqual(abs(d-r.gradient[b][c]),1e-6)\n\n    def test_posterior_partition_and_entry(self):\n        for cause in (0,1,3):\n            o = Observation('x',.25,3.8,cause,last_clear=.6)\n            compiled = self.g.compile((o,))\n            joint = event_posterior(compiled[0],self.logs)\n            self.assertAlmostEqual(math.fsum(v for row in joint for v in row),1.,places=14)\n            if cause:\n                self.assertTrue(all(v==0 for row in joint for c,v in enumerate(row) if c\"'!=cause-1))\n            cuts = (.6,1.,1.7,2.,3.8)\n            parts = [replace(o,last_clear=lo,exit=hi) for lo,hi in zip(cuts,cuts[1:])]\n            mass = sum(math.exp(-likelihood(self.g.compile((p,)),self.logs)) for p in parts)\n            self.assertAlmostEqual(mass,math.exp(-likelihood(compiled,self.logs)),places=14)\n            at_zero = replace(o,entry=0.)\n            self.assertAlmostEqual(likelihood(self.g.compile((at_zero,)),self.logs)-likelihood(compiled,self.logs),\n                                   .25*sum(math.exp(x) for x in self.logs[0]),places=14)\n\n    def test_atomic_validation_and_no_step(self):\n        cohort = Cohort(3)\n        row = dict(id='\"'x',entry=.5,last_clear=1.,exit=2.,cause=0)\n        cohort.publish([row]); snapshot = cohort.snapshot()\n        for change in (dict(last_clear=.4),dict(last_clear=2.),dict(last_clear=3.),\n                       dict(last_clear=None),dict(last_clear=float('nan')),dict(cause=4)):\n            stream = RecordStream(cohort)\n            with self.assertRaises(ValueError):\n                stream.feed((json.dumps(dict(row,revision=1,**change))+'\\\\n').encode())\n            self.assertEqual(cohort.snapshot(),snapshot)\n        original = self.state.fingerprint\n        for bad in (replace(snapshot[0],last_clear=.4),replace(snapshot[0],exit=5.),replace(snapshot[0],cause=4)):\n            with self.assertRaises(ValueError):\n                train_step(self.state,self.g,(bad,))\n            self.assertEqual(self.state.fingerprint,original)\n            self.assertEqual(self.state.step,0)\n        with self.assertRaises(ValueError):\n            train_step(State(((-1000.,)*3,)*3,((0.,)*3,)*3),self.g,snapshot)\n        self.assertEqual(exposure_report(self.g,snapshot,3)['censored'],0)\n\n    def test_training_order_and_processes(self):\n        grid = Grid(tuple(range(1,33)))\n        rows = tuple(Observation(str(i),.25+(i%3)*.1,15+i%13,i%4,\n                                 weight=.5+(i%7)/3,last_clear=3+i%9) for i in range(2000))\n        state = State(((math.log(.05),math.log(.1),math.log(.15)),)*32,((.01,-.02,.03),)*32)\n        result = evaluate(grid.compile(rows),state.log_rates)\n        a, report = train_step(state,grid,rows)\n        self.assertEqual(a.step,1)\n        for b in range(32):\n            for c in range(3):\n                v = .8*state.velocity[b][c]+result.gradient[b][c]/result.mass\n                self.assertEqual(a.velocity[b][c],v)\n                self.assertEqual(a.log_rates[b][c],state.log_rates[b][c]-.01*v)\n        shuffled = list(rows); random.Random(37).shuffle(shuffled)\n        worst = 0.\n        for ordered, workers in ((tuple(reversed(rows)),1),(shuffled,3),(rows,4)):\n            other, r = train_step(state,grid,ordered,workers)\n            for ar,br in zip(a.log_rates+a.velocity,other.log_rates+other.velocity):\n                worst = max(worst,max(abs(x-y) for x,y in zip(ar,br)))\n            self.assertLessEqual(abs(report['loss']-r['loss']),1e-12)\n        print('interval multiprocess/order max update error:',worst)\n        self.assertLessEqual(worst,1e-12)\nPY\nmake check\npython3 benchmarks/interval.py\"",
+      "commandSha256": "c71daf68f4c97f16ab7935a9df13c537ed4089ba913e042fdf0e8cce81ec61a2"
+    },
+    {
+      "id": "item_9",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 19,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "agent_message为文本说明，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_10",
+      "type": "command_execution",
+      "startedLines": [
+        20
+      ],
+      "completedLine": 21,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "根据item_8真实数值误差修正概率计算并复测测试/基准",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('survival/objective.py');s=p.read_text().replace('    return rates, totals','''    peaks = tuple(max(row) for row in log_rates)\n    scales = tuple(math.fsum(math.exp(x - peak) for x in row)\n                   for row, peak in zip(log_rates, peaks))\n    log_totals = tuple(peak + math.log(scale) for peak, scale in zip(peaks, scales))\n    shares = tuple(tuple(math.exp(x - peak) / scale for x in row)\n                   for row, peak, scale in zip(log_rates, peaks, scales))\n    return rates, totals, log_totals, shares''')\ns=s.replace('def _interval(o, exposure, log_rates, totals):','def _interval(o, exposure, log_rates, totals, log_totals):').replace('else math.log(totals[b])','else log_totals[b]').replace('rates, totals = _rates(log_rates)','rates, totals, log_totals, shares = _rates(log_rates)').replace('_interval(o, exposure, log_rates, totals)','_interval(o, exposure, log_rates, totals, log_totals)').replace('rates[b][c] / totals[b]','shares[b][c]');p.write_text(s)\np=Path('survival/observations.py');s=p.read_text();start=s.index('        if not isinstance(o.id');end=s.index('        o.validate(causes)',start);s=s[:start]+s[end:];p.write_text(s)\np=Path('Makefile');s=p.read_text().replace('--checkpoint /tmp/adc020-demo.json','--checkpoint data/demo-checkpoint.json').replace('\"'$(PYTHON) benchmarks/baseline.py'\"','\"'$(PYTHON) benchmarks/baseline.py'\"\\\\n\\\\t\"'$(PYTHON) benchmarks/interval.py'\"');p.write_text(s)\nPY\nmake check\npython3 benchmarks/interval.py\"",
+      "commandSha256": "c7aec416cf2dbb59375b1192cc4ed123bc06d9551344c48c75ff181af62737d3"
+    },
+    {
+      "id": "item_11",
+      "type": "command_execution",
+      "startedLines": [
+        22
+      ],
+      "completedLine": 23,
+      "returned": true,
+      "status": "failed",
+      "exitCode": 129,
+      "include": true,
+      "reason": "新增CLI真实多进程与检查点端到端验证、文档/样例，实际验证返回；末尾git非仓库失败不抹去先前实质工作，整体仍只计一次",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/test_interval.py');s=p.read_text().replace('import random\\\\n','import random\\\\nimport os\\\\nimport subprocess\\\\nimport sys\\\\nimport tempfile\\\\n');s=s.replace('            r = evaluate(compiled, self.logs)','            r = evaluate(compiled, self.logs)\\\\n            self.assertEqual(likelihood(compiled,self.logs), r.loss)',1)\npos=s.index('    def test_training_order_and_processes')\ns=s[:pos]+'''    def test_cli_interval_update_and_checkpoint(self):\n        with tempfile.TemporaryDirectory(dir=os.getcwd()) as folder:\n            input_path = os.path.join(folder, 'rows.jsonl')\n            checkpoint = os.path.join(folder, 'checkpoint.json')\n            rows = [dict(id='known',entry=.25,last_clear=.6,exit=3.7,cause=2),\n                    dict(id='unknown',entry=.25,last_clear=1.,exit=3.7,cause=0)]\n            with open(input_path,'w') as f:\n                for row in rows:\n                    f.write(json.dumps(row)+'\\\\\\\\n')\n            output = subprocess.check_output([sys.executable,'-m','survival',input_path,\n                       '--ends','1,2,4','--causes','3','--steps','1','--workers','2',\n                       '--checkpoint',checkpoint],text=True)\n            report = json.loads(output)\n            self.assertEqual(report['step'],1)\n            self.assertEqual(len(report['observations']),2)\n            for observation in report['observations']:\n                self.assertTrue(math.isfinite(observation['loss']))\n                self.assertEqual(len(observation['gradient']),3)\n                self.assertAlmostEqual(sum(observation['segments']),1.)\n                self.assertAlmostEqual(sum(observation['causes']),1.)\n            self.assertEqual(report['diagnostics']['censored'],0)\n            with open(checkpoint) as f:\n                self.assertEqual(json.load(f)['payload']['step'],1)\n\n''' +s[pos:];p.write_text(s)\np=Path('README.md');s=p.read_text().replace('当前支持精确事件、右删失、延迟入组、固定段强度及已知事件原因。不会把检查区间、重复发作、多状态转移或随访选择机制当作精确事件。研究扩展应保持既有契约兼容。','''支持精确事件、右删失、延迟入组，以及复查区间内首次事件。可选字段 \"'`last_clear` 表示首次事件在 `(last_clear, exit]`；必须满足 `entry <= last_clear < exit`，不能为 null。带此字段时，`cause=0` 表示原因未知但事件已经发生，`cause=1..K` 表示已知原因。不带此字段时沿用原有语义（0 为右删失）。重复发作、多状态转移及随访选择机制不在此模型中。'\"''')\ns+='''\n\n区间观察示例及一次更新：\n\n\"'```sh\npython3 -m survival data/interval.jsonl --ends 1,2,4 --causes 3 --steps 1 --workers 2\npython3 benchmarks/interval.py\n```\n\n令每段总强度为 R，候选原因强度为 q（已知原因取该原因强度，未知原因取 R）。区间与某段交集为 `(a,b]` 时，其概率贡献为\n`exp(-H(entry,a)) * q * (1-exp(-R*(b-a))) / R`。\n各段贡献相加得到条件于入组时无事件的观察概率，负对数即损失。\n实现用 `expm1`、对数求和及小参数展开，避免相近生存概率相减；极小概率即使不能表示为浮点概率，也可输出有限的对数似然。\n梯度为后验期望暴露乘各原因强度，减去对应段及原因的后验事件概率。\n已知原因的其他原因归属严格为零；未知原因在每段按原因强度比例分配。\n\n`objective.evaluate(grid.compile(rows), log_rates)` 返回加权损失、全部对数强度梯度及权重总和。\n`objective.likelihood(compiled, log_rates)` 仅计算加权负对数似然，不计算梯度。\n`objective.event_posterior(compiled_row, log_rates)` 返回条件于该观察及入组无事件的段×原因联合归属；事件观察总和为 1，删失观察全为 0。\nCLI 的 `observations` 输出初始模型下每条观察的加权损失、梯度、联合归属及段/原因边缘归属；`observation_model` 标明初始模型指纹。\n`log_rates`、`velocity`、`step` 输出训练后的状态，`history` 保留各步加权平均损失。\n区间事件时间是潜变量，因此混合队列的 diagnostics 不输出虚假的精确暴露 MLE（相应字段为 null），并单独报告区间事件数。\n\n验证包括独立 50 位 Decimal 数值积分、独立中心微扰、跨段及 1e-8 区间、极小概率、区间可加性、归属归一化、拒收后的版本/步号不变，以及 2000 条观察在重排和真实 3/4 进程下的更新对照。\n`benchmarks/interval.py` 在计时前构造及编译指定的 32 段、3 原因、2000 条观察，只计时五轮纯似然计算，并检查中位耗时不超过 80 ms。\n'\"''';p.write_text(s)\nPath('data/interval.jsonl').write_text('{\\\"id\\\":\\\"known\\\",\\\"entry\\\":0.25,\\\"last_clear\\\":0.6,\\\"exit\\\":3.7,\\\"cause\\\":2}\\\\n{\\\"id\\\":\\\"unknown\\\",\\\"entry\\\":0.25,\\\"last_clear\\\":1,\\\"exit\\\":3.7,\\\"cause\\\":0}\\\\n')\nPY\nTMPDIR=\\\"\"'$PWD\" make check\npython3 benchmarks/interval.py\npython3 -m survival data/interval.jsonl --ends 1,2,4 --causes 3 --steps 1 --workers 2\ngit diff --stat'",
+      "commandSha256": "a96356ec9487f0b31edfb410df2bbc7025b80cd5d915701f223ebe43cf822a97"
+    },
+    {
+      "id": "item_12",
+      "type": "command_execution",
+      "startedLines": [
+        24
+      ],
+      "completedLine": 25,
+      "returned": true,
+      "status": "failed",
+      "exitCode": 129,
+      "include": false,
+      "reason": "已知不是Git仓库后重复git diff，无新诊断信息，排除无意义重试",
+      "command": "/bin/zsh -lc 'git diff -- survival/objective.py survival/observations.py survival/timeline.py survival/__main__.py survival/diagnostics.py Makefile && git status --short'",
+      "commandSha256": "23e93f2a241bedd90d1ebfc698d4c789b3af37e270fe3e0cd2ca4381c6b07b4e"
+    },
+    {
+      "id": "item_13",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 26,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "agent_message为文本说明，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_14",
+      "type": "command_execution",
+      "startedLines": [
+        27
+      ],
+      "completedLine": 28,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "复读变更后源码进行最终检查，后续item_15确实修正一次性迭代器诊断错误",
+      "command": "/bin/zsh -lc 'cat survival/objective.py survival/observations.py survival/timeline.py survival/__main__.py survival/diagnostics.py Makefile'",
+      "commandSha256": "cb28db75290102c90504caa2e847e65c919e6a88d1da72712238379b86764941"
+    },
+    {
+      "id": "item_15",
+      "type": "command_execution",
+      "startedLines": [
+        29
+      ],
+      "completedLine": 30,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "修正迭代器消费错误并新增对应断言，最终19测试返回通过",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path('survival/diagnostics.py');s=p.read_text().replace('sum(o.last_clear is not None for o in observations)', 'sum(o.last_clear is not None for o, _, _ in compiled)').replace('sum(o.cause == 0 and o.last_clear is None for o in observations)', 'sum(o.cause == 0 and o.last_clear is None for o, _, _ in compiled)');p.write_text(s)\np=Path('tests/test_interval.py');s=p.read_text().replace(\\\"        self.assertEqual(exposure_report(self.g,snapshot,3)['censored'],0)\\\",\\\"        self.assertEqual(exposure_report(self.g,iter(snapshot),3)['censored'],0)\\\");p.write_text(s)\nPY\nTMPDIR=\\\"\"'$PWD\" make check'",
+      "commandSha256": "01c92629d59af86e71a7f7322ca7db672c37687aa9061cad9d27953920dbfa5c"
+    },
+    {
+      "id": "item_16",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 31,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "agent_message为文本说明，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    }
+  ],
+  "implementation": {
+    "status": "implemented_and_tests_pass_scope_limited",
+    "testReturnCode": 0,
+    "testsPassed": 19,
+    "oracleLossMaxAbs": 1.6653345369377348e-16,
+    "oracleGradientMaxAbs": 6.888822845496634e-12,
+    "multiprocessUpdateMaxAbs": 5.551115123125783e-17,
+    "benchmark": {
+      "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "milliseconds": [
+        14.74083300000001,
+        14.291291999999997,
+        13.831209000000012,
+        14.064999999999994,
+        14.196084000000011
+      ],
+      "median_ms": 14.196084000000011,
+      "loss": 5853.902087868377,
+      "limit_ms": 80,
+      "passed": true
+    },
+    "benchmarkReturnCode": 0,
+    "reviewRerunLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/pilot-interval-review-rerun.log",
+    "limitations": [
+      "Tests support covered normal/boundary workloads; no claim of exhaustive correctness for all finite inputs",
+      "P5/H3 not evaluated by this P6 count review",
+      "The independent review rerun is not appended to the solver call count",
+      "Review inspected solver-written Decimal integration tests and repeated them; did not independently implement a second mathematical oracle"
+    ]
+  }
+}

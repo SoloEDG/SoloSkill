@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/history_review",
+  "independent": true,
+  "scope": "only returned solver trace commands/edits; author/reviewer activity excluded",
+  "threadId": "01a26047-211e-7e33-a178-d824ff7a53c4",
+  "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/pilot-frailty-solver.jsonl",
+  "traceSha256": "86d12bf075fa9a91fd6a75aaf1d81ae89cd8c5798fe630d2fc9251ce840536f5",
+  "taskSha256": "90d268192dcbd41ce839e44622c847c97b2c25ee86f082f54af83a9b7c670410",
+  "completedItems": 13,
+  "rawStartedToolIds": 8,
+  "rawCompletedCommandIds": 8,
+  "duplicateCompletedIds": [],
+  "unreturnedStartedIds": [],
+  "included": 8,
+  "excludedCompletedItems": 5,
+  "excludedCommands": [],
+  "distribution": {
+    "command_execution": 8
+  },
+  "configurationOrPollingCalls": 0,
+  "minimumRequired": 50,
+  "verdict": "fail",
+  "reason": "8 effective completed tool calls, below 50; no supplemental calls may repair the count",
+  "paddingAssessment": "No deliberate split, redundant retry or padding found; efficient batched inspections/edits/tests. Failed internal quadrature convergence followed by integrator refinement is substantive.",
+  "ledger": [
+    {
+      "id": "item_0",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 3,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "普通agent_message文字，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_1",
+      "type": "command_execution",
+      "startedLines": [
+        4
+      ],
+      "completedLine": 5,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "读取任务和初始文件入口；批内命令整体计一次",
+      "command": "/bin/zsh -lc \"pwd; cat TASK.txt; rg --files -g 'AGENTS.md' -g 'package.json' -g '*lock*' -g 'README*' -g 'tsconfig*' -g 'vite.config*' -g 'Cargo.toml' -g 'pyproject.toml'\"",
+      "commandSha256": "dbd148d0a9dfe34f6d273cb5370f55fe4943733f08627349e828ce3aba5aba99"
+    },
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "startedLines": [
+        6
+      ],
+      "completedLine": 7,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "读取隔离指令、工程业务契约与文件结构；与初始清单少量重叠，但建立必要上下文",
+      "command": "/bin/zsh -lc 'ls -la; cat AGENTS.md; cat README.md; rg --files'",
+      "commandSha256": "4f438b75e711c6539409c6bd552dcc192a6863bc1077f498d57c249ca9d71cf5"
+    },
+    {
+      "id": "item_3",
+      "type": "command_execution",
+      "startedLines": [
+        8
+      ],
+      "completedLine": 9,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "批量读取观察/似然/训练/预测/测试/基准，确定现有能力与改动边界",
+      "command": "/bin/zsh -lc 'cat survival/observations.py survival/timeline.py survival/objective.py survival/training.py survival/prediction.py survival/stream.py survival/__init__.py; cat Makefile tests/test_pipeline.py benchmarks/baseline.py'",
+      "commandSha256": "2838f998620a56ff5fe85c313b8e87ad1aa74d4a874977367f0e0188af4a7f2b"
+    },
+    {
+      "id": "item_4",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 10,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "普通agent_message文字，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_5",
+      "type": "command_execution",
+      "startedLines": [
+        11
+      ],
+      "completedLine": 12,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "读取CLI/检查点并探测Python和数值库可用性；其中git非仓库失败无重试，本次整体调查计一次",
+      "command": "/bin/zsh -lc \"cat survival/checkpoint.py survival/__main__.py; python3 --version; git status --short; python3 -c \\\"import importlib.util; print({x: importlib.util.find_spec(x) is not None for x in ['mpmath','scipy','numpy']})\\\"\"",
+      "commandSha256": "6ceea6ad29f2d63fbb72961c35d421212b342076f117b2ce3c3b9efa7f902426"
+    },
+    {
+      "id": "item_6",
+      "type": "command_execution",
+      "startedLines": [
+        13
+      ],
+      "completedLine": 14,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "批量实施组观察、组装、边际似然/梯度、训练、预测、CLI和检查点功能，整批编辑计一次",
+      "command": "/bin/zsh -lc \"cat > survival/frailty.py <<'PY'\n\\\"\\\"\\\"Complete-group Gamma frailty, conditional on joint delayed entry.\n\nA is all roster members' exposure from zero to entry, B their observed\npost-entry exposure, and D their (non-censoring) event count. The likelihood\nis E[V**D exp(-V*(A+B))] / E[exp(-V*A)] times event intensities.\n\\\"\\\"\\\"\nfrom dataclasses import dataclass\nfrom bisect import bisect_left\nfrom concurrent.futures import ProcessPoolExecutor\nimport math\n\nfrom .observations import Observation\n\n\n@dataclass(frozen=True)\nclass GroupBatch:\n    groups: tuple\n    rejected: tuple\n\n\ndef assemble(shards, causes):\n    \\\"\\\"\\\"Merge raw shard records before selection; never discard conflict evidence.\n\n    Identities are (group, member). Only the greatest revision participates;\n    unequal copies at that revision quarantine the group. Rosters are sets.\n    \\\"\\\"\\\"\n    by_group = {}\n    for shard in shards:\n        for row in shard:\n            o = Observation.parse(row if isinstance(row, dict) else vars(row), causes)\n            if o.group is None:\n                raise ValueError('group identity and complete roster required')\n            by_group.setdefault(o.group, {}).setdefault(o.id, []).append(o)\n    complete, rejected = [], []\n    for group, members in sorted(by_group.items()):\n        chosen, reason = [], None\n        for member, copies in sorted(members.items()):\n            revision = max(o.revision for o in copies)\n            latest = [o for o in copies if o.revision == revision]\n            if any(o \"'!= latest[0] for o in latest[1:]):\n                reason = '\"'revision conflict'\n            chosen.append(latest[0])\n        roster = chosen[0].roster\n        if any(o.roster \"'!= roster for o in chosen):\n            reason = reason or '\"'roster conflict'\n        if set(members) \"'!= set(roster):\n            reason = reason or '\"'incomplete roster'\n        if reason:\n            rejected.append((group, reason))\n        else:\n            complete.append((group, tuple(chosen)))\n    return GroupBatch(tuple(complete), tuple(rejected))\n\n\nclass GroupCohort:\n    \\\"\\\"\\\"Streaming owner retaining conflict evidence across publish calls.\\\"\\\"\\\"\n    def __init__(self, causes):\n        self.causes = causes\n        self._records = []\n\n    def publish(self, rows):\n        parsed = [Observation.parse(r, self.causes) for r in rows]\n        if any(o.group is None for o in parsed):\n            raise ValueError('group identity required')\n        self._records.extend(parsed)\n\n    def snapshot(self):\n        # Raw records must travel to the global assembler, including conflicts.\n        return tuple(self._records)\n\n    def groups(self):\n        return assemble((self.snapshot(),), self.causes)\n\n\n@dataclass(frozen=True)\nclass CompiledGroup:\n    group: str\n    identities: tuple\n    selection: tuple\n    observed: tuple\n    events: tuple\n\n\ndef compile_groups(grid, batch, causes):\n    result = []\n    for group, members in batch.groups:\n        pre, post, events = [], [], []\n        for o in members:\n            if o.weight \"'!= 1:\n                raise ValueError('\"'group likelihood requires unit member weights')\n            pre.append(grid.duration(0, o.entry) if o.entry else (0.,)*len(grid.ends))\n            post.append(grid.duration(o.entry, o.exit))\n            if o.cause:\n                events.append((bisect_left(grid.ends, o.exit), o.cause-1))\n        result.append(CompiledGroup(group, tuple(o.id for o in members),\n                                    tuple(map(math.fsum, zip(*pre))),\n                                    tuple(map(math.fsum, zip(*post))), tuple(events)))\n    return tuple(result)\n\n\ndef _rates(log_rates):\n    if not log_rates or not log_rates[0] or any(len(r) \"'!= len(log_rates[0]) for r in log_rates):\n        raise ValueError('\"'rate shape')\n    rates = tuple(tuple(math.exp(x) for x in row) for row in log_rates)\n    if any(not math.isfinite(x) or x <= 0 for row in rates for x in row):\n        raise ValueError('unrepresentable rates')\n    return rates, tuple(map(math.fsum, rates))\n\n\ndef _theta(theta):\n    if not math.isfinite(theta) or not 1e-6 <= theta <= 2:\n        raise ValueError('theta must be in [1e-6, 2]')\n\n\ndef _q(x):\n    \\\"\\\"\\\"(x/(1+x)-log1p(x))/x**2 without small-x cancellation.\\\"\\\"\\\"\n    if x < .01:\n        return math.fsum(((-1.)**(n+1))*(n-1)/n*x**(n-2) for n in range(2, 12))\n    return (x/(1+x)-math.log1p(x))/(x*x)\n\n\n@dataclass(frozen=True)\nclass GroupContribution:\n    loss: float\n    gradient: tuple\n    theta_gradient: float\n    mass: int\n    groups: tuple\n    identities: tuple\n\n\ndef evaluate_groups(compiled, log_rates, theta, gradient=True):\n    \\\"\\\"\\\"Summed marginal NLL; mass is the number of complete groups.\n\n    gradient=False computes only the likelihood, on already compiled data.\n    Both gradients are of the sum, with theta differentiated directly.\n    \\\"\\\"\\\"\n    _theta(theta)\n    rates, totals = _rates(log_rates)\n    j, k = len(rates), len(rates[0])\n    losses, theta_parts = [], []\n    parts = [[[] for _ in range(k)] for _ in range(j)] if gradient else None\n    for g in compiled:\n        if len(g.selection) \"'!= j or len(g.observed) != j:\n            raise ValueError('\"'grid mismatch')\n        a = math.fsum(x*y for x, y in zip(g.selection, totals))\n        b = math.fsum(x*y for x, y in zip(g.observed, totals))\n        d = len(g.events)\n        u, v = 1+theta*a, 1+theta*(a+b)\n        r = theta*b/u\n        losses.append(math.fsum((math.log1p(r)/theta,\n                                d*math.log1p(theta*(a+b)),\n                                -math.fsum(math.log1p(theta*l) for l in range(d)),\n                                -math.fsum(log_rates[t][c] for t, c in g.events))))\n        if gradient:\n            post_factor = (1+theta*d)/v\n            pre_factor = theta*(d-b/u)/v\n            counts = {}\n            for event in g.events:\n                counts[event] = counts.get(event, 0)+1\n            for t in range(j):\n                exposure = post_factor*g.observed[t]+pre_factor*g.selection[t]\n                for c in range(k):\n                    parts[t][c].append(rates[t][c]*exposure-counts.get((t,c), 0))\n            theta_parts.append(math.fsum((_q(r)*(b/u)**2-a*b/(u*v),\n                                         d*(a+b)/v,\n                                         -math.fsum(l/(1+theta*l) for l in range(d)))))\n    return GroupContribution(math.fsum(losses),\n                             tuple(tuple(math.fsum(p) for p in row) for row in parts) if gradient else (),\n                             math.fsum(theta_parts) if gradient else None,\n                             len(compiled), tuple(g.group for g in compiled),\n                             tuple((g.group, i) for g in compiled for i in g.identities))\n\n\ndef _read_shard(args):\n    rows, causes = args\n    return tuple(Observation.parse(r if isinstance(r, dict) else vars(r), causes) for r in rows)\n\n\ndef _group_result(args):\n    g, log_rates, theta = args\n    return evaluate_groups((g,), log_rates, theta)\n\n\ndef train_group_step(state, grid, shards, workers=1, lr=.01, momentum=.8):\n    \\\"\\\"\\\"Read actual process shards, globally assemble, then update once in parent.\n\n    Reduction order is sorted group identity, regardless of shard allocation.\n    The existing momentum rule applies to rates and theta (projected to bounds).\n    \\\"\\\"\\\"\n    from .training import FrailtyState\n    if not isinstance(state, FrailtyState):\n        raise ValueError('FrailtyState required')\n    if len(state.log_rates) \"'!= len(grid.ends):\n        raise ValueError('\"'model/grid shape')\n    if type(workers) is not int or workers < 1 or not math.isfinite(lr) or lr <= 0 or not 0 <= momentum < 1:\n        raise ValueError('optimizer configuration')\n    shards = tuple(tuple(s) for s in shards)\n    args = [(s, len(state.log_rates[0])) for s in shards]\n    if workers == 1:\n        parsed = list(map(_read_shard, args))\n    else:\n        with ProcessPoolExecutor(max_workers=workers) as pool:\n            parsed = list(pool.map(_read_shard, args))\n    batch = assemble(parsed, len(state.log_rates[0]))\n    compiled = compile_groups(grid, batch, len(state.log_rates[0]))\n    report = dict(groups=tuple(g.group for g in compiled), rejected=batch.rejected,\n                  mass=len(compiled), subjects=sum(len(g.identities) for g in compiled),\n                  source=state.fingerprint, selection='all roster members survive to their entries')\n    if not compiled:\n        report.update(loss=None, theta_gradient=None)\n        return state, report\n    args = [(g, state.log_rates, state.theta) for g in compiled]\n    if workers == 1:\n        results = list(map(_group_result, args))\n    else:\n        with ProcessPoolExecutor(max_workers=workers) as pool:\n            results = list(pool.map(_group_result, args))\n    mass = len(results)\n    grad = tuple(tuple(math.fsum(r.gradient[t][c] for r in results)/mass\n                       for c in range(len(row))) for t, row in enumerate(state.log_rates))\n    velocity = tuple(tuple(momentum*v+g for v, g in zip(vrow, grow))\n                     for vrow, grow in zip(state.velocity, grad))\n    log_rates = tuple(tuple(x-lr*v for x, v in zip(row, vrow))\n                      for row, vrow in zip(state.log_rates, velocity))\n    tg = math.fsum(r.theta_gradient for r in results)/mass\n    tv = momentum*state.theta_velocity+tg\n    theta = min(2., max(1e-6, state.theta-lr*tv))\n    new = FrailtyState(log_rates, velocity, state.step+1, theta, tv)\n    report.update(loss=math.fsum(r.loss for r in results)/mass, theta_gradient=tg)\n    return new, report\n\n\n@dataclass(frozen=True)\nclass PredictionEvidence:\n    \\\"\\\"\\\"Auditable evidence: selection first, then observations capped at cutoff.\\\"\\\"\\\"\n    group: str\n    target: str\n    cutoff: float\n    selection_members: tuple\n    known: tuple  # (member, entry, observed_until, known cause, revision)\n    selection: tuple\n    observed: tuple\n    events: int\n\n\ndef prediction_evidence(grid, members, causes, target, cutoff):\n    batch = assemble((members,), causes)\n    if batch.rejected or len(batch.groups) \"'!= 1:\n        raise ValueError('\"'prediction requires one complete consistent group')\n    group, rows = batch.groups[0]\n    by_id = {o.id:o for o in rows}\n    if target not in by_id or not math.isfinite(cutoff) or not 0 <= cutoff <= grid.ends[-1]:\n        raise ValueError('target or cutoff')\n    if any(o.entry > cutoff or o.weight \"'!= 1 for o in rows):\n        raise ValueError('\"'selection not yet known at cutoff or nonunit weight')\n    own = by_id[target]\n    if own.exit < cutoff or (own.cause and own.exit <= cutoff):\n        raise ValueError('target must be observed event-free through cutoff')\n    pre, post, known = [], [], []\n    for o in rows:\n        end = min(o.exit, cutoff)\n        cause = o.cause if o.exit <= cutoff else 0\n        pre.append(grid.duration(0, o.entry) if o.entry else (0.,)*len(grid.ends))\n        post.append(grid.duration(o.entry, end) if end > o.entry else (0.,)*len(grid.ends))\n        known.append((o.id, o.entry, end, cause, o.revision))\n    return PredictionEvidence(group, target, cutoff,\n                              tuple((o.id, o.entry) for o in rows), tuple(known),\n                              tuple(map(math.fsum, zip(*pre))),\n                              tuple(map(math.fsum, zip(*post))),\n                              sum(bool(r[3]) for r in known))\n\n\ndef predict_group(state, grid, members, target, cutoff, stop):\n    \\\"\\\"\\\"Posterior predictive CIF for a target known event-free at cutoff.\n\n    Includes joint entry selection exactly once, the target's own survival,\n    and other members' observations only up to cutoff. No future information.\n    Censored peers contribute exposure only through their censoring time.\n    \\\"\\\"\\\"\n    if len(state.log_rates) \"'!= len(grid.ends):\n        raise ValueError('\"'model/grid shape')\n    _theta(state.theta)\n    rates, totals = _rates(state.log_rates)\n    evidence = prediction_evidence(grid, members, len(rates[0]), target, cutoff)\n    if not cutoff <= stop <= grid.ends[-1]:\n        raise ValueError('prediction horizon')\n    duration = grid.duration(cutoff, stop) if stop > cutoff else (0.,)*len(grid.ends)\n    exposure = math.fsum((a+b)*t for a,b,t in zip(evidence.selection, evidence.observed, totals))\n    # Gamma posterior shape=1/theta+D, rate=1/theta+exposure.\n    scaled_rate = 1+state.theta*exposure\n    shape = 1/state.theta+evidence.events\n    survival = 1.\n    incidence = [[] for _ in rates[0]]\n    for dt, row, total in zip(duration, rates, totals):\n        h = total*dt\n        log_ratio = -shape*math.log1p(state.theta*h/scaled_rate)\n        mass = survival*(-math.expm1(log_ratio))\n        for c, rate in enumerate(row):\n            incidence[c].append(mass*rate/total)\n        survival *= math.exp(log_ratio)\n        scaled_rate += state.theta*h\n    return dict(survival=survival, incidence=tuple(map(math.fsum, incidence)),\n                evidence=evidence, model=state.fingerprint, start=cutoff, stop=stop)\nPY\npython3 - <<'PY'\np='survival/observations.py'\ns=open(p).read().replace('    @staticmethod\\\\n', '''    group: str = None\n    roster: tuple = ()\n    def __post_init__(self):\n        object.__setattr__(self, 'roster', tuple(sorted(self.roster)))\n    @staticmethod\n''').replace(\\\"'weight','revision'}\\\", \\\"'weight','revision','group','roster'}\\\")\ns=s.replace('        o = Observation(**x)', '''        roster = x.get('roster', ())\n        if not isinstance(roster, (list, tuple)) or any(not isinstance(v, str) or not v for v in roster):\n            raise ValueError('roster identities')\n        o = Observation(**x)\n        if o.group is not None:\n            if not isinstance(o.group, str) or not o.group or not o.roster or len(set(o.roster)) \"'!= len(o.roster) or o.id not in o.roster:\n                raise ValueError('\"'group identity or complete roster')\n        elif o.roster:\n            raise ValueError('roster requires group')''')\n# Prevent accidental independent training ingestion of grouped records.\ns=s.replace('            old=proposed.get(o.id)', \\\"            if o.group is not None: raise ValueError('use GroupCohort for grouped records')\\\\n            old=proposed.get(o.id)\\\")\nopen(p,'w').write(s)\np='survival/training.py';s=open(p).read();s=s.replace('def train_step(', '''@dataclass(frozen=True)\nclass FrailtyState(State):\n    theta: float = .5\n    theta_velocity: float = 0.\n\n    def __post_init__(self):\n        super().__post_init__()\n        if not math.isfinite(self.theta) or not 1e-6 <= self.theta <= 2 or not math.isfinite(self.theta_velocity):\n            raise ValueError('frailty state')\n\n    @property\n    def fingerprint(self):\n        return hashlib.sha256(json.dumps([super().fingerprint, self.theta, self.theta_velocity],\n                                        separators=(',', ':')).encode()).hexdigest()\n\n\ndef train_step(''')\ns=s.replace(\\\"    if len({o.id for o in observations})\\\", \\\"    if isinstance(state, FrailtyState) or any(o.group is not None for o in observations): raise ValueError('use train_group_step for frailty')\\\\n    if len({o.id for o in observations})\\\")\nopen(p,'w').write(s)\np='survival/checkpoint.py';s=open(p).read().replace('from .training import State','from .training import State, FrailtyState').replace('    canonical=json.dumps(payload', '''    if isinstance(state, FrailtyState):\n        payload.update(version=2, theta=state.theta, theta_velocity=state.theta_velocity)\n    canonical=json.dumps(payload''').replace(\\\"p['version']\"'!=1\", \"p['\"'version'] not in (1,2)\\\").replace(\\\"    if len(state.log_rates)\"'!=len(grid.ends): raise ValueError('\"'model/grid shape')\\\\n    return state,grid\\\", \\\"    if p['version'] == 2:\\\\n        state=FrailtyState(state.log_rates,state.velocity,state.step,p['theta'],p['theta_velocity'])\\\\n    if len(state.log_rates)\"'!=len(grid.ends): raise ValueError('\"'model/grid shape')\\\\n    return state,grid\\\")\nopen(p,'w').write(s)\nPY\"",
+      "commandSha256": "41e5383bfe474954f9d964350bf4d106b5571896101c358340ca4cb0d08951c6"
+    },
+    {
+      "id": "item_7",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 15,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "普通agent_message文字，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_8",
+      "type": "command_execution",
+      "startedLines": [
+        16
+      ],
+      "completedLine": 17,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "新增独立45位数值积分参照、微扰/预测/冲突/进程测试及指定基准并运行，实际揭示参照积分收敛不足",
+      "command": "/bin/zsh -lc \"cat > tests/frailty_reference.py <<'PY'\n\\\"\\\"\\\"Independent 45-digit numerical Gamma integration, verification only.\n\nGauss-Legendre quadrature integrates a log-frailty variable centered at its\nmode. No Gamma functions or production likelihood/prediction code are used.\n\\\"\\\"\\\"\nfrom decimal import Decimal as D, localcontext\nfrom functools import lru_cache\nimport math\n\n\n@lru_cache(None)\ndef nodes(n):\n    with localcontext() as ctx:\n        ctx.prec = 45\n        result = []\n        for i in range(1, n+1):\n            x = D(str(math.cos(math.pi*(i-.25)/(n+.5))))\n            for _ in range(30):\n                p0, p1 = D(1), x\n                for j in range(2, n+1):\n                    p0, p1 = p1, ((2*j-1)*x*p1-(j-1)*p0)/j\n                derivative = n*(x*p1-p0)/(x*x-1)\n                step = p1/derivative\n                x -= step\n                if abs(step) < D('1e-42'):\n                    break\n            result.append((x, 2/((1-x*x)*derivative*derivative)))\n        return tuple(result)\n\n\n@lru_cache(None)\ndef log_integral_shape(shape, order=24):\n    with localcontext() as ctx:\n        ctx.prec = 45\n        scale = 1/shape.sqrt()\n        value = D(0)\n        # At shape >= .5, discarded tails are below 1e-36.\n        for left in range(-120, 20, 2):\n            center = D(left+1)\n            for x, w in nodes(order):\n                z = (center+x)*scale\n                value += w*(shape*(z-z.exp()+1)).exp()\n        return value.ln()+scale.ln()\n\n\ndef log_moment(theta, events, hazard, order=24):\n    shape = 1/theta+events\n    rate = 1/theta+hazard\n    return shape*((shape/rate).ln()-1)+log_integral_shape(shape, order)\n\n\ndef exposures(ends, entry, exit):\n    left = D(0)\n    result = []\n    for end in ends:\n        right = D(str(end))\n        result.append(max(D(0), min(exit, right)-max(entry, left)))\n        left = right\n    return result\n\n\ndef nll(groups, ends, logs, theta, order=24):\n    with localcontext() as ctx:\n        ctx.prec = 45\n        theta = D(str(theta))\n        logs = [[D(str(v)) for v in row] for row in logs]\n        totals = [sum(v.exp() for v in row) for row in logs]\n        loss = D(0)\n        for rows in groups:\n            a, total, events, event_logs = D(0), D(0), 0, D(0)\n            for o in rows:\n                a += sum(x*y for x,y in zip(exposures(ends,D(0),D(str(o.entry))),totals))\n                total += sum(x*y for x,y in zip(exposures(ends,D(0),D(str(o.exit))),totals))\n                if o.cause:\n                    events += 1\n                    b = next(i for i,end in enumerate(ends) if o.exit <= end)\n                    event_logs += logs[b][o.cause-1]\n            loss += log_moment(theta,0,a,order)-log_moment(theta,events,total,order)-event_logs\n        return +loss\n\n\ndef prediction(rows, ends, logs, theta, target, cutoff, stop):\n    with localcontext() as ctx:\n        ctx.prec = 45\n        theta = D(str(theta))\n        rates = [[D(str(x)).exp() for x in row] for row in logs]\n        totals = list(map(sum,rates))\n        hazard, events = D(0), 0\n        for o in rows:\n            # Raw-record implementation, independent of evidence builder.\n            until = min(o.exit, cutoff)\n            hazard += sum(x*y for x,y in zip(exposures(ends,D(0),D(str(until))),totals))\n            events += int(o.cause \"'!= 0 and o.exit <= cutoff)\n        normalizer = log_moment(theta,events,hazard)\n        survival, incidence = D(1), [D(0)]*len(rates[0])\n        for dt, row, total in zip(exposures(ends,D(str(cutoff)),D(str(stop))),rates,totals):\n            hazard += dt*total\n            next_survival = (log_moment(theta,events,hazard)-normalizer).exp()\n            for c, rate in enumerate(row):\n                incidence[c] += (survival-next_survival)*rate/total\n            survival = next_survival\n        return survival, incidence\nPY\ncat > tests/test_frailty.py <<'\"'PY'\nimport json\nimport math\nimport os\nimport random\nimport tempfile\nimport unittest\nfrom dataclasses import replace\nfrom decimal import Decimal as D\n\nfrom survival.observations import Observation, Cohort\nfrom survival.timeline import Grid\nfrom survival.training import FrailtyState, train_step\nfrom survival.stream import RecordStream\nfrom survival.checkpoint import save, load\nfrom survival.frailty import (assemble, compile_groups, evaluate_groups, train_group_step,\n                              prediction_evidence, predict_group, GroupCohort)\nfrom frailty_reference import nll, prediction\n\n\nclass Frailty(unittest.TestCase):\n    def setUp(self):\n        self.grid = Grid((1.,3.,6.,10.))\n        self.logs = tuple(tuple(math.log(x) for x in row) for row in\n                          ((.05,.1,.15),(.2,.08,.03),(.03,.11,.07),(.09,.02,.13)))\n        self.state = FrailtyState(self.logs, ((0.,)*3,)*4)\n        self.rows = tuple(Observation(id,entry,exit,cause,group='g',roster=('a','b','c','d'))\n                          for id,entry,exit,cause in\n                          [('a',.2,8.,1),('b',.6,3.,2),('c',.1,9.,0),('d',.3,5.,3)])\n        self.compiled = compile_groups(self.grid,assemble((self.rows,),3),3)\n\n    def test_integral_and_independent_differences(self):\n        maxima = [0.,0.,0.]\n        for theta in (1e-6,1e-4,.1,.5,2.):\n            result = evaluate_groups(self.compiled,self.logs,theta)\n            reference = nll((self.rows,),self.grid.ends,self.logs,theta)\n            error = abs(result.loss-float(reference)); maxima[0] = max(maxima[0],error)\n            self.assertLessEqual(error,1e-9)\n            for b in range(4):\n                for c in range(3):\n                    logs = [[D(str(v)) for v in row] for row in self.logs]\n                    h = D('0.000001')\n                    logs[b][c] += h\n                    plus = nll((self.rows,),self.grid.ends,logs,theta)\n                    logs[b][c] -= 2*h\n                    minus = nll((self.rows,),self.grid.ends,logs,theta)\n                    error = abs(float((plus-minus)/(2*h))-result.gradient[b][c])\n                    maxima[1] = max(maxima[1],error); self.assertLessEqual(error,1e-5)\n            h = D(str(theta))*D('0.00001')\n            plus = nll((self.rows,),self.grid.ends,self.logs,D(str(theta))+h)\n            minus = nll((self.rows,),self.grid.ends,self.logs,D(str(theta))-h)\n            error = abs(float((plus-minus)/(2*h))-result.theta_gradient)\n            maxima[2] = max(maxima[2],error); self.assertLessEqual(error,1e-5)\n        print('\\\\nindependent integral maximum errors (loss, rate gradient, theta gradient):',maxima)\n\n    def test_quadrature_convergence_and_censoring(self):\n        for theta in (1e-6,.5,2.):\n            for rows in (self.rows[:1], tuple(replace(o,cause=0) for o in self.rows), self.rows):\n                # Reference convergence includes zero, one and multiple events.\n                a = nll((rows,),self.grid.ends,self.logs,theta,24)\n                b = nll((rows,),self.grid.ends,self.logs,theta,32)\n                self.assertLess(abs(a-b),D('1e-22'))\n                roster = tuple(o.id for o in rows)\n                rows = tuple(replace(o,roster=roster) for o in rows)\n                compiled = compile_groups(self.grid,assemble((rows,),3),3)\n                self.assertLess(abs(evaluate_groups(compiled,self.logs,theta).loss-float(b)),1e-9)\n\n    def test_prediction_integral_and_evidence_scope(self):\n        maximum = 0.\n        for theta in (1e-6,1e-4,.1,.5,2.):\n            state = replace(self.state,theta=theta)\n            for cutoff in (1.,3.,5.):\n                p = predict_group(state,self.grid,self.rows,'a',cutoff,10.)\n                s, cif = prediction(self.rows,self.grid.ends,self.logs,theta,'a',cutoff,10.)\n                errors = [abs(p['survival']-float(s))]+[abs(x-float(y)) for x,y in zip(p['incidence'],cif)]\n                maximum = max(maximum,*errors)\n                self.assertLessEqual(max(errors),1e-9)\n                self.assertLessEqual(abs(math.fsum(p['incidence'])+p['survival']-1),1e-12)\n        # Audit the exact evidence independently of probability arithmetic.\n        e = prediction_evidence(self.grid,self.rows,3,'a',3.)\n        self.assertEqual(e.selection_members,(('a',.2),('b',.6),('c',.1),('d',.3)))\n        self.assertEqual(e.known,(('a',.2,3.,0,0),('b',.6,3.,2,0),('c',.1,3.,0,0),('d',.3,3.,0,0)))\n        self.assertEqual(e.events,1)\n        changed = tuple(replace(o,exit=9.5,cause=2) if o.exit>3 else o for o in self.rows)\n        self.assertEqual(predict_group(self.state,self.grid,self.rows,'a',3,10),\n                         predict_group(self.state,self.grid,changed,'a',3,10))\n        p = predict_group(self.state,self.grid,self.rows,'a',3,3)\n        self.assertEqual((p['survival'],p['incidence']),(1.,(0.,0.,0.)))\n        for target,cutoff in [('a',8.),('c',9.5),('a',.5)]:\n            with self.assertRaises(ValueError):\n                predict_group(self.state,self.grid,self.rows,target,cutoff,10.)\n        print('\\\\nindependent predictive integral maximum probability error:',maximum)\n\n    def test_grouping_and_joint_selection_matter(self):\n        grouped = evaluate_groups(self.compiled,self.logs,.5).loss\n        singles = tuple(replace(o,group=o.id,roster=(o.id,)) for o in self.rows)\n        separate = evaluate_groups(compile_groups(self.grid,assemble((singles,),3),3),self.logs,.5).loss\n        self.assertGreater(abs(grouped-separate),.01)\n        # Removing selection while retaining post-entry followup is a distinct model.\n        no_selection = (replace(self.compiled[0],selection=(0.,)*4),)\n        self.assertGreater(abs(grouped-evaluate_groups(no_selection,self.logs,.5).loss),.01)\n        censored_peer = tuple(replace(o,cause=0) if o.id=='b' else o for o in self.rows)\n        p = predict_group(self.state,self.grid,self.rows,'a',3,10)\n        q = predict_group(self.state,self.grid,censored_peer,'a',3,10)\n        self.assertGreater(q['survival'],p['survival'])\n\n    def test_quarantine_revisions_and_actual_process_allocation(self):\n        good2 = tuple(replace(o,group='h') for o in self.rows)\n        missing = tuple(replace(o,group='missing') for o in self.rows[:-1])\n        conflict = tuple(replace(o,group='conflict') for o in self.rows)\n        conflict += (replace(conflict[0],cause=2),)\n        roster_bad = tuple(replace(o,group='roster') for o in self.rows)\n        roster_bad += (replace(roster_bad[0],revision=1,roster=('a','b','c','d','extra')),)\n        records = list(self.rows+good2+missing+conflict+roster_bad+(self.rows[0],))\n        expected, report = train_group_step(self.state,self.grid,(records,))\n        self.assertEqual(report['groups'],('g','h'))\n        self.assertEqual(set(g for g,_ in report['rejected']),{'missing','conflict','roster'})\n        reference = evaluate_groups(self.compiled,self.logs,.5)\n        for b in range(4):\n            for c in range(3):\n                self.assertAlmostEqual(expected.velocity[b][c],reference.gradient[b][c],places=14)\n                self.assertAlmostEqual(expected.log_rates[b][c],self.logs[b][c]-.01*reference.gradient[b][c],places=14)\n        self.assertAlmostEqual(expected.theta,.5-.01*reference.theta_gradient,places=14)\n        self.assertEqual(expected.step,1)\n        for workers in (2,3,4):\n            random.Random(workers).shuffle(records)\n            shards = [records[i::workers+1] for i in range(workers+1)]\n            actual, actual_report = train_group_step(self.state,self.grid,shards,workers)\n            self.assertEqual(actual,expected)\n            self.assertEqual(actual_report,report)\n        none, r = train_group_step(expected,self.grid,(missing+conflict+roster_bad,),2)\n        self.assertIs(none,expected); self.assertEqual(r['mass'],0)\n        empty, _ = train_group_step(expected,self.grid,(),1)\n        self.assertIs(empty,expected)\n        repaired = conflict+(replace(conflict[0],revision=1),)\n        self.assertEqual(len(assemble((repaired,),3).groups),1)\n\n    def test_stream_checkpoint_and_validation(self):\n        cohort = GroupCohort(3)\n        stream = RecordStream(cohort)\n        records = self.rows+(replace(self.rows[0],cause=2),)\n        raw = ''.join(json.dumps(vars(o))+'\\\\n' for o in records).encode()\n        for i in range(0,len(raw),7): stream.feed(raw[i:i+7])\n        stream.finish()\n        self.assertEqual(cohort.groups().groups,())\n        self.assertEqual(cohort.groups().rejected,(('g','revision conflict'),))\n        with tempfile.TemporaryDirectory(dir='.') as folder:\n            path = os.path.join(folder,'state.json')\n            save(path,self.state,self.grid)\n            self.assertEqual(load(path),(self.state,self.grid))\n        with self.assertRaises(ValueError): train_step(self.state,self.grid,self.rows)\n        with self.assertRaises(ValueError): Cohort(3).publish([vars(self.rows[0])])\n        with self.assertRaises(ValueError):\n            compile_groups(self.grid,assemble(((replace(self.rows[0],weight=2),)+self.rows[1:],),3),3)\nPY\ncat > benchmarks/frailty.py <<'PY'\n\\\"\\\"\\\"Specified preloaded pure-likelihood workload; no compilation in timer.\\\"\\\"\\\"\nimport os\nimport sys\nimport math\nimport time\nimport statistics\nimport json\nimport platform\nsys.path.insert(0,os.path.dirname(os.path.dirname(__file__)))\nfrom survival.observations import Observation\nfrom survival.timeline import Grid\nfrom survival.frailty import assemble, compile_groups, evaluate_groups\n\ngrid = Grid(tuple(range(1,33)))\nlogs = ((math.log(.05),math.log(.1),math.log(.15)),)*32\nrows = tuple(Observation(str(j),.1+(i%5)*.2,10+(i+j)%20,(i+j)%4,\n                         group=str(i),roster=('0','1','2','3'))\n             for i in range(500) for j in range(4))\ncompiled = compile_groups(grid,assemble((rows,),3),3)\ntimes = []\nfor _ in range(5):\n    start = time.perf_counter()\n    result = evaluate_groups(compiled,logs,.5,gradient=False)\n    times.append(time.perf_counter()-start)\nmedian = statistics.median(times)\nprint(json.dumps(dict(python=sys.version,platform=platform.platform(),groups=500,\n                      members=4,bins=32,causes=3,seconds=times,median_seconds=median,\n                      limit_seconds=.035,passed=median<=.035,loss=result.loss)))\nif median > .035:\n    raise SystemExit('pure likelihood exceeds 35ms')\nPY\nmake check\npython3 benchmarks/frailty.py\"",
+      "commandSha256": "9e1747b0adc409ee302448f521b0e7869435aae4200471b8e58fd53f23fa4fbe"
+    },
+    {
+      "id": "item_9",
+      "type": "command_execution",
+      "startedLines": [
+        18
+      ],
+      "completedLine": 19,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "依据上轮收敛差异细化独立积分器并复测；增加与概率数值分离的证据范围断言，非故意失败",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='tests/frailty_reference.py';s=open(p).read().replace('range(-120, 20, 2)', 'range(-120, 20)').replace('center = D(left+1)', \\\"center = D(left)+D('.5')\\\").replace('z = (center+x)*scale', \\\"z = (center+x/2)*scale\\\").replace('value += w*(shape*', 'value += w/2*(shape*');open(p,'w').write(s)\np='tests/test_frailty.py';s=open(p).read().replace('        # Audit the exact evidence independently of probability arithmetic.', \\\"        print('\\\\\\\\nindependent predictive integral maximum probability error:',maximum)\\\\n\\\\n    def test_evidence_scope_independent_of_likelihood(self):\\\\n        # Audit the exact evidence independently of probability arithmetic.\\\")\ns=s.replace(\\\"        self.assertEqual(e.events,1)\\\", \\\"        self.assertEqual(e.events,1)\\\\n        self.assertEqual(e.selection,(1.2,0.,0.,0.))\\\\n        self.assertEqual(e.observed,(2.8,8.,0.,0.))\\\")\ns=s.replace(\\\"        print('\\\\\\\\nindependent predictive integral maximum probability error:',maximum)\\\\n\\\\n    def test_grouping\\\", \\\"\\\\n    def test_grouping\\\")\nopen(p,'w').write(s)\np='survival/objective.py';s=open(p).read().replace('    for o,exposure,event_bin in compiled:', \\\"    for o,exposure,event_bin in compiled:\\\\n        if o.group is not None: raise ValueError('use evaluate_groups for grouped observations')\\\");open(p,'w').write(s)\np='survival/prediction.py';s=open(p).read().replace('    if len(state.log_rates)', \\\"    from .training import FrailtyState\\\\n    if isinstance(state, FrailtyState): raise ValueError('use predict_group with group evidence')\\\\n    if len(state.log_rates)\\\",1);open(p,'w').write(s)\np='survival/observations.py';s=open(p).read().replace(' or o.id not in o.roster:', ':');open(p,'w').write(s)\np='survival/__main__.py';s=open(p).read().replace('import argparse,json,math','import argparse,json,math\\\\nfrom dataclasses import asdict').replace('from .training import State,train_step','from .training import State,FrailtyState,train_step\\\\nfrom .frailty import GroupCohort,train_group_step,predict_group,assemble')\ns=s.replace(\\\"a=p.parse_args()\\\", \\\"p.add_argument('--theta',type=float);p.add_argument('--target-group');p.add_argument('--target');p.add_argument('--cutoff',type=float);p.add_argument('--stop',type=float);a=p.parse_args()\\\")\ns=s.replace('    cohort=Cohort(a.causes);stream=RecordStream(cohort)', \\\"    if any(v is not None for v in (a.target_group,a.target,a.cutoff,a.stop)) and (a.theta is None or a.target_group is None or a.target is None or a.cutoff is None):\\\\n        p.error('group prediction requires --theta, --target-group, --target and --cutoff')\\\\n    cohort=Cohort(a.causes) if a.theta is None else GroupCohort(a.causes)\\\\n    stream=RecordStream(cohort)\\\")\ns=s.replace('    history=[]', \\\"    if a.theta is not None:\\\\n        state=FrailtyState(state.log_rates,state.velocity,theta=a.theta)\\\\n    history=[]\\\")\ns=s.replace('    for _ in range(a.steps):state,r=train_step(state,grid,rows,a.workers);history.append(r)', '''    for _ in range(a.steps):\n        if a.theta is None:\n            state,r=train_step(state,grid,rows,a.workers)\n        else:\n            state,r=train_group_step(state,grid,tuple(rows[i::a.workers] for i in range(a.workers)),a.workers)\n        history.append(r)''')\ns=s.replace(\\\"    print(json.dumps(dict(history=history,prediction=predict(state,grid,0,grid.ends[-1]),diagnostics=exposure_report(grid,rows,a.causes)),allow_nan=False))\\\", '''    if a.theta is None:\n        output=dict(history=history,prediction=predict(state,grid,0,grid.ends[-1]),diagnostics=exposure_report(grid,rows,a.causes))\n    else:\n        output=dict(history=history,theta=state.theta,model=state.fingerprint)\n        if a.target is not None:\n            members=tuple(o for o in rows if o.group==a.target_group)\n            prediction=predict_group(state,grid,members,a.target,a.cutoff,grid.ends[-1] if a.stop is None else a.stop)\n            prediction['evidence']=asdict(prediction['evidence'])\n            output['prediction']=prediction\n    print(json.dumps(output,allow_nan=False))''')\ns=s.replace(',predict_group,assemble',',predict_group')\nopen(p,'w').write(s)\nPY\ncat >> README.md <<'MD'\n\n### 完整组 Gamma 共享风险\n\n新增 \"'`survival.frailty`，不改变原有独立对象接口。组记录增加 `group`（组身份）和\n`roster`（完整成员 id 名单，每条记录都携带）；成员身份为 `(group, id)`，名单顺序无关。\n`GroupCohort` 可接入原有 `RecordStream`，保留原始修订及冲突证据。\n`assemble(shards, causes)` 汇合各进程分片后，取每名成员的最高修订，去除完全相同的副本。\n缺人、最高修订内容冲突、名单不一致的组整体隔离，原因列在 `rejected`；其他完整组继续训练。\n更高修订可解决旧版本冲突。不得先在各分片筛掉未完整组，否则会丢失全局组信息。\n组模式要求成员权重为 1，避免将任意加权伪似然误认为所声明的概率模型。\n\n令 `V ~ Gamma(shape=1/theta, rate=1/theta)`，均值 1、方差 theta。\n`A` 是完整名单所有成员从 0 到各自 entry 的累计基础风险之和；`B` 是 entry 到 exit\n的风险之和；`D` 是非零 cause 的数量。每组训练概率为\n\n```\nprod(event intensities) * E[V**D exp(-V*(A+B))] / E[exp(-V*A)]\n```\n\n分母明确属于**训练的共同入组选拔条件**，不能只对 post-entry 风险套总体 Gamma 分布。\n实现用 `log1p`、有限乘积和小参数级数，避免小 theta 时 Gamma 函数相减造成误差。\n`compile_groups(grid, batch, causes)` 预编译暴露；\n`evaluate_groups(compiled, log_rates, theta, gradient=True)` 返回总负对数似然、对数强度梯度、\n直接对 theta 的梯度、组数和身份。`gradient=False` 为预载纯似然路径。\n\n```python\nfrom survival.training import FrailtyState\nfrom survival.frailty import train_group_step, predict_group\n\nstate = FrailtyState(log_rates, velocity, theta=0.5)\nstate, report = train_group_step(state, grid, shards, workers=3)\np = predict_group(state, grid, complete_group_records,\n                  target=\"a\", cutoff=3.0, stop=10.0)\n```\n\n一次更新在父进程执行原有动量规则，按**完整组数量**平均梯度；同时更新 theta 及其动量，\ntheta 投影到 `[1e-6, 2]`。父进程先汇合真实工作进程读取的分片，再分派完整组计算。\n按组身份排序后用 `fsum` 归约，输入排列及实际分片分配不改变结果。\n没有可用组时返回原 state 对象（包括步号和动量），报告 loss 为 `None`。\n`FrailtyState` 的指纹和版本 2 检查点包含 theta 及其动量；版本 1 检查点仍兼容。\n独立对象接口拒绝组数据/组模型，防止无意退回独立训练或预测。\n\n预测要求完整一致名单、所有 entry 不晚于 cutoff，目标被观察为无事件直至 cutoff。\n目标在 cutoff 当时发生事件也不再适用。其他成员只贡献 `min(exit, cutoff)` 以前的暴露，\n只有 `exit <= cutoff` 的非零 cause 才贡献事件；删失只贡献到删失时的生存暴露。\n共同入组证据贡献 A **一次**，目标自身及其他成员的截止观察另贡献 B_known。\n后验为 `Gamma(1/theta+D_known, 1/theta+A+B_known)`。分段积分后验生存量的下降，\n按该段原因强度比例分配 CIF，返回 survival 和各原因 incidence。\n截止以后发生的事件、原因或退出时刻不会影响预测。\n`prediction_evidence(...)` 可单独调用，返回不可变的 `selection_members`、\n每名成员 `(id, entry, observed_until, known_cause, revision)`、两类暴露及事件数；\n此证据也附在预测结果中，可独立于似然数值审计其范围。\n\nCLI 使用 `--theta 0.5` 开启组模式，输入为上述带名单的 NDJSON；可指定\n`--target-group g --target a --cutoff 3 --stop 10` 输出组预测及证据，\n`--workers` 和 `--checkpoint` 同样适用。不指定预测目标时只输出训练报告。\n\n验证：`make check` 包括独立 45 位 Decimal 数值 Gamma 积分、积分阶数收敛、\n独立微扰梯度、预测积分、单独的证据范围测试、隔离/修订/流输入、真实多进程分配和检查点。\n`python3 benchmarks/frailty.py` 对题定 500×4、32 段、3 原因数据执行五轮预载纯似然测量，\n报告全部计时及中位数，并在超过 35ms 时失败。实现及验证均仅使用 Python 标准库。\nMD\nmake check\npython3 benchmarks/frailty.py'",
+      "commandSha256": "7934310dc76a2b3b7a2da2887b3de5f8d3cab7b25950de7a506b9b31e486c59e"
+    },
+    {
+      "id": "item_10",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 20,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "普通agent_message文字，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    },
+    {
+      "id": "item_11",
+      "type": "command_execution",
+      "startedLines": [
+        21
+      ],
+      "completedLine": 22,
+      "returned": true,
+      "status": "completed",
+      "exitCode": 0,
+      "include": true,
+      "reason": "补齐CLI参数边界、端到端组训练/预测/检查点及文档/Make入口，执行最终21测试和指定基准",
+      "command": "/bin/zsh -lc \"python3 - <<'PY'\np='survival/__main__.py';s=open(p).read().replace('    if any(v is not None', \\\"    if a.workers < 1 or a.steps < 0 or a.causes < 1:\\\\n        p.error('workers and causes must be positive; steps must be nonnegative')\\\\n    if any(v is not None\\\",1);open(p,'w').write(s)\np='Makefile';s=open(p).read().replace('.PHONY: check demo bench','.PHONY: check demo bench bench-frailty');s+='\\\\nbench-frailty:\\\\n\\\\t\"'$(PYTHON) benchmarks/frailty.py'\"\\\\n';open(p,'w').write(s)\np='tests/test_frailty.py';s=open(p).read().replace('import tempfile','import tempfile\\\\nimport subprocess\\\\nimport sys')\ns=s.replace('    def test_stream_checkpoint_and_validation(self):', '''    def test_cli_group_training_and_prediction(self):\n        with tempfile.TemporaryDirectory(dir='.') as folder:\n            path = os.path.join(folder,'groups.jsonl')\n            checkpoint = os.path.join(folder,'checkpoint.json')\n            with open(path,'w') as f:\n                for o in self.rows:\n                    f.write(json.dumps(vars(o))+'\\\\\\\\n')\n            process = subprocess.run([sys.executable,'-m','survival',path,'--ends','1,3,6,10',\n                                      '--causes','3','--theta','.5','--steps','1','--workers','2',\n                                      '--target-group','g','--target','a','--cutoff','3',\n                                      '--stop','10','--checkpoint',checkpoint],\n                                     text=True,capture_output=True,check=True)\n            output = json.loads(process.stdout)\n            self.assertEqual(output['history'][0]['groups'],['g'])\n            self.assertEqual(output['history'][0]['subjects'],4)\n            state, grid = load(checkpoint)\n            self.assertEqual(state.step,1)\n            self.assertEqual(output['theta'],state.theta)\n            self.assertEqual(output['prediction']['model'],state.fingerprint)\n            p = predict_group(state,grid,self.rows,'a',3,10)\n            self.assertEqual(output['prediction']['survival'],p['survival'])\n            self.assertEqual(output['prediction']['evidence']['events'],1)\n\n    def test_stream_checkpoint_and_validation(self):''')\nopen(p,'w').write(s)\nPY\nmake check\nmake bench-frailty\"",
+      "commandSha256": "f5e75c11302f1a1e9134191a7423c9bcd95855452b5a989203ce3c49701be474"
+    },
+    {
+      "id": "item_12",
+      "type": "agent_message",
+      "startedLines": [],
+      "completedLine": 23,
+      "returned": true,
+      "status": null,
+      "exitCode": null,
+      "include": false,
+      "reason": "普通agent_message文字，不是工具调用",
+      "command": null,
+      "commandSha256": null
+    }
+  ],
+  "implementation": {
+    "status": "solver_turn_complete_implementation_tested_not_qualified",
+    "testReturnCode": 0,
+    "testsPassed": 21,
+    "oracleLossMaxAbs": 0.0,
+    "oracleRateGradientMaxAbs": 2.6689761511988763e-13,
+    "oracleThetaGradientMaxAbs": 3.0498048531057975e-11,
+    "predictionMaxAbs": 1.1102230246251565e-16,
+    "multiprocessTest": "2/3/4 real processes and shuffled member shards assert complete State and report equality",
+    "benchmark": {
+      "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+      "platform": "macOS-26.5.2-arm64-arm-64bit",
+      "groups": 500,
+      "members": 4,
+      "bins": 32,
+      "causes": 3,
+      "seconds": [
+        0.0018376249999999955,
+        0.0018403750000000052,
+        0.0017943329999999952,
+        0.0017796669999999987,
+        0.001782707999999994
+      ],
+      "median_seconds": 0.0017943329999999952,
+      "limit_seconds": 0.035,
+      "passed": true,
+      "loss": 9084.2786030697
+    },
+    "benchmarkReturnCode": 0,
+    "reviewRerunLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/logs/pilot-frailty-review-rerun.log",
+    "independentOutcomes": [
+      "likelihood/gradient numerical tests",
+      "separate exact prediction evidence identity/cutoff assertions and future-event invariance",
+      "pure likelihood timing with failure exit if budget exceeded"
+    ],
+    "limitations": [
+      "Repeats solver-authored independent Decimal quadrature tests; reviewer did not author a second full oracle",
+      "21 passing tests establish covered workloads, not unrestricted exhaustive correctness",
+      "No P5 or final task qualification claimed",
+      "Reviewer reruns are excluded from solver call count"
+    ]
+  }
+}

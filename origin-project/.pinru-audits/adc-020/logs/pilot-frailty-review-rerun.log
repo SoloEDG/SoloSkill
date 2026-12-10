@@ -1,0 +1,39 @@
+$ TMPDIR="$PWD" make check
+python3 -m compileall -q survival tests
+python3 -m unittest discover -s tests -v
+
+independent integral maximum errors (loss, rate gradient, theta gradient): [0.0, 2.6689761511988763e-13, 3.0498048531057975e-11]
+
+independent predictive integral maximum probability error: 1.1102230246251565e-16
+test_cli_group_training_and_prediction (test_frailty.Frailty) ... ok
+test_evidence_scope_independent_of_likelihood (test_frailty.Frailty) ... ok
+test_grouping_and_joint_selection_matter (test_frailty.Frailty) ... ok
+test_integral_and_independent_differences (test_frailty.Frailty) ... ok
+test_prediction_integral_and_evidence_scope (test_frailty.Frailty) ... ok
+test_quadrature_convergence_and_censoring (test_frailty.Frailty) ... ok
+test_quarantine_revisions_and_actual_process_allocation (test_frailty.Frailty) ... ok
+test_stream_checkpoint_and_validation (test_frailty.Frailty) ... ok
+test_analytic_likelihood (test_pipeline.Pipeline) ... ok
+test_checkpoint (test_pipeline.Pipeline) ... ok
+test_cohort_atomic_conflict (test_pipeline.Pipeline) ... ok
+test_cross_model_shape (test_pipeline.Pipeline) ... ok
+test_deep_state_ownership (test_pipeline.Pipeline) ... ok
+test_diagnostics (test_pipeline.Pipeline) ... ok
+test_gradient_difference (test_pipeline.Pipeline) ... ok
+test_joint_incidence (test_pipeline.Pipeline) ... ok
+test_parallel_equivalence (test_pipeline.Pipeline) ... ok
+test_random_parallel_tolerance (test_pipeline.Pipeline) ... ok
+test_reject_invalid (test_pipeline.Pipeline) ... ok
+test_stream_cuts_and_truncation (test_pipeline.Pipeline) ... ok
+test_tiny_mass (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.479s
+
+OK
+
+exit=0
+$ python3 benchmarks/frailty.py
+{"python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]", "platform": "macOS-26.5.2-arm64-arm-64bit", "groups": 500, "members": 4, "bins": 32, "causes": 3, "seconds": [0.0018376249999999955, 0.0018403750000000052, 0.0017943329999999952, 0.0017796669999999987, 0.001782707999999994], "median_seconds": 0.0017943329999999952, "limit_seconds": 0.035, "passed": true, "loss": 9084.2786030697}
+
+exit=0

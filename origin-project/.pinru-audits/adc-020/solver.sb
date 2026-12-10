@@ -1,0 +1,3 @@
+(version 1)
+(allow default)
+(deny file-read* (subpath "/Users/cool/.codex/skills") (subpath "/Users/cool/.agents") (subpath "/Users/cool/.codex/plugins") (subpath "/Users/cool/.codex/sessions") (subpath "/Users/cool/work/self-project/solo") (subpath "/Users/cool/Documents/or-project") (subpath "/Users/cool/.codex/visualizations"))

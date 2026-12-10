@@ -1,0 +1,17 @@
+python3 -m compileall -q survival tests
+python3 -m unittest discover -s tests -v
+test_analytic_likelihood (test_pipeline.Pipeline) ... ok
+test_checkpoint (test_pipeline.Pipeline) ... ok
+test_cohort_atomic_conflict (test_pipeline.Pipeline) ... ok
+test_diagnostics (test_pipeline.Pipeline) ... ok
+test_gradient_difference (test_pipeline.Pipeline) ... ok
+test_joint_incidence (test_pipeline.Pipeline) ... ok
+test_parallel_equivalence (test_pipeline.Pipeline) ... ok
+test_reject_invalid (test_pipeline.Pipeline) ... ok
+test_stream_cuts_and_truncation (test_pipeline.Pipeline) ... ok
+test_tiny_mass (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.049s
+
+OK

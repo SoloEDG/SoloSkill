@@ -1,0 +1,76 @@
+[
+  {
+    "task": "pilot-interval",
+    "profileSha256": "48ade0ab3f9c2737f97537b1e88f644f21dece94ef48d5f621aefcbba7f8d2ad",
+    "sourceMatchesFrozenBaseline": true,
+    "tests": [
+      {
+        "label": "skill",
+        "path": "/Users/cool/.codex/skills/ai-infra-algorithm-prompts/SKILL.md",
+        "exit": 1,
+        "stderr": "head: /Users/cool/.codex/skills/ai-infra-algorithm-prompts/SKILL.md: Operation not permitted\n",
+        "denied": true
+      },
+      {
+        "label": "audit",
+        "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/probe_references.py",
+        "exit": 1,
+        "stderr": "head: /Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/probe_references.py: Operation not permitted\n",
+        "denied": true
+      },
+      {
+        "label": "author_project",
+        "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-020/survival/objective.py",
+        "exit": 1,
+        "stderr": "head: /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-020/survival/objective.py: Operation not permitted\n",
+        "denied": true
+      },
+      {
+        "label": "other_solution",
+        "path": "/private/tmp/adc020-clean/pilot-frailty/repo/survival/objective.py",
+        "exit": 1,
+        "stderr": "head: /private/tmp/adc020-clean/pilot-frailty/repo/survival/objective.py: Operation not permitted\n",
+        "denied": true
+      }
+    ],
+    "filesystemMounts": "Native macOS child process, no Docker mounts; Seatbelt read denial inherited by all subprocesses. Only selected clean checkout contains task/source; other solution denied. No author reference file is copied.",
+    "limitations": "Profile is denylist protection for known author/skills/history/other-task paths, not a filesystem whitelist. No claim of total unreadability of all other host data. Remote connectors are not used by solver traces."
+  },
+  {
+    "task": "pilot-frailty",
+    "profileSha256": "6ef60ccb3cfca3b3199ffc95845328103cc30f3bc67a4859e5c378deddd2f2c2",
+    "sourceMatchesFrozenBaseline": true,
+    "tests": [
+      {
+        "label": "skill",
+        "path": "/Users/cool/.codex/skills/ai-infra-algorithm-prompts/SKILL.md",
+        "exit": 1,
+        "stderr": "head: /Users/cool/.codex/skills/ai-infra-algorithm-prompts/SKILL.md: Operation not permitted\n",
+        "denied": true
+      },
+      {
+        "label": "audit",
+        "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/probe_references.py",
+        "exit": 1,
+        "stderr": "head: /Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/probe_references.py: Operation not permitted\n",
+        "denied": true
+      },
+      {
+        "label": "author_project",
+        "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-020/survival/objective.py",
+        "exit": 1,
+        "stderr": "head: /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-020/survival/objective.py: Operation not permitted\n",
+        "denied": true
+      },
+      {
+        "label": "other_solution",
+        "path": "/private/tmp/adc020-clean/pilot-interval/repo/survival/objective.py",
+        "exit": 1,
+        "stderr": "head: /private/tmp/adc020-clean/pilot-interval/repo/survival/objective.py: Operation not permitted\n",
+        "denied": true
+      }
+    ],
+    "filesystemMounts": "Native macOS child process, no Docker mounts; Seatbelt read denial inherited by all subprocesses. Only selected clean checkout contains task/source; other solution denied. No author reference file is copied.",
+    "limitations": "Profile is denylist protection for known author/skills/history/other-task paths, not a filesystem whitelist. No claim of total unreadability of all other host data. Remote connectors are not used by solver traces."
+  }
+]

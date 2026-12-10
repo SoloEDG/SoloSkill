@@ -1,0 +1,9 @@
+test_analytic (test_core.Core.test_analytic) ... ok
+test_cuts (test_core.Core.test_cuts) ... ok
+test_invalid (test_core.Core.test_invalid) ... ok
+test_resumed (test_core.Core.test_resumed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.871s
+
+OK

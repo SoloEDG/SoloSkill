@@ -1,0 +1,23 @@
+{
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "files": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "LICENSE": "57cbbde79ec3c0b70063a95a52b945097b7202673d573f1da2418abd6dfe244f",
+    "Makefile": "f3350295f0d59771ae851191290756637ade300012ef6add15cda35bf51b4155",
+    "README.md": "370ce02748d3d013fe4ec1c50d2827ea5f5f8416dd313760059807f87e42ec9f",
+    "benchmarks/baseline.py": "84d20386ab32108c585c869a10eea93f4477b93e74cd3d064cab729a9d16e0f9",
+    "data/demo.jsonl": "9369bdc637ad516b226ac3c6c9333d47e6fc685d4484a25d6d41087d0a09d93d",
+    "survival/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "survival/__main__.py": "ef4f0b39222a6335f3140c6b25d403ffff538a09af83a7ab8795d760786d9feb",
+    "survival/checkpoint.py": "bcdf127fea35f3e51ef7ca57ee2025c6a32aa75229cad545463d4ceba2be6179",
+    "survival/diagnostics.py": "bd0a0668373d03300e3e5729b1f6ec299e60f26bac107668ff95d4ed1dd1d355",
+    "survival/objective.py": "b3c191fd83f46531d5c66d808ab36596c3491175497381323a816ce6075f010d",
+    "survival/observations.py": "e54326b91b94fb7188eff669440b8002c9497e2888d1a82a9722564497e5fda7",
+    "survival/prediction.py": "f340c1aff33584196cb77b943df443ab3098c6f4bea9b7a21400413c2d2e1f6c",
+    "survival/stream.py": "34da96cb2bdf45ff15ea90c672a39ace538a85630ce0e7bf4a268d9a82d90871",
+    "survival/timeline.py": "e868bad111dae112d542d6607306780742413d76a2917e6bce2871d767dda366",
+    "survival/training.py": "ab734876673f0098359d22971224dc70b825b2b62a96c6f44a514df00fd3a395",
+    "tests/test_pipeline.py": "3bc1f963d70daa16c3b4f2d75f1a687b2c6aadc4552a598dbdc3f3e9bd0b5959"
+  }
+}

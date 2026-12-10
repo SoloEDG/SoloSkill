@@ -1,0 +1,38 @@
+{
+  "baselineSha256": "da93f71c4595bebe9cd867be873baa276270cc99600394964b4e771554d06a3d",
+  "status": "preflight_only",
+  "tasks": {
+    "gen-04": {
+      "P5": "pending",
+      "finalPromptAvailable": false,
+      "H1": "potential_hard",
+      "H2": "potential_hard",
+      "H3": "pending",
+      "reason": "Revised shared calibration latent changes cross-institution covariance; augmented and integrated minimal examples agree, but full supported scope/IPC budget pending. Earlier dedup goal superseded.",
+      "evidence": "review-subset-revised-probe.json",
+      "budgetScope": "not_measured"
+    },
+    "gen-05": {
+      "P5": "pending",
+      "finalPromptAvailable": false,
+      "reason": "Whole-problem buffering and row-ID join is a complete ordinary route absent memory/output constraints.",
+      "budgetScope": "not_measured"
+    },
+    "feature-02": {
+      "P5": "pending",
+      "finalPromptAvailable": false,
+      "H1": "potential_hard",
+      "H2": "potential_hard",
+      "H3": "pending",
+      "reason": "Revised exact decimal scales/units can overflow and cancel internally; rational affine composition measured, second complete route and final XML parsing missing.",
+      "evidence": "review-subset-revised-probe.json",
+      "budgetScope": "100 rational affine composition/cancellation checks only"
+    },
+    "gen-06": {
+      "P5": "pending",
+      "finalPromptAvailable": false,
+      "reason": "Exhaustive subset enumeration reuses fit/logdet for small candidate sets; large-domain optimality proof not specified.",
+      "budgetScope": "review-subset-probe.json"
+    }
+  }
+}

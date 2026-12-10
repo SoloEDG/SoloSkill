@@ -1,0 +1,6 @@
+----- Native stack trace -----
+
+ 1: 0x104983784 node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) (.cold.11) [/Users/cool/Library/Application Support/fnm/node-versions/v24.18.0/installation/bin/node]
+ 2: 0x10274ac48 node::InitializeOncePerProcessInternal(std::__1::vector<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>, std::__1::allocator<std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>>>> const&, node::ProcessInitializationFlags::Flags) [/Users/cool/Library/Application Support/fnm/node-versions/v24.18.0/installation/bin/node]
+ 3: 0x10274b89c node::Start(int, char**) [/Users/cool/Library/Application Support/fnm/node-versions/v24.18.0/installation/bin/node]
+ 4: 0x187bdbe00 start [/usr/lib/dyld]

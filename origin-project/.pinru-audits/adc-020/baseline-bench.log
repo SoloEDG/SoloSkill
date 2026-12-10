@@ -1,0 +1,2 @@
+python3 benchmarks/baseline.py
+{"python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]", "platform": "macOS-26.5.2-arm64-arm-64bit", "seed": 17, "subjects": 2000, "bins": 32, "causes": 3, "seconds": [0.04731429100000001, 0.04693920800000001, 0.047220916, 0.048169667, 0.047110666999999995], "median": 0.047220916, "python_peak_bytes": 7710784, "loss": 4.20675461258879, "probability_mass": 1.0}

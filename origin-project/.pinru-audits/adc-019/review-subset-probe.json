@@ -1,0 +1,32 @@
+{
+  "baselineSha256": "da93f71c4595bebe9cd867be873baa276270cc99600394964b4e771554d06a3d",
+  "gen-04": {
+    "scope": "central overlap-row dedup and one posterior; no IPC or posterior-only unknown overlap inference",
+    "clock_ns": [
+      161333,
+      148708,
+      147708
+    ],
+    "median_ns": 148708,
+    "mean_error": 0.0,
+    "naive_common_prior_subtraction_mean_error": 0.046283023362015396
+  },
+  "gen-06": {
+    "scope": "8 candidates choose2 exhaustive batch gain, same known Gaussian precision; no unknown-noise integration",
+    "clock_ns": [
+      1133083,
+      1091250,
+      1310542
+    ],
+    "median_ns": 1133083,
+    "selection": [
+      0.33671069518790464,
+      [
+        2,
+        3
+      ]
+    ],
+    "repeat_query_naive_gain": 0.6931471805599453,
+    "repeat_query_joint_gain": 0.5493061443340549
+  }
+}

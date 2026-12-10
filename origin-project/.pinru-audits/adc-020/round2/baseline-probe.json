@@ -1,0 +1,510 @@
+[
+  {
+    "id": "feature-01",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "disease_history": [
+        [
+          1.0,
+          "entry"
+        ],
+        [
+          2.0,
+          "relapse"
+        ],
+        [
+          3.0,
+          "relapse"
+        ],
+        [
+          4.0,
+          "terminal"
+        ]
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-02",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "visits": [
+        [
+          2.0,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          3.0,
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-03",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "susceptibility_features": [
+        1.0,
+        0.5
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-04",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "measurements": [
+        [
+          1.5,
+          2.0
+        ],
+        [
+          2.5,
+          4.0
+        ]
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-05",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "dropout_type": "health-dependent"
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-06",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "risk_features": [
+        1.0,
+        2.0
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-07",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "onset_range": [
+        0.0,
+        0.5
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-08",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "clock_bounds": [
+        -0.1,
+        0.1
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-09",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "decision_policy": {
+        "decision_times": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-10",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "population_constraints": [
+        {
+          "group": "g",
+          "window": 4.0,
+          "bounds": [
+            0.2,
+            0.3
+          ]
+        }
+      ]
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-11",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "loss_tolerance": 0.01
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  },
+  {
+    "id": "feature-12",
+    "requiredInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1,
+      "feature_owners": {
+        "site-a": [
+          1.0,
+          2.0
+        ],
+        "site-b": [
+          3.0,
+          4.0
+        ]
+      }
+    },
+    "ingressActual": "ValueError: unsupported observation fields",
+    "cohortAfterFailure": 0,
+    "nearestSupportedInput": {
+      "id": "person-a",
+      "entry": 1.0,
+      "exit": 4.0,
+      "cause": 1
+    },
+    "nearestTrainingReport": {
+      "loss": 2.5553670548134297,
+      "mass": 1.0,
+      "subjects": 1,
+      "source": "5fb8fa3b9a104be47aa9d80f9d9c73e951ce9735e606cf5323b2cb37367c9c87"
+    },
+    "nearestPrediction": {
+      "survival": 0.5729015244531035,
+      "incidence": [
+        0.3126257106867254,
+        0.1144727648601711
+      ],
+      "model": "002a4778faf23028f98cc21d3184961c9a10f15e86331a24e6b6672c3051e6de",
+      "start": 1.0,
+      "stop": 4.0
+    },
+    "support": "specialized core ability not expressed by baseline; standard workflow works",
+    "limitation": "Ingress rejection is contract evidence, not proof that every custom external composition is impossible. No solver or budget pass inferred."
+  }
+]

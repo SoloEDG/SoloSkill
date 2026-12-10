@@ -1,0 +1,91 @@
+{
+  "ordinary_posterior": {
+    "precision": [
+      [
+        3.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ],
+    "natural": [
+      2.0,
+      2.0
+    ],
+    "mean": [
+      0.6666666666666667,
+      0.6666666666666667
+    ],
+    "covariance": [
+      [
+        0.33333333333333337,
+        0.0
+      ],
+      [
+        0.0,
+        0.33333333333333337
+      ]
+    ],
+    "logdet_precision": 2.197224577336219
+  },
+  "ordinary_prediction": {
+    "mean": 0.6666666666666667,
+    "latent_variance": 0.33333333333333337,
+    "observation_variance": 1.3333333333333335
+  },
+  "marginal_variance_only_counterexample": {
+    "covariance": [
+      [
+        1.0,
+        0.9
+      ],
+      [
+        0.9,
+        1.0
+      ]
+    ],
+    "contrast": [
+      1.0,
+      -1.0
+    ],
+    "independent_variance": 2.0,
+    "joint_variance": 0.2
+  },
+  "shared_noise_observations": {
+    "features": [
+      [
+        1.0
+      ],
+      [
+        1.0
+      ]
+    ],
+    "responses": [
+      1.0,
+      1.0
+    ],
+    "covariance": [
+      [
+        1.0,
+        0.9
+      ],
+      [
+        0.9,
+        1.0
+      ]
+    ],
+    "baseline_independent_mean": [
+      0.6666666666666667
+    ],
+    "correct_correlated_mean": 0.5128205128205129
+  },
+  "round2_scope": "analytic small-input causal counterexamples, no complete alternate extension implementation",
+  "column_record": {
+    "observed_error": "byte 0: fields"
+  },
+  "correlated_noise_record": {
+    "observed_error": "byte 0: fields"
+  }
+}

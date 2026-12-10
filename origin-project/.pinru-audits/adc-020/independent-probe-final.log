@@ -1,0 +1,6 @@
+DECIMAL_REFERENCE {"seed": 20261210, "subjects": 200, "loss_error": 0.0, "max_gradient_error": 2.842170943040401e-14, "max_prediction_error": 1.1102230246251565e-16}
+STREAM_100_RANDOM_PARTITIONS PASS
+WORKER_COMPARISON {"exact_equal": false, "max_rate_delta": 0.0, "loss_delta": 0.0}
+RESUME_IDENTICAL PASS
+SHAPE_SAVE_LOAD_PREDICT_TRAIN_REJECTION PASS
+STATE_GRID_OWNERSHIP PASS

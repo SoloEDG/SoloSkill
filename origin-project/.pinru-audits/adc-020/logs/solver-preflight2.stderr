@@ -1,0 +1,12 @@
+Reading additional input from stdin...
+2026-12-10T13:57:47.620293Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while create skills root dir: File exists (os error 17)
+2026-12-10T13:57:50.673275Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while create skills root dir: File exists (os error 17)
+2026-12-10T13:57:50.680236Z ERROR codex_skills_extension::loader::host: failed to walk skills root file:///Users/cool/.codex/skills: Operation not permitted (os error 1)
+2026-12-10T13:57:50.680390Z ERROR codex_skills_extension::loader::host: failed to walk skills root file:///Users/cool/.agents/skills: Operation not permitted (os error 1)
+2026-12-10T13:57:50.680400Z ERROR codex_skills_extension::loader::host: failed to walk skills root file:///Users/cool/.codex/skills/.system: Operation not permitted (os error 1)
+2026-12-10T13:57:50.757516Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while create skills root dir: File exists (os error 17)
+2026-12-10T13:57:50.766292Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while create skills root dir: File exists (os error 17)
+2026-12-10T13:57:50.785602Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while create skills root dir: File exists (os error 17)
+2026-12-10T13:57:58.540886Z  WARN codex_core_plugins::remote::remote_installed_plugin_sync: failed to download remote installed plugin bundle remote_plugin_id=plugin_connector_1p_2330815c823c8191941e5dc465bb899f plugin=openai-templates marketplace=openai-curated-remote error=failed to create remote plugin bundle staging directory: File exists (os error 17)
+2026-12-10T13:58:02.138409Z  WARN codex_core_plugins::remote::remote_installed_plugin_sync: failed to download remote installed plugin bundle remote_plugin_id=plugin_connector_68df038e0ba48191908c8434991bbac2 plugin=figma marketplace=openai-curated-remote error=failed to create remote plugin bundle staging directory: File exists (os error 17)
+2026-12-10T13:58:04.749277Z  WARN codex_core_plugins::remote::remote_installed_plugin_sync: failed to download remote installed plugin bundle remote_plugin_id=plugin_connector_1p_1a69035c238881919c4190932b2df699 plugin=github marketplace=openai-curated-remote error=failed to create remote plugin bundle staging directory: File exists (os error 17)

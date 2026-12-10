@@ -1,0 +1,35 @@
+$ TMPDIR="$PWD" make check
+python3 -m compileall -q survival tests
+python3 -m unittest discover -s tests -v
+interval oracle errors: {'loss': 1.6653345369377348e-16, 'gradient': 6.888822845496634e-12}
+interval multiprocess/order max update error: 5.551115123125783e-17
+test_atomic_validation_and_no_step (test_interval.Interval) ... ok
+test_cli_interval_update_and_checkpoint (test_interval.Interval) ... ok
+test_posterior_partition_and_entry (test_interval.Interval) ... ok
+test_quadrature_and_independent_perturbation (test_interval.Interval) ... ok
+test_tiny_intervals_and_probabilities (test_interval.Interval) ... ok
+test_training_order_and_processes (test_interval.Interval) ... ok
+test_analytic_likelihood (test_pipeline.Pipeline) ... ok
+test_checkpoint (test_pipeline.Pipeline) ... ok
+test_cohort_atomic_conflict (test_pipeline.Pipeline) ... ok
+test_cross_model_shape (test_pipeline.Pipeline) ... ok
+test_deep_state_ownership (test_pipeline.Pipeline) ... ok
+test_diagnostics (test_pipeline.Pipeline) ... ok
+test_gradient_difference (test_pipeline.Pipeline) ... ok
+test_joint_incidence (test_pipeline.Pipeline) ... ok
+test_parallel_equivalence (test_pipeline.Pipeline) ... ok
+test_random_parallel_tolerance (test_pipeline.Pipeline) ... ok
+test_reject_invalid (test_pipeline.Pipeline) ... ok
+test_stream_cuts_and_truncation (test_pipeline.Pipeline) ... ok
+test_tiny_mass (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.317s
+
+OK
+
+exit=0
+$ python3 benchmarks/interval.py
+{"python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]", "platform": "macOS-26.5.2-arm64-arm-64bit", "milliseconds": [14.74083300000001, 14.291291999999997, 13.831209000000012, 14.064999999999994, 14.196084000000011], "median_ms": 14.196084000000011, "loss": 5853.902087868377, "limit_ms": 80, "passed": true}
+
+exit=0

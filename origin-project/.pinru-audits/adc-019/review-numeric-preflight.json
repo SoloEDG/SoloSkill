@@ -1,0 +1,69 @@
+{
+  "G2_truncation": {
+    "value": {
+      "mean": 0.2397662312705845,
+      "variance": 0.520426282474389,
+      "event_probability": 0.26024993890652326
+    },
+    "times_ns": [
+      4042,
+      1750,
+      1417
+    ],
+    "median_ns": 1750
+  },
+  "G3_degenerate": {
+    "value": {
+      "mean": [
+        0.5,
+        0.5
+      ],
+      "covariance": [
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "constraint_variance": 0.0
+    },
+    "times_ns": [
+      334,
+      333,
+      166
+    ],
+    "median_ns": 333
+  },
+  "F3_mixture": {
+    "value": {
+      "posterior_feature_weights": [
+        0.5998209101916216,
+        0.40017908980837835
+      ],
+      "mean": 0.16007163592335136,
+      "variance": 0.71826245389546
+    },
+    "times_ns": [
+      4417,
+      2167,
+      1792
+    ],
+    "median_ns": 2167
+  },
+  "F5_cancellation": {
+    "value": {
+      "full_covariance_variance": 1.0001220703125,
+      "exact_float_input_variance": 1.0000999911095168,
+      "absolute_error": 2.2079202983249502e-05
+    },
+    "times_ns": [
+      852000,
+      71917,
+      60166
+    ],
+    "median_ns": 71917
+  }
+}

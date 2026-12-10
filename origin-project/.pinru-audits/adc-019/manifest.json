@@ -1,0 +1,11 @@
+{
+  "snapshotSha256": "da93f71c4595bebe9cd867be873baa276270cc99600394964b4e771554d06a3d",
+  "files": {
+    ".gitignore": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+    "Makefile": "e8c3b344e0d4650fd63009f6d84948e89bf5bc52abff0adc5f2e651e30630bc1",
+    "README.md": "fac4038993afdfb29cc0ca76a002d78d9e7a45ec77c70cf2525f7d2414fbec6a",
+    "gaussian.py": "b5c97e263d73e2e012402d98a500cfa6217949b50046e9cdd8874c9a26512cee",
+    "native.cpp": "33cc06c2e1eec8131a73d44676fb01a6c0be588b7866f2abb2189b6196e70d79",
+    "tests/test_core.py": "95cf40e5005dd179ef8cd9679476bd31893af69a5ededb5263006e30b2c7806b"
+  }
+}

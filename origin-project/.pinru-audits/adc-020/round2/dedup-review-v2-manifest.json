@@ -1,0 +1,83 @@
+{
+  "goalsSha256": "784a1df2c5d312578b19ec50a0721bc68986b77d6768482c946bed853a691da6",
+  "reportSha256": "b526ed8e475d094c1c3d76cb5bc136cb6322e770b36ce3f947f1723f56136cff",
+  "records": 12,
+  "pairs": 66,
+  "promptBankSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+  "projectBankSha256": "a063140eb7532fc1e1fce3ed0405ac5a8650a70c8e4aeffc3143caf4f45ee4df",
+  "fullTextSemanticCoverageComplete": false,
+  "platformFullHistoryComplete": false,
+  "p5p6Evaluated": false,
+  "goals": [
+    {
+      "id": "feature-01",
+      "title": "复发与终末事件联合训练",
+      "promptSha256": "1a31eba61c46847b9e8532959655b1b29c40c6f5b028a322b94d078f055e07d2"
+    },
+    {
+      "id": "feature-02",
+      "title": "含观测误分类的状态转移学习",
+      "promptSha256": "d12f9bc67adf2cfcb63105b55890553a2fddcd649b51291cfc9a81811e4151d5"
+    },
+    {
+      "id": "feature-03",
+      "title": "长期不易感人群的风险训练",
+      "promptSha256": "7896a37a0881fe4eee3699c18d506316eb4985927f2e8f9ca1b96db98b695a11"
+    },
+    {
+      "id": "feature-04",
+      "title": "连续指标与终末事件共同学习",
+      "promptSha256": "0dddc016c0e8829eecfa1d30df2bb5c44f408dc17ac2b87cf9dd1b9f13f33de9"
+    },
+    {
+      "id": "feature-05",
+      "title": "依赖健康状态的失访过程",
+      "promptSha256": "82ed9752b53c56683275c3079d6d8485398aeba3b4d72d9a73f6a1b21fbfe9e9"
+    },
+    {
+      "id": "feature-06",
+      "title": "动态风险集上的并列事件训练",
+      "promptSha256": "42c68c0433269716d1efa383c0a16fd29fdca61e7189f52be428f1644671f713"
+    },
+    {
+      "id": "feature-07",
+      "title": "入组前历史未知的现患队列",
+      "promptSha256": "005d8724ac0cd8d54c750eef7eacec5500f02ee4319cbbed2f13890f565a41e3"
+    },
+    {
+      "id": "feature-08",
+      "title": "观察时间不确定下的稳健风险拟合",
+      "promptSha256": "9ccd6bd736894cdb7b1c9ba1a048aaa81bcabccee0481fe4017a96fdc25de2ed"
+    },
+    {
+      "id": "feature-09",
+      "title": "动态干预策略的风险约束训练",
+      "promptSha256": "4b059a4cc14557422d098e2803634763a19acb606ba5fc9969622bfab201ee9a"
+    },
+    {
+      "id": "feature-10",
+      "title": "保持总体事件量的联合概率校准",
+      "promptSha256": "9455ce09c51f1f3e20ba48b474b7b5cc8bc5159ad583df01f069728c0c411da5"
+    },
+    {
+      "id": "feature-11",
+      "title": "联合风险曲线的可支持不确定范围",
+      "promptSha256": "ad9f778292be94e6afb3087d270fdaa897d5dbbc2088074d30e0f882403f7b4f"
+    },
+    {
+      "id": "feature-12",
+      "title": "纵向分区风险模型的训练一致性",
+      "promptSha256": "594c12fb4021a048f47b06546a2650a6eebfe2361dce924e9b4b76336e3f7ffa"
+    }
+  ],
+  "finalFiles": {
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/round2/goals.json": "784a1df2c5d312578b19ec50a0721bc68986b77d6768482c946bed853a691da6",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-020/round2/draft.md": "18e2a0e3e82aff52962d60898d1422af6b603e475c9ffad0ae147b7d2252ba26",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-020/adc-020_提示词_1210.md": "18e2a0e3e82aff52962d60898d1422af6b603e475c9ffad0ae147b7d2252ba26"
+  },
+  "danglingRangeReferenceClosed": true,
+  "finalSmallRevisionReadback": [
+    "feature-03",
+    "feature-12"
+  ]
+}

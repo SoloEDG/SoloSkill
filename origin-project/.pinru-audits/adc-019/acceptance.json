@@ -1,0 +1,574 @@
+{
+  "project": {
+    "id": "adc-019",
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-019",
+    "snapshotSha256": "da93f71c4595bebe9cd867be873baa276270cc99600394964b4e771554d06a3d",
+    "stack": [
+      "Python standard library",
+      "C++20",
+      "CPU"
+    ]
+  },
+  "requestedCounts": {
+    "0-1代码生成": 6,
+    "Feature迭代": 6
+  },
+  "formattedCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "candidateCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "qualifiedCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "suiteStatus": "research_only_not_qualified",
+  "formattedPrompt": null,
+  "tasks": [],
+  "historicalTasks": [],
+  "researchGoals": [
+    {
+      "id": "gen-01",
+      "goal": "相关噪声块下的后验与预测",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "status": "rejected_research",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "rejected_research",
+        "assessment": "整块相关噪声可由常规白化后调用现有后验。H1/H2未证明困难，H3已见普通捷径。无完整同语义基准。",
+        "H1Potential": "未验证",
+        "H2Potential": "未验证",
+        "H3Potential": "普通路线需排除",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "gen-02",
+      "goal": "区间观测的低维精确后验矩",
+      "subdirection": "无提示统计不变量排障",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "区间删失一维解析例已有mean=.2397662312705845、variance=.520426282474389，证明用区间中点代替观测不能直接成立。H1/H2有潜力，H3两路线及多维积分/稀尾/收敛合同未验证。1.750微秒仅一维解析特例，不是完整预算。",
+        "H1Potential": "有困难潜力，最终合同待验",
+        "H2Potential": "有困难潜力，完整边界待验",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "gen-03",
+      "goal": "线性等式下退化高斯条件分布",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "二维等式w0+w1=1给退化协方差，约束方向方差严格零。H1/H2有潜力，H3零空间与条件更新两路线尚无完整证据。333ns是返回特例解析答案，不能用为一般算法预算。",
+        "H1Potential": "有困难潜力，最终合同待验",
+        "H2Potential": "有困难潜力，完整边界待验",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "gen-04",
+      "goal": "跨机构共同校准变量下联合后验",
+      "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "修正后的共享校准潜变量使机构间相关噪声不可忽略。集中扩维与边际化例均mean=.4,var=.6，本地积分后融合误得mean=.5,var=.5。H1/H2有困难潜力，H3和真实IPC完整预算待验。",
+        "H1Potential": "有困难潜力，最终合同待验",
+        "H2Potential": "有困难潜力，完整边界待验",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "gen-05",
+      "goal": "列式逐块观测的行绑定和增量发布",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "完整缓存列块并在行关闭后校验身份可采用普通方案。H1/H2/H3未证困难；语法与增量公开语义及资源限制尚不齐，无实测预算。",
+        "H1Potential": "未验证",
+        "H2Potential": "未验证",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "gen-06",
+      "goal": "相关候选观测的批次信息增益选择",
+      "subdirection": "无提示统计不变量排障",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "重复方向个别信息量相加为ln2，联合为ln3/2。8选2穷举联合logdet中位1.133ms，只是此固定小规模参照。H1需联合性推导，H2/H3取决于真正选取范围、状态和质量目标，当前普通穷举未被排除。",
+        "H1Potential": "有数值/联合性推导潜力，最终合同待验",
+        "H2Potential": "未验证",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "feature-01",
+      "goal": "未知噪声尺度的重尾预测",
+      "subdirection": "无提示统计不变量排障",
+      "status": "rejected_research",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "rejected_research",
+        "assessment": "未知共同噪声尺度的标准共轭预测可直接采用Student-t闭式，普通路线完整适用。H3不足证据，未建立困难跨边界义务及完整预算。",
+        "H1Potential": "未验证",
+        "H2Potential": "未验证",
+        "H3Potential": "普通路线需排除",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "feature-02",
+      "goal": "作用域特征变换的XML观测导入",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "精确十进制仿射组合避免中间1e400溢出及巨大偏移抵消；100次精确有理数映射最终为x+1，中位.490ms。H1/H2有潜力，第二数值路线和流式XML全契约/预算未验证。",
+        "H1Potential": "有困难潜力，最终合同待验",
+        "H2Potential": "有困难潜力，完整边界待验",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "feature-03",
+      "goal": "缺失协变量候选混合后的后验矩",
+      "subdirection": "无提示统计不变量排障",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "未观测协变量候选0和2并非等后验权重；证据权重.5998209102/.4001790898，混合mean=.1600716359,var=.7182624539。H1/H2有潜力，H3完整可行路线及规模/积分预算未验证。2.167微秒仅单观测双候选解析特例。",
+        "H1Potential": "有困难潜力，最终合同待验",
+        "H2Potential": "有困难潜力，完整边界待验",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "feature-04",
+      "goal": "查询方差消费与避免完整逆阵",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "status": "rejected_research",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "rejected_research",
+        "assessment": "按查询向量解因子即可得到方差并省去完整逆矩阵，常规路线明显。更低内存和更快本身不能证明H3。无可信困难预算。",
+        "H1Potential": "未验证",
+        "H2Potential": "未验证",
+        "H3Potential": "普通路线需排除",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "feature-05",
+      "goal": "联合预测有符号对比和近抵消方差",
+      "subdirection": "无提示统计不变量排障",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "近抵消查询真实触发baseline协方差后处理误差2.207920298e-5，实际float输入有理数参照1.0000999911095168。H1有数值推导潜力，H2/H3及全体联合对比接口仍待证明。71.917微秒包含单次原生库调用和有理数oracle，不是候选完整性能预算。",
+        "H1Potential": "有数值/联合性推导潜力，最终合同待验",
+        "H2Potential": "未验证",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "feature-06",
+      "goal": "边际证据与先验强度学习",
+      "subdirection": "无提示统计不变量排障",
+      "status": "pending",
+      "budget": "pending_full_semantic_reference",
+      "P5": "not_formally_reviewed",
+      "P6": "not_executed",
+      "effectiveP6": null,
+      "independentPreflight": {
+        "researchStatus": "pending",
+        "assessment": "边际证据和先验强度导数可由现有后验势、logdet和迹等常规运算求得，是否存在困难资格/边界/优化耦合尚未知。H1/H2/H3及同语义预算全部待验。",
+        "H1Potential": "未验证",
+        "H2Potential": "未验证",
+        "H3Potential": "待验证",
+        "formalP5": "not_applicable_no_prompt",
+        "P6": "not_executed",
+        "effectiveCalls": null
+      }
+    }
+  ],
+  "checks": {
+    "unit": {
+      "status": "pass",
+      "tests": 4,
+      "log": "baseline.log"
+    },
+    "nativeSanitizers": {
+      "status": "pass",
+      "tests": 4,
+      "log": "sanitize.log"
+    },
+    "cliFit": {
+      "status": "pass",
+      "log": "cli-fit.json"
+    }
+  },
+  "independentPreflight": {
+    "review-preflight.json": {
+      "independent": true,
+      "baselineSha256": "da93f71c4595bebe9cd867be873baa276270cc99600394964b4e771554d06a3d",
+      "requestedCounts": {
+        "0-1代码生成": 6,
+        "Feature迭代": 6
+      },
+      "formattedCounts": {
+        "0-1代码生成": 0,
+        "Feature迭代": 0
+      },
+      "candidateCounts": {
+        "0-1代码生成": 0,
+        "Feature迭代": 0
+      },
+      "qualifiedCounts": {
+        "0-1代码生成": 0,
+        "Feature迭代": 0
+      },
+      "scope": "无最终完整题面，只有独立研究预审。没有正式P5通过或P6轨迹。",
+      "evidence": [
+        "review-topic.md",
+        "review-numeric-preflight.py",
+        "review-numeric-preflight.json",
+        "review-subset-preflight.md",
+        "review-subset-preflight.json"
+      ],
+      "researchGoals": {
+        "gen-01": {
+          "researchStatus": "rejected_research",
+          "assessment": "整块相关噪声可由常规白化后调用现有后验。H1/H2未证明困难，H3已见普通捷径。无完整同语义基准。",
+          "H1Potential": "未验证",
+          "H2Potential": "未验证",
+          "H3Potential": "普通路线需排除",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "gen-02": {
+          "researchStatus": "pending",
+          "assessment": "区间删失一维解析例已有mean=.2397662312705845、variance=.520426282474389，证明用区间中点代替观测不能直接成立。H1/H2有潜力，H3两路线及多维积分/稀尾/收敛合同未验证。1.750微秒仅一维解析特例，不是完整预算。",
+          "H1Potential": "有困难潜力，最终合同待验",
+          "H2Potential": "有困难潜力，完整边界待验",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "gen-03": {
+          "researchStatus": "pending",
+          "assessment": "二维等式w0+w1=1给退化协方差，约束方向方差严格零。H1/H2有潜力，H3零空间与条件更新两路线尚无完整证据。333ns是返回特例解析答案，不能用为一般算法预算。",
+          "H1Potential": "有困难潜力，最终合同待验",
+          "H2Potential": "有困难潜力，完整边界待验",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "gen-04": {
+          "researchStatus": "pending",
+          "assessment": "修正后的共享校准潜变量使机构间相关噪声不可忽略。集中扩维与边际化例均mean=.4,var=.6，本地积分后融合误得mean=.5,var=.5。H1/H2有困难潜力，H3和真实IPC完整预算待验。",
+          "H1Potential": "有困难潜力，最终合同待验",
+          "H2Potential": "有困难潜力，完整边界待验",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "gen-05": {
+          "researchStatus": "pending",
+          "assessment": "完整缓存列块并在行关闭后校验身份可采用普通方案。H1/H2/H3未证困难；语法与增量公开语义及资源限制尚不齐，无实测预算。",
+          "H1Potential": "未验证",
+          "H2Potential": "未验证",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "gen-06": {
+          "researchStatus": "pending",
+          "assessment": "重复方向个别信息量相加为ln2，联合为ln3/2。8选2穷举联合logdet中位1.133ms，只是此固定小规模参照。H1需联合性推导，H2/H3取决于真正选取范围、状态和质量目标，当前普通穷举未被排除。",
+          "H1Potential": "有数值/联合性推导潜力，最终合同待验",
+          "H2Potential": "未验证",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "feature-01": {
+          "researchStatus": "rejected_research",
+          "assessment": "未知共同噪声尺度的标准共轭预测可直接采用Student-t闭式，普通路线完整适用。H3不足证据，未建立困难跨边界义务及完整预算。",
+          "H1Potential": "未验证",
+          "H2Potential": "未验证",
+          "H3Potential": "普通路线需排除",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "feature-02": {
+          "researchStatus": "pending",
+          "assessment": "精确十进制仿射组合避免中间1e400溢出及巨大偏移抵消；100次精确有理数映射最终为x+1，中位.490ms。H1/H2有潜力，第二数值路线和流式XML全契约/预算未验证。",
+          "H1Potential": "有困难潜力，最终合同待验",
+          "H2Potential": "有困难潜力，完整边界待验",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "feature-03": {
+          "researchStatus": "pending",
+          "assessment": "未观测协变量候选0和2并非等后验权重；证据权重.5998209102/.4001790898，混合mean=.1600716359,var=.7182624539。H1/H2有潜力，H3完整可行路线及规模/积分预算未验证。2.167微秒仅单观测双候选解析特例。",
+          "H1Potential": "有困难潜力，最终合同待验",
+          "H2Potential": "有困难潜力，完整边界待验",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "feature-04": {
+          "researchStatus": "rejected_research",
+          "assessment": "按查询向量解因子即可得到方差并省去完整逆矩阵，常规路线明显。更低内存和更快本身不能证明H3。无可信困难预算。",
+          "H1Potential": "未验证",
+          "H2Potential": "未验证",
+          "H3Potential": "普通路线需排除",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "feature-05": {
+          "researchStatus": "pending",
+          "assessment": "近抵消查询真实触发baseline协方差后处理误差2.207920298e-5，实际float输入有理数参照1.0000999911095168。H1有数值推导潜力，H2/H3及全体联合对比接口仍待证明。71.917微秒包含单次原生库调用和有理数oracle，不是候选完整性能预算。",
+          "H1Potential": "有数值/联合性推导潜力，最终合同待验",
+          "H2Potential": "未验证",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        },
+        "feature-06": {
+          "researchStatus": "pending",
+          "assessment": "边际证据和先验强度导数可由现有后验势、logdet和迹等常规运算求得，是否存在困难资格/边界/优化耦合尚未知。H1/H2/H3及同语义预算全部待验。",
+          "H1Potential": "未验证",
+          "H2Potential": "未验证",
+          "H3Potential": "待验证",
+          "formalP5": "not_applicable_no_prompt",
+          "P6": "not_executed",
+          "effectiveCalls": null
+        }
+      }
+    },
+    "review-subset-preflight.json": {
+      "baselineSha256": "da93f71c4595bebe9cd867be873baa276270cc99600394964b4e771554d06a3d",
+      "status": "preflight_only",
+      "tasks": {
+        "gen-04": {
+          "P5": "pending",
+          "finalPromptAvailable": false,
+          "H1": "potential_hard",
+          "H2": "potential_hard",
+          "H3": "pending",
+          "reason": "Revised shared calibration latent changes cross-institution covariance; augmented and integrated minimal examples agree, but full supported scope/IPC budget pending. Earlier dedup goal superseded.",
+          "evidence": "review-subset-revised-probe.json",
+          "budgetScope": "not_measured"
+        },
+        "gen-05": {
+          "P5": "pending",
+          "finalPromptAvailable": false,
+          "reason": "Whole-problem buffering and row-ID join is a complete ordinary route absent memory/output constraints.",
+          "budgetScope": "not_measured"
+        },
+        "feature-02": {
+          "P5": "pending",
+          "finalPromptAvailable": false,
+          "H1": "potential_hard",
+          "H2": "potential_hard",
+          "H3": "pending",
+          "reason": "Revised exact decimal scales/units can overflow and cancel internally; rational affine composition measured, second complete route and final XML parsing missing.",
+          "evidence": "review-subset-revised-probe.json",
+          "budgetScope": "100 rational affine composition/cancellation checks only"
+        },
+        "gen-06": {
+          "P5": "pending",
+          "finalPromptAvailable": false,
+          "reason": "Exhaustive subset enumeration reuses fit/logdet for small candidate sets; large-domain optimality proof not specified.",
+          "budgetScope": "review-subset-probe.json"
+        }
+      }
+    },
+    "review-numeric-preflight.json": {
+      "G2_truncation": {
+        "value": {
+          "mean": 0.2397662312705845,
+          "variance": 0.520426282474389,
+          "event_probability": 0.26024993890652326
+        },
+        "times_ns": [
+          4042,
+          1750,
+          1417
+        ],
+        "median_ns": 1750
+      },
+      "G3_degenerate": {
+        "value": {
+          "mean": [
+            0.5,
+            0.5
+          ],
+          "covariance": [
+            [
+              0.5,
+              -0.5
+            ],
+            [
+              -0.5,
+              0.5
+            ]
+          ],
+          "constraint_variance": 0.0
+        },
+        "times_ns": [
+          334,
+          333,
+          166
+        ],
+        "median_ns": 333
+      },
+      "F3_mixture": {
+        "value": {
+          "posterior_feature_weights": [
+            0.5998209101916216,
+            0.40017908980837835
+          ],
+          "mean": 0.16007163592335136,
+          "variance": 0.71826245389546
+        },
+        "times_ns": [
+          4417,
+          2167,
+          1792
+        ],
+        "median_ns": 2167
+      },
+      "F5_cancellation": {
+        "value": {
+          "full_covariance_variance": 1.0001220703125,
+          "exact_float_input_variance": 1.0000999911095168,
+          "absolute_error": 2.2079202983249502e-05
+        },
+        "times_ns": [
+          852000,
+          71917,
+          60166
+        ],
+        "median_ns": 71917
+      }
+    }
+  },
+  "platformHistory": {
+    "snapshotList": 816,
+    "snapshotFullDetails": 83,
+    "liveStatus": "not_completed",
+    "reason": "current browser control tools unavailable; historical snapshots are not a live scan"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "recordsBefore": 1202,
+    "recordsAfter": 1202,
+    "added": 0,
+    "shaBefore": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "shaAfter": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db"
+  },
+  "projectTopicBank": {
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "topicId": "adc-019-gaussian-posterior-learning",
+    "status": "baseline_ready",
+    "revision": 3,
+    "projects": 14,
+    "events": 23,
+    "shaBefore": "82628b4e27543373fb8705bb55969d57635d3576b8f10a9691b6fcd5c49faede",
+    "shaAfter": "089b304038b395f94cceddf97e0d6f0679ac877e2364cdf016e59def9efa16d0",
+    "log": "topic-bank.log"
+  }
+}

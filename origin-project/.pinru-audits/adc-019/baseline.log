@@ -1,0 +1,12 @@
+mkdir -p build
+c++ -O3 -std=c++20 -Wall -Wextra -Werror -fPIC -shared native.cpp -o build/libgaussian.dylib
+python3 -m unittest discover -s tests -v
+test_analytic (test_core.Core) ... ok
+test_cuts (test_core.Core) ... ok
+test_invalid (test_core.Core) ... ok
+test_resumed (test_core.Core) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.878s
+
+OK

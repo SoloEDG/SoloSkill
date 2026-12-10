@@ -1,0 +1,7 @@
+DECIMAL_REFERENCE {"seed": 20261210, "subjects": 200, "loss_error": 0.0, "max_gradient_error": 2.842170943040401e-14, "max_prediction_error": 1.1102230246251565e-16}
+STREAM_100_RANDOM_PARTITIONS PASS
+WORKER_COMPARISON {"exact_equal": false, "max_rate_delta": 0.0, "loss_delta": 0.0}
+RESUME_IDENTICAL PASS
+MISMATCH_CHECKPOINT_ACCEPTED {"state_bins": 2, "grid_bins": 1, "prediction": {"survival": 0.8734230184931167, "incidence": [0.12657698150688337], "model": "dccc13dd48a077bafc84b06829b28eec681377614eb991b2a9a1c9674c7b096c", "start": 0, "stop": 1}}
+STATE_EXTERNAL_MUTATION {"fingerprint_changed": true, "current_log_rate": 2.0}
+GRID_EXTERNAL_MUTATION {"accepted_initially": true, "current_ends": [-1.0]}

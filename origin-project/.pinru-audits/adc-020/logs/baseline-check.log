@@ -1,0 +1,20 @@
+python3 -m compileall -q survival tests
+python3 -m unittest discover -s tests -v
+test_analytic_likelihood (test_pipeline.Pipeline) ... ok
+test_checkpoint (test_pipeline.Pipeline) ... /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-020/tests/test_pipeline.py:55: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_d/wt8tk_h54739w2wcz1c2h8b80000gn/T/tmpmekk6y9b/model.json' mode='r' encoding='UTF-8'>
+  x=json.load(open(p));x['payload']['step']=2
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_cohort_atomic_conflict (test_pipeline.Pipeline) ... ok
+test_diagnostics (test_pipeline.Pipeline) ... ok
+test_gradient_difference (test_pipeline.Pipeline) ... ok
+test_joint_incidence (test_pipeline.Pipeline) ... ok
+test_parallel_equivalence (test_pipeline.Pipeline) ... ok
+test_reject_invalid (test_pipeline.Pipeline) ... ok
+test_stream_cuts_and_truncation (test_pipeline.Pipeline) ... ok
+test_tiny_mass (test_pipeline.Pipeline) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.069s
+
+OK

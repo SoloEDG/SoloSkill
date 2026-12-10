@@ -1,0 +1,398 @@
+[
+  {
+    "a": "feature-04",
+    "b": "feature-10",
+    "longestExactChars": 12,
+    "fragment": "的五轮中位耗时与峰值内存"
+  },
+  {
+    "a": "feature-08",
+    "b": "feature-11",
+    "longestExactChars": 12,
+    "fragment": "不得高于独立高精度参照，"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-05",
+    "longestExactChars": 10,
+    "fragment": "超过同语义高精度参照"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-07",
+    "longestExactChars": 10,
+    "fragment": "由不同实际进程持有，"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-06",
+    "longestExactChars": 10,
+    "fragment": "不得超过同语义高精度"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-07",
+    "longestExactChars": 10,
+    "fragment": "由不同实际进程持有，"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-12",
+    "longestExactChars": 10,
+    "fragment": "、4个真实进程机构、"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-04",
+    "longestExactChars": 9,
+    "fragment": "同语义高精度参照；"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-02",
+    "longestExactChars": 8,
+    "fragment": "00名对象、每人"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-08",
+    "longestExactChars": 8,
+    "fragment": "按从原点起的时长"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-09",
+    "longestExactChars": 8,
+    "fragment": "超过独立高精度整"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-03",
+    "longestExactChars": 8,
+    "fragment": "同语义高精度参照"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-04",
+    "longestExactChars": 8,
+    "fragment": "同语义高精度参照"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-06",
+    "longestExactChars": 8,
+    "fragment": "超过同语义高精度"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-05",
+    "longestExactChars": 8,
+    "fragment": "同语义高精度参照"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-05",
+    "longestExactChars": 8,
+    "fragment": "同语义高精度参照"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-09",
+    "longestExactChars": 8,
+    "fragment": "，误差限1e-8"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-07",
+    "longestExactChars": 8,
+    "fragment": "，概率误差1e-"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-04",
+    "longestExactChars": 7,
+    "fragment": "的五轮中位耗时"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-05",
+    "longestExactChars": 7,
+    "fragment": "训练所需摘要；"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-06",
+    "longestExactChars": 7,
+    "fragment": "独立高精度结果"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-10",
+    "longestExactChars": 7,
+    "fragment": "的五轮中位耗时"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-11",
+    "longestExactChars": 7,
+    "fragment": "五轮中位耗时和"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-08",
+    "longestExactChars": 7,
+    "fragment": "独立高精度参照"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-09",
+    "longestExactChars": 7,
+    "fragment": "状态、2个终末"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-10",
+    "longestExactChars": 7,
+    "fragment": "误差限1e-9"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-11",
+    "longestExactChars": 7,
+    "fragment": "独立高精度参照"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-09",
+    "longestExactChars": 7,
+    "fragment": "误差限1e-8"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-09",
+    "longestExactChars": 7,
+    "fragment": "误差限1e-8"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-11",
+    "longestExactChars": 7,
+    "fragment": "中位耗时和峰值"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-12",
+    "longestExactChars": 7,
+    "fragment": "峰值驻留不高于"
+  },
+  {
+    "a": "feature-09",
+    "b": "feature-12",
+    "longestExactChars": 7,
+    "fragment": "各节点峰值驻留"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-12",
+    "longestExactChars": 6,
+    "fragment": "误差限1e-"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-06",
+    "longestExactChars": 6,
+    "fragment": "同语义高精度"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-08",
+    "longestExactChars": 6,
+    "fragment": "真实进程持有"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-10",
+    "longestExactChars": 6,
+    "fragment": "、800人、"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-12",
+    "longestExactChars": 6,
+    "fragment": "误差限1e-"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-06",
+    "longestExactChars": 6,
+    "fragment": "时，现有入口"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-07",
+    "longestExactChars": 6,
+    "fragment": "对独立高精度"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-08",
+    "longestExactChars": 6,
+    "fragment": "8个时间段，"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-11",
+    "longestExactChars": 6,
+    "fragment": "五轮中位耗时"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-12",
+    "longestExactChars": 6,
+    "fragment": "误差限1e-"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-10",
+    "longestExactChars": 6,
+    "fragment": "误差限1e-"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-11",
+    "longestExactChars": 6,
+    "fragment": "峰值状态不得"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-12",
+    "longestExactChars": 6,
+    "fragment": "误差限1e-"
+  },
+  {
+    "a": "feature-08",
+    "b": "feature-09",
+    "longestExactChars": 6,
+    "fragment": "训练目标是在"
+  },
+  {
+    "a": "feature-09",
+    "b": "feature-10",
+    "longestExactChars": 6,
+    "fragment": "误差限1e-"
+  },
+  {
+    "a": "feature-10",
+    "b": "feature-11",
+    "longestExactChars": 6,
+    "fragment": "五轮中位耗时"
+  },
+  {
+    "a": "feature-10",
+    "b": "feature-12",
+    "longestExactChars": 6,
+    "fragment": "误差限1e-"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-03",
+    "longestExactChars": 5,
+    "fragment": "原因概率。"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-07",
+    "longestExactChars": 5,
+    "fragment": "时长变化；"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-12",
+    "longestExactChars": 5,
+    "fragment": "风险资格。"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-07",
+    "longestExactChars": 5,
+    "fragment": "的中位耗时"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-11",
+    "longestExactChars": 5,
+    "fragment": "高精度参照"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-08",
+    "longestExactChars": 5,
+    "fragment": "差限1e-"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-08",
+    "longestExactChars": 5,
+    "fragment": "推进模型。"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-09",
+    "longestExactChars": 5,
+    "fragment": "独立高精度"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-11",
+    "longestExactChars": 5,
+    "fragment": "按机构分散"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-08",
+    "longestExactChars": 5,
+    "fragment": "独立高精度"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-09",
+    "longestExactChars": 5,
+    "fragment": "独立高精度"
+  },
+  {
+    "a": "feature-08",
+    "b": "feature-10",
+    "longestExactChars": 5,
+    "fragment": "差限1e-"
+  },
+  {
+    "a": "feature-08",
+    "b": "feature-12",
+    "longestExactChars": 5,
+    "fragment": "的观察损失"
+  },
+  {
+    "a": "feature-09",
+    "b": "feature-11",
+    "longestExactChars": 5,
+    "fragment": "独立高精度"
+  },
+  {
+    "a": "feature-11",
+    "b": "feature-12",
+    "longestExactChars": 5,
+    "fragment": "个真实进程"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-10",
+    "longestExactChars": 4,
+    "fragment": "原始逐人"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-10",
+    "longestExactChars": 4,
+    "fragment": "独立参照"
+  }
+]

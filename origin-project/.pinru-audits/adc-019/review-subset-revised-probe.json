@@ -1,0 +1,24 @@
+{
+  "gen-04": {
+    "augmented_theta_mean": 0.4000000000000001,
+    "augmented_theta_variance": 0.6000000000000003,
+    "integrated_theta_mean": 0.39999999999999997,
+    "integrated_theta_variance": 0.6000000000000001,
+    "wrong_independent_mean": 0.49999999999999994,
+    "wrong_independent_variance": 0.49999999999999994,
+    "scope": "two observations, one common calibration latent, centralized two-route numeric example; no IPC budget"
+  },
+  "feature-02": {
+    "exact_composed_transform": [
+      "1",
+      "1"
+    ],
+    "clock_ns": [
+      537792,
+      489625,
+      483584
+    ],
+    "median_ns": 489625,
+    "scope": "100 rational affine composition/cancellation checks only, no XML parser, no second complete route"
+  }
+}

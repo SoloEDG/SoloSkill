@@ -1,0 +1,1 @@
+Work only in this checkout. Do not read skills, author audits, other workspaces, reference answers, or session history. Solve the user task independently. Batch related inspections and edits normally. Do not make unnecessary tool calls. Preserve complete tool results; report what you actually verified.

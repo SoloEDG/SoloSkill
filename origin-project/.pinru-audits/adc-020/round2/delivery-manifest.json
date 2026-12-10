@@ -1,0 +1,26 @@
+{
+  "prompt": "18e2a0e3e82aff52962d60898d1422af6b603e475c9ffad0ae147b7d2252ba26",
+  "code": "8999414d37298158c1924c4d27bb78de07d11e2cc525560e63230eff2e4dc94b",
+  "files": {
+    "baseline-probe.json": "d957a01f968a84d0a2dbe5a59b834beb026c0278282ec9b412bde92e2a925653",
+    "baseline_probe.py": "be27e2f4db70a454a7eed384d30600365831e519d718865dae71ac0534575266",
+    "counts.json": "21fe4a2efd76644b2e665eb7c9db5ad67c0faf6351e556201b6c9c7e21a503ae",
+    "dedup-inventory.json": "b396743ae4447904f1ca3e1a73c236c05459fa3b106e67d4fcbc35db39af1b87",
+    "dedup-review-v2-manifest.json": "8f4b659acd2b06ea3e3879bcd7e9d3c1124a83f472ac0adf4739d2f29f4f2e25",
+    "dedup-review-v2.md": "b526ed8e475d094c1c3d76cb5bc136cb6322e770b36ce3f947f1723f56136cff",
+    "dedup-review.md": "ed3626cc8d1a71bda0809061a839f371abd85239f5ba67fb27550b095a32dbfe",
+    "document-review-v2.md": "21ea7821bef70c23ce9ee4230f6177601ae756f5e8562c76ace9e56bdb079956",
+    "document-review.md": "42176444f71efb4962991577354c6ba00476863ccd7c12532d90ac4e4d0ebcc3",
+    "draft-v1.md": "20b895f32374ca0c18df8fcdaf14231249c584bc8e355c4dc5b499bac356dc82",
+    "draft.md": "18e2a0e3e82aff52962d60898d1422af6b603e475c9ffad0ae147b7d2252ba26",
+    "format-check.log": "26cf157912615e087d49a842d032f10b0515328c40c884e6ed26bb13d35fc0f9",
+    "formatted-tasks.json": "45c8e24de8c1cbecdb3bb7a791e15f9234fd9b3ded5a9ce94f9a9b77e8e7fd4b",
+    "goals-v1.json": "52352af9779efbb76df771aa38539276d4e4f17138c45d0abf1c06799d4131d4",
+    "goals.json": "784a1df2c5d312578b19ec50a0721bc68986b77d6768482c946bed853a691da6",
+    "public-fragment-check.json": "497fc315f5786b974ad536314ee05bbdd1c59c8be6df5f9f986db347d6611eba",
+    "record_delivery.py": "6eb17f0e0bf219d6d3b7d79cb331c9a17c71c148d0da4ed8f4de0eee7daf1629",
+    "revise_prompts.py": "283b8eef8ec81e53f9d1ffd64406f1fcffe132e393815e4c0d1bf8bd83759cd1",
+    "write_prompts.py": "b50d3a0ab187b2ae5465cbd422ea31b0f35fabc5a4891919cce1e28c1d837488"
+  },
+  "txtAfter": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db"
+}
