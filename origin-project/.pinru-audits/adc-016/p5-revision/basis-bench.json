@@ -1,0 +1,50 @@
+{
+  "old_diagonals": [
+    2,
+    2
+  ],
+  "new_slope_moments": [
+    "0",
+    "8"
+  ],
+  "raw_binary64_lost_moment": 0.0,
+  "exact_near_constant": 2,
+  "history": 32768,
+  "renormalizations": 16,
+  "history_replay": {
+    "median_ns": 105254584,
+    "samples_ns": [
+      103982333,
+      105919500,
+      106362084,
+      105254584,
+      105295625,
+      103632625,
+      104213334
+    ]
+  },
+  "sealed_summary_update": {
+    "median_ns": 10084,
+    "samples_ns": [
+      9833,
+      11042,
+      10792,
+      10125,
+      10083,
+      10084,
+      10083
+    ]
+  },
+  "sealed_summary_build": {
+    "median_ns": 3829875,
+    "samples_ns": [
+      3883125,
+      3933208,
+      3829875,
+      3700792,
+      3790125,
+      3773250,
+      3848792
+    ]
+  }
+}

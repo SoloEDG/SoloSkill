@@ -1,0 +1,190 @@
+{
+  "coded_exposure": [
+    {
+      "chunk": 1,
+      "status": 2,
+      "error": "invalid event at byte 285: invalid entity",
+      "rows": []
+    },
+    {
+      "chunk": 4096,
+      "status": 2,
+      "error": "invalid event at byte 285: invalid entity",
+      "rows": []
+    }
+  ],
+  "dictionary_record": [
+    {
+      "chunk": 1,
+      "status": 2,
+      "error": "invalid event at byte 285: unknown event type",
+      "rows": []
+    },
+    {
+      "chunk": 4096,
+      "status": 2,
+      "error": "invalid event at byte 285: unknown event type",
+      "rows": []
+    }
+  ],
+  "canonical_input": [
+    {
+      "chunk": 1,
+      "status": 0,
+      "error": "",
+      "rows": [
+        {
+          "sample": "early",
+          "entity": "上海",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sh-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 4
+          },
+          "label": null,
+          "label_time": null
+        },
+        {
+          "sample": "fresh",
+          "entity": "苏州",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sz-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 9
+          },
+          "label": null,
+          "label_time": null
+        }
+      ]
+    },
+    {
+      "chunk": 4096,
+      "status": 0,
+      "error": "",
+      "rows": [
+        {
+          "sample": "early",
+          "entity": "上海",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sh-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 4
+          },
+          "label": null,
+          "label_time": null
+        },
+        {
+          "sample": "fresh",
+          "entity": "苏州",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sz-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 9
+          },
+          "label": null,
+          "label_time": null
+        }
+      ]
+    }
+  ],
+  "only_keep_latest": [
+    {
+      "chunk": 1,
+      "status": 0,
+      "error": "",
+      "rows": [
+        {
+          "sample": "early",
+          "entity": "苏州",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sz-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 9
+          },
+          "label": null,
+          "label_time": null
+        },
+        {
+          "sample": "fresh",
+          "entity": "苏州",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sz-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 9
+          },
+          "label": null,
+          "label_time": null
+        }
+      ]
+    },
+    {
+      "chunk": 4096,
+      "status": 0,
+      "error": "",
+      "rows": [
+        {
+          "sample": "early",
+          "entity": "苏州",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sz-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 9
+          },
+          "label": null,
+          "label_time": null
+        },
+        {
+          "sample": "fresh",
+          "entity": "苏州",
+          "time": 2,
+          "group": "g",
+          "cohort": "c",
+          "score": 0.5,
+          "feature": {
+            "event": "sz-pub",
+            "effective": 1,
+            "seen": 1,
+            "value": 9
+          },
+          "label": null,
+          "label_time": null
+        }
+      ]
+    }
+  ]
+}

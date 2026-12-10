@@ -1,0 +1,20 @@
+{
+  "feature-04": {
+    "effectiveToolCalls": 10,
+    "countedIds": ["item_3", "item_4", "item_5", "item_9", "item_16", "item_18", "item_23", "item_26", "item_30", "item_34"],
+    "excludedIds": ["item_2"],
+    "implementationVerdict": "pass"
+  },
+  "feature-05": {
+    "effectiveToolCalls": 9,
+    "countedIds": ["item_3", "item_4", "item_5", "item_10", "item_14", "item_18", "item_22", "item_26", "item_29"],
+    "excludedIds": ["item_2", "item_25"],
+    "implementationVerdict": "fail"
+  },
+  "feature-06": {
+    "effectiveToolCalls": 7,
+    "countedIds": ["item_3", "item_4", "item_11", "item_13", "item_17", "item_20", "item_25"],
+    "excludedIds": ["item_2", "item_5", "item_22"],
+    "implementationVerdict": "pass"
+  }
+}

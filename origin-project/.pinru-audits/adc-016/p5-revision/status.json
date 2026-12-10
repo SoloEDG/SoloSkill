@@ -1,0 +1,104 @@
+{
+  "baselineSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+  "originalPromptSha256": "32f95b2f1de44a202a6af57c046e3ae53e35e40ee593fd06e5e3cb6abb9355a8",
+  "p5": [
+    {
+      "id": "gen-01",
+      "verdict": "pass",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/gen-01.txt",
+      "sha256": "6fef51557e43a9398d92a66d0809c774e85b72539c5a1ffe1cafc23851bbc2bd",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-gen01-v2.md",
+      "note": "整份局部合计与按原版本重核，两条数值路线实测。"
+    },
+    {
+      "id": "gen-02",
+      "verdict": "pass",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-016/adc-016_提示词_1210.md",
+      "sha256": "303da852ecfe3ad4f2d725412349241fffaf48450d99b75155135ce8b96ccf06",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/../review-gen-a.md",
+      "note": "原题原冻结基线沿用 P5；原 P6 仍不通过。"
+    },
+    {
+      "id": "gen-03",
+      "verdict": "pass",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/gen-03.txt",
+      "sha256": "4f29f4e2ee2d0ff24728d010fac74e41fe6998d049b41056238c6b235d663233",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-gen03-v3.md",
+      "note": "封闭证据解释的全部来源与可发布训练行。"
+    },
+    {
+      "id": "gen-04",
+      "verdict": "pass",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/gen-04.txt",
+      "sha256": "2d355c04519ee8cd06806b8602722a30456e64f1cf4d7c8e73991c45770be0a3",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-gen03-gen04-v2.md",
+      "note": "与冻结 Replay 版本绑定的可安全提前交付前缀。"
+    },
+    {
+      "id": "gen-05",
+      "verdict": "fail",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/gen-05.txt",
+      "sha256": "4d617389f073828c6ffee95314fe5f9617e2d1f14091aafebea823222573cec4",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-feature03-gen05.md",
+      "note": "固定身份快照上的精确费用流仍能按预算完整交付。"
+    },
+    {
+      "id": "gen-06",
+      "verdict": "fail",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/gen-06.txt",
+      "sha256": "4b72504c23c05327d69fcf5449c47b1c7d46bb9531fbb271e3df5bbd4903761c",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-gen06-v2.md",
+      "note": "完整二维计数及校验能通过预算，当前稿跨阶段证据不足。"
+    },
+    {
+      "id": "feature-01",
+      "verdict": "pass",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/feature-01.txt",
+      "sha256": "0d937cf0b710a5e620d151edd0cf742f54f558a039d439ce18109c99c7e71d21",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-feature01-v2.md",
+      "note": "固定步梯度历史口径后，日志重放与证明完整的摘要均通过。"
+    },
+    {
+      "id": "feature-02",
+      "verdict": "not_submitted",
+      "draft": null,
+      "sha256": null,
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/commitment-bench.json",
+      "note": "作者预筛发现普通 SVD 子空间投影中位约 0.49 ms，未提交独立复核。"
+    },
+    {
+      "id": "feature-03",
+      "verdict": "pass",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/feature-03.txt",
+      "sha256": "d2a5e2323250e53c0e351215b048b537bb87e5a8eb73750277cee950c07ee38e",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-feature03-gen05.md",
+      "note": "增量实体字典的两个状态方案通过所有 2,523 单切点及逐字节。"
+    },
+    {
+      "id": "feature-04",
+      "verdict": "pass",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/feature-04.txt",
+      "sha256": "8131918f11abe5da79d669251a5f677e66bd82e8e36d3fb18d032d6590d82e9a",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-feature04.md",
+      "note": "32 MiB 正文下两个有界方案，精确验证等价和冲突重送。"
+    },
+    {
+      "id": "feature-05",
+      "verdict": "fail",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/feature-05.txt",
+      "sha256": "a1637d875a8f06b9cbeda1d3aaaab5cfa409453fa22c8a7cbfea2e37850c06e2",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-feature05-v2.md",
+      "note": "当前稿热点同窗使简单二维选单可行。后续变长压力也有常规精确捷径，见 f05-mixed-short-independent.md。"
+    },
+    {
+      "id": "feature-06",
+      "verdict": "fail",
+      "draft": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/drafts/feature-06.txt",
+      "sha256": "494fa49a9c3833e19bb464a887061bf36e8101b30322fd66d0f2f05630be4947",
+      "report": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p5-revision/review-feature06-gen06.md",
+      "note": "事先固定前缀的精确检验能达到当前早放行和风险上界。"
+    }
+  ],
+  "newP6": "not_executed",
+  "archivedPromptsAdded": 0
+}

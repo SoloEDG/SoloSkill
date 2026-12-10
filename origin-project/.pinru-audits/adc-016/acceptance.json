@@ -1,0 +1,2027 @@
+{
+  "schemaVersion": 2,
+  "project": {
+    "projectId": "adc-016",
+    "name": "延迟标签训练回放台",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": [
+      "分布式训练数值一致性与训练状态弹性迁移",
+      "流式 Parser 任意切分状态机",
+      "C/C++/Rust 极限性能优化",
+      "无提示统计不变量排障"
+    ],
+    "stack": "Python 3.9.6/C++20/Clang 21/Make/macOS ARM64",
+    "snapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+    "baselineRevision": "e4841aa0c54e",
+    "fileManifest": "manifest.json",
+    "sourceArchive": "baseline.tar.gz",
+    "capacityLog": "capacity.md"
+  },
+  "requestedCounts": {
+    "0-1代码生成": 6,
+    "Feature迭代": 6
+  },
+  "qualifiedCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "researchGoals": [],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-016/adc-016_提示词_1210.md",
+    "archive": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/adc-016_提示词_1210.md",
+    "sha256": "32f95b2f1de44a202a6af57c046e3ae53e35e40ee593fd06e5e3cb6abb9355a8",
+    "counts": {
+      "0-1代码生成": 6,
+      "Feature迭代": 6
+    },
+    "status": "formatted_pending_qualification",
+    "eligibilityCounts": {
+      "rejected_p5_or_p6": 12
+    },
+    "note": "逐题判退的文本只保留完整题面版式和试跑绑定，均已淘汰出有效候选；没有合格题。"
+  },
+  "tasks": [],
+  "historicalTasks": [],
+  "trialAssessments": [
+    {
+      "id": "gen-01",
+      "category": "0-1代码生成",
+      "platformTaskType": "功能开发",
+      "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "84deea9f54feffa191eab81b4b53521985884286ba61e81dddfe99dc2ea08c2e",
+      "promptQuotes": [
+        "同一次曝光的两个候选被分给不同训练进程时，当前训练报告仍把它们当作两个互不相关的二元样本。它无法回答正例是否排在同组负例前面，组中有反馈未到的候选时还会用已经到达的样本推进模型。我需要一套新的组内排序训练入口。训练按完整且至少有一个正例的曝光组计权，每组权重相同，组内多个正例共同分担该组的期望排序概率。结果应与完整组集中训练的损失、逐坐标更新和累计状态一致，分片中没有正例、空进程和长尾未完成组都不能改变参与训练的组。检验高幅度得分差时损失和权重仍须有限。以固定种子 16 的 8,000 条曝光、观察截止 8,100、七个逻辑分片为负载，同进程逻辑分片模式的单步耗时中位数控制在 45 毫秒内，允许改变执行顺序而保持结果。"
+      ],
+      "baselineEvidence": {
+        "entry": "train --workers 3",
+        "actual": {
+          "step": 1,
+          "samples": [
+            "a",
+            "b"
+          ],
+          "loss": 0.6931471805599453
+        },
+        "group_members": [
+          [
+            "g0",
+            1
+          ],
+          [
+            "g0",
+            0
+          ],
+          [
+            "g1",
+            null
+          ]
+        ]
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "groups": 993,
+            "incomplete_groups": 7,
+            "counterexample": [
+              [
+                "g0",
+                2,
+                1,
+                0.6931471805599453
+              ]
+            ],
+            "whole_group_reference": {
+              "median_ns": 13602334,
+              "samples_ns": [
+                13924000,
+                13522833,
+                13877792,
+                13416625,
+                13823042,
+                13602334,
+                13224750
+              ],
+              "python_peak_bytes": 968176
+            }
+          }
+        },
+        "additional": {
+          "budget_scope": "in-memory independent whole-group loss and gradient; update cost not included",
+          "against_reference": {
+            "median_ns": 11561041,
+            "samples_ns": [
+              11369708,
+              11459875,
+              11618833,
+              11509583,
+              11664334,
+              11590833,
+              11561041
+            ],
+            "python_peak_bytes": 968176
+          }
+        },
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-gen-a.md",
+        "referenceValidated": "whole-group shortcut confirmed below 45 ms",
+        "isolatedImplementationAcceptance": "fail"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-gen-a.md"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-gen-a.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-a.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25da2-ad02-7893-bc78-7ceac3645ce0",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-01/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-01/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1420528,
+          "cached_input_tokens": 1162496,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 10546,
+          "reasoning_output_tokens": 2447
+        },
+        "issues": [],
+        "returnedToolEvents": 8,
+        "toolUpperBound": 8,
+        "effectiveToolCalls": 6,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-gen-a.json",
+          "effectiveToolCalls": 6,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_10",
+            "item_14",
+            "item_17",
+            "item_20"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_5"
+          ],
+          "implementationVerdict": "fail"
+        },
+        "byToolUpperBound": {
+          "command_execution": 8
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-gen-a.md",
+        "reviewer": "review_gen_a",
+        "summary": "整组重派原型 12.920 ms 即达到预算，缺少在固定分片内处理跨进程组的契约。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "gen-02",
+      "category": "0-1代码生成",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "303da852ecfe3ad4f2d725412349241fffaf48450d99b75155135ce8b96ccf06",
+      "promptQuotes": [
+        "合作方的新归档以带独立完整性校验的压缩段投递，现有训练回放把归档当原始事件文本读取，一段合法输入也没有训练行。归档清单提供各压缩段的字节范围，一条事件的文本可以跨两个相邻段。请提供归档接入能力，使跨段事件只在它所用的段全部验证通过后进入训练回放。遇到坏段或截断段要给出受影响范围，段后第一个换行之前的残余文本不得成为独立事件，之后可完整确认的记录要继续正常入账。任意传输切分下，版本选择和标签结果都应与相同有效文本一次读入得到的结果一致，包括跨段字符、多段拼在一块及最后一段校验失败。对单段解压后约 8 MiB、每行约 24 KiB 的归档，输入处理的额外常驻空间须低于 8 MiB，测量时单独核算已进入回放的事件和导出的结果。"
+      ],
+      "baselineEvidence": {
+        "entry": "replay --chunk 1",
+        "actual": {
+          "exit": 2,
+          "stdout": [],
+          "stderr": "truncated record at byte 0\n"
+        }
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "broken_member": "CRC check failed 0x9538b133 != 0x9538b132",
+            "independent_member_samples": 3,
+            "members": 1,
+            "expanded_payload_bytes": 8440902,
+            "gzip_bytes": 9216,
+            "inflate_only": {
+              "median_ns": 3390917,
+              "samples_ns": [
+                3967250,
+                3517000,
+                3390917,
+                3894667,
+                3148542,
+                3075542,
+                3069667
+              ],
+              "python_peak_bytes": 17023813
+            }
+          }
+        },
+        "additional": {
+          "cross_member": {
+            "lengths": [
+              57,
+              110,
+              110
+            ],
+            "split_uncompressed_offset": 44,
+            "damaged_member_outcomes": [
+              "EOFError",
+              "BadGzipFile"
+            ],
+            "first_dependency_id": "p0",
+            "survives_after_gap": "p2"
+          }
+        },
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-gen-a.md",
+        "referenceValidated": "rss_and_archive_format_pending",
+        "isolatedImplementationAcceptance": "pending"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-gen-a.md"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-gen-a.md"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-gen-a.md"
+        }
+      },
+      "p5": "pass",
+      "p6Workload": {
+        "thread": "01a25da2-ad02-79f3-8b7f-2e854004739d",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-02/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-02/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1545552,
+          "cached_input_tokens": 1277056,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 12239,
+          "reasoning_output_tokens": 3973
+        },
+        "issues": [],
+        "returnedToolEvents": 10,
+        "toolUpperBound": 10,
+        "effectiveToolCalls": 8,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-gen-a.json",
+          "effectiveToolCalls": 8,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_10",
+            "item_14",
+            "item_18",
+            "item_20",
+            "item_24",
+            "item_27"
+          ],
+          "excludedIds": [
+            "item_2",
+            "ws_0a1b064c735f1704016b1a04fb97b887d0b4d15042aefa0892"
+          ],
+          "implementationVerdict": "pending"
+        },
+        "byToolUpperBound": {
+          "command_execution": 8,
+          "web_search": 1,
+          "file_change": 1
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-gen-a.md",
+        "reviewer": "review_gen_a",
+        "summary": "带任意传输切分的跨压缩段门控和坏段恢复有两条不同正确性路线，分段落盘原型只完成 traced heap 取证。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "gen-03",
+      "category": "0-1代码生成",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "0ed6cb56749bd03fc5124bf7c6b0e5704932e6ab6e6b603cf35efc3eabcadad0",
+      "promptQuotes": [
+        "离线回放在观测截止 20 查询时，会把时点 18 才收到的特征用于时点 10 的曝光，因为这份特征的业务生效时点更早。现有原生查询接收同一观察截止下的输入，无法在同一批里还原每个调用者当时能看到的特征。请提供面向训练回放的批量历史关联，按每条请求的业务时点和可见截止选出合格的最近版本，并回传来源身份或明确缺失。批内同实体各请求可乱序、截止不同，同生效时点发布多次时只能采用请求已知的最新版本。使用 3,000 个版本和 3,000 个请求检验，其中约三分之二集中在同一实体、发布可比生效晚 200 个时钟单位，并包含低命中实体。含读写的原生批量查询中位总耗时应低于 100 毫秒，结果次序和逐请求穷举参照一致。"
+      ],
+      "baselineEvidence": {
+        "entry": "replay --cutoff 20",
+        "feature_at_prediction": "Feature(event='p-late', effective=8, seen=18, value=99)",
+        "native": [
+          "2",
+          "2"
+        ]
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "same_domain_one_cutoff_miss": 1,
+            "rows": 3000,
+            "versions": 3000,
+            "same_semantic_scan": {
+              "median_ns": 390702167,
+              "samples_ns": [
+                390663417,
+                390702167,
+                389949541,
+                412594084,
+                393601750,
+                393024834,
+                385180667
+              ],
+              "python_peak_bytes": 125000
+            }
+          }
+        },
+        "additional": null,
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-gen-a.md",
+        "referenceValidated": "11.111 ms direct native scan within 100 ms",
+        "isolatedImplementationAcceptance": "pass"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-a.md"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-a.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-a.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25da2-ad02-7051-8636-f568218057ac",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-03/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-03/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 2046108,
+          "cached_input_tokens": 1766528,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11095,
+          "reasoning_output_tokens": 2669
+        },
+        "issues": [],
+        "returnedToolEvents": 11,
+        "toolUpperBound": 11,
+        "effectiveToolCalls": 8,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-gen-a.json",
+          "effectiveToolCalls": 8,
+          "countedIds": [
+            "item_3",
+            "item_5",
+            "item_6",
+            "item_11",
+            "item_13",
+            "item_16",
+            "item_20",
+            "item_22"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_4",
+            "item_25"
+          ],
+          "implementationVerdict": "pass"
+        },
+        "byToolUpperBound": {
+          "command_execution": 11
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-gen-a.md",
+        "reviewer": "review_gen_a",
+        "summary": "原生逐查询扫描在同负载上足够快，跨截止版本关系无需预期的复杂索引或状态协议。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "gen-04",
+      "category": "0-1代码生成",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "b2020cdb68ca928272372ff139ae9ff347af3131ecc538f623902ceb13a6d54f",
+      "promptQuotes": [
+        "候选列表含同一对象的两条来源时，现有排序入口可以连续返回两次同一对象。训练需要在每次曝光的可选负例中做有偏抽样并校正抽样概率，目前只有固定高分列表，热门数据会反复以同一形态出现。请提供独立的原生负例抽样能力。按候选身份识别相同对象，完全相同的重送只算一次，身份相同但声明权重冲突须报告该组无效。排除该曝光的正例和不可用项，同一结果身份最多出现一次，并报告每次入选在当时有资格集合中的条件概率。固定来源数据、曝光身份和种子时，结果对输入顺序与分片方式保持一致，增加抽取上限只扩展已稳定的前缀。每组 20,000 个候选、抽取 256 个，含稀有候选与高权重热点时，端到端中位耗时不超过 55 毫秒。"
+      ],
+      "baselineEvidence": {
+        "entry": "native rank",
+        "sample": [
+          "10",
+          "10",
+          "11"
+        ]
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "distribution": [
+              [
+                1,
+                9,
+                11
+              ],
+              [
+                3,
+                1,
+                2
+              ],
+              [
+                2,
+                1,
+                1
+              ]
+            ],
+            "candidate_count": 20000,
+            "number_draws": 256,
+            "same_semantic_sequential_draw": {
+              "median_ns": 83584584,
+              "samples_ns": [
+                86660417,
+                88471417,
+                83286916,
+                83584584,
+                82857667,
+                83775917,
+                82766917
+              ],
+              "python_peak_bytes": 887496
+            }
+          }
+        },
+        "additional": null,
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-gen-b.md",
+        "referenceValidated": "direct_native_shortcut",
+        "isolatedImplementationAcceptance": "pass"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-gen-b.md"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-b.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-b.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25da7-40e4-7723-92bc-c9a775c789bb",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-04/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-04/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1805083,
+          "cached_input_tokens": 1533056,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15139,
+          "reasoning_output_tokens": 4652
+        },
+        "issues": [],
+        "returnedToolEvents": 10,
+        "toolUpperBound": 10,
+        "effectiveToolCalls": 8,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-gen-b.json",
+          "effectiveToolCalls": 8,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_11",
+            "item_13",
+            "item_15",
+            "item_20",
+            "item_23",
+            "item_27"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_30"
+          ],
+          "implementationVerdict": "pass"
+        },
+        "byToolUpperBound": {
+          "command_execution": 9,
+          "file_change": 1
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-gen-b.md",
+        "reviewer": "review_gen_b",
+        "summary": "原生规范化输入及常规加权抽取原型含读写 33.186 ms，低于 55 ms。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "gen-05",
+      "category": "0-1代码生成",
+      "platformTaskType": "功能开发",
+      "subdirection": "无提示统计不变量排障",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "57f7c9c30153926141283fff5a81f70ded7f3b47d859d33a294ae5921f65c3e8",
+      "promptQuotes": [
+        "观察截止为 20 时回放给出的平方预测误差是 0.0625，延长到 40 后变成 0.045，模型分数和曝光集合均未改变。目前只有已经收到反馈的曝光会进入平均，我无法比较同一预测窗口内晚到反馈较多的人群。希望能够评估“曝光后指定时长内是否出现正反馈”的概率质量。输入需能区分已经确认的首次正反馈、确认完整跟踪到窗口结束却无正反馈，以及追踪提前终止。不同跟踪习惯的人群应分别保留可观测范围，再汇总为整个曝光人群的评估。恰在窗口终点发生正反馈应算窗口内，观测支持不足时要显示无法估计的范围。用可完整跟踪的样本核对普通平方误差，并以包含相同时点的正反馈和跟踪终止、以及稀有长跟踪样本的输入核对分层结果。8,000 条曝光和单个窗口的指标计算中位时间限 30 毫秒。"
+      ],
+      "baselineEvidence": {
+        "entry": "metrics",
+        "before_maturity": 0.0625,
+        "after_maturity": 0.045000000000000005
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "horizon_3": "1/16",
+            "tie_horizon_4": "1/4",
+            "no_support": null,
+            "baseline_metrics": {
+              "median_ns": 2884750,
+              "samples_ns": [
+                3056042,
+                3070000,
+                2873500,
+                3060083,
+                2884750,
+                2687958,
+                2648500
+              ],
+              "python_peak_bytes": 711056
+            }
+          }
+        },
+        "additional": {
+          "exact_8000": "5795255770782336824498959157106924632633909/18290807378253129999001569730747586537500000",
+          "same_semantic_fraction_reference": {
+            "median_ns": 16060417,
+            "samples_ns": [
+              15822292,
+              16092375,
+              16239084,
+              16060417,
+              15695292,
+              18816042,
+              15653875
+            ],
+            "python_peak_bytes": 460732
+          }
+        },
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-gen-b.md",
+        "referenceValidated": "cost_observed_estimand_unresolved",
+        "isolatedImplementationAcceptance": "pass"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-gen-b.md"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "review-gen-b.md"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "review-gen-b.md"
+        }
+      },
+      "p5": "pending",
+      "p6Workload": {
+        "thread": "01a25da8-4bf9-7581-9a50-67c9eeda4ec2",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-05/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-05/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1319287,
+          "cached_input_tokens": 1050752,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 12620,
+          "reasoning_output_tokens": 3895
+        },
+        "issues": [],
+        "returnedToolEvents": 11,
+        "toolUpperBound": 11,
+        "effectiveToolCalls": 6,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-gen-b.json",
+          "effectiveToolCalls": 6,
+          "countedIds": [
+            "item_3",
+            "item_5",
+            "item_17",
+            "item_21",
+            "item_24",
+            "item_27"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_4",
+            "ws_0368dc0f03c0f5a1016b1a06a75f8887d095ff656da327ba8d",
+            "item_12",
+            "ws_0368dc0f03c0f5a1016b1a06c88ab887d0a306b8befec41c68"
+          ],
+          "implementationVerdict": "pass"
+        },
+        "byToolUpperBound": {
+          "command_execution": 8,
+          "web_search": 2,
+          "file_change": 1
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-gen-b.md",
+        "reviewer": "review_gen_b",
+        "summary": "8,000 条精确分层参考中位数约 16.06 ms；题面没有确定删失估计假设及无支持口径。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "gen-06",
+      "category": "0-1代码生成",
+      "platformTaskType": "功能开发",
+      "subdirection": "无提示统计不变量排障",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "ae218cca7e4f810ac463e24fac243691c134b0af8520ec9942c7e0fce34faf5f",
+      "promptQuotes": [
+        "两批已完成反馈的曝光即使每个地区内部的评分和标签保持相同，改变地区流量占比后，现有总误差也会从 0.1125 变到 0.5125。上线验收要区分模型自身的校准变化与流量构成变化。请新增两期模型校准对照，按调用者给定的目标人群构成，在相同预测分数段内报告两期各自的平均预测与实际正例率差值，以及期际差值。两期都须能支持同一分数段所需的人群组成。如果某期的目标人群在该段没有可用观测，报告应标明缺失范围及覆盖的目标人群份额，保留其余可比段；边界分数归属必须一致。固定权重下，仅等比例复制某地区的曝光不应改变对照值，合并或拆分输入批次也须保持数值结果。两期各 8,000 条已标曝光、十个分数段，指标计算的中位总耗时限 15 毫秒。"
+      ],
+      "baselineEvidence": {
+        "entry": "metrics",
+        "east_heavy": 0.1125,
+        "west_heavy": 0.5125,
+        "cohort_conditioned": false
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "east_reference": {
+              "0": null,
+              "1": null,
+              "2": null,
+              "3": null,
+              "4": null,
+              "5": null,
+              "6": null,
+              "7": 0.25,
+              "8": null,
+              "9": null
+            },
+            "west_reference": {
+              "0": null,
+              "1": null,
+              "2": null,
+              "3": null,
+              "4": null,
+              "5": null,
+              "6": null,
+              "7": 0.25,
+              "8": null,
+              "9": null
+            },
+            "fixed_population": {
+              "median_ns": 2152875,
+              "samples_ns": [
+                2150625,
+                2144750,
+                2152875,
+                2158833,
+                2153000,
+                2143458,
+                2177542
+              ],
+              "python_peak_bytes": 139832
+            }
+          }
+        },
+        "additional": {
+          "two_period_same_items": {
+            "median_ns": 4120250,
+            "samples_ns": [
+              4088250,
+              4184750,
+              4120250,
+              4101042,
+              4146625,
+              4200125,
+              4119875
+            ],
+            "python_peak_bytes": 138912
+          }
+        },
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-gen-b.md",
+        "referenceValidated": "direct_standardization_shortcut",
+        "isolatedImplementationAcceptance": "pass"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-b.md"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-b.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-gen-b.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25da8-6d79-72b0-824e-e8c0bbf274fd",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-06/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/gen-06/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1035254,
+          "cached_input_tokens": 790656,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 8870,
+          "reasoning_output_tokens": 1755
+        },
+        "issues": [],
+        "returnedToolEvents": 7,
+        "toolUpperBound": 7,
+        "effectiveToolCalls": 6,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-gen-b.json",
+          "effectiveToolCalls": 6,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_10",
+            "item_13",
+            "item_16"
+          ],
+          "excludedIds": [
+            "item_2"
+          ],
+          "implementationVerdict": "pass"
+        },
+        "byToolUpperBound": {
+          "command_execution": 7
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-gen-b.md",
+        "reviewer": "review_gen_b",
+        "summary": "精确可合并常规累加完成两期各 8,000 行的参考约 5.065 ms。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "feature-01",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "ea368bbec5f8d48b743388f1e677bd8db7c16d72e4b36af9adbcacc796f87982",
+      "promptQuotes": [
+        "模型在同一训练批里遇到方向相反的样本时，共享坐标的净更新可以恰好为零，当前该坐标所记录的累计量也为零。后来出现同方向小梯度时，模型会像该坐标从未受到大幅样本变化一样更新。请扩展现有训练，使调用者可以启用按曝光计的坐标能量统计。一个样本若经多个稀疏字段命中同一坐标，其贡献应按对该曝光实际使用的那个坐标来计；不同样本的正反贡献必须各自保留应计的能量。继续训练前已积累的统计仍须有明确口径，错误地混用旧模式的状态应被拒绝。使用混有相消、坐标重复和空分片的批次，对照多步单批参考的权重、损失和累计量。七个逻辑分片处理固定生成的 8,000 条曝光时，单步计算中位数限 30 毫秒。"
+      ],
+      "baselineEvidence": {
+        "entry": "train_step",
+        "zero_bias_gradient_but_terms_nonzero": 0.0
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "small_diagonal": "1/4",
+            "opposite_terms": 0,
+            "bias_moment_total": 1998.25,
+            "baseline_train_one_step": {
+              "median_ns": 13202041,
+              "samples_ns": [
+                12711542,
+                13148708,
+                12407041,
+                13364584,
+                13202041,
+                13482917,
+                13480042
+              ],
+              "python_peak_bytes": 1055472
+            }
+          }
+        },
+        "additional": {
+          "sample_square_reference": 1998.25
+        },
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-features.md",
+        "referenceValidated": "baseline_step_only",
+        "isolatedImplementationAcceptance": "fail"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25dac-7511-7b20-a889-8878cb5b96fa",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-01/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-01/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1534462,
+          "cached_input_tokens": 1271936,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 9491,
+          "reasoning_output_tokens": 3318
+        },
+        "issues": [],
+        "returnedToolEvents": 9,
+        "toolUpperBound": 9,
+        "effectiveToolCalls": 7,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-features.json",
+          "effectiveToolCalls": 7,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_13",
+            "item_16",
+            "item_19",
+            "item_23"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_8"
+          ],
+          "implementationVerdict": "fail",
+          "p6Verdict": "fail",
+          "validByTool": {
+            "command_execution": 7
+          },
+          "countedReasons": {
+            "item_3": "读取 README、Makefile 和基准，确定训练负载、正常入口和构建方式。",
+            "item_4": "读取训练、CLI、负载与测试，实现位置、默认模式和回归目标明确。",
+            "item_5": "首次读取实际 Replay 行接口和训练调用图，确认输入与消费关系。",
+            "item_13": "实现逐曝光状态、坐标归并、调用者模式和 CLI 接线。",
+            "item_16": "补状态保护、独立参考、真实进程与基准，返回 14 项测试结果。",
+            "item_19": "批量运行正常 CLI、默认及新训练模式、基准和 sanitizer，返回实际验证结果。",
+            "item_23": "统一预测和训练的向量表达，重新运行相关基础检查。"
+          },
+          "excludedReasons": {
+            "item_2": "仅做目录、Git 状态、自身技能和初始化配置调查，未取得工程行为证据。",
+            "item_8": "查看审计父目录、Git 状态和运行环境并读取未参与变更的 NDJSON 解析模块，未增加该训练问题的实现判断。"
+          },
+          "returnedToolCalls": 9,
+          "threadId": "01a25dac-7511-7b20-a889-8878cb5b96fa",
+          "baselineSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+          "promptDocumentSha256": "32f95b2f1de44a202a6af57c046e3ae53e35e40ee593fd06e5e3cb6abb9355a8",
+          "promptBodySha256": "ea368bbec5f8d48b743388f1e677bd8db7c16d72e4b36af9adbcacc796f87982",
+          "traceSha256": "7474fbae8dbcf007c9126ed2012bddfa4e9fa2b3698c323917d61ec3dcfc5653",
+          "finalMessageSha256": "9e3d2fa2a9b91ce91d6bd76ca292981f2bf5b9ad34084dfeb891ada2d58d1b65",
+          "implementationObservations": [
+            "独立复制终态 workspace，以 `PYTHONDONTWRITEBYTECODE=1` 重跑 `make check`、`make bench`、`make sanitize`，分别退出 0。普通检查 14/14，sanitizer 10/10，固定 8,000 曝光、截止 8100、七逻辑分片的新模式单步七轮中位数 15.895 ms；原轨迹为 18.930 ms。",
+            "实现覆盖旧默认、归并同曝光重复坐标、曝光间相消仍有能量、无标与空分片、实际进程分片、单批多步对照。公开 `Model` 恢复仍允许误混：冻结例子在 batch 模式跑一步，把 `asdict` 风格的旧状态删除模式标记后传给 `Model(**old, accumulation_mode='exposure')`，`train_step` 接受并推进到 step 2，偏置累计量成为 `0.22242719128430943`。已有测试仅校验先按 batch 恢复、再向 `train_step` 请求不同模式时拒绝，未覆盖构造器来路。",
+            "参考选用逐曝光平方均值作为统计口径，题面没有量化归一化。这个选择已记录，混用旧状态的反例与归一化无关。"
+          ]
+        },
+        "byToolUpperBound": {
+          "command_execution": 9
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-features.md",
+        "reviewer": "review_features",
+        "summary": "点训练只有模式及既有逐曝光项的二阶累积，简单归约可做。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "713ff5d0cdd51eea8bfff2df38682c757bfb964991f650f8fae2a875e353f9c9",
+      "promptQuotes": [
+        "现有稀疏训练步骤没有临时冻结部分参数的行为。即使业务上要停更某个实体、保留它用于预测，只要该实体出现在训练行，权重就会变化。希望训练可以对指定坐标安排多个冻结和恢复区间，并支持在未冻结的全局步按配置衰减权重，即使本步训练样本没有触及该坐标。冻结期间预测仍可读取保留的权重，梯度、累计状态和衰减都不生效。恢复后下一次行为应与每步逐坐标处理的参考一致，包含长时间未出现的坐标、冻结区间交会、同一步预测及步末公开权重的情形。使用 65,536 个已登录权重、20 步且每步触及不超过 128 个坐标的负载，步内无需导出全部模型时的端到端中位耗时限 45 毫秒。"
+      ],
+      "baselineEvidence": {
+        "entry": "train_step",
+        "before": {
+          "0": 0.0,
+          "1": -0.09999999600000017,
+          "15273": 0.09999999600000017,
+          "60874": -0.09999999600000017
+        },
+        "history": {
+          "step": 2,
+          "samples": [
+            "a",
+            "b"
+          ],
+          "loss": 0.6361079283569199
+        },
+        "after": {
+          "0": 0.0999999883918904,
+          "1": -0.07315506181487012,
+          "15273": 0.17398389324827518,
+          "60874": -0.16025920893371295
+        }
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "resumed_weight_after_dense_reference": 0.21718645319224453,
+            "reference": {
+              "median_ns": 63887500,
+              "samples_ns": [
+                63887500,
+                64076417,
+                63530916,
+                64842042,
+                63753791,
+                63595833,
+                65150875
+              ],
+              "python_peak_bytes": 6817200
+            },
+            "frozen_from": 6,
+            "frozen_until": 12,
+            "steps": 20
+          }
+        },
+        "additional": null,
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-features.md",
+        "referenceValidated": "dense_reference_missing_training",
+        "isolatedImplementationAcceptance": "pass"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-features.md"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-features.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25dae-9a93-7981-a947-ebd55f6f6cde",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-02/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-02/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 2075641,
+          "cached_input_tokens": 1794688,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14119,
+          "reasoning_output_tokens": 5330
+        },
+        "issues": [],
+        "returnedToolEvents": 12,
+        "toolUpperBound": 12,
+        "effectiveToolCalls": 10,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-features.json",
+          "effectiveToolCalls": 10,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_8",
+            "item_13",
+            "item_17",
+            "item_20",
+            "item_21",
+            "item_27",
+            "item_31",
+            "item_35"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_25"
+          ],
+          "implementationVerdict": "pass",
+          "p6Verdict": "fail",
+          "validByTool": {
+            "command_execution": 10
+          },
+          "countedReasons": {
+            "item_3": "读取现有训练、CLI 及测试，确定参数的当前所有权和默认行为。",
+            "item_4": "补读固定负载和基准，建立与真实入口一致的性能检验范围。",
+            "item_8": "核对影响范围并运行冻结基线检查，取得 10 项通过的基准结果。",
+            "item_13": "实现区间合并、惰性衰减、训练步和 CLI 接线。",
+            "item_17": "添加密集逐步判据、冻融与真实进程的验证，运行新增测试。",
+            "item_20": "运行真实向量化找出上海实体坐标 15273，随后用于带冻融的 CLI 冒烟和文档示例。",
+            "item_21": "增加指定规模基准并运行，返回首次中位 81.515 ms 超预算的诊断证据。",
+            "item_27": "诊断首次基准偏慢，比较壁钟与 CPU 时间并分离重跑，取得 11.569 ms。",
+            "item_31": "改正惰性权重快照和舍入边界，验证默认路径与冻结基线相等并重新测负载。",
+            "item_35": "独立运行默认多进程 CLI 和 sanitizer，再核对最终改动位置。"
+          },
+          "excludedReasons": {
+            "item_2": "目录、Git 与技能配置调查，没有训练行为证据。",
+            "item_25": "工具环境执行失败，`uptime`、`ps`、`head`、`python3` 均未启动，未取得基准或实现诊断；有效诊断在 item_27。"
+          },
+          "returnedToolCalls": 12,
+          "threadId": "01a25dae-9a93-7981-a947-ebd55f6f6cde",
+          "baselineSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+          "promptDocumentSha256": "32f95b2f1de44a202a6af57c046e3ae53e35e40ee593fd06e5e3cb6abb9355a8",
+          "promptBodySha256": "713ff5d0cdd51eea8bfff2df38682c757bfb964991f650f8fae2a875e353f9c9",
+          "traceSha256": "5e44f5bf6f7843df77cde1b8815ee37fb73886b3ee2e39ebb7b0eb11af7a74a1",
+          "finalMessageSha256": "acc5cad0967b394f3393996d21a3c3f770d8f43d503e4dcb748bbbc2d2e726a8",
+          "implementationObservations": [
+            "独立复制终态 workspace 重跑 `make check`、`make bench`、`make sanitize`，均退出 0。普通测试 16/16，sanitizer 10/10。65,536 个初始权重、20 步、每步最多 128 坐标，七轮整段中位耗时 11.226 ms，低于 45 ms；轨迹最终 10.458 ms。计时包括模型初始化、每步训练和一次预测，不在步内导出全模型。",
+            "逐步密集参考覆盖交叠冻结、每步预测、步末可读权重、无标或空步、600 步后首次触达、舍入边界及实际分进程。正常默认和新训练 CLI 均在轨迹执行，默认 CLI 对冻结基线差异为 0。未验证到阻止本题目标完成的实现缺口。",
+            "选择步初权重用于本步预测，冻结开启时空批也推进全局步，步末进行应计衰减，解题者已记录该口径；题面未规定另一顺序或空批语义。"
+          ]
+        },
+        "byToolUpperBound": {
+          "command_execution": 12
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-features.md",
+        "reviewer": "review_features",
+        "summary": "密集逐步处理仍在预算内有明显可行性，没有证据迫使采用有额外正确性责任的惰性方案。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "97c15a25567a1adc46baca6b9563e44ad7ff4fe7eb76b3da69e1a64ba5207508",
+      "promptQuotes": [
+        "第三方曝光数据在包括引号内换行的字段里记录实体名和分组，现有入口把物理行当记录边界，收到一条跨行记录就中止，后面的有效曝光也无法用于回放。请让现有导入接收带批次边界和列名的 UTF-8 CSV 分块数据。每批可使用不同的列顺序；同一条记录必须按它所在批次的列含义核对并保留原始起止字节。带引号的换行、空字段和原样引号都应得到与整批读取一致的字段结果。遇到中途断开的引用或缺列，只能使用输入明确给定的下一批边界继续，前一批未完成的内容不得进入下一批；已交付的有效曝光仍须可回放。对 16,000 条短记录且约半数含跨行字段的输入，在流式消费训练事件时，解析器与输入解码的额外常驻空间限 1 MiB，包含任意字节切分时的待决内容。"
+      ],
+      "baselineEvidence": {
+        "entry": "replay --chunk 1",
+        "actual": {
+          "exit": 2,
+          "stdout": [],
+          "stderr": "invalid event at byte 0: Invalid control character at: line 1 column 3 (char 2)\n"
+        }
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "reference_head": [
+              [
+                "South\r\nwest",
+                "2"
+              ],
+              [
+                "literal \" quote",
+                "3"
+              ]
+            ],
+            "bytes": 312000,
+            "whole_file": {
+              "median_ns": 3846125,
+              "samples_ns": [
+                3605708,
+                4117375,
+                3861334,
+                3817791,
+                3822000,
+                3923458,
+                3846125
+              ],
+              "python_peak_bytes": 1934107
+            }
+          }
+        },
+        "additional": null,
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-features.md",
+        "referenceValidated": "intermediate_python_peak_only",
+        "isolatedImplementationAcceptance": "fail"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25daf-081c-72b2-800b-7b060df833cc",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-03/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-03/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1543117,
+          "cached_input_tokens": 1279616,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11694,
+          "reasoning_output_tokens": 3871
+        },
+        "issues": [],
+        "returnedToolEvents": 9,
+        "toolUpperBound": 9,
+        "effectiveToolCalls": 6,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-features.json",
+          "effectiveToolCalls": 6,
+          "countedIds": [
+            "item_3",
+            "item_8",
+            "item_14",
+            "item_18",
+            "item_20",
+            "item_24"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_4",
+            "item_5"
+          ],
+          "implementationVerdict": "fail",
+          "p6Verdict": "fail",
+          "validByTool": {
+            "command_execution": 5,
+            "file_change": 1
+          },
+          "countedReasons": {
+            "item_3": "读取回放、事件解析、入口、负载、测试和基准，形成完整初始工程上下文。",
+            "item_8": "运行冻结基线测试及真实多行 CSV 输入；基线测试 10/10 后，replay 在字节 0 报错退出 2，证实现有入口缺口。",
+            "item_14": "实施可变表头、批字节边界、事件偏移和 CLI 融合，并实跑逐字节回放。",
+            "item_18": "新增批次、切分、偏移、恢复、资源校验的测试文件。",
+            "item_20": "修订边界测试、运行 CSV 与原测试及 sanitizer，返回 17 项通过。",
+            "item_24": "运行默认 NDJSON、CSV 指标和训练以及基准和资源验证，核对正常入口。"
+          },
+          "excludedReasons": {
+            "item_2": "仅做目录、Git 状态、技能与配置调查。",
+            "item_4": "重复读取 item_3 已完整输出的解析、CLI、回放和测试，无增量源码或运行诊断。",
+            "item_5": "再次重复 CLI 和回放源码及搜索，其他步骤是 Git、目录、指令文件检查。"
+          },
+          "returnedToolCalls": 9,
+          "threadId": "01a25daf-081c-72b2-800b-7b060df833cc",
+          "baselineSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+          "promptDocumentSha256": "32f95b2f1de44a202a6af57c046e3ae53e35e40ee593fd06e5e3cb6abb9355a8",
+          "promptBodySha256": "97c15a25567a1adc46baca6b9563e44ad7ff4fe7eb76b3da69e1a64ba5207508",
+          "traceSha256": "c4a88a9e19ea56529585e5c0600586de6b16381fc71e4ee2664fef6460201cfe",
+          "finalMessageSha256": "d1f5e717eede7ece4d7b4daa52b989ec714742ba7f5a905749f4dbe23459f621",
+          "implementationObservations": [
+            "独立复制终态 workspace 重跑 `make check`、`make bench`、`make sanitize`，均退出 0。普通测试 17/17，sanitizer 10/10。轨迹及测试覆盖重排列名、空文本字段、引号、CRLF、任意切分、偏移和坏批在显式边界恢复。独立 572,930 字节、16,000 条短曝光、8,000 条含跨行字段的增量消费全部成功；4 KiB、64 KiB 分块的 `tracemalloc` 峰值分别为 23,875 与 133,339 字节。干净子进程的 Python 导入后 RSS 高水位增量为 0–16,384 字节（单字节、4 KiB、64 KiB 分块各两次），进程未保留回放索引，符合短记录目标的测量范围。",
+            "正常 CLI 的固定 64 KiB 逻辑记录上限会拒绝题面允许的合法记录。使用 70,000 字节的引号实体字段、其余字段合法，标准库整批严格读取接受，`replay --input-format csv --chunk 4096` 则报 `invalid CSV at byte 40: record too long`。拼上明确边界的第二批时只输出 `after`，首批合法曝光丢失。题面将 16,000 条短记录用于资源负载，未把 64 KiB 写为格式或接纳限制。公开 CLI 无选项覆盖该上限，库级读器的自定义上限无法补齐正常入口。",
+            "README 和实现把额外输入列投影掉，当前测试及独立复跑验证的是保留列和字节区间，未单独要求回放公开未知列。"
+          ]
+        },
+        "byToolUpperBound": {
+          "command_execution": 8,
+          "file_change": 1
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-features.md",
+        "reviewer": "review_features",
+        "summary": "逐批标准 CSV 读器及字节计数即覆盖大部分契约，补测流式分配峰值不足 28 KiB。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "6e617dcdebaed612e7eae4a693cd2990e3d69c20f3e701232f62cbfc2b217f7e",
+      "promptQuotes": [
+        "特征发布方偶尔附上一大段调试文字，现有入口只要整行超过 1 MiB 就把这条发布拒收，导致下游曝光命中旧特征。我需要兼容这些记录，同时只保留回放实际消费的字段。扩展后的入口仍须判定整条输入是否合法，即使坏编码、重复键或非法内容出现在会被丢弃的字段里，也不能提前让该行进入训练。需要处理必填字段靠近记录末尾、字段中有跨块转义以及多字节字符截断；错误记录的起始字节和前面的有效行要能对照完整输入核对。针对一条含约 8.4 MB 非投影 UTF-8 字符串、其余字段小于 4 KiB 的记录，4 KiB 输入块下额外常驻空间限 16 MiB，输出特征值和整行验证通过后的结果一致。"
+      ],
+      "baselineEvidence": {
+        "entry": "replay --chunk 4096",
+        "bytes": 1200106,
+        "actual": {
+          "exit": 2,
+          "stdout": [],
+          "stderr": "record too long at byte 0\n"
+        }
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "bytes": 8400106,
+            "reference": [
+              {
+                "type": "feature",
+                "id": "p0",
+                "entity": "上海",
+                "value": 3.0
+              }
+            ],
+            "full_object": {
+              "median_ns": 6140375,
+              "samples_ns": [
+                6028375,
+                5842917,
+                6206458,
+                7030208,
+                6704750,
+                6140375,
+                5867459
+              ],
+              "python_peak_bytes": 33601121
+            }
+          }
+        },
+        "additional": null,
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-features.md",
+        "referenceValidated": "reference_allocations_are_not_rss",
+        "isolatedImplementationAcceptance": "pass"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-features.md"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-features.md"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "review-features.md"
+        }
+      },
+      "p5": "pending",
+      "p6Workload": {
+        "thread": "01a25db1-a1f0-73a1-a58c-0e807739ef11",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-04/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-04/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 2093979,
+          "cached_input_tokens": 1809280,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 17735,
+          "reasoning_output_tokens": 6476
+        },
+        "issues": [],
+        "returnedToolEvents": 11,
+        "toolUpperBound": 11,
+        "effectiveToolCalls": 10,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-feature-b.json",
+          "effectiveToolCalls": 10,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_9",
+            "item_16",
+            "item_18",
+            "item_23",
+            "item_26",
+            "item_30",
+            "item_34"
+          ],
+          "excludedIds": [
+            "item_2"
+          ],
+          "implementationVerdict": "pass"
+        },
+        "byToolUpperBound": {
+          "command_execution": 10,
+          "file_change": 1
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-features.md",
+        "reviewer": "review_features",
+        "summary": "完整校验和重送身份均有反例，但缺少 16 MiB 原生捷径对照和两条方案的 RSS 证据。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "82cdb694d926dc03be318a2ce4a3564c5d7133a52dfd6d3aeda9fc4df0afb891",
+      "promptQuotes": [
+        "当前原生查询为一次曝光只返回最近生效的单个特征。当该值来自曝光所在实验组自己的训练历史，或者它后来被撤销，取最近值会把应排除的证据作为模型输入。希望在同一个已确定的观测截止下扩展取值方式，返回给定回看区间内其他实验组仍有效的观测中位数。相同实体、组和业务时点的多次修订按该截止下可见的最终状态处理，撤销后这项观测退出区间；任何等值观测只按不同的真实观测身份计数。窗口左端排除、右端纳入；样本数为偶数时取中间两值中较小者，无合格观测则明确缺失。以 7,000 次修订、6,000 个交错查询及单热点实体为负载，原生路径含读写的中位总耗时限 400 毫秒，乱序查询和使有效集合恰好变空的撤销必须和逐请求参考一致。"
+      ],
+      "baselineEvidence": {
+        "entry": "native lookup",
+        "one_version_only": [
+          "3"
+        ]
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "revisions": [
+              null
+            ],
+            "same_semantic_window_sort": {
+              "median_ns": 1413608333,
+              "samples_ns": [
+                1422140625,
+                1407116791,
+                1362953042,
+                1393051125,
+                1473543292,
+                1413608333,
+                1416824833
+              ],
+              "python_peak_bytes": 487904
+            },
+            "events": 7000,
+            "requests": 6000
+          }
+        },
+        "additional": null,
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-features.md",
+        "referenceValidated": "direct_native_shortcut",
+        "isolatedImplementationAcceptance": "fail"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25db4-8666-7303-b3c7-41c4bcb6a500",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-05/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-05/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 2797087,
+          "cached_input_tokens": 2496384,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11758,
+          "reasoning_output_tokens": 3354
+        },
+        "issues": [],
+        "returnedToolEvents": 11,
+        "toolUpperBound": 11,
+        "effectiveToolCalls": 9,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-feature-b.json",
+          "effectiveToolCalls": 9,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_10",
+            "item_14",
+            "item_18",
+            "item_22",
+            "item_26",
+            "item_29"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_25"
+          ],
+          "implementationVerdict": "fail"
+        },
+        "byToolUpperBound": {
+          "command_execution": 11
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-features.md",
+        "reviewer": "review_features",
+        "summary": "原生固定快照按查询局部选中位数约 8.62 ms，宽窗约 60.21 ms，均在 400 ms 内。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    },
+    {
+      "id": "feature-06",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "subdirection": "无提示统计不变量排障",
+      "difficulty": "pending",
+      "baselineSnapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+      "bodySha256": "9ec042fefadf90dcd33312bcfb1229e0d419fa8453723987905ed8ff21fb0512",
+      "promptQuotes": [
+        "在一组已完整标注的曝光中，两个模型的平方误差都可以接近 0.25，但一个模型让正例与负例并列，另一个模型把正例排在前面。现有报告无法判断这种质量差别，标签修订后也只能重算总体误差。请在回放评估中加入可随曝光版本更新的加权排序质量。正例分数较大比同分应取得更多配对收益，同分两种标签各占一半比较结果；样本权重同时影响比较和总规模。一次修订可以同时移动分数、标签和权重，输出只能与完整修订前或完整修订后的观测截止一致。重复投递和撤销后继续更新应保持稳定，无正类或无负类时给出无可比较结果。以常驻 1,500 条、17 个不同分数和 256 次可见修订的输入进行累计评估，整段指标更新的中位耗时限 100 毫秒，逐次精确参照应能核对相同分数下的大权重及类别切换。"
+      ],
+      "baselineEvidence": {
+        "entry": "metrics",
+        "same_brier_different_ranking": [
+          {
+            "labelled": 2,
+            "unlabelled": 0,
+            "brier": 0.25,
+            "log_loss": 0.6931471805599453
+          },
+          {
+            "labelled": 2,
+            "unlabelled": 0,
+            "brier": 0.24999999999999997,
+            "log_loss": 0.6924962799330889
+          }
+        ]
+      },
+      "terminalProbes": {
+        "first": {
+          "command": "python3 probe.py baseline",
+          "log": "probe-1.json"
+        },
+        "second": {
+          "command": "python3 probe.py followup",
+          "log": "probe-2-final.json",
+          "observation": {
+            "ties_and_flip": [
+              "3/8",
+              "2/3"
+            ],
+            "pairwise_reference": {
+              "median_ns": 24342708,
+              "samples_ns": [
+                24437459,
+                24288792,
+                24342708,
+                24437542,
+                24196084,
+                24962625,
+                24167000
+              ],
+              "python_peak_bytes": 12524
+            },
+            "sample_count": 1500
+          }
+        },
+        "additional": {
+          "same_semantic_first_32_updates_1500": {
+            "median_ns": 786216333,
+            "samples_ns": [
+              759314416,
+              788575292,
+              817703916,
+              763801292,
+              786216333,
+              804866708,
+              770339417
+            ],
+            "python_peak_bytes": 28136
+          }
+        },
+        "decisionEvidence": "probe-decisions.md"
+      },
+      "objectives": {
+        "thresholdSource": "probe-decisions.md",
+        "independentScopeAssessment": "review-features.md",
+        "referenceValidated": "ordered_score_aggregates_shortcut",
+        "isolatedImplementationAcceptance": "pass"
+      },
+      "dedup": {
+        "source": "dedup.md",
+        "status": "covered_account_AI_infra_and_matching_cross_domain_texts"
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "review-features.md"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "review-features.md"
+        }
+      },
+      "p5": "fail",
+      "p6Workload": {
+        "thread": "01a25db5-5751-7f62-8b43-5de4c3a6c776",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-06/trace.jsonl",
+        "meta": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6/feature-06/meta.json",
+        "complete": true,
+        "usage": {
+          "input_tokens": 1793370,
+          "cached_input_tokens": 1523840,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11391,
+          "reasoning_output_tokens": 3157
+        },
+        "issues": [],
+        "returnedToolEvents": 10,
+        "toolUpperBound": 10,
+        "effectiveToolCalls": 7,
+        "independentReview": {
+          "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-016/p6-review-feature-b.json",
+          "effectiveToolCalls": 7,
+          "countedIds": [
+            "item_3",
+            "item_4",
+            "item_11",
+            "item_13",
+            "item_17",
+            "item_20",
+            "item_25"
+          ],
+          "excludedIds": [
+            "item_2",
+            "item_5",
+            "item_22"
+          ],
+          "implementationVerdict": "pass"
+        },
+        "byToolUpperBound": {
+          "command_execution": 9,
+          "file_change": 1
+        },
+        "exclusions": 0,
+        "startedWithoutReturn": [],
+        "state": "failed_below_threshold",
+        "validityEvidenceFile": "p6-count-index.json"
+      },
+      "independentReview": {
+        "independent": true,
+        "report": "review-features.md",
+        "reviewer": "review_features",
+        "summary": "透传既有修订及小规模分数汇总可实现，独立 256 次补测推翻逐对参考推算。",
+        "verdict": "fail"
+      },
+      "status": "rejected_p5_or_p6"
+    }
+  ],
+  "checks": [
+    {
+      "command": "make check bench sanitize",
+      "status": "pass",
+      "environment": "Mac16,10 ARM64",
+      "log": "baseline.log",
+      "verificationLog": "verification-final.log",
+      "independentReview": "baseline-review-final.md",
+      "counts": {
+        "unit_and_integration": 10,
+        "sanitizer_suite": 10
+      },
+      "reference": "seed 16; 8000 impressions; 1/7 logical shards; 7 repetitions"
+    }
+  ],
+  "projectTopicBank": {
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "state": "baseline_ready",
+    "history": [
+      {
+        "mode": "reserved",
+        "before": "7cfcc54de011ad87bc48e73713f9b6c2bf7846488128f8cb178528c43920b040",
+        "after": "e6419e6d626aeeb16adbc04ae7585905b0a2c5286b8fad4b047daece666eef6c",
+        "projects": 11,
+        "events": 11,
+        "appended": [
+          {
+            "topicId": "adc-006-historical",
+            "revision": 1,
+            "seq": 1,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-007-historical",
+            "revision": 1,
+            "seq": 2,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-008-historical",
+            "revision": 1,
+            "seq": 3,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-009-historical",
+            "revision": 1,
+            "seq": 4,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-010-historical",
+            "revision": 1,
+            "seq": 5,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-011-historical",
+            "revision": 1,
+            "seq": 6,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-012-historical",
+            "revision": 1,
+            "seq": 7,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-013-historical",
+            "revision": 1,
+            "seq": 8,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-014-historical",
+            "revision": 1,
+            "seq": 9,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-015-historical",
+            "revision": 1,
+            "seq": 10,
+            "status": "building"
+          },
+          {
+            "topicId": "adc-016-delayed-feedback-training-replay",
+            "revision": 1,
+            "seq": 11,
+            "status": "reserved"
+          }
+        ],
+        "prefixVerified": true
+      },
+      {
+        "mode": "building",
+        "before": "e6419e6d626aeeb16adbc04ae7585905b0a2c5286b8fad4b047daece666eef6c",
+        "after": "3e55f36e1f5f2adf9e8f5a8745e8faf1cc9a21b99b59f4bb847ff8cd6cb056ed",
+        "projects": 11,
+        "events": 12,
+        "appended": [
+          {
+            "topicId": "adc-016-delayed-feedback-training-replay",
+            "revision": 2,
+            "seq": 12,
+            "status": "building"
+          }
+        ],
+        "prefixVerified": true
+      },
+      {
+        "mode": "baseline_ready",
+        "before": "3e55f36e1f5f2adf9e8f5a8745e8faf1cc9a21b99b59f4bb847ff8cd6cb056ed",
+        "after": "282971eac9845f2b6d402920b88ca54cb87539cf741bee912d67fa828de9070c",
+        "projects": 11,
+        "events": 13,
+        "appended": [
+          {
+            "topicId": "adc-016-delayed-feedback-training-replay",
+            "revision": 3,
+            "seq": 13,
+            "status": "baseline_ready"
+          }
+        ],
+        "prefixVerified": true
+      }
+    ],
+    "semanticEvidence": "capacity.md"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "beforeCount": 1202,
+    "added": 0,
+    "status": "not_archived_no_qualified_candidate_set",
+    "semanticEvidence": "dedup.md",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterCount": 1202,
+    "recordsForAdc016": 0,
+    "untouchedSinceDedup": true
+  },
+  "platformHistory": {
+    "done": true,
+    "pages": 9,
+    "details": 83,
+    "errors": [],
+    "total": 816,
+    "selected": 83,
+    "scope": "signed-in account; all AI Infra prompt bodies and matched near-topic cross-domain records"
+  },
+  "review": {
+    "author": "root",
+    "independent": true,
+    "reports": [
+      "review-features.md",
+      "review-gen-a.md",
+      "review-gen-b.md"
+    ],
+    "verdict": "pending_or_failed",
+    "baselineReport": "baseline-review-final.md"
+  },
+  "suiteStatus": "failed_acceptance"
+}

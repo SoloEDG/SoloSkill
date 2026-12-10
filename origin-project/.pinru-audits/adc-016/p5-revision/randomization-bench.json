@@ -1,0 +1,40 @@
+{
+  "ordinary_metrics": {
+    "labelled": 3,
+    "unlabelled": 0,
+    "brier": 0.045000000000000005,
+    "log_loss": 0.2269082201871294
+  },
+  "two_blocks_exact": [
+    2,
+    4
+  ],
+  "raw_assignment_count": 9354238358105289311446368256,
+  "tail_count": 489327742735768525153816526,
+  "approximate_p": 0.05231080543417779,
+  "stratified_exact_reference": {
+    "median_ns": 36008584,
+    "samples_ns": [
+      36853834,
+      35817917,
+      37186917,
+      36717458,
+      35886917,
+      36008584,
+      35802875
+    ]
+  },
+  "independent_residue_route": {
+    "median_ns": 3369792,
+    "samples_ns": [
+      3440208,
+      3385583,
+      3369792,
+      3383208,
+      3357625,
+      3357084,
+      3260500
+    ]
+  },
+  "workload": "16 strata, 8 clusters, 3 selected per stratum, integer payoff -30\u202630"
+}

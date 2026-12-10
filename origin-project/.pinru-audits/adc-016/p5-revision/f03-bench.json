@@ -1,0 +1,89 @@
+{
+  "copies": [
+    {
+      "baseline_rss": 15564800,
+      "peak_rss": 712474624,
+      "extra_rss": 696909824,
+      "ns": 247698250,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    },
+    {
+      "baseline_rss": 15532032,
+      "peak_rss": 712654848,
+      "extra_rss": 697122816,
+      "ns": 238742166,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    },
+    {
+      "baseline_rss": 15515648,
+      "peak_rss": 712425472,
+      "extra_rss": 696909824,
+      "ns": 234192958,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    }
+  ],
+  "pages": [
+    {
+      "baseline_rss": 15482880,
+      "peak_rss": 36831232,
+      "extra_rss": 21348352,
+      "ns": 77873542,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    },
+    {
+      "baseline_rss": 15564800,
+      "peak_rss": 36929536,
+      "extra_rss": 21364736,
+      "ns": 79559708,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    },
+    {
+      "baseline_rss": 15499264,
+      "peak_rss": 36847616,
+      "extra_rss": 21348352,
+      "ns": 77269458,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    }
+  ],
+  "journal": [
+    {
+      "baseline_rss": 15564800,
+      "peak_rss": 30195712,
+      "extra_rss": 14630912,
+      "ns": 73314375,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    },
+    {
+      "baseline_rss": 15564800,
+      "peak_rss": 30195712,
+      "extra_rss": 14630912,
+      "ns": 72298417,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    },
+    {
+      "baseline_rss": 15548416,
+      "peak_rss": 30179328,
+      "extra_rss": 14630912,
+      "ns": 73749583,
+      "bytes": 693368,
+      "rows": 1024,
+      "sha256": "95f017ae06a7aeec665e38182cb3d33d9afd2df7c795d6bc3266232e2a31966d"
+    }
+  ]
+}

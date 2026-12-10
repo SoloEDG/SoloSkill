@@ -1,0 +1,3 @@
+window witness and 450 full-mask differentials passed
+balanced_36_small_side min/median/max_ms 82.6382 83.6539 84.775
+balanced_36_sweep min/median/max_ms 30.7957 31.6208 37.1682

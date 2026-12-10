@@ -1,0 +1,182 @@
+2026-12-10T02:00:25.616330+00:00
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.5.2
+BuildVersion:		25F84
+exit 0
+$ uname -m
+arm64
+exit 0
+$ sysctl hw.model hw.ncpu hw.memsize
+hw.model: Mac16,10
+hw.ncpu: 10
+hw.memsize: 17179869184
+exit 0
+$ python3 --version
+Python 3.9.6
+exit 0
+$ c++ --version
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+exit 0
+$ make --version
+GNU Make 3.81
+Copyright (C) 2006  Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+
+This program built for i386-apple-darwin11.3.0
+exit 0
+snapshot e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e files 12 archive 40aca18a9150fddf3443d7f7e7cffbe99d81b20080e8c3e0653bdb958cb2c21f archive/path hashes match
+$ make check
+mkdir -p build
+c++ -std=c++20 -O3 -Wall -Wextra -Wpedantic native/main.cpp -o build/feedback-native
+python3 -m unittest discover -s tests -v
+test_lookup_tie_and_missing (test_feedback.NativeTests) ... ok
+test_rank_preserves_input_order_for_score_ties (test_feedback.NativeTests) ... ok
+test_extra_field_values_keep_json_type (test_feedback.PipelineTests) ... ok
+test_report_excludes_unseen_label_and_future_feature_time (test_feedback.PipelineTests) ... ok
+test_retries_and_conflicts (test_feedback.PipelineTests) ... ok
+test_training_distribution_agrees_to_roundoff (test_feedback.PipelineTests) ... ok
+test_training_retains_small_term_across_shards (test_feedback.PipelineTests) ... ok
+test_training_with_shared_sparse_coordinate (test_feedback.PipelineTests) ... ok
+test_every_cut (test_feedback.ReaderTests) ... ok
+test_reject_tail_and_invalid_encoding (test_feedback.ReaderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.819s
+
+OK
+exit 0
+$ make bench
+python3 bench.py
+{
+  "size": 8000,
+  "seed": 16,
+  "event_bytes": 2804829,
+  "cutoff": 8100,
+  "parse": {
+    "median_ns": 101506459,
+    "samples_ns": [
+      99960666,
+      101694584,
+      101173458,
+      101506459,
+      100981583,
+      103292916,
+      102423166
+    ],
+    "python_traced_peak": 24071803
+  },
+  "replay": {
+    "median_ns": 19110417,
+    "samples_ns": [
+      17127666,
+      22738583,
+      18111875,
+      18556458,
+      22991458,
+      19110417,
+      23982500
+    ],
+    "python_traced_peak": 2954436
+  },
+  "metrics": {
+    "median_ns": 2527625,
+    "samples_ns": [
+      2454958,
+      2498667,
+      2543250,
+      2520833,
+      2527625,
+      2564750,
+      2677250
+    ],
+    "python_traced_peak": 643888
+  },
+  "scores": {
+    "labelled": 7993,
+    "unlabelled": 7,
+    "brier": 0.32420868259727265,
+    "log_loss": 0.9229605029850536
+  },
+  "training_1": {
+    "median_ns": 34817250,
+    "samples_ns": [
+      34408792,
+      35187000,
+      36059333,
+      34817250,
+      34350500,
+      34791000,
+      35239167
+    ],
+    "python_traced_peak": 1186565
+  },
+  "training_7": {
+    "median_ns": 35766333,
+    "samples_ns": [
+      35915750,
+      35564375,
+      35327417,
+      38617167,
+      35766333,
+      36426125,
+      34923000
+    ],
+    "python_traced_peak": 1061424
+  },
+  "maximum_weight_difference": 0.0,
+  "maximum_square_difference": 0.0,
+  "native_lookup": {
+    "median_ns": 19836625,
+    "samples_ns": [
+      20016875,
+      19830083,
+      20275125,
+      19817125,
+      19836625,
+      19114166,
+      20144041
+    ],
+    "python_traced_peak": 528741
+  },
+  "native_memory_note": "python_traced_peak measures parent only"
+}
+exit 0
+$ make sanitize
+mkdir -p build
+c++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined native/main.cpp -o build/feedback-native-sanitize
+FEEDBACK_NATIVE=build/feedback-native-sanitize python3 -m unittest discover -s tests -p test_feedback.py -v
+test_lookup_tie_and_missing (test_feedback.NativeTests) ... ok
+test_rank_preserves_input_order_for_score_ties (test_feedback.NativeTests) ... ok
+test_extra_field_values_keep_json_type (test_feedback.PipelineTests) ... ok
+test_report_excludes_unseen_label_and_future_feature_time (test_feedback.PipelineTests) ... ok
+test_retries_and_conflicts (test_feedback.PipelineTests) ... ok
+test_training_distribution_agrees_to_roundoff (test_feedback.PipelineTests) ... ok
+test_training_retains_small_term_across_shards (test_feedback.PipelineTests) ... ok
+test_training_with_shared_sparse_coordinate (test_feedback.PipelineTests) ... ok
+test_every_cut (test_feedback.ReaderTests) ... ok
+test_reject_tail_and_invalid_encoding (test_feedback.ReaderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.991s
+
+OK
+exit 0
+$ python3 - (independent boundary probes)
+vertical-tab 9 CLI combinations rejected, stdout empty, offset 93
+form-feed 9 CLI combinations rejected, stdout empty, offset 93
+lone-surrogate 9 CLI combinations rejected, stdout empty, offset 93
+nested bool/number duplicate: conflicting event id 'p0'
+equivalent duplicate independent of JSON key order: idempotent
+cancellation 1 (-0.09999999400000037, 0.027777777777777776, 0.6931471805599453)
+cancellation 2 (-0.09999999400000037, 0.027777777777777776, 0.6931471805599453)
+cancellation 3 (-0.09999999400000037, 0.027777777777777776, 0.6931471805599453)
+cancellation 7 (-0.09999999400000037, 0.027777777777777776, 0.6931471805599453)
+CLI cutoff 20 [1, 0, None] 0.0625 [1, 2, 3, 4]
+CLI cutoff 40 [1, 0, 1] 0.045000000000000005 [1, 2, 3, 4]
+exit 0

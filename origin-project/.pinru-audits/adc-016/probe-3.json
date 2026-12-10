@@ -1,0 +1,83 @@
+{
+  "gen-01": {
+    "budget_scope": "in-memory independent whole-group loss and gradient; update cost not included",
+    "against_reference": {
+      "median_ns": 11561041,
+      "samples_ns": [
+        11369708,
+        11459875,
+        11618833,
+        11509583,
+        11664334,
+        11590833,
+        11561041
+      ],
+      "python_peak_bytes": 968176
+    }
+  },
+  "gen-02": {
+    "cross_member": {
+      "lengths": [
+        57,
+        110,
+        110
+      ],
+      "split_uncompressed_offset": 44,
+      "damaged_member_outcomes": [
+        "EOFError",
+        "BadGzipFile"
+      ],
+      "first_dependency_id": "p0",
+      "survives_after_gap": "p2"
+    }
+  },
+  "gen-05": {
+    "exact_8000": "5795255770782336824498959157106924632633909/18290807378253129999001569730747586537500000",
+    "same_semantic_fraction_reference": {
+      "median_ns": 16060417,
+      "samples_ns": [
+        15822292,
+        16092375,
+        16239084,
+        16060417,
+        15695292,
+        18816042,
+        15653875
+      ],
+      "python_peak_bytes": 460732
+    }
+  },
+  "gen-06": {
+    "two_period_same_items": {
+      "median_ns": 4120250,
+      "samples_ns": [
+        4088250,
+        4184750,
+        4120250,
+        4101042,
+        4146625,
+        4200125,
+        4119875
+      ],
+      "python_peak_bytes": 138912
+    }
+  },
+  "feature-01": {
+    "sample_square_reference": 1998.25
+  },
+  "feature-06": {
+    "same_semantic_first_32_updates_1500": {
+      "median_ns": 786216333,
+      "samples_ns": [
+        759314416,
+        788575292,
+        817703916,
+        763801292,
+        786216333,
+        804866708,
+        770339417
+      ],
+      "python_peak_bytes": 28136
+    }
+  }
+}

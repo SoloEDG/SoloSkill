@@ -1,0 +1,283 @@
+{
+  "gen-01": {
+    "groups": 993,
+    "incomplete_groups": 7,
+    "counterexample": [
+      [
+        "g0",
+        2,
+        1,
+        0.6931471805599453
+      ]
+    ],
+    "coverage_only_budget": {
+      "median_ns": 1496167,
+      "samples_ns": [
+        1471333,
+        1484708,
+        1474542,
+        1496167,
+        1496500,
+        1601125,
+        1658833
+      ],
+      "python_peak_bytes": 183072
+    }
+  },
+  "gen-02": {
+    "broken_member": "CRC check failed 0x9538b133 != 0x9538b132",
+    "independent_member_samples": 3,
+    "members": 1,
+    "expanded_payload_bytes": 8440902,
+    "gzip_bytes": 9216,
+    "inflate_only": {
+      "median_ns": 3144250,
+      "samples_ns": [
+        3459375,
+        3669083,
+        3167375,
+        3037834,
+        2823458,
+        2871209,
+        3144250
+      ],
+      "python_peak_bytes": 17023813
+    }
+  },
+  "gen-03": {
+    "same_domain_one_cutoff_miss": 1,
+    "rows": 3000,
+    "versions": 3000,
+    "same_semantic_scan": {
+      "median_ns": 367084500,
+      "samples_ns": [
+        366093208,
+        367501833,
+        369375959,
+        364356959,
+        366476583,
+        367084500,
+        367921584
+      ],
+      "python_peak_bytes": 125000
+    }
+  },
+  "gen-04": {
+    "distribution": [
+      [
+        1,
+        9,
+        11
+      ],
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "candidate_count": 20000,
+    "number_draws": 256,
+    "same_semantic_sequential_draw": {
+      "median_ns": 84124667,
+      "samples_ns": [
+        80600416,
+        84251500,
+        83787042,
+        85680792,
+        84124667,
+        83511625,
+        85966750
+      ],
+      "python_peak_bytes": 887496
+    }
+  },
+  "gen-05": {
+    "horizon_3": "1/16",
+    "tie_horizon_4": "1/4",
+    "no_support": null,
+    "baseline_metrics": {
+      "median_ns": 2846667,
+      "samples_ns": [
+        2954875,
+        2966084,
+        2762042,
+        2776208,
+        2834083,
+        2846667,
+        3014250
+      ],
+      "python_peak_bytes": 711056
+    }
+  },
+  "gen-06": {
+    "east_reference": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": 0.0,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null
+    },
+    "west_reference": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": 0.0,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null
+    },
+    "fixed_population": {
+      "median_ns": 2213375,
+      "samples_ns": [
+        2156500,
+        2153458,
+        2364250,
+        2281583,
+        2241208,
+        2189584,
+        2213375
+      ],
+      "python_peak_bytes": 139832
+    }
+  },
+  "feature-01": {
+    "small_diagonal": "1/4",
+    "opposite_terms": 0,
+    "bias_moment_total": 1998.25,
+    "baseline_train_one_step": {
+      "median_ns": 13226875,
+      "samples_ns": [
+        14135875,
+        14087666,
+        13657042,
+        12514750,
+        12624000,
+        13226875,
+        13018583
+      ],
+      "python_peak_bytes": 1055472
+    }
+  },
+  "feature-02": {
+    "unfrozen_weight_after_dense_reference": 0.21718645319224453,
+    "reference": {
+      "median_ns": 61396625,
+      "samples_ns": [
+        61671000,
+        61200833,
+        61911000,
+        60886917,
+        61006166,
+        61396625,
+        62207875
+      ],
+      "python_peak_bytes": 6817200
+    },
+    "frozen_from": 6,
+    "frozen_until": 12,
+    "steps": 20
+  },
+  "feature-03": {
+    "reference_head": [
+      [
+        "South\r\nwest",
+        "2"
+      ],
+      [
+        "literal \" quote",
+        "3"
+      ]
+    ],
+    "bytes": 312000,
+    "whole_file": {
+      "median_ns": 3788500,
+      "samples_ns": [
+        3498833,
+        3770750,
+        3788500,
+        3752459,
+        3793667,
+        3832750,
+        3791167
+      ],
+      "python_peak_bytes": 1934107
+    }
+  },
+  "feature-04": {
+    "bytes": 8400106,
+    "reference": [
+      {
+        "type": "feature",
+        "id": "p0",
+        "entity": "上海",
+        "value": 3.0
+      }
+    ],
+    "full_object": {
+      "median_ns": 6672792,
+      "samples_ns": [
+        6972209,
+        6981167,
+        6765459,
+        6579375,
+        6655250,
+        6641791,
+        6672792
+      ],
+      "python_peak_bytes": 33601121
+    }
+  },
+  "feature-05": {
+    "revisions": [
+      null
+    ],
+    "same_semantic_window_sort": {
+      "median_ns": 1366649333,
+      "samples_ns": [
+        1335419625,
+        1356096583,
+        1395979875,
+        1366649333,
+        1349174416,
+        1482399750,
+        1499083166
+      ],
+      "python_peak_bytes": 487904
+    },
+    "events": 7000,
+    "requests": 6000
+  },
+  "feature-06": {
+    "ties_and_flip": [
+      "3/8",
+      "2/3"
+    ],
+    "pairwise_reference": {
+      "median_ns": 26398334,
+      "samples_ns": [
+        27582667,
+        26210417,
+        26004125,
+        26270625,
+        34461083,
+        26536958,
+        26398334
+      ],
+      "python_peak_bytes": 12524
+    },
+    "sample_count": 1500
+  }
+}

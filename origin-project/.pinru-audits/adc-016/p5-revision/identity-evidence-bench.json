@@ -1,0 +1,58 @@
+{
+  "ambiguous": [
+    2,
+    {
+      "0": {
+        "1": [
+          [
+            0,
+            1
+          ]
+        ],
+        "2": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "after_distinct_assertion": [
+    1,
+    {
+      "0": {
+        "1": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "contradiction": [
+    0,
+    {
+      "0": {}
+    }
+  ],
+  "workload": {
+    "sessions": 128,
+    "entities": 24,
+    "two_choice_facts": 8,
+    "queries": 8
+  },
+  "independent_enumeration": {
+    "median_ns": 148883875,
+    "samples_ns": [
+      155725500,
+      148780250,
+      147881125,
+      148382666,
+      148883875,
+      153876166,
+      149101459
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+python3 -m unittest discover -s tests -v
+test_lookup_tie_and_missing (test_feedback.NativeTests) ... ok
+test_rank_preserves_input_order_for_score_ties (test_feedback.NativeTests) ... ok
+test_extra_field_values_keep_json_type (test_feedback.PipelineTests) ... ok
+test_report_excludes_unseen_label_and_future_feature_time (test_feedback.PipelineTests) ... ok
+test_retries_and_conflicts (test_feedback.PipelineTests) ... ok
+test_training_distribution_agrees_to_roundoff (test_feedback.PipelineTests) ... ok
+test_training_retains_small_term_across_shards (test_feedback.PipelineTests) ... ok
+test_training_with_shared_sparse_coordinate (test_feedback.PipelineTests) ... ok
+test_every_cut (test_feedback.ReaderTests) ... ok
+test_reject_tail_and_invalid_encoding (test_feedback.ReaderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.442s
+
+OK

@@ -1,0 +1,17 @@
+2026-12-10T01:47:51.934665Z  WARN codex_models_manager::model_info: Unknown model gpt-6.2-sol is used. This will use fallback model metadata.
+2026-12-10T01:47:52.037920Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.052878Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.058223Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.065785Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.072417Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.077528Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.086306Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.091948Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.097442Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.103307Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.109278Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.115037Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.119807Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.125211Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T01:47:52.195477Z  WARN codex_models_manager::model_info: Unknown model gpt-6.2-sol is used. This will use fallback model metadata.
+2026-12-10T01:52:05.249508Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`/bin/zsh -lc 'set -e\\nwire=$(mktemp -t feedback-rank-wire); serial=$(mktemp -t feedback-rank-serial); sharded=$(mktemp -t feedback-rank-sharded); parallel=$(mktemp -t feedback-rank-parallel)\\ntrap '\\\"'rm -f \\\\\\\"\\\"'$wire\\\" \\\"$serial\\\" \\\"$sharded\\\" \\\"$parallel\\\"'\\\"' EXIT\\npython3 -m feedback fixture --size 8000 > \\\\\\\"\\\"'$wire\\\"\\npython3 -m feedback train-…532 chars truncated…\n    print({key: step[key] for key in ('step', 'loss', 'pair_accuracy', 'comparable_groups')}, 'groups:', len(step['groups']))\\nPY\\nrg -n '[ \\\\\\\\t]+\\\"'$'\\\"' feedback/ranking.py tests/test_ranking.py feedback/training.py feedback/__main__.py bench.py README.md || :\\nrg -n 'def train_rank|## 组内排序|def rank_contribution' feedback/ranking.py README.md\\\"` rejected: rm -f style commands are not permitted. Use a safer approach\")" }

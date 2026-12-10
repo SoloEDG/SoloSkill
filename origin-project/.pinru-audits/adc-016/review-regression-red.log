@@ -1,0 +1,41 @@
+python3 -m unittest discover -s tests -v
+test_lookup_tie_and_missing (test_feedback.NativeTests) ... ok
+test_rank_preserves_input_order_for_score_ties (test_feedback.NativeTests) ... ok
+test_extra_field_values_keep_json_type (test_feedback.PipelineTests) ... FAIL
+test_report_excludes_unseen_label_and_future_feature_time (test_feedback.PipelineTests) ... ok
+test_retries_and_conflicts (test_feedback.PipelineTests) ... ok
+test_training_distribution_agrees_to_roundoff (test_feedback.PipelineTests) ... ok
+test_training_retains_small_term_across_shards (test_feedback.PipelineTests) ... FAIL
+test_training_with_shared_sparse_coordinate (test_feedback.PipelineTests) ... ok
+test_every_cut (test_feedback.ReaderTests) ... ok
+test_reject_tail_and_invalid_encoding (test_feedback.ReaderTests) ... FAIL
+
+======================================================================
+FAIL: test_extra_field_values_keep_json_type (test_feedback.PipelineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-016/tests/test_feedback.py", line 69, in test_extra_field_values_keep_json_type
+    Replay([{**events[0], "trace": True}, {**events[0], "trace": 1}])
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_training_retains_small_term_across_shards (test_feedback.PipelineTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-016/tests/test_feedback.py", line 82, in test_training_retains_small_term_across_shards
+    self.assertAlmostEqual(model.accumulation[1], (1/6)**2)
+AssertionError: 0.0 != 0.027777777777777776 within 7 places (0.027777777777777776 difference)
+
+======================================================================
+FAIL: test_reject_tail_and_invalid_encoding (test_feedback.ReaderTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-016/tests/test_feedback.py", line 41, in test_reject_tail_and_invalid_encoding
+    self.parse([bytes([11, 10])])
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.427s
+
+FAILED (failures=3)
+make: *** [check] Error 1

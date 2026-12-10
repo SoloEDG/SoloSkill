@@ -1,0 +1,233 @@
+{
+  "bankRecords": 1202,
+  "sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+  "promptSha256": "531c2d4fd45717ce156d9589012ee175a6c9fda4432506db192ebb8c08243204",
+  "normalizedSimilarityHits": [],
+  "bankRelevant": [
+    {
+      "number": 28
+    },
+    {
+      "number": 58
+    },
+    {
+      "number": 135
+    },
+    {
+      "number": 140
+    },
+    {
+      "number": 167
+    },
+    {
+      "number": 235
+    },
+    {
+      "number": 240
+    },
+    {
+      "number": 267
+    },
+    {
+      "number": 531,
+      "taskId": "gen-10",
+      "project": "xh-001"
+    },
+    {
+      "number": 538,
+      "taskId": "feature-05",
+      "project": "xh-001"
+    },
+    {
+      "number": 546,
+      "taskId": "gen-01",
+      "project": "cxh-003"
+    },
+    {
+      "number": 666,
+      "taskId": "gen-11",
+      "project": "jdk-048"
+    },
+    {
+      "number": 710,
+      "taskId": "gen-07",
+      "project": "jdk-020"
+    },
+    {
+      "number": 744,
+      "taskId": "gen-07",
+      "project": "jdk-053"
+    },
+    {
+      "number": 746,
+      "taskId": "gen-09",
+      "project": "jdk-053"
+    },
+    {
+      "number": 771,
+      "taskId": "gen-04",
+      "project": "jdk-058"
+    },
+    {
+      "number": 819,
+      "taskId": "gen-07",
+      "project": "jdk-061"
+    },
+    {
+      "number": 822,
+      "taskId": "gen-10",
+      "project": "jdk-061"
+    },
+    {
+      "number": 838,
+      "taskId": "feature-01",
+      "project": "jdk-062"
+    },
+    {
+      "number": 850,
+      "taskId": "gen-08",
+      "project": "jdk-063"
+    },
+    {
+      "number": 867,
+      "taskId": "gen-10",
+      "project": "jdk-064"
+    },
+    {
+      "number": 869,
+      "taskId": "feature-02",
+      "project": "jdk-064"
+    },
+    {
+      "number": 870,
+      "taskId": "feature-03",
+      "project": "jdk-064"
+    },
+    {
+      "number": 872,
+      "taskId": "feature-05",
+      "project": "jdk-064"
+    },
+    {
+      "number": 874,
+      "taskId": "gen-02",
+      "project": "jdk-065"
+    },
+    {
+      "number": 880,
+      "taskId": "gen-08",
+      "project": "jdk-065"
+    },
+    {
+      "number": 881,
+      "taskId": "gen-09",
+      "project": "jdk-065"
+    },
+    {
+      "number": 902,
+      "taskId": "feature-05",
+      "project": "jdk-066"
+    },
+    {
+      "number": 919,
+      "taskId": "gen-02",
+      "project": "jdk-068"
+    },
+    {
+      "number": 923,
+      "taskId": "gen-06",
+      "project": "jdk-068"
+    },
+    {
+      "number": 925,
+      "taskId": "gen-08",
+      "project": "jdk-068"
+    },
+    {
+      "number": 951,
+      "taskId": "gen-04",
+      "project": "jdk-070"
+    },
+    {
+      "number": 1009,
+      "taskId": "gen-02",
+      "project": "jdk-074"
+    },
+    {
+      "number": 1011,
+      "taskId": "gen-04",
+      "project": "jdk-074"
+    },
+    {
+      "number": 1020,
+      "taskId": "feature-03",
+      "project": "jdk-074"
+    },
+    {
+      "number": 1042,
+      "taskId": "gen-05",
+      "project": "jdk-076"
+    },
+    {
+      "number": 1047,
+      "taskId": "gen-10",
+      "project": "jdk-076"
+    }
+  ],
+  "platformRecords": 816,
+  "platformFull": 83,
+  "platformErrors": [],
+  "platformRelevant": [
+    {
+      "id": 36945,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 35216,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 29503,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 29252,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 23922,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 23917,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 22356,
+      "status": "QC_PASSED"
+    }
+  ],
+  "platformFullRelevant": [
+    {
+      "id": 55031,
+      "status": "SUBMITTED"
+    },
+    {
+      "id": 48447,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 46547,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 23910,
+      "status": "QC_PASSED"
+    },
+    {
+      "id": 22349,
+      "status": "QC_PASSED"
+    }
+  ],
+  "platformSimilarityFull": []
+}

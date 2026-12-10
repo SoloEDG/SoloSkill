@@ -1,0 +1,128 @@
+python3 -m unittest discover -s tests -v
+test_lookup_tie_and_missing (test_feedback.NativeTests) ... ok
+test_rank_preserves_input_order_for_score_ties (test_feedback.NativeTests) ... ok
+test_extra_field_values_keep_json_type (test_feedback.PipelineTests) ... ok
+test_report_excludes_unseen_label_and_future_feature_time (test_feedback.PipelineTests) ... ok
+test_retries_and_conflicts (test_feedback.PipelineTests) ... ok
+test_training_distribution_agrees_to_roundoff (test_feedback.PipelineTests) ... ok
+test_training_retains_small_term_across_shards (test_feedback.PipelineTests) ... ok
+test_training_with_shared_sparse_coordinate (test_feedback.PipelineTests) ... ok
+test_every_cut (test_feedback.ReaderTests) ... ok
+test_reject_tail_and_invalid_encoding (test_feedback.ReaderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.576s
+
+OK
+python3 bench.py
+{
+  "size": 8000,
+  "seed": 16,
+  "event_bytes": 2804829,
+  "cutoff": 8100,
+  "parse": {
+    "median_ns": 112786084,
+    "samples_ns": [
+      111333666,
+      113302583,
+      114544584,
+      112786084,
+      113184625,
+      112436125,
+      109705875
+    ],
+    "python_traced_peak": 24071803
+  },
+  "replay": {
+    "median_ns": 19445625,
+    "samples_ns": [
+      18574584,
+      24165166,
+      19420167,
+      19323750,
+      26581333,
+      19445625,
+      25796375
+    ],
+    "python_traced_peak": 2954436
+  },
+  "metrics": {
+    "median_ns": 2596292,
+    "samples_ns": [
+      2637125,
+      2652958,
+      2630125,
+      2596292,
+      2567250,
+      2579958,
+      2545584
+    ],
+    "python_traced_peak": 643888
+  },
+  "scores": {
+    "labelled": 7993,
+    "unlabelled": 7,
+    "brier": 0.32420868259727265,
+    "log_loss": 0.9229605029850536
+  },
+  "training_1": {
+    "median_ns": 37025833,
+    "samples_ns": [
+      36844916,
+      36324041,
+      37512667,
+      36868083,
+      37384000,
+      37025833,
+      39231833
+    ],
+    "python_traced_peak": 1186565
+  },
+  "training_7": {
+    "median_ns": 43787458,
+    "samples_ns": [
+      47414542,
+      41694000,
+      41419667,
+      49756459,
+      48820500,
+      43787458,
+      41481500
+    ],
+    "python_traced_peak": 1061424
+  },
+  "maximum_weight_difference": 0.0,
+  "maximum_square_difference": 0.0,
+  "native_lookup": {
+    "median_ns": 24215750,
+    "samples_ns": [
+      22516167,
+      22750375,
+      24435083,
+      23541375,
+      51957875,
+      26579417,
+      24215750
+    ],
+    "python_traced_peak": 528741
+  },
+  "native_memory_note": "python_traced_peak measures parent only"
+}
+mkdir -p build
+c++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined native/main.cpp -o build/feedback-native-sanitize
+FEEDBACK_NATIVE=build/feedback-native-sanitize python3 -m unittest discover -s tests -p test_feedback.py -v
+test_lookup_tie_and_missing (test_feedback.NativeTests) ... ok
+test_rank_preserves_input_order_for_score_ties (test_feedback.NativeTests) ... ok
+test_extra_field_values_keep_json_type (test_feedback.PipelineTests) ... ok
+test_report_excludes_unseen_label_and_future_feature_time (test_feedback.PipelineTests) ... ok
+test_retries_and_conflicts (test_feedback.PipelineTests) ... ok
+test_training_distribution_agrees_to_roundoff (test_feedback.PipelineTests) ... ok
+test_training_retains_small_term_across_shards (test_feedback.PipelineTests) ... ok
+test_training_with_shared_sparse_coordinate (test_feedback.PipelineTests) ... ok
+test_every_cut (test_feedback.ReaderTests) ... ok
+test_reject_tail_and_invalid_encoding (test_feedback.ReaderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 30.293s
+
+OK

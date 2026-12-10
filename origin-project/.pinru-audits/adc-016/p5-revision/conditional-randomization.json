@@ -1,0 +1,43 @@
+{
+  "minimum_case_unconditional": [
+    3,
+    4
+  ],
+  "minimum_case_conditional": [
+    2,
+    2
+  ],
+  "support_missing_case": [
+    0,
+    0
+  ],
+  "same_exact_large_workload": [
+    257954491075811717735310867,
+    656068760531120905885897568
+  ],
+  "global_reference": {
+    "median_ns": 1459356084,
+    "samples_ns": [
+      1405020959,
+      1468842583,
+      1459356084,
+      1426441708,
+      1423053375,
+      1485108500,
+      1481548583
+    ]
+  },
+  "conditional_join_reference": {
+    "median_ns": 330725000,
+    "samples_ns": [
+      330834500,
+      329487625,
+      330909166,
+      329556083,
+      331697833,
+      330725000,
+      328143917
+    ]
+  },
+  "size": "16 strata; 8 candidates choose 3; payoff -8\u20268, balance -2\u20262"
+}

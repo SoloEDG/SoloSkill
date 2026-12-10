@@ -1,0 +1,10 @@
+interval_batch_ns 7860583
+interval_batch_ns 7816875
+interval_batch_ns 7853250
+interval_batch_ns 7845333
+interval_batch_ns 7875584
+interval_batch_ns 7886459
+interval_batch_ns 7678333
+per_query_rebuild_ns 332815583
+per_query_rebuild_ns 340384709
+per_query_rebuild_ns 333978167

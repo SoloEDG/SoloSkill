@@ -1,0 +1,18 @@
+{
+  "algorithm": "SHA256 of sorted compact JSON path-to-SHA256 mapping",
+  "snapshotSha256": "e4841aa0c54e0f1acbf4cead0ebcc7b3dd548b38d7bcaaf4820121bad582fc3e",
+  "files": {
+    ".gitignore": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+    "Makefile": "816c34cf983ff53aaa4e07a533a05957724459ad0833d18f89010aab0b7c5287",
+    "README.md": "d002acebeea1701c8834b2a3cd139d00e71c383b8d9d8ed0b76bf599866c33f1",
+    "bench.py": "0d3c8d6c6b688f95f0b37236d957838c9e6148abd3693541df1a0f0ac61d3cd2",
+    "feedback/__main__.py": "cca111a76681e847d69a72349beca824a2c5ca6b6b7441f507debc82a7d76385",
+    "feedback/events.py": "afd2a507fdc783d6eab55d8e4d51d6a07ab66af3edd68f8ea880f77a0e540905",
+    "feedback/metrics.py": "7e0dbfb66cb159d9990c0de719214680774d0d73db0be66a462a1f3c6135b6b5",
+    "feedback/replay.py": "a69c7ff97e8cc47b451f1ac21e2b25f3378bf707b5409f0699961a0e7ec675da",
+    "feedback/training.py": "441489fbdcc31ea32b381beeb011fd16ba7e1aa0ba18e843c6fbb5bd63b03626",
+    "feedback/workload.py": "798b3f0db4214cf77d266c31880ffc3bf8042eecd8d0d2c09354bfb1adc036e6",
+    "native/main.cpp": "4784e6bf16d6b51596f23c0c8b4897e3ef3a2181c2db696f9b9cbdcc16df4aa8",
+    "tests/test_feedback.py": "87940ab29875d48b1d90b37b67561f3cdf3c5dfae4066eb354a3da36361ea8e4"
+  }
+}

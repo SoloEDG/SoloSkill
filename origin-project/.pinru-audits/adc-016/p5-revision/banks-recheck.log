@@ -1,0 +1,18 @@
+{
+  "prompt": {
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterCount": 1202,
+    "recordsForAdc016": 0,
+    "untouchedSinceDedup": true,
+    "added": 0
+  },
+  "topics": {
+    "beforeSha256": "7cfcc54de011ad87bc48e73713f9b6c2bf7846488128f8cb178528c43920b040",
+    "afterSha256": "282971eac9845f2b6d402920b88ca54cb87539cf741bee912d67fa828de9070c",
+    "projects": 11,
+    "events": 13,
+    "latest": "baseline_ready",
+    "revision": 3
+  },
+  "subjectDirectory": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-016"
+}

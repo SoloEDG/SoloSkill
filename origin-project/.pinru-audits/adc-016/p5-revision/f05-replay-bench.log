@@ -1,0 +1,4 @@
+window witness and 450 full-mask differentials passed
+baseline replay marked candidates 7993
+replay_small_side min/median/max_ms 34.0972 34.3468 35.458
+replay_sweep min/median/max_ms 44.3833 44.6073 44.8384

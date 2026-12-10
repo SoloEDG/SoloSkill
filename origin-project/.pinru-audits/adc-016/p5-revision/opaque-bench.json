@@ -1,0 +1,59 @@
+{
+  "baseline": {
+    "rss": 12976128,
+    "same": true,
+    "ns": null
+  },
+  "bounded_exact": [
+    {
+      "rss": 12943360,
+      "same": true,
+      "ns": 74111500
+    },
+    {
+      "rss": 12976128,
+      "same": true,
+      "ns": 74415709
+    },
+    {
+      "rss": 12976128,
+      "same": true,
+      "ns": 73207833
+    },
+    {
+      "rss": 12992512,
+      "same": true,
+      "ns": 74168083
+    },
+    {
+      "rss": 12976128,
+      "same": true,
+      "ns": 74096916
+    },
+    {
+      "rss": 12926976,
+      "same": true,
+      "ns": 73030166
+    },
+    {
+      "rss": 12992512,
+      "same": true,
+      "ns": 72915084
+    }
+  ],
+  "late_conflict": {
+    "rss": 12976128,
+    "same": false,
+    "ns": 74502209
+  },
+  "whole_field": {
+    "rss": 136134656,
+    "same": true,
+    "ns": 69052042
+  },
+  "wire_sizes": {
+    "escaped": 67108860,
+    "literal": 33554430,
+    "wrong": 33554430
+  }
+}

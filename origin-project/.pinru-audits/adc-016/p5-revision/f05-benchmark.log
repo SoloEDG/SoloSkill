@@ -1,0 +1,7 @@
+window witness and 450 full-mask differentials passed
+fixture total 48982
+small_side min/median/max_ms 17.5595 17.8936 18.1979
+sweep min/median/max_ms 25.5357 25.7869 25.9765
+balanced_18_full_enum min/median/max_ms 105.903 106.058 108.102
+balanced_18_small_side min/median/max_ms 18.2424 18.4496 18.8164
+balanced_18_sweep min/median/max_ms 21.333 21.9185 22.1868

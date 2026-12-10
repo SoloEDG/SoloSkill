@@ -1,0 +1,282 @@
+{
+  "baseline": {
+    "gen-01": [
+      {
+        "step": 1,
+        "samples": [
+          "a",
+          "b"
+        ],
+        "loss": 0.6931471805599453
+      }
+    ],
+    "gen-02": [
+      2,
+      [],
+      "truncated record at byte 0"
+    ],
+    "gen-03": [
+      "-",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "gen-04": [
+      "1"
+    ],
+    "gen-05": {
+      "labelled": 2,
+      "unlabelled": 1,
+      "brier": 0.0625,
+      "log_loss": 0.2876820724517809
+    },
+    "gen-06": {
+      "labelled": 2,
+      "unlabelled": 1,
+      "brier": 0.0625,
+      "log_loss": 0.2876820724517809
+    },
+    "feature-01": {
+      "step": 1,
+      "samples": [
+        "a",
+        "b"
+      ],
+      "loss": 0.7573374827504876
+    },
+    "feature-02": {
+      "step": 1,
+      "samples": [
+        "a",
+        "b"
+      ],
+      "loss": 0.6931471805599453
+    },
+    "feature-03": [
+      2,
+      [],
+      "invalid event at byte 0: invalid entity"
+    ],
+    "feature-04": [
+      2,
+      [],
+      "record too long at byte 0"
+    ],
+    "feature-05": [
+      "0",
+      "1"
+    ],
+    "feature-06": [
+      {
+        "labelled": 2,
+        "unlabelled": 1,
+        "brier": 0.0625,
+        "log_loss": 0.2876820724517809
+      },
+      {
+        "labelled": 3,
+        "unlabelled": 0,
+        "brier": 0.045000000000000005,
+        "log_loss": 0.2269082201871294
+      }
+    ]
+  },
+  "semantic_counterexamples": {
+    "gen-01": {
+      "partitioned_rounded": 3.0,
+      "global_exact": 4.0,
+      "wrong_snapshot": "-2",
+      "owner_label_sample": "c"
+    },
+    "gen-03": [
+      [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          9
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          10
+        ],
+        [
+          0
+        ]
+      ]
+    ],
+    "gen-04": {
+      "mathematically_b_wins": "1",
+      "rounded_native_winner": [
+        "1"
+      ]
+    },
+    "gen-05": {
+      "before": [
+        [
+          "-61/14400",
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          "1619/14400",
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "after": [
+        [
+          "1619/14400",
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          "1619/14400",
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "infeasible": null
+    },
+    "gen-06": {
+      "logged_weighted_total": "5",
+      "inferred_from_revealed_total": "2",
+      "no_overlap_for_other_arm": 2,
+      "early_members": 3
+    },
+    "feature-01": {
+      "old": [
+        "19",
+        "17/2",
+        "-39/2"
+      ],
+      "mixed": [
+        "21/5",
+        "-21/10",
+        "-189/10"
+      ],
+      "corrected": [
+        "17",
+        "-5/2"
+      ],
+      "step_old": "34",
+      "step_new": "-14"
+    },
+    "feature-02": {
+      "full_projection": [
+        "0",
+        "0"
+      ],
+      "piecewise_without_cross_owner_alignment": [
+        "1",
+        "1"
+      ]
+    },
+    "feature-03": {
+      "pinned": [
+        [
+          "early",
+          "上海"
+        ],
+        [
+          "late",
+          "苏州"
+        ]
+      ],
+      "global_latest": [
+        [
+          "early",
+          "苏州"
+        ],
+        [
+          "late",
+          "苏州"
+        ]
+      ],
+      "after_base_withdrawn": [
+        [
+          "late",
+          "苏州"
+        ]
+      ]
+    },
+    "feature-04": {
+      "equivalent": 3,
+      "conflict": "conflicting event id 'p0'",
+      "failed_after_bytes": 8400118,
+      "late_invalid": "invalid event at byte 0: duplicate key 'note'"
+    },
+    "feature-05": {
+      "ordinary_native": [
+        "0",
+        "1"
+      ],
+      "best_feasible": [
+        193,
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "feature-06": {
+      "first_label_is_positive_arrival_order": 0.9375,
+      "first_fixed_exposure_is_positive": 0.5,
+      "is_exact_enumeration": true
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "bytes": 2522,
+  "split_positions_per_strategy": 2523,
+  "rows": [
+    [
+      "branch",
+      "杭州",
+      "hz-pub"
+    ],
+    [
+      "early",
+      "上海",
+      "sh-pub"
+    ],
+    [
+      "ready",
+      "苏州",
+      "sz-pub"
+    ],
+    [
+      "sibling",
+      "上海",
+      "sh-pub"
+    ]
+  ],
+  "errors": [
+    [
+      "retired",
+      939,
+      "retired-version"
+    ],
+    [
+      "bad",
+      1428,
+      "unknown-code"
+    ],
+    [
+      null,
+      2489,
+      "truncated-record"
+    ],
+    [
+      "missing",
+      2088,
+      "missing-dictionary"
+    ],
+    [
+      "unsealed",
+      2307,
+      "unsealed-batch"
+    ]
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "baseline": {
+    "3": [
+      {
+        "labelled": 8,
+        "unlabelled": 8,
+        "brier": 0.5625,
+        "log_loss": 1.3862943611198906
+      },
+      {
+        "labelled": 8,
+        "unlabelled": 8,
+        "brier": 0.0625,
+        "log_loss": 0.2876820724517809
+      }
+    ],
+    "9": [
+      {
+        "labelled": 16,
+        "unlabelled": 0,
+        "brier": 0.3125,
+        "log_loss": 0.8369882167858358
+      },
+      {
+        "labelled": 16,
+        "unlabelled": 0,
+        "brier": 0.3125,
+        "log_loss": 0.8369882167858358
+      }
+    ],
+    "provisional_as_final": [
+      {
+        "labelled": 1,
+        "unlabelled": 0,
+        "brier": 0.0625,
+        "log_loss": 0.2876820724517809
+      },
+      {
+        "labelled": 1,
+        "unlabelled": 0,
+        "brier": 0.5625,
+        "log_loss": 1.3862943611198906
+      }
+    ]
+  },
+  "exact": {
+    "first_reveal_e_threshold": 8,
+    "delay_induced_false_alert": "39203/65536",
+    "exact_fixed_n_example": "697/65536",
+    "repeated_fixed_time_false_alert": 0.17418477562276213,
+    "repeated_fixed_time_probability": "803285494362403851/4611686018427387904",
+    "partial_prefix_checks": 15309
+  },
+  "stream": {
+    "PrefixCapital": [
+      [
+        58,
+        56,
+        6,
+        5
+      ],
+      [
+        0,
+        0,
+        64,
+        null
+      ],
+      [
+        58,
+        56,
+        6,
+        5
+      ],
+      [
+        56,
+        56,
+        8,
+        5
+      ],
+      [
+        0,
+        0,
+        64,
+        null
+      ],
+      [
+        0,
+        0,
+        64,
+        null
+      ],
+      [
+        58,
+        56,
+        6,
+        5
+      ]
+    ],
+    "PlannedTests": [
+      [
+        58,
+        56,
+        6,
+        5
+      ],
+      [
+        0,
+        0,
+        64,
+        null
+      ],
+      [
+        58,
+        56,
+        6,
+        5
+      ],
+      [
+        56,
+        56,
+        8,
+        5
+      ],
+      [
+        0,
+        0,
+        64,
+        null
+      ],
+      [
+        0,
+        0,
+        64,
+        null
+      ],
+      [
+        58,
+        56,
+        6,
+        5
+      ]
+    ],
+    "different_valid_power_regions": {
+      "eight_early_wins": "only PrefixCapital alerts",
+      "twenty_one_losses_then_forty_three_wins": "only PlannedTests alerts"
+    }
+  },
+  "bench": {
+    "count": 24000,
+    "reports": 1024,
+    "feedback": 50667,
+    "timing": {
+      "PrefixCapital": {
+        "raw_ns": [
+          116482041,
+          118708875,
+          110920375,
+          107224292,
+          115820167,
+          112593333,
+          113672208
+        ],
+        "median_ms": 113.672208
+      },
+      "PlannedTests": {
+        "raw_ns": [
+          36099875,
+          38611125,
+          35047375,
+          34497125,
+          34008333,
+          33620333,
+          33532167
+        ],
+        "median_ms": 34.497125
+      }
+    }
+  }
+}

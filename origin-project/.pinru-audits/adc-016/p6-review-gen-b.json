@@ -1,0 +1,20 @@
+{
+  "gen-04": {
+    "effectiveToolCalls": 8,
+    "countedIds": ["item_3", "item_4", "item_11", "item_13", "item_15", "item_20", "item_23", "item_27"],
+    "excludedIds": ["item_2", "item_30"],
+    "implementationVerdict": "pass"
+  },
+  "gen-05": {
+    "effectiveToolCalls": 6,
+    "countedIds": ["item_3", "item_5", "item_17", "item_21", "item_24", "item_27"],
+    "excludedIds": ["item_2", "item_4", "ws_0368dc0f03c0f5a1016b1a06a75f8887d095ff656da327ba8d", "item_12", "ws_0368dc0f03c0f5a1016b1a06c88ab887d0a306b8befec41c68"],
+    "implementationVerdict": "pass"
+  },
+  "gen-06": {
+    "effectiveToolCalls": 6,
+    "countedIds": ["item_3", "item_4", "item_5", "item_10", "item_13", "item_16"],
+    "excludedIds": ["item_2"],
+    "implementationVerdict": "pass"
+  }
+}

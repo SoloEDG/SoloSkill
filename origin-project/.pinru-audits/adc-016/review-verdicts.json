@@ -1,0 +1,134 @@
+{
+  "gen-01": {
+    "reviewer": "review_gen_a",
+    "report": "review-gen-a.md",
+    "p5Dimensions": [
+      "困难",
+      "困难",
+      "不足困难"
+    ],
+    "budget": "whole-group shortcut confirmed below 45 ms",
+    "summary": "整组重派原型 12.920 ms 即达到预算，缺少在固定分片内处理跨进程组的契约。"
+  },
+  "gen-02": {
+    "reviewer": "review_gen_a",
+    "report": "review-gen-a.md",
+    "p5Dimensions": [
+      "困难",
+      "困难",
+      "困难"
+    ],
+    "budget": "rss_and_archive_format_pending",
+    "summary": "带任意传输切分的跨压缩段门控和坏段恢复有两条不同正确性路线，分段落盘原型只完成 traced heap 取证。"
+  },
+  "gen-03": {
+    "reviewer": "review_gen_a",
+    "report": "review-gen-a.md",
+    "p5Dimensions": [
+      "不足困难",
+      "不足困难",
+      "不足困难"
+    ],
+    "budget": "11.111 ms direct native scan within 100 ms",
+    "summary": "原生逐查询扫描在同负载上足够快，跨截止版本关系无需预期的复杂索引或状态协议。"
+  },
+  "feature-01": {
+    "reviewer": "review_features",
+    "report": "review-features.md",
+    "p5Dimensions": [
+      "不足困难",
+      "不足困难",
+      "不足困难"
+    ],
+    "budget": "baseline_step_only",
+    "summary": "点训练只有模式及既有逐曝光项的二阶累积，简单归约可做。"
+  },
+  "feature-02": {
+    "reviewer": "review_features",
+    "report": "review-features.md",
+    "p5Dimensions": [
+      "困难",
+      "困难",
+      "不足困难"
+    ],
+    "budget": "dense_reference_missing_training",
+    "summary": "密集逐步处理仍在预算内有明显可行性，没有证据迫使采用有额外正确性责任的惰性方案。"
+  },
+  "feature-03": {
+    "reviewer": "review_features",
+    "report": "review-features.md",
+    "p5Dimensions": [
+      "不足困难",
+      "不足困难",
+      "不足困难"
+    ],
+    "budget": "intermediate_python_peak_only",
+    "summary": "逐批标准 CSV 读器及字节计数即覆盖大部分契约，补测流式分配峰值不足 28 KiB。"
+  },
+  "feature-04": {
+    "reviewer": "review_features",
+    "report": "review-features.md",
+    "p5Dimensions": [
+      "困难",
+      "困难",
+      "待验证"
+    ],
+    "budget": "reference_allocations_are_not_rss",
+    "summary": "完整校验和重送身份均有反例，但缺少 16 MiB 原生捷径对照和两条方案的 RSS 证据。"
+  },
+  "feature-05": {
+    "reviewer": "review_features",
+    "report": "review-features.md",
+    "p5Dimensions": [
+      "不足困难",
+      "不足困难",
+      "不足困难"
+    ],
+    "budget": "direct_native_shortcut",
+    "summary": "原生固定快照按查询局部选中位数约 8.62 ms，宽窗约 60.21 ms，均在 400 ms 内。"
+  },
+  "feature-06": {
+    "reviewer": "review_features",
+    "report": "review-features.md",
+    "p5Dimensions": [
+      "不足困难",
+      "困难",
+      "不足困难"
+    ],
+    "budget": "ordered_score_aggregates_shortcut",
+    "summary": "透传既有修订及小规模分数汇总可实现，独立 256 次补测推翻逐对参考推算。"
+  },
+  "gen-04": {
+    "reviewer": "review_gen_b",
+    "report": "review-gen-b.md",
+    "p5Dimensions": [
+      "困难",
+      "不足困难",
+      "不足困难"
+    ],
+    "budget": "direct_native_shortcut",
+    "summary": "原生规范化输入及常规加权抽取原型含读写 33.186 ms，低于 55 ms。"
+  },
+  "gen-05": {
+    "reviewer": "review_gen_b",
+    "report": "review-gen-b.md",
+    "p5Dimensions": [
+      "困难",
+      "待验证",
+      "待验证"
+    ],
+    "budget": "cost_observed_estimand_unresolved",
+    "summary": "8,000 条精确分层参考中位数约 16.06 ms；题面没有确定删失估计假设及无支持口径。"
+  },
+  "gen-06": {
+    "reviewer": "review_gen_b",
+    "report": "review-gen-b.md",
+    "p5Dimensions": [
+      "不足困难",
+      "不足困难",
+      "不足困难"
+    ],
+    "budget": "direct_standardization_shortcut",
+    "summary": "精确可合并常规累加完成两期各 8,000 行的参考约 5.065 ms。"
+  }
+}

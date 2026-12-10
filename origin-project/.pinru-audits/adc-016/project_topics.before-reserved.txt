@@ -1,0 +1,5 @@
+# AI Infra 与底层算法：项目题材排重库
+# schemaVersion: 1
+# createdAt: 2026-12-10 Asia/Shanghai
+# 非注释的每一非空行是一个完整 JSON 项目事件；格式见技能 references/project-topic-bank.md。
+# 初始无登记；尚未回填历史项目，空库不代表历史无重复。禁止覆盖、清空或写入虚构项目。

@@ -1,0 +1,34 @@
+{
+  "one_row_per_owner_messages": {
+    "median_ns": 72480125,
+    "samples_ns": [
+      73227625,
+      69922875,
+      69040458,
+      75797125,
+      72480125,
+      73490750,
+      72186500
+    ]
+  },
+  "co_located_oracle": {
+    "median_ns": 27009708,
+    "samples_ns": [
+      26741959,
+      27009708,
+      26829583,
+      27025583,
+      27462334,
+      27236375,
+      26488958
+    ]
+  },
+  "mixed_gate_error": "mixed frozen feature version",
+  "cancellation": [
+    3.0,
+    4.0
+  ],
+  "owner_count": 7,
+  "labels": 8000,
+  "missing_at_owner": "explicit fixture absence"
+}

@@ -1,0 +1,129 @@
+{
+  "gen-01": {
+    "entry": "train --workers 3",
+    "actual": {
+      "step": 1,
+      "samples": [
+        "a",
+        "b"
+      ],
+      "loss": 0.6931471805599453
+    },
+    "group_members": [
+      [
+        "g0",
+        1
+      ],
+      [
+        "g0",
+        0
+      ],
+      [
+        "g1",
+        null
+      ]
+    ]
+  },
+  "gen-02": {
+    "entry": "replay --chunk 1",
+    "actual": {
+      "exit": 2,
+      "stdout": [],
+      "stderr": "truncated record at byte 0\n"
+    }
+  },
+  "gen-03": {
+    "entry": "replay --cutoff 20",
+    "feature_at_prediction": "Feature(event='p-late', effective=8, seen=18, value=99)",
+    "native": [
+      "2",
+      "2"
+    ]
+  },
+  "gen-04": {
+    "entry": "native rank",
+    "sample": [
+      "10",
+      "10",
+      "11"
+    ]
+  },
+  "gen-05": {
+    "entry": "metrics",
+    "before_maturity": 0.0625,
+    "after_maturity": 0.045000000000000005
+  },
+  "gen-06": {
+    "entry": "metrics",
+    "east_heavy": 0.1125,
+    "west_heavy": 0.5125,
+    "cohort_conditioned": false
+  },
+  "feature-01": {
+    "entry": "train_step",
+    "zero_bias_gradient_but_terms_nonzero": 0.0
+  },
+  "feature-02": {
+    "entry": "train_step",
+    "before": {
+      "0": 0.0,
+      "1": -0.09999999600000017,
+      "15273": 0.09999999600000017,
+      "60874": -0.09999999600000017
+    },
+    "history": {
+      "step": 2,
+      "samples": [
+        "a",
+        "b"
+      ],
+      "loss": 0.6361079283569199
+    },
+    "after": {
+      "0": 0.0999999883918904,
+      "1": -0.07315506181487012,
+      "15273": 0.17398389324827518,
+      "60874": -0.16025920893371295
+    }
+  },
+  "feature-03": {
+    "entry": "replay --chunk 1",
+    "actual": {
+      "exit": 2,
+      "stdout": [],
+      "stderr": "invalid event at byte 0: Invalid control character at: line 1 column 3 (char 2)\n"
+    }
+  },
+  "feature-04": {
+    "entry": "replay --chunk 4096",
+    "bytes": 1200106,
+    "actual": {
+      "exit": 2,
+      "stdout": [],
+      "stderr": "record too long at byte 0\n"
+    }
+  },
+  "feature-05": {
+    "entry": "native lookup",
+    "one_version_only": [
+      "3"
+    ]
+  },
+  "feature-06": {
+    "entry": "metrics",
+    "same_brier_different_ranking": [
+      {
+        "labelled": 2,
+        "unlabelled": 0,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453
+      },
+      {
+        "labelled": 2,
+        "unlabelled": 0,
+        "brier": 0.24999999999999997,
+        "log_loss": 0.6924962799330889
+      }
+    ]
+  }
+}

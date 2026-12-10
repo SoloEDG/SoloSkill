@@ -1,0 +1,30 @@
+{
+  "public_unprotected_score": [
+    0.0,
+    -0.19999999200000032
+  ],
+  "normal_equations_degenerate": -2.775557566732781e-17,
+  "rank2_update": [
+    1.7763568394002505e-15,
+    8.881784197001252e-16,
+    5.0
+  ],
+  "rank1_residual": 1.8626473696770063e-09,
+  "reference_cost": {
+    "median_ns": 490042,
+    "samples_ns": [
+      498542,
+      494000,
+      490042,
+      487750,
+      485750,
+      490416,
+      487541
+    ]
+  },
+  "size": [
+    48,
+    256
+  ],
+  "fast_reference_residual": 3.6415315207705135e-14
+}

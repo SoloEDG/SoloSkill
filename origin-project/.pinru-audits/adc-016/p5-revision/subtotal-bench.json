@@ -1,0 +1,32 @@
+{
+  "reference_exact_subtotals": {
+    "median_ns": 311151542,
+    "samples_ns": [
+      324941292,
+      311707916,
+      313793583,
+      311151542,
+      310749958,
+      310179500,
+      308582958
+    ]
+  },
+  "certified_with_on_demand_exact": {
+    "median_ns": 57697916,
+    "samples_ns": [
+      57680292,
+      57697916,
+      57946167,
+      57149959,
+      58322250,
+      56912667,
+      58476250
+    ]
+  },
+  "fallbacks_in_regular": 0,
+  "fallback_when_local_rounding_loses_bit": [
+    0.9820137900379085,
+    true
+  ],
+  "max_probability_difference": 0.0
+}

@@ -1,0 +1,31 @@
+{
+  "pinned_before": [
+    [
+      "a",
+      "p0"
+    ]
+  ],
+  "candidate_visibility_after": [
+    [
+      "a",
+      "p-late"
+    ],
+    [
+      "b",
+      "p1"
+    ]
+  ],
+  "baseline_unqualified_top": [
+    "30"
+  ],
+  "available_matching_scores": {
+    "b": 7
+  },
+  "unknown_competing_result_blocks_emit": [],
+  "after_narrow_confirmed_interval": [
+    [
+      "b",
+      "p1"
+    ]
+  ]
+}
