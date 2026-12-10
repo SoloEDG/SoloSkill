@@ -1,0 +1,62 @@
+{
+  "resource": {
+    "sequential": {
+      "median_ms": 4.679875,
+      "runs_ms": [
+        3.536541,
+        4.96425,
+        4.679875,
+        4.4135,
+        4.94875
+      ],
+      "max_posterior_error": 1.1812772982011666e-13
+    },
+    "operators": {
+      "median_ms": 2.409125,
+      "runs_ms": [
+        2.696625,
+        2.138458,
+        2.409125,
+        2.357916,
+        3.635291
+      ],
+      "max_posterior_error": 2.473576898864849e-13
+    }
+  },
+  "empty_shard_and_cross_boundary_repeat": {
+    "sequential": {
+      "median_ms": 0.5741875000000001,
+      "runs_ms": [
+        0.548834,
+        0.599541
+      ],
+      "max_posterior_error": 1.1102230246251565e-16
+    },
+    "operators": {
+      "median_ms": 0.446979,
+      "runs_ms": [
+        0.506291,
+        0.387667
+      ],
+      "max_posterior_error": 1.1102230246251565e-16
+    }
+  },
+  "impossible": {
+    "sequential": {
+      "median_ms": 0.236875,
+      "runs_ms": [
+        0.213375,
+        0.260375
+      ],
+      "max_posterior_error": 0.0
+    },
+    "operators": {
+      "median_ms": 0.219375,
+      "runs_ms": [
+        0.24775,
+        0.191
+      ],
+      "max_posterior_error": 0.0
+    }
+  }
+}

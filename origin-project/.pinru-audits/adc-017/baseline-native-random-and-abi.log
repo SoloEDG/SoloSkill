@@ -1,0 +1,3 @@
+Seed 17017, 226 feasible and 254 impossible cases
+Maximum loss and posterior absolute errors: 7.10543e-15, 3.33067e-16
+Seven direct native ABI checks and immutable Python result passed

@@ -1,0 +1,71 @@
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_frame_constant_nullspace_and_direction_linearity (test_hvp.HVPTests) ... ok
+test_invalid_inputs_and_lifecycle (test_hvp.HVPTests) ... ok
+test_large_common_offsets_repeats_and_nonlocal_response (test_hvp.HVPTests) ... ok
+test_native_one_shot (test_hvp.HVPTests) ... ok
+test_native_validation (test_hvp.HVPTests) ... ok
+test_overflow_is_not_unreachability (test_hvp.HVPTests) ... ok
+test_path_enumeration_and_multiple_directions (test_hvp.HVPTests) ... ok
+test_tiny_softmax_response_has_correct_sign_and_relative_accuracy (test_hvp.HVPTests) ... ok
+test_unreachable_and_empty (test_hvp.HVPTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.123s
+
+OK
+python3 benchmark_hvp.py
+{
+  "seed": 17,
+  "frames": 1536,
+  "vocab": 16,
+  "labels": 192,
+  "directions": 4,
+  "native_ms": [
+    10.8845,
+    11.157125,
+    10.595334,
+    10.434625,
+    10.617416,
+    10.425125,
+    10.50225
+  ],
+  "median_native_ms": 10.595334,
+  "prepare_and_apply_ms": [
+    40.114875,
+    39.685916,
+    39.667125,
+    40.053583,
+    40.062458,
+    39.834208,
+    39.138041
+  ],
+  "median_prepare_and_apply_ms": 39.834208,
+  "budget_ms": 210,
+  "passed": true
+}
+independent exhaustive oracle: {'feasible': 33, 'infeasible': 12, 'max_error': 4.163336342344337e-16, 'overflow_response_valid': True, 'saturated': (-1.8048513878454153e-35, 1.8048513878454153e-35)}

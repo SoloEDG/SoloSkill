@@ -1,0 +1,131 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "independent": true,
+  "report": "review-final-other-p6.md",
+  "subjects": {
+    "feature-03": {
+      "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+      "promptBodySha256": "8f63d0526fa1e9f816a80f627346d041e242f646807803c4be0f97d9547b9283",
+      "threadId": "01a25e0d-1a86-72b3-80f0-5cc497fe62d9",
+      "exit": 0,
+      "trace": "p6-final/feature-03/trace.jsonl",
+      "traceSha256": "79ba2f42bf036b478986b7fba3f46ee16bd97b985b83ec73302adcff37ef00c4",
+      "rawReturnedToolItems": 12,
+      "effectiveReturnedCalls": 11,
+      "effectiveIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_8",
+        "item_10",
+        "item_12",
+        "item_14",
+        "item_17",
+        "item_21",
+        "item_24"
+      ],
+      "byTool": {
+        "command_execution": 10,
+        "file_change": 1
+      },
+      "excluded": {
+        "item_28": "Redundant compilation of modules, tests and benchmark just executed successfully without any subsequent edit."
+      },
+      "testCount": 32,
+      "functionalReview": "Core three annotation cases, valid/invalid cut matrix, exact selected training and RSS independently tested. Single invocation with a bad unselected revision aborts instead of training the prior selected version.",
+      "benchmark": {
+        "singleProcessRssBytes": 36618240,
+        "maxVersionCliRssBytes": 37273600,
+        "limitBytes": 54525952,
+        "exactFlatMatch": true
+      },
+      "reviewLog": "review-final-other-feature-03-check.log",
+      "verdict": "fail"
+    },
+    "gen-03": {
+      "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+      "promptBodySha256": "43def0ed12f48258ce94dde9242f92c5ca5ab19f42f5c4256f14b5fac9c9649b",
+      "threadId": "01a25e0d-1a86-7b10-88df-3a0424504f1c",
+      "exit": 0,
+      "trace": "p6-final/gen-03/trace.jsonl",
+      "traceSha256": "26719a443c22fdd838d265bd64cd8d50d60a30aa974257ff0aac8754536d0983",
+      "rawReturnedToolItems": 15,
+      "effectiveReturnedCalls": 12,
+      "effectiveIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_11",
+        "item_13",
+        "item_15",
+        "item_17",
+        "item_21",
+        "item_23",
+        "item_25",
+        "item_29",
+        "item_32"
+      ],
+      "byTool": {
+        "command_execution": 11,
+        "file_change": 1
+      },
+      "excluded": {
+        "item_5": "Repeated subset of unchanged files read in item_4.",
+        "item_7": "Repeated subset of unchanged files read in item_4.",
+        "item_10": "Repeated native/data/train source plus configuration and empty package marker."
+      },
+      "testCount": 34,
+      "functionalReview": "CLI update and ineligible denominator, all-occurrence frames in half-open windows, independently enumerated overlap and rare path, randomized mixed-length contracts and timing independently checked.",
+      "benchmark": {
+        "medianMs": 6.399542,
+        "limitMs": 250,
+        "maxCoordinateError": 2.78e-16,
+        "smallCases": 100,
+        "feasibleSmallCases": 76
+      },
+      "reviewLog": "review-final-other-gen-03-check.log",
+      "verdict": "fail"
+    },
+    "gen-05": {
+      "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+      "promptBodySha256": "f98f62407a718be50895a5517b5e6da6e61969f3a191c656db5e78fbe5cb75f3",
+      "threadId": "01a25e0d-1a86-7580-b21b-af74de730cf6",
+      "exit": 0,
+      "trace": "p6-final/gen-05/trace.jsonl",
+      "traceSha256": "df53b8b6e97a7d102365eb601802b60b6da69e0bfcd721a70ba75540f76a8d2e",
+      "rawReturnedToolItems": 12,
+      "effectiveReturnedCalls": 9,
+      "effectiveIds": [
+        "item_2",
+        "item_3",
+        "item_10",
+        "item_12",
+        "item_15",
+        "item_17",
+        "item_19",
+        "item_23",
+        "item_26"
+      ],
+      "byTool": {
+        "command_execution": 9
+      },
+      "excluded": {
+        "item_4": "Repeated subset of unchanged files read in item_3.",
+        "item_5": "Repeated source excerpts already covered in item_3 plus unrelated outside directory inventory.",
+        "item_8": "Repeated kernel source already read in items_3–5."
+      },
+      "testCount": 34,
+      "functionalReview": "Native full gauge/overflow and infeasible semantics, signed saturation accuracy, multiple directions and performance independently verified.",
+      "benchmark": {
+        "medianPreparedMs": 10.595334,
+        "medianPrepareAndApplyMs": 39.834208,
+        "limitMs": 210,
+        "smallCases": 45,
+        "maxCoordinateError": 4.163336342344337e-16
+      },
+      "reviewLog": "review-final-other-gen-05-check.log",
+      "verdict": "fail"
+    }
+  }
+}

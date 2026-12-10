@@ -1,0 +1,37 @@
+{
+  "whole_feasible": true,
+  "independent_windows_feasible": [
+    false,
+    false
+  ],
+  "boundary_ms": {
+    "median_ns": 4330250,
+    "samples_ns": [
+      4775500,
+      4380625,
+      3405041,
+      4330250,
+      3520583
+    ]
+  },
+  "transfer_ms": {
+    "median_ns": 4541000,
+    "samples_ns": [
+      5399417,
+      4541000,
+      4545875,
+      4479834,
+      4446833
+    ]
+  },
+  "reference_errors": [
+    1.1812772982011666e-13,
+    2.9976021664879227e-13
+  ],
+  "shape": [
+    192,
+    12,
+    8
+  ],
+  "time_shard": 37
+}

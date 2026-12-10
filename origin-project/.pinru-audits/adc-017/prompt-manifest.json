@@ -1,0 +1,77 @@
+{
+  "sha256": "1d10a09cd3060ad628d72f761b4b2bce9050e58c0988d304358a45e5f02e782c",
+  "tasks": [
+    {
+      "id": "gen-01",
+      "category": "0-1代码生成",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-01.txt",
+      "bodySha256": "dad9832c59bea357d471d0d35473ebccbfbf3eed7bde2d64a87574753a4c4fcd"
+    },
+    {
+      "id": "gen-02",
+      "category": "0-1代码生成",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-02.txt",
+      "bodySha256": "c373bfb8a8bdf474f30d829bc9abb112795de3d3249918a7c53939d448dcc8fd"
+    },
+    {
+      "id": "gen-03",
+      "category": "0-1代码生成",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-03.txt",
+      "bodySha256": "43def0ed12f48258ce94dde9242f92c5ca5ab19f42f5c4256f14b5fac9c9649b"
+    },
+    {
+      "id": "gen-04",
+      "category": "0-1代码生成",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-04.txt",
+      "bodySha256": "1e48730ce6883b3c434f94b248d19da014c8e4119ce762fb0d239b34fbff7af3"
+    },
+    {
+      "id": "gen-05",
+      "category": "0-1代码生成",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-05.txt",
+      "bodySha256": "f98f62407a718be50895a5517b5e6da6e61969f3a191c656db5e78fbe5cb75f3"
+    },
+    {
+      "id": "gen-06",
+      "category": "0-1代码生成",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-06.txt",
+      "bodySha256": "4bc2a6da0b9ceb6ac65cf1018ac56e689759897baa8c5e15aed8d71913b90dc6"
+    },
+    {
+      "id": "feature-01",
+      "category": "Feature迭代",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-01.txt",
+      "bodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98"
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature迭代",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-02.txt",
+      "bodySha256": "685d9d061dd9f3612442e9c44f2e8636e321417107e12c5cd3750b84d2ca5853"
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature迭代",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-03.txt",
+      "bodySha256": "8f63d0526fa1e9f816a80f627346d041e242f646807803c4be0f97d9547b9283"
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature迭代",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-04.txt",
+      "bodySha256": "050b0bd350929f0305873638bde30e3d5fa090b163447e59cb313b7f2b59afad"
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature迭代",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-05.txt",
+      "bodySha256": "39ca80c8bd9dce3945e911390db0bacd8ea191253b735a285556be341aa21c1c"
+    },
+    {
+      "id": "feature-06",
+      "category": "Feature迭代",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-06.txt",
+      "bodySha256": "a6fe1747ba95073d56b5837699abb217501224e4719f635a6ff9364fac88ecaa"
+    }
+  ]
+}

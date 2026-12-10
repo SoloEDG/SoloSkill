@@ -1,0 +1,56 @@
+{
+  "ordinary": [
+    {
+      "path_normalized": true,
+      "max_error": 1.326716514427062e-12,
+      "clock": {
+        "median_ns": 104456625,
+        "samples_ns": [
+          98443625,
+          104456625,
+          106927167
+        ]
+      }
+    },
+    {
+      "path_normalized": false,
+      "max_error": 6.494804694057166e-13,
+      "clock": {
+        "median_ns": 138396375,
+        "samples_ns": [
+          138396375,
+          192605125,
+          73246750
+        ]
+      }
+    }
+  ],
+  "equal_1e308": [
+    {
+      "path_normalized": true,
+      "max_error": 5.551115123125783e-16,
+      "clock": {
+        "median_ns": 223375,
+        "samples_ns": [
+          8634708,
+          223375,
+          205541
+        ]
+      }
+    },
+    {
+      "path_normalized": false,
+      "max_error": 3.3306690738754696e-16,
+      "clock": {
+        "median_ns": 1706125,
+        "samples_ns": [
+          219583,
+          5879709,
+          1706125
+        ]
+      }
+    }
+  ],
+  "stale": "score batch includes older generation",
+  "scope": "complete local simulation of owner arithmetic and path updates; no IPC protocol or optimizer replay"
+}

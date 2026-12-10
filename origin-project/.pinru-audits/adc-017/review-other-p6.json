@@ -1,0 +1,127 @@
+{
+  "independent": true,
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "report": "review-other-p6.md",
+  "subjects": {
+    "feature-03": {
+      "effectiveReturnedCalls": 8,
+      "rawReturnedToolItems": 9,
+      "byTool": {
+        "command_execution": 8
+      },
+      "effectiveIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_12",
+        "item_14",
+        "item_19",
+        "item_22",
+        "item_25"
+      ],
+      "excluded": {
+        "item_5": "re-read strict subset of still-unchanged test_data.py and train.py preceding item_4"
+      },
+      "functionalReview": "Core and budget independently reproduced. An existing selected version survives in a reusable Python catalog, but same CLI invocation aborts on an invalid sibling.",
+      "reviewBenchmark": {
+        "peakMiB": 30.7,
+        "limitMiB": 52,
+        "flatEquivalent": true
+      },
+      "reviewLog": "review-other-feature-03-check.log",
+      "verdict": "fail",
+      "promptBodySha256": "1dafd86bdf3f036413676f918c4802847e53e9d5dcea0d460aab37c78356397d",
+      "trace": "p6/feature-03/trace.jsonl",
+      "threadId": "01a25dff-ba9c-7d00-9011-31cd0f9c09b9",
+      "exit": 0,
+      "modelWarning": "Model metadata for gpt-6.2-sol was unavailable; fallback used.",
+      "traceSha256": "db853053168482216c7f519dc26baa5762f55cdbf61b7c4d56cdcc0c31e3a072"
+    },
+    "gen-05": {
+      "effectiveReturnedCalls": 11,
+      "rawReturnedToolItems": 13,
+      "byTool": {
+        "command_execution": 10,
+        "file_change": 1
+      },
+      "effectiveIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_13",
+        "item_18",
+        "item_21",
+        "item_24",
+        "item_27",
+        "item_31",
+        "item_33",
+        "item_16"
+      ],
+      "excluded": {
+        "item_5": "exact subset of code/skill reads already completed before edits",
+        "ws_0e2ec428624ad490016b1a1d8aa71487d08ac6eafafbf124ee": "only recorded query/action, no auditable search return payload"
+      },
+      "functionalReview": "Complete budget, gauge, cross-frame, invalid/overflow, deterministic directions, signed saturation and exhaustive cases independently verified.",
+      "reviewBenchmark": {
+        "medianMs": 49.646083,
+        "limitMs": 210,
+        "runs": 7,
+        "directions": 4
+      },
+      "reviewLog": "review-other-gen-05-check.log",
+      "verdict": "fail",
+      "promptBodySha256": "db6da3b5f543766d7d4a443e087fe48a389eaf70339a8378e4a0cf0f371ccc24",
+      "trace": "p6/gen-05/trace.jsonl",
+      "threadId": "01a25e02-45d2-77a1-bb0c-d47aa8ef0814",
+      "exit": 0,
+      "modelWarning": "Model metadata for gpt-6.2-sol was unavailable; fallback used.",
+      "traceSha256": "0b57a46d54770c8ae08ebba9180911cd01c6a551ce5a33d777a356684c443773"
+    },
+    "gen-03": {
+      "effectiveReturnedCalls": 13,
+      "verdict": "fail",
+      "promptBodySha256": "d47679a310986b32b85261e8d51217367f0b7834e7f5e26445ffcb21fc805418",
+      "trace": "p6/gen-03/trace.jsonl",
+      "threadId": "01a25e07-9b2a-7433-88e2-d1adb8304e8d",
+      "exit": 0,
+      "modelWarning": "Model metadata for gpt-6.2-sol was unavailable; fallback used.",
+      "rawReturnedToolItems": 14,
+      "byTool": {
+        "command_execution": 11,
+        "file_change": 2
+      },
+      "effectiveIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_6",
+        "item_7",
+        "item_9",
+        "item_13",
+        "item_14",
+        "item_17",
+        "item_21",
+        "item_25",
+        "item_26",
+        "item_29"
+      ],
+      "excluded": {
+        "item_5": "in unchanged baseline, only rereads data/train source already returned"
+      },
+      "functionalReview": "Matches normal CLI training and independently enumerated full-span half-open window semantics. This particular scope chosen by the solver for the ambiguous old text.",
+      "reviewBenchmark": {
+        "medianMs": 111.559875,
+        "limitMs": 250,
+        "runs": 5
+      },
+      "independentOracle": {
+        "cases": 100,
+        "feasible": 76,
+        "maxCoordinateError": 1.7e-16,
+        "logLossUnderflowExample": 1873.37232404
+      },
+      "reviewLog": "review-other-gen-03-check.log",
+      "traceSha256": "aaa3333b690baef305d173b54a482905709d032009971576bcbd749368283895"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.121s
+
+OK
+python3 benchmark.py
+{
+  "native": {
+    "frames": 1536,
+    "target": 112,
+    "vocab": 12,
+    "rss_raw": 38912000,
+    "posterior_mass_error": 6.661338147750939e-16,
+    "median_ns": 23055584,
+    "times_ns": [
+      23055584,
+      23436625,
+      22856042,
+      22837667,
+      23180708,
+      22919292,
+      23175875
+    ]
+  },
+  "corpus": {
+    "samples": 320,
+    "wire_bytes": 833228,
+    "parse": {
+      "median_ns": 20872917,
+      "times_ns": [
+        21404625,
+        21586708,
+        22481791,
+        20695459,
+        20753167,
+        20577958,
+        20872917
+      ]
+    },
+    "trainer_1": {
+      "median_ns": 58601500,
+      "times_ns": [
+        58614667,
+        57869542,
+        58566375,
+        58794958,
+        59407167,
+        58601500,
+        58371750
+      ]
+    },
+    "trainer_3": {
+      "median_ns": 76594542,
+      "times_ns": [
+        78742292,
+        81139959,
+        77507833,
+        75110833,
+        76594542,
+        74890708,
+        74994709
+      ]
+    },
+    "exact_equal": true,
+    "report": {
+      "median_ns": 51496042,
+      "times_ns": [
+        51329917,
+        51500209,
+        51094042,
+        52353708,
+        51853541,
+        50678708,
+        51496042
+      ]
+    },
+    "report_samples": 320
+  }
+}
+mkdir -p build
+c++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fPIC -shared native/ctc.cpp -o build/libctc-sanitize.dylib
+ASAN_OPTIONS=detect_leaks=0 DYLD_INSERT_LIBRARIES=/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib ALIGNLAB_CTC_LIB=build/libctc-sanitize.dylib python3.11 -m unittest discover -s tests -p test_kernel.py -v
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests.test_absent_symbol_has_zero_posterior_but_positive_gradient) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests.test_confident_blank_preserves_tiny_positive_loss) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests.test_extremely_rare_paths_preserve_relative_path_counts) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests.test_gradient_matches_centered_finite_differences) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests.test_infeasible_alignment_returns_zero_matrices) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests.test_invalid_shapes_values_and_labels_are_rejected) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests.test_large_finite_logits_keep_feasible_posteriors) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests.test_loss_and_posterior_match_collapsed_path_enumeration) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests.test_low_path_probability_is_calculated_in_log_space) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests.test_rowwise_logit_offsets_preserve_result) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests.test_zero_frames_require_vocab_and_can_align_an_empty_target) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.387s
+
+OK

@@ -1,0 +1,74 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "report": "review-numeric.md",
+  "tasks": {
+    "gen-01": {
+      "promptFileSha256": "ae40f8228c1e8ca6fb06e9aac63b937d45652b0831b2a213369af74f5311777c",
+      "promptBodySha256": "dad9832c59bea357d471d0d35473ebccbfbf3eed7bde2d64a87574753a4c4fcd",
+      "H1": {
+        "level": "困难",
+        "verdict": "pass"
+      },
+      "H2": {
+        "level": "困难",
+        "verdict": "pass"
+      },
+      "H3": {
+        "level": "困难",
+        "verdict": "pass"
+      },
+      "P5": "pass"
+    },
+    "feature-01": {
+      "promptFileSha256": "5c1a653204378ba5acfebffaa98bb4629617b36521f8934099d316f20bbab36d",
+      "promptBodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98",
+      "H1": {
+        "level": "困难",
+        "verdict": "pass"
+      },
+      "H2": {
+        "level": "困难",
+        "verdict": "pass"
+      },
+      "H3": {
+        "level": "待验证",
+        "verdict": "pending"
+      },
+      "P5": "pending"
+    },
+    "feature-02": {
+      "promptFileSha256": "3d3e640103d1fa4d25cedf9777f23c4ec4501fe9240a4ab57c9350fea7d937ea",
+      "promptBodySha256": "685d9d061dd9f3612442e9c44f2e8636e321417107e12c5cd3750b84d2ca5853",
+      "H1": {
+        "level": "困难",
+        "verdict": "pass"
+      },
+      "H2": {
+        "level": "困难",
+        "verdict": "pass"
+      },
+      "H3": {
+        "level": "不足困难",
+        "verdict": "fail"
+      },
+      "P5": "fail"
+    },
+    "feature-04": {
+      "promptFileSha256": "37d9011d4d04433f89f3cc1b86a7e6905f57a57c06bfc03869c222911ae93524",
+      "promptBodySha256": "74022236631807cf19bc73e1ed8927f93277d5ba93e2b1de699f22c5be3bb636",
+      "H1": {
+        "level": "不足困难",
+        "verdict": "fail"
+      },
+      "H2": {
+        "level": "不足困难",
+        "verdict": "fail"
+      },
+      "H3": {
+        "level": "不足困难",
+        "verdict": "fail"
+      },
+      "P5": "fail"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

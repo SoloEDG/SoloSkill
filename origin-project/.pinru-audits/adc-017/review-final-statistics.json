@@ -1,0 +1,102 @@
+{
+  "independent": true,
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "tasks": {
+    "gen-04": {
+      "promptBodySha256": "1e48730ce6883b3c434f94b248d19da014c8e4119ce762fb0d239b34fbff7af3",
+      "p5": "pass",
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "合法补全与首命中不可分"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "同一投影、路径资格与报告"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "锁定首类别至接受态 vs 首达时补合法后缀"
+        }
+      },
+      "budget": {
+        "limitSeconds": 3,
+        "authorRouteMedianSeconds": [
+          2.5177935,
+          1.682282291
+        ],
+        "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取",
+        "independentSolverMedianNs": 122307916
+      },
+      "finalWordingDelta": "保留首次达标、路径全集与数值预算；删去显式的原模型入口，H2 落在评分、路径资格与诊断的同一分母。",
+      "independentFinalP6": "fail"
+    },
+    "gen-06": {
+      "promptBodySha256": "4bc2a6da0b9ceb6ac65cf1018ac56e689759897baa8c5e15aed8d71913b90dc6",
+      "p5": "pass",
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "同路径联合、共同进入和条件可用"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "原生目标身份到有序查询与报告"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "约束入边/并行遮罩 vs 排序后连接前缀桥和后缀"
+        }
+      },
+      "budget": {
+        "limitSeconds": 2.6,
+        "authorRouteMedianSeconds": [
+          2.171992458,
+          0.343877792
+        ],
+        "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取",
+        "independentSolverMedianNs": 88248708
+      },
+      "finalWordingDelta": "互换规则作用于四格，条件概率依请求第一项重新求值；逐路径精度不再明确限小样本。",
+      "independentFinalP6": "fail"
+    },
+    "feature-05": {
+      "promptBodySha256": "39ca80c8bd9dce3945e911390db0bacd8ea191253b735a285556be341aa21c1c",
+      "p5": "pass",
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "同一路径同次出现的真入边和真出边"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "样本权重与观测合并，统计不改变训练"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "成段边界匹配 vs 活跃持续长度一次离场"
+        }
+      },
+      "budget": {
+        "limitSeconds": 4,
+        "authorRouteMedianSeconds": [
+          3.193963375,
+          2.943390167
+        ],
+        "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取",
+        "independentSolverMedianNs": 184276916
+      },
+      "finalWordingDelta": "支持概率误差语境更直接；分布、权重、逐次出现及观察不改变训练均保持。",
+      "independentFinalP6": "fail"
+    }
+  }
+}

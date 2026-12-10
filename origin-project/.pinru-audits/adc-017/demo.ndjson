@@ -1,0 +1,5 @@
+{"cohort":"studio","frames":[[-0.3,1.6,0.1,0.2],[1.4,-0.1,0.2,0.0],[-0.3,1.6,0.1,0.2],[1.4,-0.1,0.2,0.0]],"id":"repeated","labels":[1,1],"weight":2.0}
+{"cohort":"field","frames":[[1.4,-0.1,0.2,0.0],[0.1,-0.2,1.2,0.4],[0.1,-0.2,1.2,0.4],[0.8,0.2,0.0,0.4]],"id":"ordinary","labels":[2,4],"weight":1.0}
+{"cohort":"field","frames":[[1.4,-0.1,0.2,0.0],[1.4,-0.1,0.2,0.0]],"id":"empty-target","labels":[],"weight":0.5}
+{"cohort":"studio","frames":[],"id":"empty","labels":[],"weight":1.0}
+{"cohort":"cold","frames":[[-0.3,1.6,0.1,0.2],[-0.3,1.6,0.1,0.2]],"id":"cold-repeat","labels":[1,1],"weight":0.75}

@@ -1,0 +1,5 @@
+{"id":"repeated","frames":4,"labels":[1,1],"weight":2.0,"cohort":"studio"}
+{"id":"ordinary","frames":4,"labels":[2,4],"weight":1.0,"cohort":"field"}
+{"id":"empty-target","frames":2,"labels":[],"weight":0.5,"cohort":"field"}
+{"id":"empty","frames":0,"labels":[],"weight":1.0,"cohort":"studio"}
+{"id":"cold-repeat","frames":2,"labels":[1,1],"weight":0.75,"cohort":"cold"}

@@ -1,0 +1,363 @@
+mkdir -p build
+c++ -std=c++20 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fPIC -shared native/ctc.cpp -o build/libctc-sanitize.dylib
+ASAN_OPTIONS=detect_leaks=0 DYLD_INSERT_LIBRARIES=/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib ALIGNLAB_CTC_LIB=build/libctc-sanitize.dylib python3 -m unittest discover -s tests -p test_kernel.py -v
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ERROR
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ERROR
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ERROR
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ERROR
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ERROR
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ERROR
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ERROR
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ERROR
+
+======================================================================
+ERROR: test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 85, in test_absent_symbol_has_zero_posterior_but_positive_gradient
+    result = align(((0.0, 0.0, 0.0), (0.0, 0.0, 0.0)), (1,))
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 124, in test_confident_blank_preserves_tiny_positive_loss
+    result = align(((0.0, -50.0),), ())
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 118, in test_extremely_rare_paths_preserve_relative_path_counts
+    result = align(((1e308, -1e308),) * 3, (1,))
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_gradient_matches_centered_finite_differences (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 62, in test_gradient_matches_centered_finite_differences
+    result = align(logits, labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) (labels=(1, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 93, in test_infeasible_alignment_returns_zero_matrices
+    result = align(((0, 0, 0), (0, 0, 0)), labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) (labels=(1, 2, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 93, in test_infeasible_alignment_returns_zero_matrices
+    result = align(((0, 0, 0), (0, 0, 0)), labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 111, in test_large_finite_logits_keep_feasible_posteriors
+    result = align(((limit, -limit),), (1,))
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) (labels=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 53, in test_loss_and_posterior_match_collapsed_path_enumeration
+    result = align(logits, labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) (labels=(1,))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 53, in test_loss_and_posterior_match_collapsed_path_enumeration
+    result = align(logits, labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) (labels=(1, 2))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 53, in test_loss_and_posterior_match_collapsed_path_enumeration
+    result = align(logits, labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) (labels=(1, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 53, in test_loss_and_posterior_match_collapsed_path_enumeration
+    result = align(logits, labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) (labels=(2, 1, 1))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 53, in test_loss_and_posterior_match_collapsed_path_enumeration
+    result = align(logits, labels)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 131, in test_low_path_probability_is_calculated_in_log_space
+    result = align(logits, (1, 1))
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 78, in test_rowwise_logit_offsets_preserve_result
+    expected = align(logits, (1, 1))
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+======================================================================
+ERROR: test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 27, in _native_align
+    library = ctypes.CDLL(str(path))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ctypes/__init__.py", line 366, in __init__
+    self._handle = _dlopen(self._name, mode)
+OSError: dlopen(/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib, 0x0006): Library not loaded: @rpath/libclang_rt.asan_osx_dynamic.dylib
+  Referenced from: <2E82EDB8-AC97-308E-9D56-D1D5B3703C39> /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib
+  Reason: tried: '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/libclang_rt.asan_osx_dynamic.dylib' (no such file), '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (code signature in <13FCB0EB-FF74-39B5-92ED-980AB6E76C5C> '/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' not valid for use in process: Sanitizer load violates platform policy), '/System/Volumes/Preboot/Cryptexes/OS/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib' (no such file)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 102, in test_zero_frames_require_vocab_and_can_align_an_empty_target
+    empty = align((), (), vocab=1)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 94, in align
+    status = _native_align()(
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/alignlab/kernel.py", line 29, in _native_align
+    raise RuntimeError(f"Could not load the CTC library at {path}. Run make check first.") from error
+RuntimeError: Could not load the CTC library at /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/build/libctc-sanitize.dylib. Run make check first.
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.351s
+
+FAILED (errors=15)
+make: *** [sanitize] Error 1

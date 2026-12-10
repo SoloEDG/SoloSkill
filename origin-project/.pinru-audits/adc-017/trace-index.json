@@ -1,0 +1,1443 @@
+{
+  "gen-01": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 16,
+    "types": {
+      "command_execution": 15,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_6": {
+        "type": "command_execution",
+        "line": 14,
+        "start_line": "13",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_8": {
+        "type": "command_execution",
+        "line": 17,
+        "start_line": "16",
+        "status": "failed",
+        "exit": 1
+      },
+      "item_13": {
+        "type": "file_change",
+        "line": 23,
+        "start_line": "22",
+        "status": "completed",
+        "exit": null
+      },
+      "item_15": {
+        "type": "command_execution",
+        "line": 26,
+        "start_line": "25",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_19": {
+        "type": "command_execution",
+        "line": 31,
+        "start_line": "30",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_21": {
+        "type": "command_execution",
+        "line": 34,
+        "start_line": "33",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_24": {
+        "type": "command_execution",
+        "line": 38,
+        "start_line": "37",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_27": {
+        "type": "command_execution",
+        "line": 42,
+        "start_line": "41",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_30": {
+        "type": "command_execution",
+        "line": 46,
+        "start_line": "45",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_33": {
+        "type": "command_execution",
+        "line": 50,
+        "start_line": "49",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_37": {
+        "type": "command_execution",
+        "line": 55,
+        "start_line": "54",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_42": {
+        "type": "command_execution",
+        "line": 61,
+        "start_line": "60",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6/gen-01/trace.jsonl",
+    "thread": "01a25e07-9b2a-78f2-a6d8-a48d550eda8c"
+  },
+  "gen-02": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 14,
+    "types": {
+      "command_execution": 13,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_6": {
+        "type": "command_execution",
+        "line": 14,
+        "start_line": "13",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_9": {
+        "type": "command_execution",
+        "line": 18,
+        "start_line": "17",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_11": {
+        "type": "file_change",
+        "line": 21,
+        "start_line": "20",
+        "status": "completed",
+        "exit": null
+      },
+      "item_13": {
+        "type": "command_execution",
+        "line": 24,
+        "start_line": "23",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_15": {
+        "type": "command_execution",
+        "line": 27,
+        "start_line": "26",
+        "status": "failed",
+        "exit": 1
+      },
+      "item_18": {
+        "type": "command_execution",
+        "line": 31,
+        "start_line": "30",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_21": {
+        "type": "command_execution",
+        "line": 35,
+        "start_line": "34",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_23": {
+        "type": "command_execution",
+        "line": 38,
+        "start_line": "37",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_26": {
+        "type": "command_execution",
+        "line": 42,
+        "start_line": "41",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_29": {
+        "type": "command_execution",
+        "line": 46,
+        "start_line": "45",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-02/trace.jsonl",
+    "thread": "01a25e0d-1a86-72e1-a418-295a4af9a8ab"
+  },
+  "gen-03": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 15,
+    "types": {
+      "command_execution": 14,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_7": {
+        "type": "command_execution",
+        "line": 15,
+        "start_line": "14",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_10": {
+        "type": "command_execution",
+        "line": 19,
+        "start_line": "18",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_11": {
+        "type": "file_change",
+        "line": 21,
+        "start_line": "20",
+        "status": "completed",
+        "exit": null
+      },
+      "item_13": {
+        "type": "command_execution",
+        "line": 24,
+        "start_line": "23",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_15": {
+        "type": "command_execution",
+        "line": 27,
+        "start_line": "26",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_17": {
+        "type": "command_execution",
+        "line": 30,
+        "start_line": "29",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_21": {
+        "type": "command_execution",
+        "line": 35,
+        "start_line": "34",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_23": {
+        "type": "command_execution",
+        "line": 38,
+        "start_line": "37",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_25": {
+        "type": "command_execution",
+        "line": 41,
+        "start_line": "40",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_29": {
+        "type": "command_execution",
+        "line": 46,
+        "start_line": "45",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_32": {
+        "type": "command_execution",
+        "line": 50,
+        "start_line": "49",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-03/trace.jsonl",
+    "thread": "01a25e0d-1a86-7b10-88df-3a0424504f1c"
+  },
+  "gen-04": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 19,
+    "types": {
+      "command_execution": 18,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_7": {
+        "type": "command_execution",
+        "line": 15,
+        "start_line": "14",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_10": {
+        "type": "command_execution",
+        "line": 19,
+        "start_line": "18",
+        "status": "failed",
+        "exit": 128
+      },
+      "item_11": {
+        "type": "file_change",
+        "line": 21,
+        "start_line": "20",
+        "status": "completed",
+        "exit": null
+      },
+      "item_13": {
+        "type": "command_execution",
+        "line": 24,
+        "start_line": "23",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_15": {
+        "type": "command_execution",
+        "line": 27,
+        "start_line": "26",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_17": {
+        "type": "command_execution",
+        "line": 30,
+        "start_line": "29",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_20": {
+        "type": "command_execution",
+        "line": 34,
+        "start_line": "33",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_23": {
+        "type": "command_execution",
+        "line": 38,
+        "start_line": "37",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_26": {
+        "type": "command_execution",
+        "line": 42,
+        "start_line": "41",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_28": {
+        "type": "command_execution",
+        "line": 45,
+        "start_line": "44",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_30": {
+        "type": "command_execution",
+        "line": 48,
+        "start_line": "47",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_32": {
+        "type": "command_execution",
+        "line": 51,
+        "start_line": "50",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_34": {
+        "type": "command_execution",
+        "line": 54,
+        "start_line": "53",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_36": {
+        "type": "command_execution",
+        "line": 57,
+        "start_line": "56",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_40": {
+        "type": "command_execution",
+        "line": 62,
+        "start_line": "61",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-04/trace.jsonl",
+    "thread": "01a25e0d-1a86-7350-bbcf-d9c38f5e8a72"
+  },
+  "gen-05": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 12,
+    "types": {
+      "command_execution": 12
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_8": {
+        "type": "command_execution",
+        "line": 16,
+        "start_line": "15",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_10": {
+        "type": "command_execution",
+        "line": 19,
+        "start_line": "18",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_12": {
+        "type": "command_execution",
+        "line": 22,
+        "start_line": "21",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_15": {
+        "type": "command_execution",
+        "line": 26,
+        "start_line": "25",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_17": {
+        "type": "command_execution",
+        "line": 29,
+        "start_line": "28",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_19": {
+        "type": "command_execution",
+        "line": 32,
+        "start_line": "31",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_23": {
+        "type": "command_execution",
+        "line": 37,
+        "start_line": "36",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_26": {
+        "type": "command_execution",
+        "line": 41,
+        "start_line": "40",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-05/trace.jsonl",
+    "thread": "01a25e0d-1a86-7580-b21b-af74de730cf6"
+  },
+  "gen-06": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 13,
+    "types": {
+      "command_execution": 12,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_9": {
+        "type": "file_change",
+        "line": 17,
+        "start_line": "16",
+        "status": "completed",
+        "exit": null
+      },
+      "item_11": {
+        "type": "command_execution",
+        "line": 20,
+        "start_line": "19",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_13": {
+        "type": "command_execution",
+        "line": 23,
+        "start_line": "22",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_16": {
+        "type": "command_execution",
+        "line": 27,
+        "start_line": "26",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_18": {
+        "type": "command_execution",
+        "line": 30,
+        "start_line": "29",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_21": {
+        "type": "command_execution",
+        "line": 34,
+        "start_line": "33",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_25": {
+        "type": "command_execution",
+        "line": 39,
+        "start_line": "38",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_27": {
+        "type": "command_execution",
+        "line": 42,
+        "start_line": "41",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_30": {
+        "type": "command_execution",
+        "line": 46,
+        "start_line": "45",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-06/trace.jsonl",
+    "thread": "01a25e0d-1a86-7673-90a4-3818727133d8"
+  },
+  "feature-01": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 15,
+    "types": {
+      "command_execution": 15
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_6": {
+        "type": "command_execution",
+        "line": 14,
+        "start_line": "13",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_8": {
+        "type": "command_execution",
+        "line": 17,
+        "start_line": "16",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_13": {
+        "type": "command_execution",
+        "line": 23,
+        "start_line": "22",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_16": {
+        "type": "command_execution",
+        "line": 27,
+        "start_line": "26",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_18": {
+        "type": "command_execution",
+        "line": 30,
+        "start_line": "29",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_22": {
+        "type": "command_execution",
+        "line": 35,
+        "start_line": "34",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_25": {
+        "type": "command_execution",
+        "line": 39,
+        "start_line": "38",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_29": {
+        "type": "command_execution",
+        "line": 44,
+        "start_line": "43",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_33": {
+        "type": "command_execution",
+        "line": 49,
+        "start_line": "48",
+        "status": "failed",
+        "exit": 1
+      },
+      "item_37": {
+        "type": "command_execution",
+        "line": 54,
+        "start_line": "53",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_40": {
+        "type": "command_execution",
+        "line": 58,
+        "start_line": "57",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6/feature-01/trace.jsonl",
+    "thread": "01a25e07-9b2a-7fa0-960b-7be20702e5bd"
+  },
+  "feature-02": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 23,
+    "types": {
+      "command_execution": 21,
+      "file_change": 2
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_6": {
+        "type": "command_execution",
+        "line": 14,
+        "start_line": "13",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_10": {
+        "type": "command_execution",
+        "line": 19,
+        "start_line": "18",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_13": {
+        "type": "file_change",
+        "line": 23,
+        "start_line": "22",
+        "status": "completed",
+        "exit": null
+      },
+      "item_15": {
+        "type": "file_change",
+        "line": 26,
+        "start_line": "25",
+        "status": "completed",
+        "exit": null
+      },
+      "item_18": {
+        "type": "command_execution",
+        "line": 30,
+        "start_line": "29",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_20": {
+        "type": "command_execution",
+        "line": 33,
+        "start_line": "32",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_24": {
+        "type": "command_execution",
+        "line": 38,
+        "start_line": "37",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_27": {
+        "type": "command_execution",
+        "line": 42,
+        "start_line": "41",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_31": {
+        "type": "command_execution",
+        "line": 47,
+        "start_line": "46",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_33": {
+        "type": "command_execution",
+        "line": 50,
+        "start_line": "49",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_36": {
+        "type": "command_execution",
+        "line": 54,
+        "start_line": "53",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_39": {
+        "type": "command_execution",
+        "line": 58,
+        "start_line": "57",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_42": {
+        "type": "command_execution",
+        "line": 62,
+        "start_line": "61",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_44": {
+        "type": "command_execution",
+        "line": 65,
+        "start_line": "64",
+        "status": "failed",
+        "exit": 1
+      },
+      "item_46": {
+        "type": "command_execution",
+        "line": 68,
+        "start_line": "67",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_50": {
+        "type": "command_execution",
+        "line": 73,
+        "start_line": "72",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_53": {
+        "type": "command_execution",
+        "line": 77,
+        "start_line": "76",
+        "status": "failed",
+        "exit": 1
+      },
+      "item_54": {
+        "type": "command_execution",
+        "line": 79,
+        "start_line": "78",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_57": {
+        "type": "command_execution",
+        "line": 83,
+        "start_line": "82",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6/feature-02/trace.jsonl",
+    "thread": "01a25e07-9b2a-7d12-add7-b1bc2d58f247"
+  },
+  "feature-03": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 12,
+    "types": {
+      "command_execution": 11,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "failed",
+        "exit": 128
+      },
+      "item_8": {
+        "type": "command_execution",
+        "line": 16,
+        "start_line": "15",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_10": {
+        "type": "command_execution",
+        "line": 19,
+        "start_line": "18",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_12": {
+        "type": "file_change",
+        "line": 22,
+        "start_line": "21",
+        "status": "completed",
+        "exit": null
+      },
+      "item_14": {
+        "type": "command_execution",
+        "line": 25,
+        "start_line": "24",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_17": {
+        "type": "command_execution",
+        "line": 30,
+        "start_line": "28",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_21": {
+        "type": "command_execution",
+        "line": 34,
+        "start_line": "33",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_24": {
+        "type": "command_execution",
+        "line": 39,
+        "start_line": "37",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_28": {
+        "type": "command_execution",
+        "line": 43,
+        "start_line": "42",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-03/trace.jsonl",
+    "thread": "01a25e0d-1a86-72b3-80f0-5cc497fe62d9"
+  },
+  "feature-04": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 16,
+    "types": {
+      "command_execution": 15,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_7": {
+        "type": "command_execution",
+        "line": 15,
+        "start_line": "14",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_9": {
+        "type": "command_execution",
+        "line": 18,
+        "start_line": "17",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_12": {
+        "type": "command_execution",
+        "line": 22,
+        "start_line": "21",
+        "status": "failed",
+        "exit": 128
+      },
+      "item_14": {
+        "type": "file_change",
+        "line": 25,
+        "start_line": "24",
+        "status": "completed",
+        "exit": null
+      },
+      "item_16": {
+        "type": "command_execution",
+        "line": 28,
+        "start_line": "27",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_20": {
+        "type": "command_execution",
+        "line": 33,
+        "start_line": "32",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_22": {
+        "type": "command_execution",
+        "line": 36,
+        "start_line": "35",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_24": {
+        "type": "command_execution",
+        "line": 39,
+        "start_line": "38",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_27": {
+        "type": "command_execution",
+        "line": 43,
+        "start_line": "42",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_31": {
+        "type": "command_execution",
+        "line": 48,
+        "start_line": "47",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_34": {
+        "type": "command_execution",
+        "line": 52,
+        "start_line": "51",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_38": {
+        "type": "command_execution",
+        "line": 57,
+        "start_line": "56",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-04/trace.jsonl",
+    "thread": "01a25e14-29b4-7a50-81c5-532594eac40e"
+  },
+  "feature-05": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 17,
+    "types": {
+      "command_execution": 16,
+      "file_change": 1
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_6": {
+        "type": "command_execution",
+        "line": 14,
+        "start_line": "13",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_9": {
+        "type": "command_execution",
+        "line": 18,
+        "start_line": "17",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_10": {
+        "type": "command_execution",
+        "line": 20,
+        "start_line": "19",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_11": {
+        "type": "file_change",
+        "line": 22,
+        "start_line": "21",
+        "status": "completed",
+        "exit": null
+      },
+      "item_12": {
+        "type": "command_execution",
+        "line": 24,
+        "start_line": "23",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_15": {
+        "type": "command_execution",
+        "line": 28,
+        "start_line": "27",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_18": {
+        "type": "command_execution",
+        "line": 32,
+        "start_line": "31",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_21": {
+        "type": "command_execution",
+        "line": 36,
+        "start_line": "35",
+        "status": "failed",
+        "exit": 1
+      },
+      "item_23": {
+        "type": "command_execution",
+        "line": 39,
+        "start_line": "38",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_26": {
+        "type": "command_execution",
+        "line": 43,
+        "start_line": "42",
+        "status": "failed",
+        "exit": 2
+      },
+      "item_29": {
+        "type": "command_execution",
+        "line": 47,
+        "start_line": "46",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_31": {
+        "type": "command_execution",
+        "line": 50,
+        "start_line": "49",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_34": {
+        "type": "command_execution",
+        "line": 54,
+        "start_line": "53",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-05/trace.jsonl",
+    "thread": "01a25e15-04d0-7d81-9c44-949e0ed7788f"
+  },
+  "feature-06": {
+    "phase": "completed",
+    "exit": 0,
+    "raw_returned_tool_upper_bound": 12,
+    "types": {
+      "command_execution": 12
+    },
+    "raw_returns": {
+      "item_2": {
+        "type": "command_execution",
+        "line": 6,
+        "start_line": "5",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_3": {
+        "type": "command_execution",
+        "line": 8,
+        "start_line": "7",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_4": {
+        "type": "command_execution",
+        "line": 10,
+        "start_line": "9",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_5": {
+        "type": "command_execution",
+        "line": 12,
+        "start_line": "11",
+        "status": "failed",
+        "exit": 128
+      },
+      "item_8": {
+        "type": "command_execution",
+        "line": 16,
+        "start_line": "15",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_10": {
+        "type": "command_execution",
+        "line": 19,
+        "start_line": "18",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_13": {
+        "type": "command_execution",
+        "line": 23,
+        "start_line": "22",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_15": {
+        "type": "command_execution",
+        "line": 26,
+        "start_line": "25",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_17": {
+        "type": "command_execution",
+        "line": 29,
+        "start_line": "28",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_19": {
+        "type": "command_execution",
+        "line": 32,
+        "start_line": "31",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_21": {
+        "type": "command_execution",
+        "line": 35,
+        "start_line": "34",
+        "status": "completed",
+        "exit": 0
+      },
+      "item_24": {
+        "type": "command_execution",
+        "line": 39,
+        "start_line": "38",
+        "status": "completed",
+        "exit": 0
+      }
+    },
+    "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-06/trace.jsonl",
+    "thread": "01a25e15-0ff8-7cb3-9344-036498980507"
+  }
+}

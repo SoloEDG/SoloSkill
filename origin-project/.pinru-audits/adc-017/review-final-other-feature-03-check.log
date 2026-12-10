@@ -1,0 +1,100 @@
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+test_boundaries_new_occurrence_and_repeated_symbol_order (test_versions.VersionTests) ... ok
+test_broken_evidence_equal_replacement_and_interior_insert (test_versions.VersionTests) ... ok
+test_cli_selection_and_failure_are_atomic (test_versions.VersionTests) ... ok
+test_edit_coordinates_and_width_after_empty_version (test_versions.VersionTests) ... ok
+test_every_split_and_branch_training (test_versions.VersionTests) ... ok
+test_invalid_and_truncated_revision_never_published (test_versions.VersionTests) ... ok
+test_relabel_withdraw_and_remove_occurrences_independently (test_versions.VersionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.465s
+
+OK
+python3 benchmark_versions.py
+{
+  "frames": 8000,
+  "width": 2,
+  "occurrences": 3,
+  "revisions": 512,
+  "single_process": {
+    "rss_bytes": 36618240,
+    "steps": [
+      {
+        "version": "v1",
+        "iteration": 1,
+        "exact_equal": true
+      },
+      {
+        "version": "v512",
+        "iteration": 2,
+        "exact_equal": true
+      },
+      {
+        "version": "v256",
+        "iteration": 3,
+        "exact_equal": true
+      },
+      {
+        "version": "base",
+        "iteration": 4,
+        "exact_equal": true
+      }
+    ]
+  },
+  "chunk": 4096,
+  "limit_bytes": 54525952,
+  "steps": [
+    {
+      "version": "v1",
+      "iteration": 1,
+      "rss_bytes": 36831232,
+      "exact_equal": true
+    },
+    {
+      "version": "v512",
+      "iteration": 2,
+      "rss_bytes": 36847616,
+      "exact_equal": true
+    },
+    {
+      "version": "v256",
+      "iteration": 3,
+      "rss_bytes": 37273600,
+      "exact_equal": true
+    },
+    {
+      "version": "base",
+      "iteration": 4,
+      "rss_bytes": 36192256,
+      "exact_equal": true
+    }
+  ]
+}
+mixed stream selecting old version 2 byte 256: occurrence '左' requires relabeling or withdrawal
+independent split cases 415 424 flat training match True

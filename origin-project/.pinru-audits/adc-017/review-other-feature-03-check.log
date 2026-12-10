@@ -1,0 +1,41 @@
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_cli_selects_exact_versions_and_matches_flat_training (test_revisions.RevisionTests) ... ok
+test_disrupted_evidence_and_bad_revision_schema (test_revisions.RevisionTests) ... ok
+test_every_cut_with_mixed_edits_chain_and_branch (test_revisions.RevisionTests) ... ok
+test_full_deletion_drops_occurrence_and_width_survives_empty_version (test_revisions.RevisionTests) ... ok
+test_rejection_is_atomic_for_every_cut_and_can_retry (test_revisions.RevisionTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.535s
+
+OK
+python3 benchmark_revisions.py
+{"frames": 8000, "dimensions": 2, "annotations": 3, "revisions": 512, "chunk_bytes": 4096, "steps": ["r1", "r512", "r256", "base"], "peak_rss_bytes": 32194560, "peak_rss_mib": 30.7, "budget_mib": 52, "exact_flat_match": true}
+normal-cli previous valid version after invalid sibling 2 byte 128: annotation 'alpha' requires explicit relabel or withdrawal
+failure-atomic catalog last good parent preserved base 128
+public Python catalog/new import/training reuse after failure {'used': ['base', 'good'], 'unreachable': [], 'weight': 2.0, 'loss': 4.664899438293287}

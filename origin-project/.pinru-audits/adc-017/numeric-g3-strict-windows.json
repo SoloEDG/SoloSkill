@@ -1,0 +1,33 @@
+{
+  "duplicate_loss": 1.3723705428902315,
+  "unique_loss": 1.6957035616924365,
+  "independent_exact_loss": 1.6957035616924365,
+  "shape": [
+    96,
+    4,
+    3,
+    12
+  ],
+  "large_loss": 74.97009880792982,
+  "prototype": {
+    "median_ns": 52463833,
+    "samples_ns": [
+      49409625,
+      52463833,
+      54894041,
+      50205167,
+      52979708
+    ]
+  },
+  "signed_intersections": {
+    "median_ns": 44483125,
+    "samples_ns": [
+      43990500,
+      48503583,
+      42778583,
+      44483125,
+      52978833
+    ]
+  },
+  "strict_window_no_dwell_loss": 1.3862943611198906
+}

@@ -1,0 +1,33 @@
+{
+  "layout": [
+    180,
+    29,
+    8
+  ],
+  "boundary": 73,
+  "left_shape": 59,
+  "right_shape": 59,
+  "lost_state_error": 0.9281235875684302,
+  "full_backward": {
+    "median_ns": 2277458,
+    "samples_ns": [
+      2402708,
+      2370667,
+      2224875,
+      2253875,
+      2277458
+    ]
+  },
+  "remaining_prefix_backward": {
+    "median_ns": 921042,
+    "samples_ns": [
+      918458,
+      928125,
+      921042,
+      930875,
+      918250
+    ]
+  },
+  "resumed_error": 0.0,
+  "author_scope": "local numeric reference, no crash or cross-process checkpoint transfer exercised"
+}

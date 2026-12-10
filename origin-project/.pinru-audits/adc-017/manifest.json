@@ -1,0 +1,22 @@
+{
+  "snapshotSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "hashDefinition": "canonical JSON map of relative file names to file SHA256",
+  "files": {
+    ".gitignore": "5e4b444abf21fe39b9a891cb93801b20f89ed22b50d344fc419a3316e3bcfa63",
+    "Makefile": "6c1f89b456b4efd4dc9798c8f326cd8944c75690b5bc2ecf7adca8ceded2f64c",
+    "README.md": "3fffe826aa052a495d84c5757e9ff6852cbcd462a6220601905ce64544e13ee0",
+    "alignlab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "alignlab/__main__.py": "73612e98769ab5043c44b30e30a3fdd0e6a4b2c078dda156d035b1b282114382",
+    "alignlab/data.py": "b57ab50d8f8200321b67812f00019e8ec6025159fb7465ddc85139f9d8a4baea",
+    "alignlab/fixtures.py": "c4a0fe86e12d0d1b8f10257a53599883efdc23e2f83bc2bbde5aa1328497ca22",
+    "alignlab/kernel.py": "5aeb74ba9bec9ee832b40dcb23ac9baa179b58da18dae7e0ae4a5b9956d8f5de",
+    "alignlab/metrics.py": "147a2aaa2236038bfecbe39940e5f28852d9b2c8aae331898aba8b0995950202",
+    "alignlab/train.py": "78fd97c562c5a6c0c13124b51fa54683db939ad92b6c84226880a668c23d5236",
+    "benchmark.py": "68efb4bcb115f3384e947acbbe7c52a7b73f53d9c43ee779e940a3642b35aa10",
+    "native/ctc.cpp": "568e854a1d735dd8e5cd46683ddada23fcb41c1fabcac927c90654e309550ea1",
+    "native/ctc.h": "ba0c6a1300f1f0fb4d058ba2be2ef7503f9faabb1d05ff0f40d235ea8c50c394",
+    "tests/test_data.py": "ec52925dca1b5e596d109bf74f0e7e58967af49ef6e6a4a4c4952940b26f3f08",
+    "tests/test_kernel.py": "c95de32dc7ecf34472bf96a7fa6c4b0a0f035f70e5577bbd632fd29066a7a38c",
+    "tests/test_train.py": "3a813abf30330004519cad776575f27379760ca9a14c62dc8b922e7933d383eb"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "independent": true,
+  "report": "review-other.md",
+  "subjects": {
+    "feature-03": {
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "verdict": "fail",
+      "reason": "Ordinary ancestry replay and source identity validation meet the budget with no extra correctness-changing tradeoff.",
+      "benchmark": {
+        "applicability": "full",
+        "revision_insertions": 512,
+        "input_chunk_bytes": 4096,
+        "limit_mib": 52,
+        "independent_peak_mib": 30.7
+      },
+      "promptBodySha256": "1dafd86bdf3f036413676f918c4802847e53e9d5dcea0d460aab37c78356397d"
+    },
+    "gen-03": {
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending"
+        }
+      },
+      "verdict": "pending",
+      "reason": "Prompt has no adjudicable time-window duration semantics, and both author prototypes omit window handling and extreme-mass evidence.",
+      "benchmark": {
+        "applicability": "declared interval-free timing stratum only",
+        "median_ms": [
+          92.78375,
+          83.825875
+        ],
+        "limit_ms": 250
+      },
+      "promptBodySha256": "d47679a310986b32b85261e8d51217367f0b7834e7f5e26445ffcb21fc805418"
+    },
+    "gen-05": {
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass"
+        }
+      },
+      "verdict": "pass",
+      "reason": "Cross-frame path covariance, finite response despite unrepresentable loss, and saturated tail precision each have independent counterexamples and complete alternate design evidence.",
+      "benchmark": {
+        "applicability": "full author native timing workload",
+        "median_ms": [
+          159.839708,
+          153.73375
+        ],
+        "limit_ms": 210
+      },
+      "promptBodySha256": "db6da3b5f543766d7d4a443e087fe48a389eaf70339a8378e4a0cf0f371ccc24"
+    }
+  }
+}

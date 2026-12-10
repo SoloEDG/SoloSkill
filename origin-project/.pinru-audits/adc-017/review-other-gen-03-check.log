@@ -1,0 +1,133 @@
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_union_rejects_invalid_wire_supervision (test_data.DataTests) ... ok
+test_union_round_trip_with_streaming_and_empty_candidates (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_union_cross_overlap_counts_each_path_once_without_splicing (test_kernel.KernelTests) ... ok
+test_union_distinguishes_empty_event_empty_candidate_and_extreme_scores (test_kernel.KernelTests) ... ok
+test_union_matches_seeded_small_path_reference (test_kernel.KernelTests) ... ok
+test_union_retains_extremely_rare_exclusive_paths_in_near_total_overlap (test_kernel.KernelTests) ... ok
+test_union_windows_apply_to_the_whole_run_and_allow_blank_separators (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_union_normal_cli_scoring_reporting_and_weighted_update (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.013s
+
+OK
+python3 benchmark.py
+{
+  "native": {
+    "frames": 1536,
+    "target": 112,
+    "vocab": 12,
+    "rss_raw": 40157184,
+    "posterior_mass_error": 6.661338147750939e-16,
+    "median_ns": 63701792,
+    "times_ns": [
+      55438834,
+      41534333,
+      41324125,
+      161793417,
+      88621000,
+      126909000,
+      63701792
+    ]
+  },
+  "union": {
+    "seed": 17,
+    "frames": 96,
+    "vocab": 4,
+    "candidates": 3,
+    "occurrences": 12,
+    "symbols_per_occurrence": 2,
+    "budget_ns": 250000000,
+    "median_ns": 111559875,
+    "times_ns": [
+      131627000,
+      160688042,
+      43085250,
+      111559875,
+      56601042
+    ]
+  },
+  "corpus": {
+    "samples": 320,
+    "wire_bytes": 833228,
+    "parse": {
+      "median_ns": 109355833,
+      "times_ns": [
+        40603459,
+        119853125,
+        174853125,
+        109355833,
+        31627375,
+        70176833,
+        129312458
+      ]
+    },
+    "trainer_1": {
+      "median_ns": 276834875,
+      "times_ns": [
+        276834875,
+        287825875,
+        303149375,
+        168432458,
+        278696750,
+        239358250,
+        196216792
+      ]
+    },
+    "trainer_3": {
+      "median_ns": 182779209,
+      "times_ns": [
+        182779209,
+        116088000,
+        208320750,
+        145951042,
+        133313208,
+        224319209,
+        209387375
+      ]
+    },
+    "exact_equal": true,
+    "report": {
+      "median_ns": 229091000,
+      "times_ns": [
+        174674542,
+        216699250,
+        396895416,
+        207557583,
+        283656084,
+        451609000,
+        229091000
+      ]
+    },
+    "report_samples": 320
+  }
+}
+CLI update agrees with independent full-path gradient and skips both ineligible rows
+strict dwell loss 1.38629436112; onset-only loss 0.69314718056; rare loss 1873.37232404
+100 random mixed-length/time-window cases, 76 feasible, max coordinate error 1.7e-16

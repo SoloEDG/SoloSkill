@@ -1,0 +1,2 @@
+{"feature-01": {"denominator_ms": {"two_phase": 0.081541, "pair_summary": 0.088667}, "huge_tied_peak_invalid_row_mass": 3, "author_re_normalization_false_control_error": 0.0}}
+{"feature-02": {"cut": 73, "gradient_max_error": 7.311484750971431e-12, "median_resume_ms": 1.448875, "reads_released_source": false, "probe_does_not_exercise_concurrent_or_replacement_process": true}}

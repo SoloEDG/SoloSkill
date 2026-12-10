@@ -1,0 +1,131 @@
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_feasible_overflowing_loss_preserves_path_response (test_kernel.HessianVectorTests) ... ok
+test_impossible_and_empty_match_alignment_status (test_kernel.HessianVectorTests) ... ok
+test_input_validation (test_kernel.HessianVectorTests) ... ok
+test_repeated_target_cross_frame_response_survives_large_logit_offsets (test_kernel.HessianVectorTests) ... ok
+test_row_constant_directions_are_null (test_kernel.HessianVectorTests) ... ok
+test_saturated_softmax_preserves_both_signed_coordinates (test_kernel.HessianVectorTests) ... ok
+test_small_inputs_match_full_path_enumeration (test_kernel.HessianVectorTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.140s
+
+OK
+python3 benchmark.py
+{
+  "native": {
+    "frames": 1536,
+    "target": 112,
+    "vocab": 12,
+    "rss_raw": 55885824,
+    "posterior_mass_error": 6.661338147750939e-16,
+    "median_ns": 24593625,
+    "times_ns": [
+      24715417,
+      24955667,
+      24117250,
+      24792083,
+      24460541,
+      24233583,
+      24593625
+    ]
+  },
+  "hvp_native": {
+    "seed": 17,
+    "frames": 1536,
+    "target": 192,
+    "vocab": 16,
+    "directions": 4,
+    "median_ns": 49646083,
+    "times_ns": [
+      49646083,
+      48708250,
+      48461959,
+      50965750,
+      49874958,
+      48762209,
+      49671959
+    ],
+    "max_row_sum": 6.3564524500350165e-15
+  },
+  "corpus": {
+    "samples": 320,
+    "wire_bytes": 833228,
+    "parse": {
+      "median_ns": 22295500,
+      "times_ns": [
+        23113459,
+        23794583,
+        24091709,
+        22295500,
+        22082125,
+        22294292,
+        22205958
+      ]
+    },
+    "trainer_1": {
+      "median_ns": 63611250,
+      "times_ns": [
+        63681750,
+        64308667,
+        63375750,
+        63445292,
+        63611250,
+        63909209,
+        63276250
+      ]
+    },
+    "trainer_3": {
+      "median_ns": 104222125,
+      "times_ns": [
+        87319667,
+        104222125,
+        85541375,
+        88158833,
+        123133000,
+        209781833,
+        229052334
+      ]
+    },
+    "exact_equal": true,
+    "report": {
+      "median_ns": 57467250,
+      "times_ns": [
+        60089334,
+        57467250,
+        56801417,
+        57164166,
+        55739875,
+        58949250,
+        61184167
+      ]
+    },
+    "report_samples": 320
+  }
+}
+independent exhaustive oracle {'feasible': 33, 'max_error': 9.71445146547012e-17, 'overflow': True, 'saturated': (-1.8048513878454153e-35, 1.8048513878454153e-35)}

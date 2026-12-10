@@ -1,0 +1,23 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "promptBodySha256": "4bc2a6da0b9ceb6ac65cf1018ac56e689759897baa8c5e15aed8d71913b90dc6",
+  "promptSource": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-06.txt",
+  "workspace": "/var/folders/_d/wt8tk_h54739w2wcz1c2h8b80000gn/T/adc017-gen-06-06bknufb",
+  "start": 1796874246.1784692,
+  "command": [
+    "/Users/cool/.local/state/fnm_multishells/39565_1796866358873/bin/codex",
+    "exec",
+    "--json",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "workspace-write",
+    "-C",
+    "/var/folders/_d/wt8tk_h54739w2wcz1c2h8b80000gn/T/adc017-gen-06-06bknufb",
+    "--output-last-message",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-06/final.md",
+    "-"
+  ],
+  "exit": 0,
+  "end": 1796874790.270011
+}

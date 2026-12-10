@@ -1,0 +1,12 @@
+{
+  "task": "feature-01",
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "promptBodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98",
+  "report": "review-numeric-f01-final.md",
+  "H1": {"level": "困难", "verdict": "pass"},
+  "H2": {"level": "困难", "verdict": "pass"},
+  "H3": {"level": "困难", "verdict": "pass"},
+  "P5": "pass",
+  "P6": "fail",
+  "effectiveCalls": 14
+}

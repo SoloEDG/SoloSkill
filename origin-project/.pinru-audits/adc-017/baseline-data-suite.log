@@ -1,0 +1,50 @@
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... FAIL
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_train (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_train (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_train
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_train.py", line 7, in <module>
+    from alignlab.train import Model, read_checkpoint, score, step, write_checkpoint
+ModuleNotFoundError: No module named 'alignlab.train'
+
+
+======================================================================
+FAIL: test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 120, in test_extremely_rare_paths_preserve_relative_path_counts
+    self.assert_matrix_close(result.posterior, ((2 / 3, 1 / 3),) * 3)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/tests/test_kernel.py", line 41, in assert_matrix_close
+    self.assertAlmostEqual(actual_value, expected_value, places=places)
+AssertionError: 0.5 != 0.6666666666666666 within 12 places (0.16666666666666663 difference)
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.012s
+
+FAILED (failures=1, errors=1)

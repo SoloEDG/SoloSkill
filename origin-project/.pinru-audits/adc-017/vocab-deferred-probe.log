@@ -1,0 +1,173 @@
+/var/folders/_d/wt8tk_h54739w2wcz1c2h8b80000gn/T/adc017-deferred-fx_swz0e/work
+mkdir -p build
+c++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror -fPIC -shared native/ctc.cpp -o build/libctc.dylib
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_native_sharded_path_with_owner_callbacks (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_global_ties_count_once_per_column_and_tiny_tail_is_not_lost (test_symbol_train.NormalizerTests) ... ok
+test_stale_empty_duplicate_and_missing_have_distinct_semantics (test_symbol_train.NormalizerTests) ... ok
+test_cli_train_and_score_preserve_shard_outputs (test_symbol_train.SymbolTrainingTests) ... ok
+test_cross_owner_maximum_repeats_blank_extremes_and_empty_inputs (test_symbol_train.SymbolTrainingTests) ... ok
+test_missing_current_columns_abort_the_step_without_an_update (test_symbol_train.SymbolTrainingTests) ... ok
+test_reassignment_during_step_only_applies_to_next_step (test_symbol_train.SymbolTrainingTests) ... ok
+test_two_frame_regression (test_symbol_train.SymbolTrainingTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.244s
+
+OK
+python3 -m unittest discover -s tests -v
+test_encode_samples_emits_canonical_utf8_ndjson (test_data.DataTests) ... ok
+test_every_byte_cut_preserves_records (test_data.DataTests) ... ok
+test_record_limit_handles_crlf_and_reports_first_excess_byte (test_data.DataTests) ... ok
+test_records_are_yielded_before_more_bytes_are_read (test_data.DataTests) ... ok
+test_rejects_invalid_record_schema (test_data.DataTests) ... ok
+test_reports_byte_offsets_independently_of_chunking (test_data.DataTests) ... ok
+test_demo_contains_feasible_repeat_and_impossible_cold_example (test_data.FixtureTests) ... ok
+test_seeded_generation_matches_dimensions_and_has_repeats (test_data.FixtureTests) ... ok
+test_empty_report_has_no_means (test_data.MetricsTests) ... ok
+test_weighted_cohorts_include_impossible_and_empty_rows (test_data.MetricsTests) ... ok
+test_absent_symbol_has_zero_posterior_but_positive_gradient (test_kernel.KernelTests) ... ok
+test_confident_blank_preserves_tiny_positive_loss (test_kernel.KernelTests) ... ok
+test_extremely_rare_paths_preserve_relative_path_counts (test_kernel.KernelTests) ... ok
+test_gradient_matches_centered_finite_differences (test_kernel.KernelTests) ... ok
+test_infeasible_alignment_returns_zero_matrices (test_kernel.KernelTests) ... ok
+test_invalid_shapes_values_and_labels_are_rejected (test_kernel.KernelTests) ... ok
+test_large_finite_logits_keep_feasible_posteriors (test_kernel.KernelTests) ... ok
+test_loss_and_posterior_match_collapsed_path_enumeration (test_kernel.KernelTests) ... ok
+test_low_path_probability_is_calculated_in_log_space (test_kernel.KernelTests) ... ok
+test_native_sharded_path_with_owner_callbacks (test_kernel.KernelTests) ... ok
+test_rowwise_logit_offsets_preserve_result (test_kernel.KernelTests) ... ok
+test_zero_frames_require_vocab_and_can_align_an_empty_target (test_kernel.KernelTests) ... ok
+test_global_ties_count_once_per_column_and_tiny_tail_is_not_lost (test_symbol_train.NormalizerTests) ... ok
+test_stale_empty_duplicate_and_missing_have_distinct_semantics (test_symbol_train.NormalizerTests) ... ok
+test_cli_train_and_score_preserve_shard_outputs (test_symbol_train.SymbolTrainingTests) ... ok
+test_cross_owner_maximum_repeats_blank_extremes_and_empty_inputs (test_symbol_train.SymbolTrainingTests) ... ok
+test_missing_current_columns_abort_the_step_without_an_update (test_symbol_train.SymbolTrainingTests) ... ok
+test_reassignment_during_step_only_applies_to_next_step (test_symbol_train.SymbolTrainingTests) ... ok
+test_two_frame_regression (test_symbol_train.SymbolTrainingTests) ... ok
+test_duplicate_identity_fails_step (test_train.TrainingTests) ... ok
+test_empty_and_infeasible_preserve_version (test_train.TrainingTests) ... ok
+test_gradient_step_and_checkpoint_resume (test_train.TrainingTests) ... ok
+test_worker_order_and_impossible (test_train.TrainingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.015s
+
+OK
+python3 benchmark.py
+{
+  "symbol_normalization": {
+    "seed": 17,
+    "frames": 384,
+    "widths": [
+      3,
+      5,
+      40
+    ],
+    "budget_ns": 2000000,
+    "median_ns": 413959,
+    "times_ns": [
+      414917,
+      417834,
+      413917,
+      395709,
+      413959
+    ]
+  },
+  "native": {
+    "frames": 1536,
+    "target": 112,
+    "vocab": 12,
+    "rss_raw": 40370176,
+    "posterior_mass_error": 6.661338147750939e-16,
+    "median_ns": 24667125,
+    "times_ns": [
+      24683417,
+      24840250,
+      24310041,
+      24667125,
+      24725625,
+      24508916,
+      24309708
+    ]
+  },
+  "corpus": {
+    "samples": 320,
+    "wire_bytes": 833228,
+    "parse": {
+      "median_ns": 23026750,
+      "times_ns": [
+        23434750,
+        24075042,
+        24545958,
+        23026750,
+        22715791,
+        22710667,
+        22385542
+      ]
+    },
+    "trainer_1": {
+      "median_ns": 59750125,
+      "times_ns": [
+        60738292,
+        60256208,
+        59750125,
+        59256000,
+        59562334,
+        59195500,
+        88493000
+      ]
+    },
+    "trainer_3": {
+      "median_ns": 76394792,
+      "times_ns": [
+        76114750,
+        76094709,
+        76486167,
+        77349083,
+        79000667,
+        75805083,
+        76394792
+      ]
+    },
+    "exact_equal": true,
+    "report": {
+      "median_ns": 52197291,
+      "times_ns": [
+        52546250,
+        52197291,
+        51712167,
+        51813916,
+        51026625,
+        52397458,
+        52779375
+      ]
+    },
+    "report_samples": 320
+  }
+}

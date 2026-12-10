@@ -1,0 +1,96 @@
+{
+  "independent": true,
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "tasks": {
+    "gen-04": {
+      "promptBodySha256": "232ff49b013985598256f3ba9aed40c0ab7e0f4123d2de338468cc3c88343e95",
+      "p5": "pass",
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "合法补全与首命中不可分"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "同一投影、路径资格与报告"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "锁定首类别至接受态 vs 首达时补合法后缀"
+        }
+      },
+      "budget": {
+        "limitSeconds": 3,
+        "authorRouteMedianSeconds": [
+          2.5177935,
+          1.682282291
+        ],
+        "independentSolverMedianNs": 93556917,
+        "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取"
+      }
+    },
+    "gen-06": {
+      "promptBodySha256": "3163fc2b925708b32f0ddc52d593f583906e3d128bbcc3c5a0b1dbece4e5cc6f",
+      "p5": "pass",
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "同路径联合、共同进入和条件可用"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "原生目标身份到有序查询与报告"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "约束入边/并行遮罩 vs 排序后连接前缀桥和后缀"
+        }
+      },
+      "budget": {
+        "limitSeconds": 2.6,
+        "authorRouteMedianSeconds": [
+          2.171992458,
+          0.343877792
+        ],
+        "independentSolverMedianNs": 76669708,
+        "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取"
+      }
+    },
+    "feature-05": {
+      "promptBodySha256": "1eaf204c6c128afd397ec4e4f9ea6bf2103f580f07366c5b14b6f6302e01df35",
+      "p5": "pass",
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "同一路径同次出现的真入边和真出边"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "样本权重与观测合并，统计不改变训练"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "成段边界匹配 vs 活跃持续长度一次离场"
+        }
+      },
+      "budget": {
+        "limitSeconds": 4,
+        "authorRouteMedianSeconds": [
+          3.193963375,
+          2.943390167
+        ],
+        "independentSolverMedianNs": 294867583,
+        "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取"
+      }
+    }
+  }
+}

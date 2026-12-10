@@ -1,0 +1,403 @@
+{
+  "documentSha256": "1d10a09cd3060ad628d72f761b4b2bce9050e58c0988d304358a45e5f02e782c",
+  "pairsChecked": 66,
+  "method": "longest common normalized substring; semantic review separately",
+  "overlaps": [
+    {
+      "first": "gen-04",
+      "second": "gen-06",
+      "equalCodepoints": 29,
+      "segment": "固定种子随机得分24条各224256帧18目标5列含空符号"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-05",
+      "equalCodepoints": 22,
+      "segment": "24条各224256帧18目标5列含空符号及"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-05",
+      "equalCodepoints": 21,
+      "segment": "24条各224256帧18目标5列含空符号"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-01",
+      "equalCodepoints": 12,
+      "segment": "的本机计算五轮中位时间限"
+    },
+    {
+      "first": "gen-05",
+      "second": "gen-06",
+      "equalCodepoints": 11,
+      "segment": "误差限1e10固定种子"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-05",
+      "equalCodepoints": 11,
+      "segment": "误差限1e10固定种子"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-06",
+      "equalCodepoints": 10,
+      "segment": "4KiB读块完成一步"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-02",
+      "equalCodepoints": 8,
+      "segment": "算五轮中位时间限"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-05",
+      "equalCodepoints": 8,
+      "segment": "与小样本逐路径参"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-04",
+      "equalCodepoints": 8,
+      "segment": "秒排除启动和磁盘"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-04",
+      "equalCodepoints": 8,
+      "segment": "秒排除启动和磁盘"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-02",
+      "equalCodepoints": 8,
+      "segment": "算五轮中位时间限"
+    },
+    {
+      "first": "feature-03",
+      "second": "feature-06",
+      "equalCodepoints": 8,
+      "segment": "一步峰值RSS限"
+    },
+    {
+      "first": "feature-04",
+      "second": "feature-05",
+      "equalCodepoints": 8,
+      "segment": "秒排除启动和磁盘"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-05",
+      "equalCodepoints": 7,
+      "segment": "固定种子171"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-06",
+      "equalCodepoints": 7,
+      "segment": "两个相邻同符号"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-04",
+      "equalCodepoints": 7,
+      "segment": "启动和磁盘读取"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-03",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-05",
+      "equalCodepoints": 6,
+      "segment": "相邻同符号的"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-03",
+      "equalCodepoints": 6,
+      "segment": "4KiB读块"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-04",
+      "equalCodepoints": 6,
+      "segment": "样本不得贡献"
+    },
+    {
+      "first": "gen-03",
+      "second": "gen-05",
+      "equalCodepoints": 6,
+      "segment": "小样本逐路径"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-01",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-02",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-04",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-01",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-02",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-04",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-04",
+      "equalCodepoints": 6,
+      "segment": "的损失后验和"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-06",
+      "equalCodepoints": 6,
+      "segment": "请在现有训练"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-04",
+      "equalCodepoints": 6,
+      "segment": "固定种子17"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-02",
+      "equalCodepoints": 5,
+      "segment": "相邻同符号"
+    },
+    {
+      "first": "gen-01",
+      "second": "gen-04",
+      "equalCodepoints": 5,
+      "segment": "无合法路径"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-05",
+      "equalCodepoints": 5,
+      "segment": "相邻同符号"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-06",
+      "equalCodepoints": 5,
+      "segment": "相邻同符号"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-05",
+      "equalCodepoints": 5,
+      "segment": "相邻同符号"
+    },
+    {
+      "first": "gen-03",
+      "second": "gen-04",
+      "equalCodepoints": 5,
+      "segment": "无合法路径"
+    },
+    {
+      "first": "gen-03",
+      "second": "gen-06",
+      "equalCodepoints": 5,
+      "segment": "该次出现的"
+    },
+    {
+      "first": "gen-04",
+      "second": "gen-05",
+      "equalCodepoints": 5,
+      "segment": "无合法路径"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-01",
+      "equalCodepoints": 5,
+      "segment": "启动和磁盘"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-01",
+      "equalCodepoints": 5,
+      "segment": "启动和磁盘"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-05",
+      "equalCodepoints": 5,
+      "segment": "启动和磁盘"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-03",
+      "equalCodepoints": 4,
+      "segment": "训练入口"
+    },
+    {
+      "first": "gen-02",
+      "second": "gen-04",
+      "equalCodepoints": 4,
+      "segment": "误差不超"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-01",
+      "equalCodepoints": 4,
+      "segment": "现有训练"
+    },
+    {
+      "first": "gen-02",
+      "second": "feature-02",
+      "equalCodepoints": 4,
+      "segment": "现有训练"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-02",
+      "equalCodepoints": 4,
+      "segment": "固定种子"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-02",
+      "equalCodepoints": 4,
+      "segment": "固定种子"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-03",
+      "equalCodepoints": 4,
+      "segment": "帧的连续"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-05",
+      "equalCodepoints": 4,
+      "segment": "固定种子"
+    },
+    {
+      "first": "feature-02",
+      "second": "feature-06",
+      "equalCodepoints": 4,
+      "segment": "现有训练"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-03",
+      "equalCodepoints": 3,
+      "segment": "同符号"
+    },
+    {
+      "first": "gen-01",
+      "second": "feature-06",
+      "equalCodepoints": 3,
+      "segment": "无合法"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-06",
+      "equalCodepoints": 3,
+      "segment": "半开窗"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-03",
+      "equalCodepoints": 3,
+      "segment": "同符号"
+    },
+    {
+      "first": "gen-04",
+      "second": "feature-06",
+      "equalCodepoints": 3,
+      "segment": "无合法"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-03",
+      "equalCodepoints": 3,
+      "segment": "同符号"
+    },
+    {
+      "first": "gen-05",
+      "second": "feature-06",
+      "equalCodepoints": 3,
+      "segment": "无合法"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-03",
+      "equalCodepoints": 3,
+      "segment": "同符号"
+    },
+    {
+      "first": "gen-06",
+      "second": "feature-06",
+      "equalCodepoints": 3,
+      "segment": "号空窗"
+    },
+    {
+      "first": "feature-01",
+      "second": "feature-03",
+      "equalCodepoints": 3,
+      "segment": "同符号"
+    },
+    {
+      "first": "feature-03",
+      "second": "feature-04",
+      "equalCodepoints": 3,
+      "segment": "相同的"
+    },
+    {
+      "first": "feature-03",
+      "second": "feature-05",
+      "equalCodepoints": 3,
+      "segment": "同符号"
+    },
+    {
+      "first": "feature-04",
+      "second": "feature-06",
+      "equalCodepoints": 3,
+      "segment": "MiB"
+    },
+    {
+      "first": "feature-05",
+      "second": "feature-06",
+      "equalCodepoints": 3,
+      "segment": "无合法"
+    },
+    {
+      "first": "gen-03",
+      "second": "feature-03",
+      "equalCodepoints": 2,
+      "segment": "当前"
+    }
+  ]
+}

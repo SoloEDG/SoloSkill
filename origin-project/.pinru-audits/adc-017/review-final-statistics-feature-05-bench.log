@@ -1,0 +1,24 @@
+python3 benchmark_durations.py
+{
+  "machine": "arm64",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "seed": 509,
+  "samples": 24,
+  "frames_min": 224,
+  "frames_max": 255,
+  "targets": 18,
+  "vocab": 5,
+  "occurrences": 432,
+  "median_seconds": 0.18427691599999996,
+  "times_seconds": [
+    0.186129208,
+    0.18591666699999992,
+    0.18427691599999996,
+    0.18380804099999992,
+    0.18338883400000006,
+    0.1875182499999999,
+    0.18308674999999996
+  ],
+  "budget_seconds": 4,
+  "within_budget": true
+}

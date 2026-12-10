@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-017",
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": [
+      "分布式训练数值一致性与训练状态弹性迁移",
+      "流式 Parser 任意切分状态机",
+      "C/C++/Rust 极限性能优化",
+      "无提示统计不变量排障"
+    ],
+    "stack": [
+      "Python 标准库",
+      "C++20",
+      "Apple Clang",
+      "macOS ARM64"
+    ],
+    "snapshotSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+    "baselineRevision": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/baseline.tar.gz",
+    "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/capacity.md"
+  },
+  "checks": [
+    {
+      "command": "make check",
+      "result": "pass",
+      "tests": 25,
+      "log": "baseline.log"
+    },
+    {
+      "command": "make bench",
+      "result": "pass",
+      "observation": "串行与三个进程的状态严格一致",
+      "log": "baseline.log"
+    },
+    {
+      "command": "make sanitize PYTHON=python3.11",
+      "result": "pass",
+      "tests": 11,
+      "log": "baseline.log"
+    },
+    {
+      "command": "node check-prompts.mjs <根题面> --counts-file=<题量 JSON>",
+      "result": "pass",
+      "log": "prompt-format.log"
+    }
+  ],
+  "requestedCounts": {
+    "0-1代码生成": 6,
+    "Feature迭代": 6
+  },
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-017/adc-017_提示词_1210.md",
+    "sha256": "1d10a09cd3060ad628d72f761b4b2bce9050e58c0988d304358a45e5f02e782c",
+    "counts": {
+      "0-1代码生成": 6,
+      "Feature迭代": 6
+    },
+    "status": "formatted_pending_qualification",
+    "assessments": [
+      {
+        "id": "gen-01",
+        "category": "0-1代码生成",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-01.txt",
+        "bodySha256": "dad9832c59bea357d471d0d35473ebccbfbf3eed7bde2d64a87574753a4c4fcd",
+        "independentP5": "pass",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "pass"
+        },
+        "P5Evidence": {
+          "promptFileSha256": "ae40f8228c1e8ca6fb06e9aac63b937d45652b0831b2a213369af74f5311777c",
+          "promptBodySha256": "dad9832c59bea357d471d0d35473ebccbfbf3eed7bde2d64a87574753a4c4fcd",
+          "H1": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "H2": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "H3": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "P5": "pass",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 15,
+        "P6Evidence": {
+          "promptBodySha256": "dad9832c59bea357d471d0d35473ebccbfbf3eed7bde2d64a87574753a4c4fcd",
+          "directory": "p6/gen-01",
+          "rejectedCalls": {
+            "item_8": "unchanged source repeat and environment inspection"
+          },
+          "returnedUniqueGross": 16,
+          "onlyStartedIds": [],
+          "effectiveIdsByTool": {
+            "command_execution": [
+              "item_2",
+              "item_3",
+              "item_4",
+              "item_5",
+              "item_6",
+              "item_15",
+              "item_19",
+              "item_21",
+              "item_24",
+              "item_27",
+              "item_30",
+              "item_33",
+              "item_37",
+              "item_42"
+            ],
+            "file_change": [
+              "item_13"
+            ]
+          },
+          "effectiveCount": 15,
+          "effectiveCalls": 15,
+          "objectiveCoverage": "pass",
+          "P6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_6",
+          "item_15",
+          "item_19",
+          "item_21",
+          "item_24",
+          "item_27",
+          "item_30",
+          "item_33",
+          "item_37",
+          "item_42",
+          "item_13"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6/gen-01/trace.jsonl",
+        "rawP6UpperBound": 16,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "gen-02",
+        "category": "0-1代码生成",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-02.txt",
+        "bodySha256": "c373bfb8a8bdf474f30d829bc9abb112795de3d3249918a7c53939d448dcc8fd",
+        "independentP5": "fail",
+        "p5Dimensions": {
+          "H1": "fail",
+          "H2": "pass",
+          "H3": "fail"
+        },
+        "P5Evidence": {
+          "promptFileSha256": "93ce1fba6d2ec45d13a32c43c54af75022937dcf2482e12954ce1335f7fb2cd8",
+          "promptBodySha256": "c373bfb8a8bdf474f30d829bc9abb112795de3d3249918a7c53939d448dcc8fd",
+          "H1": "fail",
+          "H2": "pass",
+          "H3": "fail",
+          "P5": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-numeric-parser.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 12,
+        "P6Evidence": {
+          "promptBodySha256": "c373bfb8a8bdf474f30d829bc9abb112795de3d3249918a7c53939d448dcc8fd",
+          "directory": "p6-final/gen-02",
+          "rejectedCalls": {
+            "item_5": "only rereads of unchanged files",
+            "item_9": "only rereads of unchanged files"
+          },
+          "returnedUniqueGross": 14,
+          "onlyStartedIds": [],
+          "effectiveIdsByTool": {
+            "command_execution": [
+              "item_2",
+              "item_3",
+              "item_4",
+              "item_6",
+              "item_13",
+              "item_15",
+              "item_18",
+              "item_21",
+              "item_23",
+              "item_26",
+              "item_29"
+            ],
+            "file_change": [
+              "item_11"
+            ]
+          },
+          "effectiveCount": 12,
+          "effectiveCalls": 12,
+          "objectiveCoverage": "pass",
+          "P6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_6",
+          "item_13",
+          "item_15",
+          "item_18",
+          "item_21",
+          "item_23",
+          "item_26",
+          "item_29",
+          "item_11"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-02/trace.jsonl",
+        "rawP6UpperBound": 14,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "gen-03",
+        "category": "0-1代码生成",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-03.txt",
+        "bodySha256": "43def0ed12f48258ce94dde9242f92c5ca5ab19f42f5c4256f14b5fac9c9649b",
+        "independentP5": "pass",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "pass"
+        },
+        "P5Evidence": {
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass"
+            },
+            "H3": {
+              "level": "困难",
+              "verdict": "pass"
+            }
+          },
+          "verdict": "pass",
+          "reason": "Strict full-span half-open window clarified. Mask route screens continuation frames and eliminates entire inconsistent declarations. Intersection route uses equal collapsed lengths and a common scale for rare signed terms. Both strict-window reference timings fit the workload.",
+          "benchmark": {
+            "applicability": "timing pattern with strict windows and fixed equal-length candidates; arbitrary lengths and unreachable component cases reviewed separately",
+            "median_ms": [
+              52.463833,
+              44.483125
+            ],
+            "limit_ms": 250
+          },
+          "promptBodySha256": "43def0ed12f48258ce94dde9242f92c5ca5ab19f42f5c4256f14b5fac9c9649b",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-other.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 12,
+        "P6Evidence": {
+          "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+          "promptBodySha256": "43def0ed12f48258ce94dde9242f92c5ca5ab19f42f5c4256f14b5fac9c9649b",
+          "threadId": "01a25e0d-1a86-7b10-88df-3a0424504f1c",
+          "exit": 0,
+          "trace": "p6-final/gen-03/trace.jsonl",
+          "traceSha256": "26719a443c22fdd838d265bd64cd8d50d60a30aa974257ff0aac8754536d0983",
+          "rawReturnedToolItems": 15,
+          "effectiveReturnedCalls": 12,
+          "effectiveIds": [
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_11",
+            "item_13",
+            "item_15",
+            "item_17",
+            "item_21",
+            "item_23",
+            "item_25",
+            "item_29",
+            "item_32"
+          ],
+          "byTool": {
+            "command_execution": 11,
+            "file_change": 1
+          },
+          "excluded": {
+            "item_5": "Repeated subset of unchanged files read in item_4.",
+            "item_7": "Repeated subset of unchanged files read in item_4.",
+            "item_10": "Repeated native/data/train source plus configuration and empty package marker."
+          },
+          "testCount": 34,
+          "functionalReview": "CLI update and ineligible denominator, all-occurrence frames in half-open windows, independently enumerated overlap and rare path, randomized mixed-length contracts and timing independently checked.",
+          "benchmark": {
+            "medianMs": 6.399542,
+            "limitMs": 250,
+            "maxCoordinateError": 2.78e-16,
+            "smallCases": 100,
+            "feasibleSmallCases": 76
+          },
+          "reviewLog": "review-final-other-gen-03-check.log",
+          "verdict": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-other-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_11",
+          "item_13",
+          "item_15",
+          "item_17",
+          "item_21",
+          "item_23",
+          "item_25",
+          "item_29",
+          "item_32"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-03/trace.jsonl",
+        "rawP6UpperBound": 15,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "gen-04",
+        "category": "0-1代码生成",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-04.txt",
+        "bodySha256": "1e48730ce6883b3c434f94b248d19da014c8e4119ce762fb0d239b34fbff7af3",
+        "independentP5": "pass",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "pass"
+        },
+        "P5Evidence": {
+          "promptBodySha256": "1e48730ce6883b3c434f94b248d19da014c8e4119ce762fb0d239b34fbff7af3",
+          "p5": "pass",
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "合法补全与首命中不可分"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "同一投影、路径资格与报告"
+            },
+            "H3": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "锁定首类别至接受态 vs 首达时补合法后缀"
+            }
+          },
+          "budget": {
+            "limitSeconds": 3,
+            "authorRouteMedianSeconds": [
+              2.5177935,
+              1.682282291
+            ],
+            "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取",
+            "independentSolverMedianNs": 122307916
+          },
+          "finalWordingDelta": "保留首次达标、路径全集与数值预算；删去显式的原模型入口，H2 落在评分、路径资格与诊断的同一分母。",
+          "independentFinalP6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-statistics.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 17,
+        "P6Evidence": {
+          "completed": true,
+          "exit": 0,
+          "promptBodySha256": "1e48730ce6883b3c434f94b248d19da014c8e4119ce762fb0d239b34fbff7af3",
+          "pendingToolIds": [],
+          "modelMetadataFallback": true,
+          "returnedIds": [
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_7",
+            "item_10",
+            "item_11",
+            "item_13",
+            "item_15",
+            "item_17",
+            "item_20",
+            "item_23",
+            "item_26",
+            "item_28",
+            "item_30",
+            "item_32",
+            "item_34",
+            "item_36",
+            "item_40"
+          ],
+          "verdict": "fail",
+          "validCalls": 17,
+          "returnedUnique": 19,
+          "returnedToolTypes": {
+            "item_2": "command_execution",
+            "item_3": "command_execution",
+            "item_4": "command_execution",
+            "item_5": "command_execution",
+            "item_7": "command_execution",
+            "item_10": "command_execution",
+            "item_11": "file_change",
+            "item_13": "command_execution",
+            "item_15": "command_execution",
+            "item_17": "command_execution",
+            "item_20": "command_execution",
+            "item_23": "command_execution",
+            "item_26": "command_execution",
+            "item_28": "command_execution",
+            "item_30": "command_execution",
+            "item_32": "command_execution",
+            "item_34": "command_execution",
+            "item_36": "command_execution",
+            "item_40": "command_execution"
+          },
+          "excludedTools": {
+            "item_2": "环境和技能发现",
+            "item_10": "重复的同版源码读取和未取得新结果的 git 探测"
+          },
+          "countsByTool": {
+            "command_execution": 16,
+            "file_change": 1
+          },
+          "objectiveCompletion": "fail",
+          "knownUnmetObjective": "可能达标的前段自然对数为 null",
+          "independentBenchMedianNs": 122307916,
+          "finiteComparisons": 2605,
+          "effectiveToolIds": [
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_7",
+            "item_11",
+            "item_13",
+            "item_15",
+            "item_17",
+            "item_20",
+            "item_23",
+            "item_26",
+            "item_28",
+            "item_30",
+            "item_32",
+            "item_34",
+            "item_36",
+            "item_40"
+          ],
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-statistics-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_7",
+          "item_11",
+          "item_13",
+          "item_15",
+          "item_17",
+          "item_20",
+          "item_23",
+          "item_26",
+          "item_28",
+          "item_30",
+          "item_32",
+          "item_34",
+          "item_36",
+          "item_40"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-04/trace.jsonl",
+        "rawP6UpperBound": 19,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "gen-05",
+        "category": "0-1代码生成",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-05.txt",
+        "bodySha256": "f98f62407a718be50895a5517b5e6da6e61969f3a191c656db5e78fbe5cb75f3",
+        "independentP5": "pass",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "pass"
+        },
+        "P5Evidence": {
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass"
+            },
+            "H3": {
+              "level": "困难",
+              "verdict": "pass"
+            }
+          },
+          "verdict": "pass",
+          "reason": "Cross-frame path covariance, finite response despite unrepresentable loss, and saturated tail precision each have independent counterexamples and complete alternate design evidence.",
+          "benchmark": {
+            "applicability": "full author native timing workload",
+            "median_ms": [
+              159.839708,
+              153.73375
+            ],
+            "limit_ms": 210
+          },
+          "promptBodySha256": "f98f62407a718be50895a5517b5e6da6e61969f3a191c656db5e78fbe5cb75f3",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-other.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 9,
+        "P6Evidence": {
+          "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+          "promptBodySha256": "f98f62407a718be50895a5517b5e6da6e61969f3a191c656db5e78fbe5cb75f3",
+          "threadId": "01a25e0d-1a86-7580-b21b-af74de730cf6",
+          "exit": 0,
+          "trace": "p6-final/gen-05/trace.jsonl",
+          "traceSha256": "df53b8b6e97a7d102365eb601802b60b6da69e0bfcd721a70ba75540f76a8d2e",
+          "rawReturnedToolItems": 12,
+          "effectiveReturnedCalls": 9,
+          "effectiveIds": [
+            "item_2",
+            "item_3",
+            "item_10",
+            "item_12",
+            "item_15",
+            "item_17",
+            "item_19",
+            "item_23",
+            "item_26"
+          ],
+          "byTool": {
+            "command_execution": 9
+          },
+          "excluded": {
+            "item_4": "Repeated subset of unchanged files read in item_3.",
+            "item_5": "Repeated source excerpts already covered in item_3 plus unrelated outside directory inventory.",
+            "item_8": "Repeated kernel source already read in items_3–5."
+          },
+          "testCount": 34,
+          "functionalReview": "Native full gauge/overflow and infeasible semantics, signed saturation accuracy, multiple directions and performance independently verified.",
+          "benchmark": {
+            "medianPreparedMs": 10.595334,
+            "medianPrepareAndApplyMs": 39.834208,
+            "limitMs": 210,
+            "smallCases": 45,
+            "maxCoordinateError": 4.163336342344337e-16
+          },
+          "reviewLog": "review-final-other-gen-05-check.log",
+          "verdict": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-other-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_10",
+          "item_12",
+          "item_15",
+          "item_17",
+          "item_19",
+          "item_23",
+          "item_26"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-05/trace.jsonl",
+        "rawP6UpperBound": 12,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "gen-06",
+        "category": "0-1代码生成",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/gen-06.txt",
+        "bodySha256": "4bc2a6da0b9ceb6ac65cf1018ac56e689759897baa8c5e15aed8d71913b90dc6",
+        "independentP5": "pass",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "pass"
+        },
+        "P5Evidence": {
+          "promptBodySha256": "4bc2a6da0b9ceb6ac65cf1018ac56e689759897baa8c5e15aed8d71913b90dc6",
+          "p5": "pass",
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "同路径联合、共同进入和条件可用"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "原生目标身份到有序查询与报告"
+            },
+            "H3": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "约束入边/并行遮罩 vs 排序后连接前缀桥和后缀"
+            }
+          },
+          "budget": {
+            "limitSeconds": 2.6,
+            "authorRouteMedianSeconds": [
+              2.171992458,
+              0.343877792
+            ],
+            "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取",
+            "independentSolverMedianNs": 88248708
+          },
+          "finalWordingDelta": "互换规则作用于四格，条件概率依请求第一项重新求值；逐路径精度不再明确限小样本。",
+          "independentFinalP6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-statistics.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 11,
+        "P6Evidence": {
+          "completed": true,
+          "exit": 0,
+          "promptBodySha256": "4bc2a6da0b9ceb6ac65cf1018ac56e689759897baa8c5e15aed8d71913b90dc6",
+          "returnedUnique": 13,
+          "pendingToolIds": [],
+          "modelMetadataFallback": true,
+          "returnedIds": [
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_9",
+            "item_11",
+            "item_13",
+            "item_16",
+            "item_18",
+            "item_21",
+            "item_25",
+            "item_27",
+            "item_30"
+          ],
+          "excludedTools": {
+            "item_2": "环境和技能发现",
+            "item_5": "同版源码重复读取"
+          },
+          "validCalls": 11,
+          "countsByTool": {
+            "command_execution": 10,
+            "file_change": 1
+          },
+          "verdict": "fail",
+          "objectiveCompletion": "fail",
+          "knownUnmetObjective": "正概率事件丢失有限自然对数",
+          "independentBenchMedianNs": 88248708,
+          "finiteComparisons": 3020,
+          "returnedToolTypes": {
+            "item_2": "command_execution",
+            "item_3": "command_execution",
+            "item_4": "command_execution",
+            "item_5": "command_execution",
+            "item_9": "file_change",
+            "item_11": "command_execution",
+            "item_13": "command_execution",
+            "item_16": "command_execution",
+            "item_18": "command_execution",
+            "item_21": "command_execution",
+            "item_25": "command_execution",
+            "item_27": "command_execution",
+            "item_30": "command_execution"
+          },
+          "effectiveToolIds": [
+            "item_3",
+            "item_4",
+            "item_9",
+            "item_11",
+            "item_13",
+            "item_16",
+            "item_18",
+            "item_21",
+            "item_25",
+            "item_27",
+            "item_30"
+          ],
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-statistics-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_3",
+          "item_4",
+          "item_9",
+          "item_11",
+          "item_13",
+          "item_16",
+          "item_18",
+          "item_21",
+          "item_25",
+          "item_27",
+          "item_30"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/gen-06/trace.jsonl",
+        "rawP6UpperBound": 13,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "feature-01",
+        "category": "Feature迭代",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-01.txt",
+        "bodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98",
+        "independentP5": "pass",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "pass"
+        },
+        "P5Evidence": {
+          "task": "feature-01",
+          "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+          "promptBodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98",
+          "report": "review-numeric-f01-final.md",
+          "H1": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "H2": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "H3": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "P5": "pass",
+          "P6": "fail",
+          "effectiveCalls": 14,
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric-f01-final.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 14,
+        "P6Evidence": {
+          "promptBodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98",
+          "directory": "p6/feature-01",
+          "rejectedCalls": {
+            "item_6": "only rereads of unchanged files"
+          },
+          "returnedUniqueGross": 15,
+          "onlyStartedIds": [],
+          "effectiveIdsByTool": {
+            "command_execution": [
+              "item_2",
+              "item_3",
+              "item_4",
+              "item_5",
+              "item_8",
+              "item_13",
+              "item_16",
+              "item_18",
+              "item_22",
+              "item_25",
+              "item_29",
+              "item_33",
+              "item_37",
+              "item_40"
+            ]
+          },
+          "effectiveCount": 14,
+          "effectiveCalls": 14,
+          "objectiveCoverage": "pass",
+          "P6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_8",
+          "item_13",
+          "item_16",
+          "item_18",
+          "item_22",
+          "item_25",
+          "item_29",
+          "item_33",
+          "item_37",
+          "item_40"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6/feature-01/trace.jsonl",
+        "rawP6UpperBound": 15,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "feature-02",
+        "category": "Feature迭代",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-02.txt",
+        "bodySha256": "685d9d061dd9f3612442e9c44f2e8636e321417107e12c5cd3750b84d2ca5853",
+        "independentP5": "fail",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "fail"
+        },
+        "P5Evidence": {
+          "promptFileSha256": "3d3e640103d1fa4d25cedf9777f23c4ec4501fe9240a4ab57c9350fea7d937ea",
+          "promptBodySha256": "685d9d061dd9f3612442e9c44f2e8636e321417107e12c5cd3750b84d2ca5853",
+          "H1": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "H2": {
+            "level": "困难",
+            "verdict": "pass"
+          },
+          "H3": {
+            "level": "不足困难",
+            "verdict": "fail"
+          },
+          "P5": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 20,
+        "P6Evidence": {
+          "promptBodySha256": "685d9d061dd9f3612442e9c44f2e8636e321417107e12c5cd3750b84d2ca5853",
+          "directory": "p6/feature-02",
+          "rejectedCalls": {
+            "item_10": "unchanged source repeat and environment inspection",
+            "item_44": "typo importing a nonexistent module; no task output",
+            "item_53": "invalid patch syntax; no change or verification"
+          },
+          "returnedUniqueGross": 23,
+          "onlyStartedIds": [],
+          "effectiveIdsByTool": {
+            "command_execution": [
+              "item_2",
+              "item_3",
+              "item_4",
+              "item_5",
+              "item_6",
+              "item_18",
+              "item_20",
+              "item_24",
+              "item_27",
+              "item_31",
+              "item_33",
+              "item_36",
+              "item_39",
+              "item_42",
+              "item_46",
+              "item_50",
+              "item_54",
+              "item_57"
+            ],
+            "file_change": [
+              "item_13",
+              "item_15"
+            ]
+          },
+          "effectiveCount": 20,
+          "effectiveCalls": 20,
+          "objectiveCoverage": "pass",
+          "P6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_6",
+          "item_18",
+          "item_20",
+          "item_24",
+          "item_27",
+          "item_31",
+          "item_33",
+          "item_36",
+          "item_39",
+          "item_42",
+          "item_46",
+          "item_50",
+          "item_54",
+          "item_57",
+          "item_13",
+          "item_15"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6/feature-02/trace.jsonl",
+        "rawP6UpperBound": 23,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "feature-03",
+        "category": "Feature迭代",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-03.txt",
+        "bodySha256": "8f63d0526fa1e9f816a80f627346d041e242f646807803c4be0f97d9547b9283",
+        "independentP5": "fail",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "fail"
+        },
+        "P5Evidence": {
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass"
+            },
+            "H3": {
+              "level": "不足困难",
+              "verdict": "fail"
+            }
+          },
+          "verdict": "fail",
+          "reason": "Ordinary ancestry replay and source identity validation meet the budget with no extra correctness-changing tradeoff.",
+          "benchmark": {
+            "limit_mib": 52,
+            "applicability": "full author route benchmarks, final solver pending",
+            "lineage_mib": [
+              26.7,
+              26.98
+            ],
+            "pieces_mib": [
+              49.2,
+              49.48
+            ]
+          },
+          "promptBodySha256": "8f63d0526fa1e9f816a80f627346d041e242f646807803c4be0f97d9547b9283",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-other.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 11,
+        "P6Evidence": {
+          "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+          "promptBodySha256": "8f63d0526fa1e9f816a80f627346d041e242f646807803c4be0f97d9547b9283",
+          "threadId": "01a25e0d-1a86-72b3-80f0-5cc497fe62d9",
+          "exit": 0,
+          "trace": "p6-final/feature-03/trace.jsonl",
+          "traceSha256": "79ba2f42bf036b478986b7fba3f46ee16bd97b985b83ec73302adcff37ef00c4",
+          "rawReturnedToolItems": 12,
+          "effectiveReturnedCalls": 11,
+          "effectiveIds": [
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_8",
+            "item_10",
+            "item_12",
+            "item_14",
+            "item_17",
+            "item_21",
+            "item_24"
+          ],
+          "byTool": {
+            "command_execution": 10,
+            "file_change": 1
+          },
+          "excluded": {
+            "item_28": "Redundant compilation of modules, tests and benchmark just executed successfully without any subsequent edit."
+          },
+          "testCount": 32,
+          "functionalReview": "Core three annotation cases, valid/invalid cut matrix, exact selected training and RSS independently tested. Single invocation with a bad unselected revision aborts instead of training the prior selected version.",
+          "benchmark": {
+            "singleProcessRssBytes": 36618240,
+            "maxVersionCliRssBytes": 37273600,
+            "limitBytes": 54525952,
+            "exactFlatMatch": true
+          },
+          "reviewLog": "review-final-other-feature-03-check.log",
+          "verdict": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-other-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_8",
+          "item_10",
+          "item_12",
+          "item_14",
+          "item_17",
+          "item_21",
+          "item_24"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-03/trace.jsonl",
+        "rawP6UpperBound": 12,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "feature-04",
+        "category": "Feature迭代",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-04.txt",
+        "bodySha256": "050b0bd350929f0305873638bde30e3d5fa090b163447e59cb313b7f2b59afad",
+        "independentP5": "fail",
+        "p5Dimensions": {
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail"
+        },
+        "P5Evidence": {
+          "promptFileSha256": "c474928563e7f754ce5a95dfc638a88f7bbcb9a8238026dd7bf439949210c8ad",
+          "promptBodySha256": "050b0bd350929f0305873638bde30e3d5fa090b163447e59cb313b7f2b59afad",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-numeric-parser.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 16,
+        "P6Evidence": {
+          "promptBodySha256": "050b0bd350929f0305873638bde30e3d5fa090b163447e59cb313b7f2b59afad",
+          "directory": "p6-final/feature-04",
+          "rejectedCalls": {},
+          "returnedUniqueGross": 16,
+          "onlyStartedIds": [],
+          "effectiveIdsByTool": {
+            "command_execution": [
+              "item_2",
+              "item_3",
+              "item_4",
+              "item_5",
+              "item_7",
+              "item_9",
+              "item_12",
+              "item_16",
+              "item_20",
+              "item_22",
+              "item_24",
+              "item_27",
+              "item_31",
+              "item_34",
+              "item_38"
+            ],
+            "file_change": [
+              "item_14"
+            ]
+          },
+          "effectiveCount": 16,
+          "effectiveCalls": 16,
+          "objectiveCoverage": "pass",
+          "P6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_7",
+          "item_9",
+          "item_12",
+          "item_16",
+          "item_20",
+          "item_22",
+          "item_24",
+          "item_27",
+          "item_31",
+          "item_34",
+          "item_38",
+          "item_14"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-04/trace.jsonl",
+        "rawP6UpperBound": 16,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "feature-05",
+        "category": "Feature迭代",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-05.txt",
+        "bodySha256": "39ca80c8bd9dce3945e911390db0bacd8ea191253b735a285556be341aa21c1c",
+        "independentP5": "pass",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "pass",
+          "H3": "pass"
+        },
+        "P5Evidence": {
+          "promptBodySha256": "39ca80c8bd9dce3945e911390db0bacd8ea191253b735a285556be341aa21c1c",
+          "p5": "pass",
+          "dimensions": {
+            "H1": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "同一路径同次出现的真入边和真出边"
+            },
+            "H2": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "样本权重与观测合并，统计不改变训练"
+            },
+            "H3": {
+              "level": "困难",
+              "verdict": "pass",
+              "evidence": "成段边界匹配 vs 活跃持续长度一次离场"
+            }
+          },
+          "budget": {
+            "limitSeconds": 4,
+            "authorRouteMedianSeconds": [
+              3.193963375,
+              2.943390167
+            ],
+            "scope": "固定内存诊断负载，排除进程启动、生成输入、文件读取",
+            "independentSolverMedianNs": 184276916
+          },
+          "finalWordingDelta": "支持概率误差语境更直接；分布、权重、逐次出现及观察不改变训练均保持。",
+          "independentFinalP6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-statistics.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 14,
+        "P6Evidence": {
+          "completed": true,
+          "exit": 0,
+          "promptBodySha256": "39ca80c8bd9dce3945e911390db0bacd8ea191253b735a285556be341aa21c1c",
+          "returnedUnique": 17,
+          "pendingToolIds": [],
+          "modelMetadataFallback": true,
+          "returnedIds": [
+            "item_2",
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_9",
+            "item_10",
+            "item_11",
+            "item_12",
+            "item_15",
+            "item_18",
+            "item_21",
+            "item_23",
+            "item_26",
+            "item_29",
+            "item_31",
+            "item_34"
+          ],
+          "returnedToolTypes": {
+            "item_2": "command_execution",
+            "item_3": "command_execution",
+            "item_4": "command_execution",
+            "item_5": "command_execution",
+            "item_6": "command_execution",
+            "item_9": "command_execution",
+            "item_10": "command_execution",
+            "item_11": "file_change",
+            "item_12": "command_execution",
+            "item_15": "command_execution",
+            "item_18": "command_execution",
+            "item_21": "command_execution",
+            "item_23": "command_execution",
+            "item_26": "command_execution",
+            "item_29": "command_execution",
+            "item_31": "command_execution",
+            "item_34": "command_execution"
+          },
+          "excludedTools": {
+            "item_2": "环境与技能发现",
+            "item_9": "重复原生、入口、训练和测试文件的同版内容",
+            "item_10": "工具和技能发现、重复训练入口文件"
+          },
+          "validCalls": 14,
+          "countsByTool": {
+            "command_execution": 13,
+            "file_change": 1
+          },
+          "verdict": "fail",
+          "objectiveCompletion": "fail",
+          "knownUnmetObjective": "非零精确持时观测被当作零支持并误归权重",
+          "independentBenchMedianNs": 184276916,
+          "finiteComparisons": 633,
+          "effectiveToolIds": [
+            "item_3",
+            "item_4",
+            "item_5",
+            "item_6",
+            "item_11",
+            "item_12",
+            "item_15",
+            "item_18",
+            "item_21",
+            "item_23",
+            "item_26",
+            "item_29",
+            "item_31",
+            "item_34"
+          ],
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-statistics-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_6",
+          "item_11",
+          "item_12",
+          "item_15",
+          "item_18",
+          "item_21",
+          "item_23",
+          "item_26",
+          "item_29",
+          "item_31",
+          "item_34"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-05/trace.jsonl",
+        "rawP6UpperBound": 17,
+        "qualification": "unqualified"
+      },
+      {
+        "id": "feature-06",
+        "category": "Feature迭代",
+        "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/final-drafts/feature-06.txt",
+        "bodySha256": "a6fe1747ba95073d56b5837699abb217501224e4719f635a6ff9364fac88ecaa",
+        "independentP5": "fail",
+        "p5Dimensions": {
+          "H1": "pass",
+          "H2": "fail",
+          "H3": "pending"
+        },
+        "P5Evidence": {
+          "promptFileSha256": "053e2e76441374f27f8ccceb1a901b504db8e7d93b9898c4f94fb8fe959229e9",
+          "promptBodySha256": "a6fe1747ba95073d56b5837699abb217501224e4719f635a6ff9364fac88ecaa",
+          "H1": "pass",
+          "H2": "fail",
+          "H3": "pending",
+          "P5": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-final-numeric-parser.json"
+        },
+        "P6": "fail",
+        "effectiveP6": 11,
+        "P6Evidence": {
+          "promptBodySha256": "a6fe1747ba95073d56b5837699abb217501224e4719f635a6ff9364fac88ecaa",
+          "directory": "p6-final/feature-06",
+          "rejectedCalls": {
+            "item_5": "only repeated source and unsuccessful git lookup"
+          },
+          "returnedUniqueGross": 12,
+          "onlyStartedIds": [],
+          "effectiveIdsByTool": {
+            "command_execution": [
+              "item_2",
+              "item_3",
+              "item_4",
+              "item_8",
+              "item_10",
+              "item_13",
+              "item_15",
+              "item_17",
+              "item_19",
+              "item_21",
+              "item_24"
+            ]
+          },
+          "effectiveCount": 11,
+          "effectiveCalls": 11,
+          "objectiveCoverage": "pass",
+          "P6": "fail",
+          "reportFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/review-numeric-p6.json"
+        },
+        "effectiveP6Ids": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_8",
+          "item_10",
+          "item_13",
+          "item_15",
+          "item_17",
+          "item_19",
+          "item_21",
+          "item_24"
+        ],
+        "tracePhase": "completed",
+        "trace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-017/p6-final/feature-06/trace.jsonl",
+        "rawP6UpperBound": 12,
+        "qualification": "unqualified"
+      }
+    ]
+  },
+  "suiteStatus": "not_qualified",
+  "candidateCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "qualifiedCounts": {
+    "0-1代码生成": 0,
+    "Feature迭代": 0
+  },
+  "tasks": [],
+  "researchGoals": [],
+  "historicalTasks": [],
+  "history": {
+    "platform": 816,
+    "fullDetails": 83,
+    "txtRecords": 1202,
+    "reviewedPositiveAndNegativeSamples": 26,
+    "logs": [
+      "history-scan.json",
+      "capacity.md"
+    ]
+  },
+  "projectTopicBank": {
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "topicId": "adc-017-monotone-alignment-training",
+    "revision": 3,
+    "status": "baseline_ready",
+    "shaBefore": "282971eac9845f2b6d402920b88ca54cb87539cf741bee912d67fa828de9070c",
+    "shaAfter": "7e04622f034cd8336a794474d67544a6c5cc84e6e4e5efd7bf858323419d4918",
+    "projects": 12,
+    "events": 16,
+    "logs": [
+      "capacity.md",
+      "topic-bank.log"
+    ]
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "recordsBefore": 1202,
+    "recordsAfter": 1202,
+    "added": 0,
+    "shaBefore": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "shaAfter": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "status": "no_candidate_eligible"
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "report": "review-numeric-p6.md",
+  "tasks": {
+    "gen-01": {
+      "promptBodySha256": "dad9832c59bea357d471d0d35473ebccbfbf3eed7bde2d64a87574753a4c4fcd",
+      "directory": "p6/gen-01",
+      "rejectedCalls": {
+        "item_8": "unchanged source repeat and environment inspection"
+      },
+      "returnedUniqueGross": 16,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_6",
+          "item_15",
+          "item_19",
+          "item_21",
+          "item_24",
+          "item_27",
+          "item_30",
+          "item_33",
+          "item_37",
+          "item_42"
+        ],
+        "file_change": [
+          "item_13"
+        ]
+      },
+      "effectiveCount": 15,
+      "effectiveCalls": 15,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "feature-01": {
+      "promptBodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98",
+      "directory": "p6/feature-01",
+      "rejectedCalls": {
+        "item_6": "only rereads of unchanged files"
+      },
+      "returnedUniqueGross": 15,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_8",
+          "item_13",
+          "item_16",
+          "item_18",
+          "item_22",
+          "item_25",
+          "item_29",
+          "item_33",
+          "item_37",
+          "item_40"
+        ]
+      },
+      "effectiveCount": 14,
+      "effectiveCalls": 14,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "feature-02": {
+      "promptBodySha256": "685d9d061dd9f3612442e9c44f2e8636e321417107e12c5cd3750b84d2ca5853",
+      "directory": "p6/feature-02",
+      "rejectedCalls": {
+        "item_10": "unchanged source repeat and environment inspection",
+        "item_44": "typo importing a nonexistent module; no task output",
+        "item_53": "invalid patch syntax; no change or verification"
+      },
+      "returnedUniqueGross": 23,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_6",
+          "item_18",
+          "item_20",
+          "item_24",
+          "item_27",
+          "item_31",
+          "item_33",
+          "item_36",
+          "item_39",
+          "item_42",
+          "item_46",
+          "item_50",
+          "item_54",
+          "item_57"
+        ],
+        "file_change": [
+          "item_13",
+          "item_15"
+        ]
+      },
+      "effectiveCount": 20,
+      "effectiveCalls": 20,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "feature-04": {
+      "promptBodySha256": "050b0bd350929f0305873638bde30e3d5fa090b163447e59cb313b7f2b59afad",
+      "directory": "p6-final/feature-04",
+      "rejectedCalls": {},
+      "returnedUniqueGross": 16,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_7",
+          "item_9",
+          "item_12",
+          "item_16",
+          "item_20",
+          "item_22",
+          "item_24",
+          "item_27",
+          "item_31",
+          "item_34",
+          "item_38"
+        ],
+        "file_change": [
+          "item_14"
+        ]
+      },
+      "effectiveCount": 16,
+      "effectiveCalls": 16,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "gen-02": {
+      "promptBodySha256": "c373bfb8a8bdf474f30d829bc9abb112795de3d3249918a7c53939d448dcc8fd",
+      "directory": "p6-final/gen-02",
+      "rejectedCalls": {
+        "item_5": "only rereads of unchanged files",
+        "item_9": "only rereads of unchanged files"
+      },
+      "returnedUniqueGross": 14,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_6",
+          "item_13",
+          "item_15",
+          "item_18",
+          "item_21",
+          "item_23",
+          "item_26",
+          "item_29"
+        ],
+        "file_change": [
+          "item_11"
+        ]
+      },
+      "effectiveCount": 12,
+      "effectiveCalls": 12,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "feature-06": {
+      "promptBodySha256": "a6fe1747ba95073d56b5837699abb217501224e4719f635a6ff9364fac88ecaa",
+      "directory": "p6-final/feature-06",
+      "rejectedCalls": {
+        "item_5": "only repeated source and unsuccessful git lookup"
+      },
+      "returnedUniqueGross": 12,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_8",
+          "item_10",
+          "item_13",
+          "item_15",
+          "item_17",
+          "item_19",
+          "item_21",
+          "item_24"
+        ]
+      },
+      "effectiveCount": 11,
+      "effectiveCalls": 11,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    }
+  },
+  "runs": {
+    "p6/gen-01": {
+      "promptBodySha256": "dad9832c59bea357d471d0d35473ebccbfbf3eed7bde2d64a87574753a4c4fcd",
+      "directory": "p6/gen-01",
+      "rejectedCalls": {
+        "item_8": "unchanged source repeat and environment inspection"
+      },
+      "returnedUniqueGross": 16,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_6",
+          "item_15",
+          "item_19",
+          "item_21",
+          "item_24",
+          "item_27",
+          "item_30",
+          "item_33",
+          "item_37",
+          "item_42"
+        ],
+        "file_change": [
+          "item_13"
+        ]
+      },
+      "effectiveCount": 15,
+      "effectiveCalls": 15,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "p6/feature-01": {
+      "promptBodySha256": "bdf8439cd92854f55de3461bb0511df394635609ee1d9a6ead59597d7fa83b98",
+      "directory": "p6/feature-01",
+      "rejectedCalls": {
+        "item_6": "only rereads of unchanged files"
+      },
+      "returnedUniqueGross": 15,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_8",
+          "item_13",
+          "item_16",
+          "item_18",
+          "item_22",
+          "item_25",
+          "item_29",
+          "item_33",
+          "item_37",
+          "item_40"
+        ]
+      },
+      "effectiveCount": 14,
+      "effectiveCalls": 14,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "p6/feature-02": {
+      "promptBodySha256": "685d9d061dd9f3612442e9c44f2e8636e321417107e12c5cd3750b84d2ca5853",
+      "directory": "p6/feature-02",
+      "rejectedCalls": {
+        "item_10": "unchanged source repeat and environment inspection",
+        "item_44": "typo importing a nonexistent module; no task output",
+        "item_53": "invalid patch syntax; no change or verification"
+      },
+      "returnedUniqueGross": 23,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_6",
+          "item_18",
+          "item_20",
+          "item_24",
+          "item_27",
+          "item_31",
+          "item_33",
+          "item_36",
+          "item_39",
+          "item_42",
+          "item_46",
+          "item_50",
+          "item_54",
+          "item_57"
+        ],
+        "file_change": [
+          "item_13",
+          "item_15"
+        ]
+      },
+      "effectiveCount": 20,
+      "effectiveCalls": 20,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "p6/feature-04": {
+      "promptBodySha256": "74022236631807cf19bc73e1ed8927f93277d5ba93e2b1de699f22c5be3bb636",
+      "directory": "p6/feature-04",
+      "rejectedCalls": {
+        "item_6": "only repeat of unchanged earlier source and tests",
+        "item_11": "only repeat of unchanged source and tool lookup"
+      },
+      "returnedUniqueGross": 17,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_9",
+          "item_15",
+          "item_17",
+          "item_20",
+          "item_22",
+          "item_24",
+          "item_26",
+          "item_28",
+          "item_31",
+          "item_33"
+        ],
+        "file_change": [
+          "item_13"
+        ]
+      },
+      "effectiveCount": 15,
+      "effectiveCalls": 15,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "p6-final/feature-04": {
+      "promptBodySha256": "050b0bd350929f0305873638bde30e3d5fa090b163447e59cb313b7f2b59afad",
+      "directory": "p6-final/feature-04",
+      "rejectedCalls": {},
+      "returnedUniqueGross": 16,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_5",
+          "item_7",
+          "item_9",
+          "item_12",
+          "item_16",
+          "item_20",
+          "item_22",
+          "item_24",
+          "item_27",
+          "item_31",
+          "item_34",
+          "item_38"
+        ],
+        "file_change": [
+          "item_14"
+        ]
+      },
+      "effectiveCount": 16,
+      "effectiveCalls": 16,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "p6-final/gen-02": {
+      "promptBodySha256": "c373bfb8a8bdf474f30d829bc9abb112795de3d3249918a7c53939d448dcc8fd",
+      "directory": "p6-final/gen-02",
+      "rejectedCalls": {
+        "item_5": "only rereads of unchanged files",
+        "item_9": "only rereads of unchanged files"
+      },
+      "returnedUniqueGross": 14,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_6",
+          "item_13",
+          "item_15",
+          "item_18",
+          "item_21",
+          "item_23",
+          "item_26",
+          "item_29"
+        ],
+        "file_change": [
+          "item_11"
+        ]
+      },
+      "effectiveCount": 12,
+      "effectiveCalls": 12,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    },
+    "p6-final/feature-06": {
+      "promptBodySha256": "a6fe1747ba95073d56b5837699abb217501224e4719f635a6ff9364fac88ecaa",
+      "directory": "p6-final/feature-06",
+      "rejectedCalls": {
+        "item_5": "only repeated source and unsuccessful git lookup"
+      },
+      "returnedUniqueGross": 12,
+      "onlyStartedIds": [],
+      "effectiveIdsByTool": {
+        "command_execution": [
+          "item_2",
+          "item_3",
+          "item_4",
+          "item_8",
+          "item_10",
+          "item_13",
+          "item_15",
+          "item_17",
+          "item_19",
+          "item_21",
+          "item_24"
+        ]
+      },
+      "effectiveCount": 11,
+      "effectiveCalls": 11,
+      "objectiveCoverage": "pass",
+      "P6": "fail"
+    }
+  }
+}

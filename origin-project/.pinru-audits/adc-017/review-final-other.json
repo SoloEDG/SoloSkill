@@ -1,0 +1,92 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "independent": true,
+  "report": "review-final-other.md",
+  "subjects": {
+    "feature-03": {
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "verdict": "fail",
+      "reason": "Ordinary ancestry replay and source identity validation meet the budget with no extra correctness-changing tradeoff.",
+      "benchmark": {
+        "limit_mib": 52,
+        "applicability": "full author route benchmarks, final solver pending",
+        "lineage_mib": [
+          26.7,
+          26.98
+        ],
+        "pieces_mib": [
+          49.2,
+          49.48
+        ]
+      },
+      "promptBodySha256": "8f63d0526fa1e9f816a80f627346d041e242f646807803c4be0f97d9547b9283"
+    },
+    "gen-03": {
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass"
+        }
+      },
+      "verdict": "pass",
+      "reason": "Strict full-span half-open window clarified. Mask route screens continuation frames and eliminates entire inconsistent declarations. Intersection route uses equal collapsed lengths and a common scale for rare signed terms. Both strict-window reference timings fit the workload.",
+      "benchmark": {
+        "applicability": "timing pattern with strict windows and fixed equal-length candidates; arbitrary lengths and unreachable component cases reviewed separately",
+        "median_ms": [
+          52.463833,
+          44.483125
+        ],
+        "limit_ms": 250
+      },
+      "promptBodySha256": "43def0ed12f48258ce94dde9242f92c5ca5ab19f42f5c4256f14b5fac9c9649b"
+    },
+    "gen-05": {
+      "dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass"
+        }
+      },
+      "verdict": "pass",
+      "reason": "Cross-frame path covariance, finite response despite unrepresentable loss, and saturated tail precision each have independent counterexamples and complete alternate design evidence.",
+      "benchmark": {
+        "applicability": "full author native timing workload",
+        "median_ms": [
+          159.839708,
+          153.73375
+        ],
+        "limit_ms": 210
+      },
+      "promptBodySha256": "f98f62407a718be50895a5517b5e6da6e61969f3a191c656db5e78fbe5cb75f3"
+    }
+  }
+}

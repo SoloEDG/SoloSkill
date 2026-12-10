@@ -1,0 +1,36 @@
+{
+  "layout": [
+    384,
+    24,
+    48
+  ],
+  "split_widths": [
+    3,
+    5,
+    40
+  ],
+  "part_local_loss": 1.966824786500924,
+  "whole_loss": 11.258923793445271,
+  "one_generation_late_loss": 1589.5075409599467,
+  "correct_loss": 1427.6633106555485,
+  "distributed_normalizer": {
+    "median_ns": 91500,
+    "samples_ns": [
+      109083,
+      100750,
+      91500,
+      89709,
+      88125
+    ]
+  },
+  "flat_normalizer": {
+    "median_ns": 463750,
+    "samples_ns": [
+      467500,
+      464291,
+      463750,
+      463250,
+      463416
+    ]
+  }
+}

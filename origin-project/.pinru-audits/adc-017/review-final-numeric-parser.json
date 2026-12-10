@@ -1,0 +1,30 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "report": "review-final-numeric-parser.md",
+  "tasks": {
+    "gen-02": {
+      "promptFileSha256": "93ce1fba6d2ec45d13a32c43c54af75022937dcf2482e12954ce1335f7fb2cd8",
+      "promptBodySha256": "c373bfb8a8bdf474f30d829bc9abb112795de3d3249918a7c53939d448dcc8fd",
+      "H1": "fail",
+      "H2": "pass",
+      "H3": "fail",
+      "P5": "fail"
+    },
+    "feature-06": {
+      "promptFileSha256": "053e2e76441374f27f8ccceb1a901b504db8e7d93b9898c4f94fb8fe959229e9",
+      "promptBodySha256": "a6fe1747ba95073d56b5837699abb217501224e4719f635a6ff9364fac88ecaa",
+      "H1": "pass",
+      "H2": "fail",
+      "H3": "pending",
+      "P5": "fail"
+    },
+    "feature-04": {
+      "promptFileSha256": "c474928563e7f754ce5a95dfc638a88f7bbcb9a8238026dd7bf439949210c8ad",
+      "promptBodySha256": "050b0bd350929f0305873638bde30e3d5fa090b163447e59cb313b7f2b59afad",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail"
+    }
+  }
+}

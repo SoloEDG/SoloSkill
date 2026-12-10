@@ -1,0 +1,140 @@
+{
+  "independent": true,
+  "wave": "p6",
+  "tasks": {
+    "gen-04": {
+      "completed": true,
+      "exit": 0,
+      "promptBodySha256": "232ff49b013985598256f3ba9aed40c0ab7e0f4123d2de338468cc3c88343e95",
+      "returnedUnique": 10,
+      "pendingToolIds": [],
+      "modelMetadataFallback": true,
+      "returnedIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_6",
+        "item_11",
+        "item_14",
+        "item_18",
+        "item_21",
+        "item_24",
+        "item_28"
+      ],
+      "effectiveToolIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_6",
+        "item_11",
+        "item_14",
+        "item_18",
+        "item_21",
+        "item_24",
+        "item_28"
+      ],
+      "excludedTools": {},
+      "independentBenchMedianNs": 93556917,
+      "finiteComparisons": 2605,
+      "objectiveCompletion": "fail",
+      "knownUnmetObjective": "有限的可能事件输出 log null",
+      "verdict": "fail",
+      "validCalls": 10,
+      "countsByTool": {
+        "command_execution": 10
+      }
+    },
+    "gen-06": {
+      "completed": true,
+      "exit": 0,
+      "promptBodySha256": "3163fc2b925708b32f0ddc52d593f583906e3d128bbcc3c5a0b1dbece4e5cc6f",
+      "returnedUnique": 11,
+      "pendingToolIds": [],
+      "modelMetadataFallback": true,
+      "returnedIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_7",
+        "item_9",
+        "item_13",
+        "item_16",
+        "item_20",
+        "item_25",
+        "item_28"
+      ],
+      "effectiveToolIds": [
+        "item_3",
+        "item_5",
+        "item_7",
+        "item_13",
+        "item_16",
+        "item_20",
+        "item_25",
+        "item_28"
+      ],
+      "excludedTools": {
+        "item_2": "环境发现、文件配置及技能",
+        "item_4": "重复上一调用的同版 ctc 和 kernel 源码",
+        "item_9": "重复已读同版 data 片段和配置，只有技能文档新增"
+      },
+      "independentBenchMedianNs": 76669708,
+      "finiteComparisons": 3020,
+      "objectiveCompletion": "fail",
+      "knownUnmetObjective": "绝对 log 误差 0.4054651081081644",
+      "verdict": "fail",
+      "validCalls": 8,
+      "countsByTool": {
+        "command_execution": 8
+      }
+    },
+    "feature-05": {
+      "completed": true,
+      "exit": 0,
+      "promptBodySha256": "1eaf204c6c128afd397ec4e4f9ea6bf2103f580f07366c5b14b6f6302e01df35",
+      "returnedUnique": 12,
+      "pendingToolIds": [],
+      "modelMetadataFallback": true,
+      "returnedIds": [
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_8",
+        "item_13",
+        "item_16",
+        "item_21",
+        "item_25",
+        "item_30",
+        "item_33"
+      ],
+      "effectiveToolIds": [
+        "item_3",
+        "item_4",
+        "item_6",
+        "item_8",
+        "item_13",
+        "item_16",
+        "item_21",
+        "item_25",
+        "item_30",
+        "item_33"
+      ],
+      "excludedTools": {
+        "item_2": "环境发现、文件配置及技能",
+        "item_5": "重复已读同版源码，其余工具版本检查"
+      },
+      "independentBenchMedianNs": 294867583,
+      "finiteComparisons": 633,
+      "objectiveCompletion": "fail",
+      "knownUnmetObjective": "绝对 log 误差 0.6931471805599453",
+      "verdict": "fail",
+      "validCalls": 10,
+      "countsByTool": {
+        "command_execution": 10
+      }
+    }
+  }
+}

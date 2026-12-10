@@ -1,0 +1,2 @@
+{"accepted": 2272, "ambiguous": 352, "contradictory": 376, "sparse_span": 1000000000000000000000000}
+{"full_training_equal": true, "windows": 76, "peak_rss_bytes": [16416768, 16416768, 16400384], "chunk_sizes": [1, 4, 17, 4096], "input_bytes": 4673}

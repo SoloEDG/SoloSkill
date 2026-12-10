@@ -1,0 +1,18 @@
+start gen-05
+start gen-03
+start feature-03
+start gen-04
+start gen-06
+start gen-02
+finish gen-02 0
+start feature-04
+finish gen-05 0
+start feature-05
+finish feature-03 0
+start feature-06
+finish gen-03 0
+finish gen-06 0
+finish gen-04 0
+finish feature-06 0
+finish feature-04 0
+finish feature-05 0

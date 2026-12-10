@@ -1,0 +1,117 @@
+{
+  "txt": {
+    "total": 1202,
+    "hits": [
+      [
+        "396",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "668",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "694",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "714",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "722",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "723",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "725",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "832",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "836",
+        [
+          "曲率"
+        ]
+      ],
+      [
+        "1026",
+        [
+          "曲率"
+        ]
+      ]
+    ]
+  },
+  "live_excerpt": {
+    "total": 816,
+    "hits": [
+      [
+        49593,
+        [
+          "曲率"
+        ]
+      ],
+      [
+        42856,
+        [
+          "曲率"
+        ]
+      ],
+      [
+        7504,
+        [
+          "曲率"
+        ]
+      ]
+    ]
+  },
+  "live_detail": {
+    "total": 83,
+    "hits": []
+  },
+  "samples": {
+    "total": 26,
+    "hits": []
+  },
+  "adc016": {
+    "total": 10,
+    "hits": []
+  },
+  "sourceHashes": {
+    "prompt_excerpt.txt": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "platform-live.json": "e7015feda2fdd3098d146162c98c36243fb01c7b67238947a5c98420151b707d",
+    "reviewed-prompts.txt": "3a96a9c4c21f7ee452ecc01120fafb6e3fa1c78aed3cd6dd2f5803ec65186f3c",
+    "feature-01.txt": "0d937cf0b710a5e620d151edd0cf742f54f558a039d439ce18109c99c7e71d21",
+    "feature-03.txt": "d2a5e2323250e53c0e351215b048b537bb87e5a8eb73750277cee950c07ee38e",
+    "feature-04.txt": "8131918f11abe5da79d669251a5f677e66bd82e8e36d3fb18d032d6590d82e9a",
+    "feature-05.txt": "a1637d875a8f06b9cbeda1d3aaaab5cfa409453fa22c8a7cbfea2e37850c06e2",
+    "feature-06.txt": "494fa49a9c3833e19bb464a887061bf36e8101b30322fd66d0f2f05630be4947",
+    "gen-01.txt": "6fef51557e43a9398d92a66d0809c774e85b72539c5a1ffe1cafc23851bbc2bd",
+    "gen-03.txt": "4f29f4e2ee2d0ff24728d010fac74e41fe6998d049b41056238c6b235d663233",
+    "gen-04.txt": "2d355c04519ee8cd06806b8602722a30456e64f1cf4d7c8e73991c45770be0a3",
+    "gen-05.txt": "4d617389f073828c6ffee95314fe5f9617e2d1f14091aafebea823222573cec4",
+    "gen-06.txt": "4b72504c23c05327d69fcf5449c47b1c7d46bb9531fbb271e3df5bbd4903761c"
+  }
+}

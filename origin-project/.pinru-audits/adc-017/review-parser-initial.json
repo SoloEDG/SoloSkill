@@ -1,0 +1,24 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "report": "review-parser-initial.md",
+  "tasks": {
+    "gen-02": {
+      "promptFileSha256": "b7f389b98033f93ee9d6673d35a0ec571b95c78266d62718b3971efa6e330627",
+      "promptBodySha256": "56a4872511abc1ba03bccb9884e050fe2d7d968a9d9ce8aa2cbbaa93e7e5350c",
+      "P5": "fail",
+      "H1": {"level": "不足困难", "verdict": "fail"},
+      "H2": {"level": "困难", "verdict": "pass"},
+      "H3": {"level": "不足困难", "verdict": "fail"},
+      "P6": "pending"
+    },
+    "feature-06": {
+      "promptFileSha256": "b1ad88658dc5c4eb6752d2d2243a9e1fbad8ed3b1b58b7bda659cd9664f6ad34",
+      "promptBodySha256": "4d1ad50bf48434ac7cfaf4d5ebaf21532838fad06fafecfb70a3213e0aa505ed",
+      "P5": "fail",
+      "H1": {"level": "困难", "verdict": "pass"},
+      "H2": {"level": "不足困难", "verdict": "fail"},
+      "H3": {"level": "待验证", "verdict": "pending"},
+      "P6": "pending"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+2026-12-10T03:29:30.187290Z ERROR codex_skills_extension::host_service: failed to install system skills: io error while create system skills subdir: Invalid argument (os error 22)
+2026-12-10T03:29:30.265081Z  WARN codex_models_manager::model_info: Unknown model gpt-6.2-sol is used. This will use fallback model metadata.
+2026-12-10T03:29:30.470666Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/Users/cool/.codex/shell_snapshots/01a25dfc-67a2-7bb1-8338-33fb5eb773aa.1796873152492439000.sh": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-12-10T03:29:30.512369Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at "/Users/cool/.codex/shell_snapshots/01a25dfc-67a2-74d3-b978-4722a9522a5e.1796873152492439000.sh": Os { code: 2, kind: NotFound, message: "No such file or directory" }
+2026-12-10T03:29:30.523018Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.542269Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.563521Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.587550Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.605648Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.626415Z  WARN codex_models_manager::model_info: Unknown model gpt-6.2-sol is used. This will use fallback model metadata.
+2026-12-10T03:29:30.635884Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.664994Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.694014Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.716527Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.725001Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.737997Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.750008Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.759113Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:29:30.766964Z  WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back
+2026-12-10T03:36:24.814920Z  WARN codex_core::shell_snapshot: Failed to delete shell snapshot at AbsolutePathBuf("/Users/cool/.codex/shell_snapshots/01a25dff-ba9c-7d00-9011-31cd0f9c09b9.1796873370350901000.sh"): Os { code: 2, kind: NotFound, message: "No such file or directory" }

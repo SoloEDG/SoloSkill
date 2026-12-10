@@ -1,0 +1,25 @@
+python3 benchmark.py --pairs
+{
+  "pairs": {
+    "seed": 713,
+    "samples": 24,
+    "frames": [
+      224,
+      256
+    ],
+    "targets": 18,
+    "vocab": 5,
+    "queries_per_sample": 8,
+    "budget_ns": 2600000000,
+    "median_ns": 76669708,
+    "times_ns": [
+      76669708,
+      76526625,
+      79495792,
+      78793042,
+      78688333,
+      75618833,
+      74866167
+    ]
+  }
+}

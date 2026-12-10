@@ -1,0 +1,24 @@
+{
+  "baselineSha256": "fde375f739e90ecb001f1b17b76b73d0def253c70499dc8aac31f1e9ee10c7bb",
+  "report": "review-parser-p6.md",
+  "tasks": {
+    "gen-02": {
+      "promptBodySha256": "56a4872511abc1ba03bccb9884e050fe2d7d968a9d9ce8aa2cbbaa93e7e5350c",
+      "grossReturnedUnique": 12,
+      "effective": {"command_execution": ["item_2", "item_3", "item_7", "item_10", "item_12", "item_14", "item_18", "item_21", "item_22", "item_25"]},
+      "excluded": {"item_4": "duplicate reads plus environment setup", "item_5": "unchanged source reread"},
+      "independentObjectives": "pass with existing atomic batch behavior on malformed tail",
+      "effectiveCount": 10,
+      "P6": "fail"
+    },
+    "feature-06": {
+      "promptBodySha256": "4d1ad50bf48434ac7cfaf4d5ebaf21532838fad06fafecfb70a3213e0aa505ed",
+      "grossReturnedUnique": 10,
+      "effective": {"command_execution": ["item_2", "item_3", "item_4", "item_5", "item_12", "item_14", "item_18", "item_21", "item_24", "item_27"]},
+      "excluded": {},
+      "independentObjectives": "pass",
+      "effectiveCount": 10,
+      "P6": "fail"
+    }
+  }
+}
