@@ -1,0 +1,33 @@
+python3 -m compileall -q dptrain tests
+python3 -m unittest discover -s tests -v
+test_accountant_uses_default_q (test_engine.TestAccounting) ... ok
+test_epsilon_increases_with_steps (test_engine.TestAccounting) ... ok
+test_float_matches_decimal (test_engine.TestAccounting) ... ok
+test_gaussian_full_batch_limit (test_engine.TestAccounting) ... ok
+test_clip_and_chunk_mean (test_engine.TestAccumulation) ... ok
+test_mean_of_chunk_means_weights_unequal_chunks_differently (test_engine.TestAccumulation) ... ok
+test_rejects_unknown_version (test_engine.TestCheckpoint) ... ok
+test_roundtrip (test_engine.TestCheckpoint) ... ok
+test_equal_worker_partition_matches_single (test_engine.TestEngine) ... ok
+test_injected_failure_raises (test_engine.TestEngine) ... ok
+test_net_norm_sq (test_engine.TestEngine) ... ok
+test_shard_matches_replica (test_engine.TestEngine) ... ok
+test_shard_mode_runs (test_engine.TestEngine) ... ok
+test_single_worker_training_reduces_loss (test_engine.TestEngine) ... ok
+test_analytic_matches_finite_difference (test_engine.TestGradients) ... ok
+test_clip_factors (test_engine.TestGradients) ... ok
+test_dense_clipped_mean_matches_manual (test_engine.TestGradients) ... ok
+test_merge_replica_means (test_engine.TestMerge) ... ok
+test_merge_sum (test_engine.TestMerge) ... ok
+test_keyed_noise_is_reproducible (test_engine.TestNoise) ... ok
+test_release_std (test_engine.TestNoise) ... ok
+test_slice_matches_full_vector (test_engine.TestNoise) ... ok
+test_sgd_momentum (test_engine.TestOptimizer) ... ok
+test_epoch_covers_every_record_once (test_engine.TestPlan) ... ok
+test_shard_partition_is_disjoint (test_engine.TestPlan) ... ok
+test_short_last_batch (test_engine.TestPlan) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.609s
+
+OK

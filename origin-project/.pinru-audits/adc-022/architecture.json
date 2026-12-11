@@ -1,0 +1,120 @@
+{
+  "project": "adc-022",
+  "snapshotSha256": "211345615feb29af6d83e62ee593cb175b954eceb12efcedcb1bbc24e857478f",
+  "modules": [
+    {
+      "id": "plan",
+      "path": "dptrain/plan.py",
+      "responsibility": "logical-step sample set, inclusion probability and stable sample identity",
+      "public": ["FixedBatchSampler.plan", "FixedBatchSampler.state", "FixedBatchSampler.load_state", "PlanHistory"],
+      "stateOwner": "sampler cursor, epoch, local step, permutation RNG",
+      "inputs": ["dataset size", "batch size", "seed"],
+      "outputs": ["StepPlan with SampleRef(step, epoch, local_step, record, slot)"],
+      "consumers": ["engine._replica_payloads", "engine._shard_payload", "account.charge"],
+      "invariants": ["one record at most once per step", "a full epoch covers each record exactly once", "slot order is stable"],
+      "evidence": ["tests.test_engine.TestPlan", "logs/demo.log step batches"]
+    },
+    {
+      "id": "grads",
+      "path": "dptrain/grads.py",
+      "responsibility": "fixed parameter layout and per-sample gradient of the multinomial logistic model",
+      "public": ["init_params", "flatten/unflatten", "loss_and_grad_single", "per_sample_grads", "batch_loss"],
+      "stateOwner": "immutable parameter snapshot",
+      "inputs": ["flat params", "records"],
+      "outputs": ["per-sample flat gradient matrix, per-sample loss"],
+      "consumers": ["engine._replica_worker", "engine._shard_worker", "reference.dense_clipped_mean"],
+      "invariants": ["analytic gradient equals central differences to 1e-7", "layout order is weight-major then bias"],
+      "evidence": ["tests.test_engine.TestGradients", "benchmarks/baseline.py grad_loop_ms"]
+    },
+    {
+      "id": "norms",
+      "path": "dptrain/norms.py",
+      "responsibility": "cross-parameter per-sample norm and clipping factor, including shard partial norms",
+      "public": ["norm_sq", "clip_factor", "clip_factors", "shard_norm_sq_partials", "combine_shard_norms_sq"],
+      "stateOwner": "none",
+      "inputs": ["per-sample gradient", "clip C"],
+      "outputs": ["norm", "clip factor in (0,1]"],
+      "consumers": ["clip.clipped_sum", "engine._step_shard"],
+      "invariants": ["factor = min(1, C/||g||)", "zero gradient gets factor 1", "global squared norm is the sum of shard squared norms"],
+      "evidence": ["tests.test_engine.TestGradients.test_clip_factors", "tests.test_engine.TestEngine.test_shard_matches_replica"]
+    },
+    {
+      "id": "clip",
+      "path": "dptrain/clip.py",
+      "responsibility": "clip samples and accumulate a logical-step contribution across physical chunks",
+      "public": ["chunk_bounds", "clipped_sum", "mean_of_chunk_means", "mean_of_sum", "clip_and_chunk_mean"],
+      "stateOwner": "logical-step scratch contribution only",
+      "inputs": ["per-sample gradients", "factors", "chunk size"],
+      "outputs": ["logical-step contribution and sample count"],
+      "consumers": ["engine._replica_worker", "engine._shard_worker", "engine._commit"],
+      "invariants": ["sum of clipped gradients is additive", "sample weight is determined by the logical step, not the physical chunk"],
+      "evidence": ["tests.test_engine.TestAccumulation", "probes/gaps.py chunks 3/7 divergence"]
+    },
+    {
+      "id": "noise",
+      "path": "dptrain/noise.py",
+      "responsibility": "addressable Gaussian noise and its release scale",
+      "public": ["generator", "noise_vector", "noise_for_range", "released_noise_std", "sum_noise_std"],
+      "stateOwner": "none: value is a pure function of (seed, key, parameter index)",
+      "inputs": ["seed", "key", "size", "slice"],
+      "outputs": ["standard normal vector or slice"],
+      "consumers": ["engine._commit", "engine._shard_worker"],
+      "invariants": ["same (seed,key,index) gives the same value under any shard layout", "a slice equals the corresponding slice of the full vector"],
+      "evidence": ["tests.test_engine.TestNoise", "probes/gaps2.py noise repeat and empirical std"]
+    },
+    {
+      "id": "merge",
+      "path": "dptrain/merge.py",
+      "responsibility": "combine immutable worker contributions for one logical step",
+      "public": ["merge_sum", "merge_replica_means", "merge_replica_sum"],
+      "stateOwner": "none; step version travels in Contribution",
+      "inputs": ["list of Contribution"],
+      "outputs": ["merged vector"],
+      "consumers": ["engine._step_replica", "engine._step_shard"],
+      "invariants": ["all contributions of a step are disjoint", "merge order must not change the result beyond the stated tolerance"],
+      "evidence": ["tests.test_engine.TestMerge", "probes/gaps.py workers 2/3/4"]
+    },
+    {
+      "id": "commit",
+      "path": "dptrain/commit.py",
+      "responsibility": "SGD momentum and parameter update",
+      "public": ["SGD.apply", "SGD.snapshot", "SGD.restore", "SGDState"],
+      "stateOwner": "live params, momentum, step, version",
+      "inputs": ["merged noisy update"],
+      "outputs": ["new params, momentum, step"],
+      "consumers": ["engine._commit", "engine.save"],
+      "invariants": ["momentum recurrence is exact", "step increments once per logical commit"],
+      "evidence": ["tests.test_engine.TestOptimizer", "probes/gaps2.py failure atomicity"]
+    },
+    {
+      "id": "account",
+      "path": "dptrain/account.py",
+      "responsibility": "RDP accounting for the Poisson-sampled Gaussian mechanism and epsilon report",
+      "public": ["rdp_single", "rdp_vector", "epsilon_from_rdp", "epsilon_fixed", "Accountant"],
+      "stateOwner": "attempted counter, default q, sigma, delta, orders",
+      "inputs": ["q", "sigma", "steps", "delta"],
+      "outputs": ["epsilon", "per-order RDP"],
+      "consumers": ["engine._commit", "engine.report", "engine.save"],
+      "invariants": ["q=1 reduces to alpha/(2 sigma^2)", "float and Decimal oracles agree to 1e-9", "epsilon is monotone in steps"],
+      "evidence": ["tests.test_engine.TestAccounting", "logs/bench.log rdp_1000_steps_ms"]
+    },
+    {
+      "id": "state",
+      "path": "dptrain/state.py",
+      "responsibility": "checkpoint persistence",
+      "public": ["save", "load"],
+      "stateOwner": "format version, params, step, spent epsilon",
+      "inputs": ["params", "step", "spent epsilon"],
+      "outputs": ["versioned npz checkpoint"],
+      "consumers": ["engine.save", "engine.load", "cli.audit"],
+      "invariants": ["atomic replace on save", "unknown version rejected"],
+      "evidence": ["tests.test_engine.TestCheckpoint", "logs/demo.log audit"]
+    }
+  ],
+  "dependencyEdges": [
+    "plan -> grads", "grads -> norms", "norms -> clip", "clip -> merge",
+    "merge -> noise", "noise -> commit", "commit -> account", "commit -> state",
+    "plan -> state", "account -> state"
+  ],
+  "highCohesionReview": "Each module owns one data/control responsibility and exposes pure functions or one stateful owner; no module mutates another module's private state. The engine is the only orchestrator. CLI and tests are callers, not modules."
+}

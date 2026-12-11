@@ -1,0 +1,5 @@
+epoch0 local_step 0 epoch1 local_step 0 noise equal: True
+empirical noise std 0.088582 expected_sum 0.100000 expected_mean 0.001563
+workers3 maxdiff 9.024e-04
+resume step 5 next update diff vs uninterrupted step4 4.190e-01
+after failure attempted 1 eps 0.0000 -> 107.3540 params changed True

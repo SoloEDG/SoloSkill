@@ -1,0 +1,143 @@
+{
+  "root": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-022",
+  "snapshotSha256": "211345615feb29af6d83e62ee593cb175b954eceb12efcedcb1bbc24e857478f",
+  "fileCount": 27,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 40,
+      "sha256": "69b9123d56b7ad9e16f2e0ba73612d08bb51c84975cb2b6816e0e6723a5afe09"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1077,
+      "sha256": "149fd08bbcec7b0b0b43b4ad2c6a28e29bb0222bf33ddb81c051da76a2090316"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 488,
+      "sha256": "05498f117926fbe4db62185f83d80475b94cc49a74a7691ffada0b280e23599a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2633,
+      "sha256": "19a44aa14239096ec3996a12e5b4af4ccdc74ddee06e00a86b001d3ab43832e5"
+    },
+    {
+      "path": "benchmarks/baseline.py",
+      "bytes": 2840,
+      "sha256": "76a440ec15e90274e84e685d7e7311225d781032f85e6c8ac6296d540795d8ef"
+    },
+    {
+      "path": "dptrain/__init__.py",
+      "bytes": 467,
+      "sha256": "c6d8e5253797094ca192299016c7c180b2a9e6a45b0e0f12a4c4c57e11a70294"
+    },
+    {
+      "path": "dptrain/__main__.py",
+      "bytes": 79,
+      "sha256": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7"
+    },
+    {
+      "path": "dptrain/account.py",
+      "bytes": 3745,
+      "sha256": "80c9f600a3f4d582a3bc9a2cedab1cd6f124adf139cd6bba0e0145c75f679a79"
+    },
+    {
+      "path": "dptrain/cli.py",
+      "bytes": 5839,
+      "sha256": "9a60add2ca7bf57b7d90f67a5502daf3362724c526159a2ad30108ff5c1cabcc"
+    },
+    {
+      "path": "dptrain/clip.py",
+      "bytes": 2326,
+      "sha256": "38e4e35ac4e3cf8137c6c1a1884c16fdfdee8b5aa90347a02d2663f0a963c9e6"
+    },
+    {
+      "path": "dptrain/commit.py",
+      "bytes": 1721,
+      "sha256": "822bcff0e5691856d6c016171872b3e8a6157347c06ec12d988f8082cb0fbd7b"
+    },
+    {
+      "path": "dptrain/data.py",
+      "bytes": 2133,
+      "sha256": "6e04eda4faaffafb9f865eddeebe014e2335a76e6fd930be38130252242362af"
+    },
+    {
+      "path": "dptrain/engine.py",
+      "bytes": 12907,
+      "sha256": "a11902652d002fb962cc3f406bb1ea065156059c700e40345759d62b810d24e0"
+    },
+    {
+      "path": "dptrain/grads.py",
+      "bytes": 3480,
+      "sha256": "cb805aff47cb9ad776a24afc023717f9aadac95c8bdf7034ba878bba35e661a0"
+    },
+    {
+      "path": "dptrain/merge.py",
+      "bytes": 1310,
+      "sha256": "d211095c404fe81286e3156d21a6ca154f2938309cc0457b2d3e80bf92878d6c"
+    },
+    {
+      "path": "dptrain/noise.py",
+      "bytes": 1287,
+      "sha256": "8967357e4d02a9f62cf72b33efd1adba14e7291fd21ce463406d6eb6e55ad156"
+    },
+    {
+      "path": "dptrain/norms.py",
+      "bytes": 1343,
+      "sha256": "2acc61ab93fbd9ac014f7e08e53a49b921533c99527a20c58014bde271c2fa2c"
+    },
+    {
+      "path": "dptrain/numpy_compat.py",
+      "bytes": 201,
+      "sha256": "677b8d44863abd573889b3a1054f56255c423cf4e41141cd449660628198ebb2"
+    },
+    {
+      "path": "dptrain/plan.py",
+      "bytes": 3367,
+      "sha256": "4d2107551e322c8284c8c4254b7075c9947b420a13d058bf3c40aeefc46595ce"
+    },
+    {
+      "path": "dptrain/reference.py",
+      "bytes": 4369,
+      "sha256": "d7849b9f1c8af69465d0255ccd68bec9b336261ac4e463696c24a9843c00c065"
+    },
+    {
+      "path": "dptrain/state.py",
+      "bytes": 1572,
+      "sha256": "82c8fd6b5e0ca025bc4aa2eaac5b70fee353f9d3d5da07530bbc0ec4dd30872b"
+    },
+    {
+      "path": "dptrain/types.py",
+      "bytes": 2463,
+      "sha256": "b3e129636a6b535b8eb68592a40241f79e2febe283a8bc8568c6ffa531c8464c"
+    },
+    {
+      "path": "legacy/README.md",
+      "bytes": 360,
+      "sha256": "43b5527a9b436f3e98de43b52ec14e1014e40726736be331fcb400624ccdbaa6"
+    },
+    {
+      "path": "legacy/run-a-v1.json",
+      "bytes": 192,
+      "sha256": "cb965a89f692a013dc0d915c4f362eee030659060742c66d6385687acd679c03"
+    },
+    {
+      "path": "legacy/run-a-v1.npz",
+      "bytes": 1990,
+      "sha256": "17d2862f6939c75c915f9458a729c8b73a7fbd4f766e4f303ddfb1a2086c348b"
+    },
+    {
+      "path": "legacy/truncated-v1.npz",
+      "bytes": 995,
+      "sha256": "b11fc18186f5df85aa926b53b09c85a779039cee8ae9d704e3e186832bf4df01"
+    },
+    {
+      "path": "tests/test_engine.py",
+      "bytes": 8600,
+      "sha256": "219629a3cbfc00696884daea4a698b6fc877cd2de60c67426af53140d6159c4c"
+    }
+  ],
+  "promptSha256": "1d17492f0f697182705b74156fd3315e446b07634380dec73d400aab9cd70ad0"
+}

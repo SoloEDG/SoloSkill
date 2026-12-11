@@ -1,0 +1,8 @@
+F1 marginal 0.1000 pair 0.00900 independent 0.01000
+F1 epoch sizes [16, 16, 16, 16, 16, 16, 7]
+F2 Params fields ['w', 'b']
+F4 eps after q=.2 and q=.02: 3.0447737991466717 fixed q=.1: 3.0447737991466717
+F5 duplicate merge [2.0, 4.0]
+F6 has calibrate: False
+F7 attempted after 4 steps 4
+M1 legacy step 12 spent 2.5 engine eps after load 0.0

@@ -1,0 +1,12 @@
+python3 -m dptrain train --steps 8 --batch 64 --workers 1 --chunks 0 \
+		--sigma 0.1 --clip 1.0 --lr 0.5 --seed 7 --save /tmp/adc022-demo.npz
+{"batch": 64, "epsilon": 107.35404238161054, "grad_norm": 0.22400289817131178, "loss": 2.786942809921703, "params_norm": 0.21373319118851464, "step": 0}
+{"batch": 64, "epsilon": 203.19515929825087, "grad_norm": 0.2125845860712599, "loss": 2.736018415697481, "params_norm": 0.6745758232090355, "step": 1}
+{"batch": 64, "epsilon": 299.0362762148912, "grad_norm": 0.1949812430953627, "loss": 2.7105407688570207, "params_norm": 0.9059742840487796, "step": 2}
+{"batch": 64, "epsilon": 394.8773931315315, "grad_norm": 0.2082063323130704, "loss": 2.665831850369287, "params_norm": 1.1666279621337239, "step": 3}
+{"batch": 64, "epsilon": 490.7185100481718, "grad_norm": 0.22531596670516427, "loss": 2.677003252387233, "params_norm": 1.3440168243756352, "step": 4}
+{"batch": 64, "epsilon": 586.5596269648121, "grad_norm": 0.19845756547487342, "loss": 2.5976610250334806, "params_norm": 1.477458193621694, "step": 5}
+{"batch": 64, "epsilon": 682.4007438814524, "grad_norm": 0.22092403245132622, "loss": 2.5437206663168292, "params_norm": 1.554909514169449, "step": 6}
+{"batch": 64, "epsilon": 778.2418607980927, "grad_norm": 0.1970010969149161, "loss": 2.4879115646648753, "params_norm": 1.673034088181528, "step": 7}
+python3 -m dptrain audit --checkpoint /tmp/adc022-demo.npz
+{"checkpoint": "/tmp/adc022-demo.npz", "delta": 1e-05, "params_norm": 1.673034088181528, "spent_epsilon": 778.2418607980927, "step": 8, "version": 1}

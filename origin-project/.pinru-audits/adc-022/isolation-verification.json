@@ -1,0 +1,51 @@
+{
+  "snapshotSha256": "211345615feb29af6d83e62ee593cb175b954eceb12efcedcb1bbc24e857478f",
+  "copies": {
+    "/tmp/adc022-p1": {
+      "files": 30,
+      "changed": [
+        "Makefile",
+        "README.md",
+        "VALIDATION.md",
+        "benchmarks/invariance.py",
+        "dptrain/clip.py",
+        "dptrain/engine.py",
+        "dptrain/merge.py",
+        "tests/test_invariance.py"
+      ],
+      "task": "同一个逻辑步换用不同的物理切分后会得到不同更新：批大小不能被切分大小整除时，最后"
+    },
+    "/tmp/adc022-p2": {
+      "files": 29,
+      "changed": [
+        "Makefile",
+        "README.md",
+        "benchmarks/sampler.py",
+        "dptrain/account.py",
+        "dptrain/cli.py",
+        "dptrain/engine.py",
+        "dptrain/plan.py",
+        "dptrain/reference.py",
+        "dptrain/state.py",
+        "dptrain/types.py",
+        "tests/test_sampling.py"
+      ],
+      "task": "当前每一轮都把记录打乱后切成固定大小的批，步内包含概率只是批大小除以总数，而且每"
+    },
+    "/tmp/adc022-p3": {
+      "files": 27,
+      "changed": [],
+      "task": "检查点只保存参数和已完成步数。一次 4 个参数分片的运行中断后，若用 3 个分片"
+    },
+    "/tmp/adc022-p4": {
+      "files": 27,
+      "changed": [],
+      "task": "训练失败时状态可能部分前进：参数更新已经生效，随后账本或下游确认报错，进程退出；"
+    },
+    "/tmp/adc022-p5": {
+      "files": 27,
+      "changed": [],
+      "task": "当前所有权重和偏置共用一个裁剪范数，业务要求权重矩阵与偏置列各自设上限（例如 1"
+    }
+  }
+}

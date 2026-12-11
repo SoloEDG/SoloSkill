@@ -1,0 +1,21 @@
+{
+  "ckpt_load_ms": 0.12324999999999142,
+  "ckpt_save_ms": 0.30608399999998426,
+  "env": {
+    "numpy": "2.0.2",
+    "platform": "darwin",
+    "python": "3.9.6"
+  },
+  "grad_loop_ms": 2.586040999999997,
+  "grad_peak_mb": 8.927112,
+  "load": {
+    "batch": 128,
+    "classes": 256,
+    "dim": 32,
+    "n": 2048,
+    "seed": 12
+  },
+  "rdp_1000_steps_ms": 1.1587079999999945,
+  "step3_ms": 14.205708999999983,
+  "step_peak_mb": 17.708506
+}

@@ -1,0 +1,5 @@
+replica 1 0.8 ms/step
+replica 2 78.3 ms/step
+replica 4 86.6 ms/step
+shard 2 172.0 ms/step
+shard 4 177.4 ms/step

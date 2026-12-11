@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-022",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+    "stack": "Python 3.9.6 + NumPy 2.0.2, unittest, multiprocessing spawn, macOS ARM64",
+    "snapshotSha256": "211345615feb29af6d83e62ee593cb175b954eceb12efcedcb1bbc24e857478f",
+    "baselineRevision": "v2-building",
+    "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-022/capacity.md"
+  },
+  "architecture": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-022/architecture.json",
+  "isolation": {
+    "solverCopies": [
+      "/tmp/adc022-p1",
+      "/tmp/adc022-p2",
+      "/tmp/adc022-p3",
+      "/tmp/adc022-p4",
+      "/tmp/adc022-p5"
+    ],
+    "outsidePathAccess": "pilot transcripts scanned for /Users/cool, .agents, .pinru-audits: 0 hits at 2026-12-11T17:40+08:00",
+    "note": "pilot copies contain only the 27 frozen source files + TASK.md; no audits, solutions or other task texts"
+  },
+  "checks": [
+    {
+      "id": "compile-unittest",
+      "command": "make check",
+      "status": "pass",
+      "log": "logs/check.log",
+      "observed": "26 tests OK"
+    },
+    {
+      "id": "demo",
+      "command": "make demo",
+      "status": "pass",
+      "log": "logs/demo.log",
+      "observed": "8 steps, checkpoint audit step=8 epsilon=778.24"
+    },
+    {
+      "id": "benchmark",
+      "command": "make bench",
+      "status": "pass",
+      "log": "logs/bench.log",
+      "observed": "step3_ms=14.21, grad_loop_ms=2.59, rdp_1000_steps_ms=1.16, ckpt 0.31/0.12 ms"
+    },
+    {
+      "id": "gap-probes",
+      "command": "python3 probes/gaps.py; probes/gaps2.py; probes/feature_gaps.py",
+      "status": "pass",
+      "log": "logs/gaps.log, logs/gaps2.log, logs/feature-gaps.log",
+      "observed": "chunk/worker/epoch/scale/resume/failure gaps reproduced; missing features absent"
+    },
+    {
+      "id": "process-engine",
+      "command": "python3 -m dptrain train-ipc ...; python3 probes/process_gaps.py",
+      "status": "pass",
+      "log": "logs/process-gaps.log",
+      "observed": "2 real workers, kill-retry diff 0.0, checkpoint reshard 4->3 diff 5.32 (momentum restore gap by design); 29 tests OK"
+    }
+  ],
+  "requestedCounts": {
+    "功能开发": 8,
+    "Bugfix": 2,
+    "问题排查与诊断": 1,
+    "依赖升级与迁移": 1
+  },
+  "qualifiedCounts": {
+    "功能开发": 0,
+    "Bugfix": 0,
+    "问题排查与诊断": 0,
+    "依赖升级与迁移": 0
+  },
+  "researchGoals": [],
+  "formattedPrompt": {
+    "status": "withdrawn_baseline_rebuilt",
+    "note": "v1 12 题已移历史；v2 题面待写"
+  },
+  "tasks": [],
+  "historicalTasks": [
+    {
+      "id": "withdrawn-logical-step-weighting",
+      "reason": "全库语义复核判定与历史 #1086/#1083 同目标（逐样本按实际样本数归一、批次不可整除的单/多进程对照），按规则撤下；隔离实跑轨迹仅保留为工作量证据，不计当前题量。",
+      "p6Workload": {
+        "effectiveCalls": 64,
+        "status": "executed_but_task_withdrawn"
+      }
+    }
+  ],
+  "projectTopicBank": {
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "topicId": "adc-022-dp-training-execution-and-accounting",
+    "revision": 3,
+    "status": "baseline_ready",
+    "sha256": "0cfa00ea3bbee550696bc75feb99deab2eb7d4dfbb08d5aa68fff5ad42908d28",
+    "events": 34,
+    "projects": 17,
+    "dedup": "全库 31 事件/16 身份预检；最相近 adc-007/011/020；共享训练子方向不构成整体重复"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "records": 1202,
+    "semanticDedup": "full read; B1 duplicate withdrawn; 8 similar-but-different, 3 new; other 11 candidates no duplicate",
+    "archiveStatus": "pending"
+  },
+  "review": {
+    "author": "lead (deepseek-flash)",
+    "reviewer": "review-a2, review-b2, review-c2 (independent subagents)",
+    "independent": true,
+    "verdict": "4 pass (2 conditional, 1 low-margin, 1 acceptance-pending), 8 fail",
+    "reports": [
+      "review-a.md",
+      "review-b.md",
+      "review-c.md"
+    ]
+  },
+  "pilotRecords": [
+    {
+      "task": "development-01",
+      "copy": "/tmp/adc022-p2",
+      "session": "6fa3d0a0-21c6-4120-a5ff-19048c94ecc4",
+      "p6": 124,
+      "acceptance": "all_pass",
+      "status": "p6_executed_p5_pending"
+    },
+    {
+      "task": "development-03",
+      "copy": "/tmp/adc022-p3",
+      "status": "partial_agent_failed_tests_ok"
+    },
+    {
+      "task": "bugfix-01",
+      "copy": "/tmp/adc022-p4",
+      "status": "partial_agent_failed_tests_fail"
+    },
+    {
+      "task": "development-08",
+      "copy": "/tmp/adc022-p5",
+      "status": "partial_agent_failed_tests_ok"
+    }
+  ],
+  "status": "rebuilding_harder_baseline_v2",
+  "historicalBatches": [
+    {
+      "baselineRevision": "frozen-20261211",
+      "snapshotSha256": "211345615feb29af6d83e62ee593cb175b954eceb12efcedcb1bbc24e857478f",
+      "promptSha256": "1d17492f0f697182705b74156fd3315e446b07634380dec73d400aab9cd70ad0",
+      "withdrawnAt": "2026-12-11T19:35+08:00",
+      "reason": "用户选择方案 A：P5 独立复核 8/12 失败，重建更难基线；旧 12 题整体撤回历史，不计当前题量",
+      "promptTextPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-022/historical-v1/adc-022_提示词_1211.md",
+      "p5Matrix": "8 fail / 4 pass-conditional",
+      "tasks": [
+        {
+          "id": "development-01",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "逐记录独立包含的抽样计划、稳定身份与跨进程一致的集合",
+          "promptQuote": "当前每一轮都把记录打乱后切成固定大小的批，步内包含概率只是批大小除以总数，而且每轮最后一批会变短。这样一来，同一隐私预算…",
+          "promptSha256": "c968166828ad6aa0f691b7c2587057a3dfeab2c155f66c582f96c1b5f831dda0",
+          "status": "p5_failed_independent_review",
+          "baselineEvidence": {
+            "kind": "feature_absence",
+            "commands": [
+              "python3 accept_f1.py /tmp/adc022-base --base /tmp/adc022-base  -> checks.sampler-present pass=false (no PoissonSampler)",
+              "python3 probes/feature_gaps.py -> F1 marginal 0.1000 pair 0.00900 vs independent 0.01000; epoch sizes [16,...,7]"
+            ],
+            "observation": "固定批采样器只有打乱切批；步内包含数固定，两条记录同现概率 0.00900 低于独立乘积 0.01000，末批仅 7/103。没有逐记录独立包含、可调 q 或按步声明包含率的入口。"
+          },
+          "objectives": [
+            {
+              "dimension": "correctness: membership and identity",
+              "promptQuote": "参与集合按每一步声明的包含率生成，每条参与记录带可追溯的稳定身份；相同种子重放时集合一致，恢复后从断点继续而不复用或跳过已用记录",
+              "passCondition": "1000 步 x 2048 记录，长程包含率与声明值差 <=0.005；同种子重放集合相同；恢复后下一步集合与不断运行相同；2/3/4 进程看到的分步集合相同",
+              "evidence": "global rate 0.100603 (err 0.000603); identity bad_steps 0; replay pass; worker-partition pass; resume expected 200 = got 200; binomial mean 206.04 vs 204.8, var ratio 1.023"
+            },
+            {
+              "dimension": "performance/resource",
+              "promptQuote": "完整计划生成的五轮中位耗时不超过 200 ms，峰值内存不超过 32 MiB",
+              "passCondition": "1000 步计划生成五轮中位 <=200 ms，峰值 <=32 MiB",
+              "evidence": "median 54.87 ms (5 rounds), peak 0.184 MB; measured by accept_f1.py on /tmp/adc022-p2"
+            },
+            {
+              "dimension": "boundary: variable q schedule",
+              "promptQuote": "包含率可以随步骤变化",
+              "passCondition": "5 组 q（0.02/0.05/0.1/0.2/0.25）各 20 步的合并实际包含率与声明值差 <=0.01",
+              "evidence": "pooled rates 0.02112/0.04958/0.10222/0.20134/0.25020; max err 0.00222"
+            }
+          ],
+          "independentOutcomes": [
+            {
+              "id": "membership",
+              "pass": true,
+              "counterexample": "固定批采样器 pair 概率 0.00900 vs 独立 0.01000"
+            },
+            {
+              "id": "budget",
+              "pass": true,
+              "counterexample": "基线无该入口；参考同语义生成 11.7 ms，预算 200 ms"
+            }
+          ],
+          "terminalProbes": [
+            {
+              "round": 1,
+              "command": "pilot: pwd; ls; read TASK.md and README; inspect plan/engine/state",
+              "observation": "baseline has only FixedBatchSampler; selected keyed stateless plan"
+            },
+            {
+              "round": 2,
+              "command": "pilot: implement PoissonSampler; run 1000-step plan, resume, worker-count and benchmark checks",
+              "observation": "74 returned tool calls; final acceptance pass"
+            },
+            {
+              "round": "independent",
+              "command": "python3 accept_f1.py /tmp/adc022-p2 --base /tmp/adc022-base",
+              "observation": "all_pass true; base fail sampler-present"
+            }
+          ],
+          "p6Workload": {
+            "session": "6fa3d0a0-21c6-4120-a5ff-19048c94ecc4",
+            "totalCalls": 74,
+            "counted": 124,
+            "excluded": 0,
+            "byTool": {
+              "bash": 64,
+              "read": 14,
+              "edit": 40,
+              "write": 6
+            },
+            "trace": "p6-f1-trace.md",
+            "isolation": "transcript scan for /Users/cool, .agents, .pinru-audits: 0 hits",
+            "status": "executed",
+            "note": "agent process failed during final wrap-up after the solution passed independent acceptance; transcript is complete through 124 returned calls; acceptance re-run at 18:40 passes"
+          },
+          "p5": {
+            "H1": "不足困难",
+            "H2": "不足困难",
+            "H3": "不足困难",
+            "verdict": "fail",
+            "reviewer": "review-a2",
+            "report": "review-a.md"
+          }
+        },
+        {
+          "id": "development-02",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "共享参数模型的净梯度、整表一次裁剪与分片一致更新",
+          "promptQuote": "业务模型要让输入的词嵌入与输出投影复用同一张权重表，但当前引擎的参数布局只支持每个参数出现一次；直接接入会让同一样本对该…",
+          "promptSha256": "8d0a7e220b2181b2b3548267a7ec90413c8d77bc4978d7ab0ac82458fb594b2c",
+          "status": "p5_failed_independent_review",
+          "p5": {
+            "H1": "不足困难",
+            "H2": "困难",
+            "H3": "不足困难",
+            "verdict": "fail",
+            "reviewer": "review-a2",
+            "report": "review-a.md"
+          }
+        },
+        {
+          "id": "development-03",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "跨参数分片数恢复全训练状态并保持后续轨迹一致",
+          "promptQuote": "检查点只保存参数和已完成步数。一次 4 个参数分片的运行中断后，若用 3 个分片继续，采样位置、动量、噪声与账本都从头开…",
+          "promptSha256": "033a5d6773dcf440c01c4c1ca3751e6bb0db74fac93379c54747f9d29dbcd03b",
+          "status": "p5_failed_independent_review",
+          "p5": {
+            "H1": "不足困难",
+            "H2": "困难",
+            "H3": "不足困难",
+            "verdict": "fail",
+            "reviewer": "review-a2",
+            "report": "review-a.md"
+          }
+        },
+        {
+          "id": "development-04",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "只对已提交逻辑步入账的可变包含率账本与恢复",
+          "promptQuote": "隐私账本现在假定每步包含率相同，并按尝试次数计费。步包含率按计划变化、或某步在提交前失败重试时，报告值既不反映实际提交历…",
+          "promptSha256": "057fa5921890b933448648a57c915da8285cb96d7eb296d024ada9be7e118064",
+          "status": "p5_failed_independent_review",
+          "p5": {
+            "H1": "不足困难",
+            "H2": "困难",
+            "H3": "不足困难",
+            "verdict": "fail",
+            "reviewer": "review-a2",
+            "report": "review-a.md"
+          }
+        },
+        {
+          "id": "development-05",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "带重复/陈旧/缺片围栏的幂等跨进程贡献汇合",
+          "promptQuote": "多进程训练把各进程的贡献直接相加，没有贡献身份或步骤版本。进程超时重发、迟到消息或旧版本结果都会被当成新贡献重复计入，最…",
+          "promptSha256": "d0b09ff8890d2c6d94dfb03741f816944a318ca74916b83d7dc65374b357a09d",
+          "status": "p5_pass_independent_review",
+          "p5": {
+            "H1": "困难",
+            "H2": "困难",
+            "H3": "困难",
+            "verdict": "pass",
+            "reviewer": "review-b2",
+            "report": "review-b.md",
+            "note": "conditional: version/payload rules need wording"
+          }
+        },
+        {
+          "id": "development-06",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "由目标 ε、δ 与包含率计划反推最小噪声乘子",
+          "promptQuote": "目前噪声乘子只能手工填写，无法从目标 ε、δ 与包含率计划反推需要多少噪声：填小了账本超限，填大了模型几乎不动。请提供校…",
+          "promptSha256": "3641555388ddd1378893c9fce25ccb40689effa14df4371455ff695f3fa98c49",
+          "status": "p5_fail_independent_review",
+          "p5": {
+            "H1": "不足困难",
+            "H2": "不足困难",
+            "H3": "困难",
+            "verdict": "fail",
+            "reviewer": "review-b2",
+            "report": "review-b.md",
+            "note": "calibration H2 not enforced; 1e-4 vs 1e-6 inconsistent"
+          }
+        },
+        {
+          "id": "development-07",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "4 个物理微批累积成一个逻辑步、单次噪声与单次入账",
+          "promptQuote": "当前每个物理微批都会独立产生一次参数更新和一次账本消耗。业务希望把 4 个连续微批累积成一个逻辑步：只发布一次带噪更新，…",
+          "promptSha256": "7d40438d49cce3305a7377e24d1bbe7cca8e9078e4d931078928019763e9bfce",
+          "status": "p5_fail_independent_review",
+          "p5": {
+            "H1": "困难",
+            "H2": "困难",
+            "H3": "不足困难",
+            "verdict": "fail",
+            "reviewer": "review-b2",
+            "report": "review-b.md",
+            "note": "current-behaviour wording conflicts; joint q undefined"
+          }
+        },
+        {
+          "id": "development-08",
+          "category": "功能开发",
+          "platformTaskType": "功能开发",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "权重矩阵与偏置列分组裁剪、分组噪声与组合敏感度",
+          "promptQuote": "当前所有权重和偏置共用一个裁剪范数，业务要求权重矩阵与偏置列各自设上限（例如 1.0 与 0.1），否则偏置的少量大幅更…",
+          "promptSha256": "736f9faddc780358a4742a9497201bd730fcf04fc6b07dac914a30a1bb244dc5",
+          "status": "p5_pass_independent_review",
+          "p5": {
+            "H1": "困难",
+            "H2": "困难",
+            "H3": "困难",
+            "verdict": "pass",
+            "reviewer": "review-b2",
+            "report": "review-b.md",
+            "note": "conditional: combined release definition and group contribution wording"
+          }
+        },
+        {
+          "id": "bugfix-01",
+          "category": "Bugfix",
+          "platformTaskType": "Bugfix",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "失败步的模型/动量/噪声/账本原子提交",
+          "promptQuote": "训练失败时状态可能部分前进：参数更新已经生效，随后账本或下游确认报错，进程退出；重试同一逻辑步会再次更新并重复计费，检查…",
+          "promptSha256": "4f1b8bdcec8e24309aa00898fb54bcf1635c77fd1bc4a86c260c9bd959e5b8b7",
+          "status": "p5_pass_independent_review",
+          "p5": {
+            "H1": "困难",
+            "H2": "困难",
+            "H3": "困难",
+            "verdict": "pass",
+            "reviewer": "review-c2",
+            "report": "review-c.md",
+            "note": "low-margin; 10% commit budget and process-exit semantics need tightening"
+          }
+        },
+        {
+          "id": "bugfix-02",
+          "category": "Bugfix",
+          "platformTaskType": "Bugfix",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "噪声幅度、裁剪范数与发布更新量的敏感度口径统一",
+          "promptQuote": "噪声乘子按 1.1 配置时，训练十几步后参数范数与损失持续上升，几乎没有学习；把乘子降到 0.1 才能勉强训练，但账本仍…",
+          "promptSha256": "a3135cd13e994b9efa4faef33170f3546bdd3edd481a7a05182277684330d85e",
+          "status": "p5_fail_independent_review",
+          "p5": {
+            "H1": "不足困难",
+            "H2": "不足困难",
+            "H3": "不足困难",
+            "verdict": "fail",
+            "reviewer": "review-c2",
+            "report": "review-c.md",
+            "note": "one-scale fix; ledger symptom not reproducible via CLI; H3 arithmetic-equivalent"
+          }
+        },
+        {
+          "id": "diagnosis-01",
+          "category": "问题排查与诊断",
+          "platformTaskType": "问题排查与诊断",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "定位并修复跨 epoch 重复噪声，保持重试/恢复/分片不变",
+          "promptQuote": "对一个长跑做噪声审计时发现，每个 epoch 中位置相同的步骤用到了完全相同的噪声向量；单步日志、损失曲线和账本都正常，…",
+          "promptSha256": "5bd28fb268c429f4f294771d051b6a19eeec98c5eccbb2d30636380a7824e486",
+          "status": "p5_fail_independent_review",
+          "p5": {
+            "H1": "不足困难",
+            "H2": "不足困难",
+            "H3": "困难",
+            "verdict": "fail",
+            "reviewer": "review-c2",
+            "report": "review-c.md",
+            "note": "two call sites; 16MiB audit cap contradicts raw records"
+          }
+        },
+        {
+          "id": "migration-01",
+          "category": "依赖升级与迁移",
+          "platformTaskType": "依赖升级与迁移",
+          "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+          "difficulty": "待验证",
+          "goal": "旧版检查点迁移、下界账本与坏文件原子拒绝",
+          "promptQuote": "旧版检查点只保存参数、步号和一个已经花掉的 ε，旁边记录着当时的包含率、噪声乘子和 δ。当前入口能读参数，但恢复后账本从…",
+          "promptSha256": "afbc81c3bc87ae39bb0c05c4f0f792ef5cdeb1740ee6b9cb85a5cf652ec9c0c7",
+          "status": "p5_pass_independent_review",
+          "p5": {
+            "H1": "困难",
+            "H2": "困难",
+            "H3": "困难",
+            "verdict": "pass",
+            "reviewer": "review-c2",
+            "report": "review-c.md",
+            "note": "difficulty only; 3 fixtures missing, epsilon reading ambiguous, zero-momentum reference unstated"
+          }
+        }
+      ]
+    }
+  ]
+}

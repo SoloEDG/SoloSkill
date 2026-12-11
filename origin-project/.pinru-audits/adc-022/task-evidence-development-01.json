@@ -1,0 +1,53 @@
+{
+  "id": "development-01",
+  "goal": "逐记录独立包含的抽样计划、稳定身份与跨进程一致的集合",
+  "promptSha256": "see acceptance.tasks[0].promptSha256",
+  "baselineEvidence": {
+    "kind": "feature_absence",
+    "commands": [
+      "python3 accept_f1.py /tmp/adc022-base --base /tmp/adc022-base  -> checks.sampler-present pass=false (no PoissonSampler)",
+      "python3 probes/feature_gaps.py -> F1 marginal 0.1000 pair 0.00900 vs independent 0.01000; epoch sizes [16,...,7]"
+    ],
+    "observation": "固定批采样器只有打乱切批；步内包含数固定，两条记录同现概率 0.00900 低于独立乘积 0.01000，末批仅 7/103。没有逐记录独立包含、可调 q 或按步声明包含率的入口。"
+  },
+  "objectives": [
+    {
+      "dimension": "correctness: membership and identity",
+      "promptQuote": "参与集合按每一步声明的包含率生成，每条参与记录带可追溯的稳定身份；相同种子重放时集合一致，恢复后从断点继续而不复用或跳过已用记录",
+      "passCondition": "1000 步 x 2048 记录，长程包含率与声明值差 <=0.005；同种子重放集合相同；恢复后下一步集合与不断运行相同；2/3/4 进程看到的分步集合相同",
+      "evidence": "global rate 0.100603 (err 0.000603); identity bad_steps 0; replay pass; worker-partition pass; resume expected 200 = got 200; binomial mean 206.04 vs 204.8, var ratio 1.023"
+    },
+    {
+      "dimension": "performance/resource",
+      "promptQuote": "完整计划生成的五轮中位耗时不超过 200 ms，峰值内存不超过 32 MiB",
+      "passCondition": "1000 步计划生成五轮中位 <=200 ms，峰值 <=32 MiB",
+      "evidence": "median 54.87 ms (5 rounds), peak 0.184 MB; measured by accept_f1.py on /tmp/adc022-p2"
+    },
+    {
+      "dimension": "boundary: variable q schedule",
+      "promptQuote": "包含率可以随步骤变化",
+      "passCondition": "5 组 q（0.02/0.05/0.1/0.2/0.25）各 20 步的合并实际包含率与声明值差 <=0.01",
+      "evidence": "pooled rates 0.02112/0.04958/0.10222/0.20134/0.25020; max err 0.00222"
+    }
+  ],
+  "independentOutcomes": [
+    {"id": "membership", "pass": true, "counterexample": "固定批采样器 pair 概率 0.00900 vs 独立 0.01000"},
+    {"id": "budget", "pass": true, "counterexample": "基线无该入口；参考同语义生成 11.7 ms，预算 200 ms"}
+  ],
+  "terminalProbes": [
+    {"round": 1, "command": "pilot: pwd; ls; read TASK.md and README; inspect plan/engine/state", "observation": "baseline has only FixedBatchSampler; selected keyed stateless plan"},
+    {"round": 2, "command": "pilot: implement PoissonSampler; run 1000-step plan, resume, worker-count and benchmark checks", "observation": "74 returned tool calls; final acceptance pass"},
+    {"round": "independent", "command": "python3 accept_f1.py /tmp/adc022-p2 --base /tmp/adc022-base", "observation": "all_pass true; base fail sampler-present"}
+  ],
+  "p6Workload": {
+    "session": "6fa3d0a0-21c6-4120-a5ff-19048c94ecc4",
+    "totalCalls": 74,
+    "counted": 74,
+    "excluded": 0,
+    "byTool": {"bash": 36, "read": 10, "edit": 23, "write": 5},
+    "trace": "p6-f1-trace.md",
+    "isolation": "transcript scan for /Users/cool, .agents, .pinru-audits: 0 hits",
+    "status": "executed"
+  },
+  "status": "p6_executed_p5_pending"
+}
