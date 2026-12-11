@@ -1,0 +1,20 @@
+python3 -m unittest discover -s tests -v
+test_actor_continuation (test_engine.Numeric) ... ok
+test_bad_fragment (test_engine.Numeric) ... ok
+test_behavior_logp (test_engine.Numeric) ... ok
+test_empty_update (test_engine.Numeric) ... ok
+test_finite_large_logits (test_engine.Numeric) ... ok
+test_gradient (test_engine.Numeric) ... ok
+test_immutable_and_future (test_engine.Numeric) ... ok
+test_permutation (test_engine.Numeric) ... ok
+test_publication (test_engine.Numeric) ... ok
+test_terminal (test_engine.Numeric) ... ok
+test_trace_identity (test_engine.Numeric) ... ok
+test_truncation_contract (test_engine.Numeric) ... ok
+test_end_to_end (test_engine.Processes) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.088s
+
+OK
+python3 -m compileall -q arl

@@ -1,0 +1,63 @@
+{
+  "episodes": [
+    {
+      "actor": 0,
+      "length": 13,
+      "partitions": 4096,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "actor": 1,
+      "length": 13,
+      "partitions": 4096,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "actor": 2,
+      "length": 13,
+      "partitions": 4096,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "actor": 3,
+      "length": 13,
+      "partitions": 4096,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "actor": 4,
+      "length": 13,
+      "partitions": 4096,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "actor": 5,
+      "length": 13,
+      "partitions": 4096,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "actor": 6,
+      "length": 2,
+      "partitions": 2,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "actor": 7,
+      "length": 13,
+      "partitions": 4096,
+      "terminated": false,
+      "truncated": true
+    }
+  ],
+  "partitions": 28674,
+  "max_absolute_error": 0.0,
+  "tolerance": 1e-12
+}

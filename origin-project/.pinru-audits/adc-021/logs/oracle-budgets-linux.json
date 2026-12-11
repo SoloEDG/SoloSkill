@@ -1,0 +1,101 @@
+{
+  "protocol": "threads1 warmup1 repeat5 max traced peak and median time; no process launch; every numpy allocation traced",
+  "results": [
+    {
+      "name": "R01-graph512x768-1536edges",
+      "raw": [
+        {
+          "round": 0,
+          "seconds": 0.007613530004164204,
+          "traced_peak_bytes": 25680192
+        },
+        {
+          "round": 1,
+          "seconds": 0.008314033009810373,
+          "traced_peak_bytes": 25680464
+        },
+        {
+          "round": 2,
+          "seconds": 0.007098903006408364,
+          "traced_peak_bytes": 25680192
+        },
+        {
+          "round": 3,
+          "seconds": 0.006835859996499494,
+          "traced_peak_bytes": 25680192
+        },
+        {
+          "round": 4,
+          "seconds": 0.007206569978734478,
+          "traced_peak_bytes": 25680192
+        }
+      ],
+      "median_seconds": 0.007206569978734478,
+      "max_traced_peak_bytes": 25680464
+    },
+    {
+      "name": "R02-complete-128",
+      "raw": [
+        {
+          "round": 0,
+          "seconds": 0.002696553012356162,
+          "traced_peak_bytes": 5548664
+        },
+        {
+          "round": 1,
+          "seconds": 0.0027898029948119074,
+          "traced_peak_bytes": 5548984
+        },
+        {
+          "round": 2,
+          "seconds": 0.002889260998927057,
+          "traced_peak_bytes": 5548664
+        },
+        {
+          "round": 3,
+          "seconds": 0.0026963860145770013,
+          "traced_peak_bytes": 5548664
+        },
+        {
+          "round": 4,
+          "seconds": 0.002645301981829107,
+          "traced_peak_bytes": 5548664
+        }
+      ],
+      "median_seconds": 0.002696553012356162,
+      "max_traced_peak_bytes": 5548984
+    },
+    {
+      "name": "R02-complete-1024",
+      "raw": [
+        {
+          "round": 0,
+          "seconds": 0.034336551994783804,
+          "traced_peak_bytes": 76450772
+        },
+        {
+          "round": 1,
+          "seconds": 0.03446617801091634,
+          "traced_peak_bytes": 76450836
+        },
+        {
+          "round": 2,
+          "seconds": 0.03390046700951643,
+          "traced_peak_bytes": 76450772
+        },
+        {
+          "round": 3,
+          "seconds": 0.032976547023281455,
+          "traced_peak_bytes": 76450772
+        },
+        {
+          "round": 4,
+          "seconds": 0.03314687998499721,
+          "traced_peak_bytes": 76450772
+        }
+      ],
+      "median_seconds": 0.03390046700951643,
+      "max_traced_peak_bytes": 76450836
+    }
+  ]
+}

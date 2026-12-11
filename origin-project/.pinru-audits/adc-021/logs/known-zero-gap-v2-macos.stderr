@@ -1,0 +1,210 @@
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: divide by zero encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: overflow encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: invalid value encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: divide by zero encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: overflow encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: invalid value encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: divide by zero encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: overflow encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: invalid value encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: divide by zero encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: overflow encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: invalid value encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: divide by zero encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: overflow encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: invalid value encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: divide by zero encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: overflow encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: invalid value encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: divide by zero encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: overflow encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: invalid value encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: divide by zero encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: overflow encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: invalid value encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: divide by zero encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: overflow encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: invalid value encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: divide by zero encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: overflow encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: invalid value encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: divide by zero encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: overflow encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: invalid value encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: divide by zero encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: overflow encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: invalid value encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: divide by zero encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: overflow encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: invalid value encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: divide by zero encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: overflow encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: invalid value encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: divide by zero encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: overflow encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: invalid value encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: divide by zero encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: overflow encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: invalid value encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: divide by zero encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: overflow encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: invalid value encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: divide by zero encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: overflow encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: invalid value encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: divide by zero encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: overflow encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: invalid value encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: divide by zero encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: overflow encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: invalid value encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: divide by zero encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: overflow encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: invalid value encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: divide by zero encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: overflow encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:16: RuntimeWarning: invalid value encountered in matmul
+  h=np.tanh(x@params[side+'_w1']+params[side+'_b1'])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: divide by zero encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: overflow encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:17: RuntimeWarning: invalid value encountered in matmul
+  z=h@params[side+'_w2']
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: divide by zero encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: overflow encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: invalid value encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: divide by zero encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: overflow encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: invalid value encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: divide by zero encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: overflow encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:16: RuntimeWarning: invalid value encountered in matmul
+  dots=a[ix]@b.T;s=dots*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: divide by zero encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: overflow encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: invalid value encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: divide by zero encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: overflow encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: invalid value encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: divide by zero encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: overflow encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/objective.py:23: RuntimeWarning: invalid value encountered in matmul
+  anchor=ds@b*scale;keys=ds.T@a[ix]*scale
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: divide by zero encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: overflow encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: invalid value encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: divide by zero encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: overflow encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: invalid value encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: divide by zero encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: overflow encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:27: RuntimeWarning: invalid value encountered in matmul
+  dh=(dz@params[side+'_w2'].T)*(1-h*h)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: divide by zero encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: overflow encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: invalid value encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: divide by zero encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: overflow encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: invalid value encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: divide by zero encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: overflow encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/towers.py:28: RuntimeWarning: invalid value encountered in matmul
+  result={side+'_w2':h.T@dz,side+'_w1':x.T@dh,side+'_b1':dh.sum(axis=0)}

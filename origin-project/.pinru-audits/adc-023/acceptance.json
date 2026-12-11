@@ -1,0 +1,1471 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+    "stack": "Python3.9+ standard library, actual spawn processes",
+    "snapshotSha256": "23d5a291c01a24747fa51a6740cce704e4e5a4c453c868ad67bfd1b9e6b5efc8",
+    "baselineRevision": "v1",
+    "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../.pinru-audits/adc-023/capacity.md",
+    "environment": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "requestedCounts": {
+    "Feature迭代": 8,
+    "功能优化": 2,
+    "Bug修复": 2
+  },
+  "qualifiedCounts": {
+    "Feature迭代": 0,
+    "功能优化": 0,
+    "Bug修复": 0
+  },
+  "tasks": [],
+  "historicalTasks": [],
+  "researchGoals": [
+    {
+      "id": "feature-01",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "134dae920560eb36bf68491bdeac7ec97568a12e2a61bdf4ab81ae76f76e6088",
+      "goal": "当前按到达片段分别训练，同一回合改变切口后前段目标和循环梯度随之变化，交错到达的片段又无法形成一次完整回合更新",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "logs/probes.log fragment-cut: 4.06342 vs 2.47835 first target; pilot01-result/report.md",
+      "sameSemanticsBudget": "partial resource bound demonstrated in original pilot, final revised prompt requires revalidation",
+      "simplestCompleteChallenge": "complete episode buffering then existing evaluate",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F1",
+            "reader_conclusion": "必要歧义已消除：指定回合集合共同一次更新，限定可接收时判定错误，输入构造至结果存活的工作集覆盖README默认。",
+            "remaining_ambiguities": [],
+            "risk": "常规组装后整回合复用仍可短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F1",
+            "reader_conclusion": "必要歧义已消除：指定回合集合共同一次更新，限定可接收时判定错误，输入构造至结果存活的工作集覆盖README默认。",
+            "remaining_ambiguities": [],
+            "risk": "常规组装后整回合复用仍可短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F1",
+            "reader_conclusion": "必要歧义已消除：指定回合集合共同一次更新，限定可接收时判定错误，输入构造至结果存活的工作集覆盖README默认。",
+            "remaining_ambiguities": [],
+            "risk": "常规组装后整回合复用仍可短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "failed_pilot_upper_bound",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": 9,
+        "allWrapperAndExecutionUpperBound": 18,
+        "rawCallIdsAvailable": false,
+        "explanation": "original pilot trace.md retained; self-recorded command trace is not complete raw tool trace; even counting wrappers cannot reach50; final changed prompt not rerun"
+      },
+      "terminalProbes": {
+        "status": "original pilot completed, revised final text not full rerun"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pilot subset verified"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F1",
+          "reader_conclusion": "必要歧义已消除：指定回合集合共同一次更新，限定可接收时判定错误，输入构造至结果存活的工作集覆盖README默认。",
+          "remaining_ambiguities": [],
+          "risk": "常规组装后整回合复用仍可短解。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "099475bac7aca9cabbf85fa48277262b5818d3c1be0520b7aeac58057ab5d6cf",
+      "goal": "采样端现在直接把旧策略产生的隐藏状态交给新策略继续使用；策略参数改变后，同一观测历史即使动作随机数相同，也可能不再对应“新策略看过这些历史”的动作分布",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F2",
+            "reader_conclusion": "必要歧义已消除：唯一身份/序号、不可用时冻结动作及环境RNG、撤销后旧策略继续、生效点均明确。",
+            "remaining_ambiguities": [],
+            "risk": "完整前缀重放参照允许等于，未逼迫困难替代算法。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F2",
+            "reader_conclusion": "必要歧义已消除：唯一身份/序号、不可用时冻结动作及环境RNG、撤销后旧策略继续、生效点均明确。",
+            "remaining_ambiguities": [],
+            "risk": "完整前缀重放参照允许等于，未逼迫困难替代算法。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F2",
+            "reader_conclusion": "必要歧义已消除：唯一身份/序号、不可用时冻结动作及环境RNG、撤销后旧策略继续、生效点均明确。",
+            "remaining_ambiguities": [],
+            "risk": "完整前缀重放参照允许等于，未逼迫困难替代算法。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F2",
+          "reader_conclusion": "必要歧义已消除：唯一身份/序号、不可用时冻结动作及环境RNG、撤销后旧策略继续、生效点均明确。",
+          "remaining_ambiguities": [],
+          "risk": "完整前缀重放参照允许等于，未逼迫困难替代算法。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "dbe03f614de2577621972578a192fb79cfc96418a45c2c14f232e1d9d3845188",
+      "goal": "采样进程退出后，当前调度器只能终止整次运行；重启一个相同编号进程会重新初始化环境和随机源，生成的轨迹与原回合接不上",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F3",
+            "reader_conclusion": "必要歧义已消除：调用者提供确认边界恢复状态，允许确定性重执行未确认后缀，批次及提交次序固定。",
+            "remaining_ambiguities": [],
+            "risk": "外部给定恢复状态降低了恢复推理要求；常规snapshot与epoch去重风险仍在。",
+            "H1": "fail",
+            "H2": "pending",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F3",
+            "reader_conclusion": "必要歧义已消除：调用者提供确认边界恢复状态，允许确定性重执行未确认后缀，批次及提交次序固定。",
+            "remaining_ambiguities": [],
+            "risk": "外部给定恢复状态降低了恢复推理要求；常规snapshot与epoch去重风险仍在。",
+            "H1": "fail",
+            "H2": "pending",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F3",
+            "reader_conclusion": "必要歧义已消除：调用者提供确认边界恢复状态，允许确定性重执行未确认后缀，批次及提交次序固定。",
+            "remaining_ambiguities": [],
+            "risk": "外部给定恢复状态降低了恢复推理要求；常规snapshot与epoch去重风险仍在。",
+            "H1": "fail",
+            "H2": "pending",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F3",
+          "reader_conclusion": "必要歧义已消除：调用者提供确认边界恢复状态，允许确定性重执行未确认后缀，批次及提交次序固定。",
+          "remaining_ambiguities": [],
+          "risk": "外部给定恢复状态降低了恢复推理要求；常规snapshot与epoch去重风险仍在。",
+          "H1": "fail",
+          "H2": "pending",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "af77c5de54bcf2b95265b80e7e5c63c4b41570c59519e43803c6f77cd452b740",
+      "goal": "学习器目前只能由一个进程持有整个片段完成循环反向；把一条长轨迹切成几段分别求梯度后求和，切口之前的参数贡献与整条反向不同",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F4",
+            "reader_conclusion": "必要歧义已消除：数值计算CPU总量与IPC墙钟分开，错误结果限可核验来源/身份/区间。",
+            "remaining_ambiguities": [],
+            "risk": "真实跨进程依赖值得保留为pending；未实现、未证实两条困难策略。",
+            "H1": "pending",
+            "H2": "pending",
+            "H3": "pending",
+            "P5": "pending",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F4",
+            "reader_conclusion": "必要歧义已消除：数值计算CPU总量与IPC墙钟分开，错误结果限可核验来源/身份/区间。",
+            "remaining_ambiguities": [],
+            "risk": "真实跨进程依赖值得保留为pending；未实现、未证实两条困难策略。",
+            "H1": "pending",
+            "H2": "pending",
+            "H3": "pending",
+            "P5": "pending",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F4",
+            "reader_conclusion": "必要歧义已消除：数值计算CPU总量与IPC墙钟分开，错误结果限可核验来源/身份/区间。",
+            "remaining_ambiguities": [],
+            "risk": "真实跨进程依赖值得保留为pending；未实现、未证实两条困难策略。",
+            "H1": "pending",
+            "H2": "pending",
+            "H3": "pending",
+            "P5": "pending",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F4",
+          "reader_conclusion": "必要歧义已消除：数值计算CPU总量与IPC墙钟分开，错误结果限可核验来源/身份/区间。",
+          "remaining_ambiguities": [],
+          "risk": "真实跨进程依赖值得保留为pending；未实现、未证实两条困难策略。",
+          "H1": "pending",
+          "H2": "pending",
+          "H3": "pending",
+          "P5": "pending",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "pending",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "a9de99574c66661215d68f082d9f9b7022dcbcd394bf04f6b41eb0c7a6d24b21",
+      "goal": "片段局部目标当前会把接收边界当作价值估计终点，而远端后续奖励尚未到达；等后续片段到达时，前段的训练已经更新了策略，不能简单补进新目标而声称仍是同一次更新",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F5",
+            "reader_conclusion": "必要歧义已消除：调用者提供带策略版本的窗口入口hidden，不读前缀；终止和截断都封回合，截断保留bootstrap。",
+            "remaining_ambiguities": [],
+            "risk": "窗口缓存与幂等提交仍可能常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F5",
+            "reader_conclusion": "必要歧义已消除：调用者提供带策略版本的窗口入口hidden，不读前缀；终止和截断都封回合，截断保留bootstrap。",
+            "remaining_ambiguities": [],
+            "risk": "窗口缓存与幂等提交仍可能常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F5",
+            "reader_conclusion": "必要歧义已消除：调用者提供带策略版本的窗口入口hidden，不读前缀；终止和截断都封回合，截断保留bootstrap。",
+            "remaining_ambiguities": [],
+            "risk": "窗口缓存与幂等提交仍可能常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F5",
+          "reader_conclusion": "必要歧义已消除：调用者提供带策略版本的窗口入口hidden，不读前缀；终止和截断都封回合，截断保留bootstrap。",
+          "remaining_ambiguities": [],
+          "risk": "窗口缓存与幂等提交仍可能常规短解。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "feature-06",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "15c323bcc1ef35ed78d6240dc6c6596b1c99b6be5c848a03aa59a40fd470f520",
+      "goal": "当前随机过程始终允许两个动作，业务端开始按观测声明当步允许的动作后，现有采样仍可能选择禁止动作，直接把这些样本删除又会改变学习器的有效训练分布",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F6",
+            "reader_conclusion": "必要歧义已消除：资格与参数无关，目标禁动作策略loss/gradient为0，空集合在RNG/环境推进前拒绝。",
+            "remaining_ambiguities": [],
+            "risk": "二动作三种非空集合可常规分支处理。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F6",
+            "reader_conclusion": "必要歧义已消除：资格与参数无关，目标禁动作策略loss/gradient为0，空集合在RNG/环境推进前拒绝。",
+            "remaining_ambiguities": [],
+            "risk": "二动作三种非空集合可常规分支处理。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F6",
+            "reader_conclusion": "必要歧义已消除：资格与参数无关，目标禁动作策略loss/gradient为0，空集合在RNG/环境推进前拒绝。",
+            "remaining_ambiguities": [],
+            "risk": "二动作三种非空集合可常规分支处理。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F6",
+          "reader_conclusion": "必要歧义已消除：资格与参数无关，目标禁动作策略loss/gradient为0，空集合在RNG/环境推进前拒绝。",
+          "remaining_ambiguities": [],
+          "risk": "二动作三种非空集合可常规分支处理。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "feature-07",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "845d1f14b9ac93a554fa794ea1eb2bc37bf56ca16bbe11f68f4bef8abd3098af",
+      "goal": "不同任务的奖励幅度差异很大时，当前共享价值头的更新由大幅奖励任务主导；单纯改变外部奖励单位还会连带改变其他任务的价值输出，调用者无法比较相同策略下的物理回报",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F7",
+            "reader_conclusion": "必要数值歧义已补：累计校正目标的人口均值/标准差、初始化、1e-4下限、批前统计损失、真实单位优势、批后统计生效均明确。允许任务适配参数，需报告共享/任务状态。",
+            "remaining_ambiguities": [],
+            "risk": "具体适配架构仍为允许设计选择；须与独立参照用同模型和统计计划核查，不凭补句认定困难。",
+            "H1": "pending",
+            "H2": "pending",
+            "H3": "pending",
+            "P5": "pending",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F7",
+            "reader_conclusion": "必要数值歧义已补：累计校正目标的人口均值/标准差、初始化、1e-4下限、批前统计损失、真实单位优势、批后统计生效均明确。允许任务适配参数，需报告共享/任务状态。",
+            "remaining_ambiguities": [],
+            "risk": "具体适配架构仍为允许设计选择；须与独立参照用同模型和统计计划核查，不凭补句认定困难。",
+            "H1": "pending",
+            "H2": "pending",
+            "H3": "pending",
+            "P5": "pending",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F7",
+            "reader_conclusion": "必要数值歧义已补：累计校正目标的人口均值/标准差、初始化、1e-4下限、批前统计损失、真实单位优势、批后统计生效均明确。允许任务适配参数，需报告共享/任务状态。",
+            "remaining_ambiguities": [],
+            "risk": "具体适配架构仍为允许设计选择；须与独立参照用同模型和统计计划核查，不凭补句认定困难。",
+            "H1": "pending",
+            "H2": "pending",
+            "H3": "pending",
+            "P5": "pending",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F7",
+          "reader_conclusion": "必要数值歧义已补：累计校正目标的人口均值/标准差、初始化、1e-4下限、批前统计损失、真实单位优势、批后统计生效均明确。允许任务适配参数，需报告共享/任务状态。",
+          "remaining_ambiguities": [],
+          "risk": "具体适配架构仍为允许设计选择；须与独立参照用同模型和统计计划核查，不凭补句认定困难。",
+          "H1": "pending",
+          "H2": "pending",
+          "H3": "pending",
+          "P5": "pending",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "pending",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "feature-08",
+      "category": "Feature迭代",
+      "platformTaskType": "功能开发",
+      "promptSha256": "37ef7e493da32a0bf75ff9677f05cd03fa11c18ab3c9f0f5409989ee81b50ff9",
+      "goal": "同一批采样轨迹目前只完成一次更新；重复调用训练入口会被当成另一批输入，调用者不能明确控制同一行为数据在多个学习器版本上的复用目标",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F8",
+            "reader_conclusion": "必要歧义已消除：删除未定义概率限制；每轮沿基线目标/学习率/动量，当前轮失败保留已完成轮，整批仅发布最终一次。",
+            "remaining_ambiguities": [],
+            "risk": "外层循环复用现有update加不可变状态提交，可常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F8",
+            "reader_conclusion": "必要歧义已消除：删除未定义概率限制；每轮沿基线目标/学习率/动量，当前轮失败保留已完成轮，整批仅发布最终一次。",
+            "remaining_ambiguities": [],
+            "risk": "外层循环复用现有update加不可变状态提交，可常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "F8",
+            "reader_conclusion": "必要歧义已消除：删除未定义概率限制；每轮沿基线目标/学习率/动量，当前轮失败保留已完成轮，整批仅发布最终一次。",
+            "remaining_ambiguities": [],
+            "risk": "外层循环复用现有update加不可变状态提交，可常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "F8",
+          "reader_conclusion": "必要歧义已消除：删除未定义概率限制；每轮沿基线目标/学习率/动量，当前轮失败保留已完成轮，整批仅发布最终一次。",
+          "remaining_ambiguities": [],
+          "risk": "外层循环复用现有update加不可变状态提交，可常规短解。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "opt-01",
+      "category": "功能优化",
+      "platformTaskType": "功能优化",
+      "promptSha256": "77b6fdb93942a8965deb24bdfd9eef84c3cb3be897d5c30394dc37fe4799d77e",
+      "goal": "基线为整个训练批次保留每个片段的目标、优势和反向中间量，扩大长轨迹批次时，参数仅7个却仍随全部有效步累积训练工作集",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending: baseline README limitation only, task-specific actual entry and same-semantics reference not fully established",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "O1",
+            "reader_conclusion": "必要歧义已消除：数值微扰固定目标与优势，计入所有重算。",
+            "remaining_ambiguities": [],
+            "risk": "逐回合即时归并释放即可低于整批保留峰值，门槛仍允许常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "O1",
+            "reader_conclusion": "必要歧义已消除：数值微扰固定目标与优势，计入所有重算。",
+            "remaining_ambiguities": [],
+            "risk": "逐回合即时归并释放即可低于整批保留峰值，门槛仍允许常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "O1",
+            "reader_conclusion": "必要歧义已消除：数值微扰固定目标与优势，计入所有重算。",
+            "remaining_ambiguities": [],
+            "risk": "逐回合即时归并释放即可低于整批保留峰值，门槛仍允许常规短解。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "O1",
+          "reader_conclusion": "必要歧义已消除：数值微扰固定目标与优势，计入所有重算。",
+          "remaining_ambiguities": [],
+          "risk": "逐回合即时归并释放即可低于整批保留峰值，门槛仍允许常规短解。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "opt-02",
+      "category": "功能优化",
+      "platformTaskType": "功能优化",
+      "promptSha256": "409889df4b6ef405ed9670a3e438935709a4c5094b4f8c76bacd1b8d60f69544",
+      "goal": "当前学习器逐片段解释目标策略并计算离策略校正，片段长度和策略滞后混合时，短片段占多数的批次耗时不能由有效转移数直接解释",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "logs/bench.log: 512 fragments,3065 transitions,median .010365583s,peak467744B",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "O2",
+            "reader_conclusion": "必要歧义已消除：保持horizon13，64仅请求上限；高滞后版本0/8和目标参数+0.1固定。",
+            "remaining_ambiguities": [],
+            "risk": "已有重复forward/replay可消除；实际吞吐及全部负载无实测，不可报性能通过。",
+            "H1": "fail",
+            "H2": "pending",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "O2",
+            "reader_conclusion": "必要歧义已消除：保持horizon13，64仅请求上限；高滞后版本0/8和目标参数+0.1固定。",
+            "remaining_ambiguities": [],
+            "risk": "已有重复forward/replay可消除；实际吞吐及全部负载无实测，不可报性能通过。",
+            "H1": "fail",
+            "H2": "pending",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "O2",
+            "reader_conclusion": "必要歧义已消除：保持horizon13，64仅请求上限；高滞后版本0/8和目标参数+0.1固定。",
+            "remaining_ambiguities": [],
+            "risk": "已有重复forward/replay可消除；实际吞吐及全部负载无实测，不可报性能通过。",
+            "H1": "fail",
+            "H2": "pending",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "O2",
+          "reader_conclusion": "必要歧义已消除：保持horizon13，64仅请求上限；高滞后版本0/8和目标参数+0.1固定。",
+          "remaining_ambiguities": [],
+          "risk": "已有重复forward/replay可消除；实际吞吐及全部负载无实测，不可报性能通过。",
+          "H1": "fail",
+          "H2": "pending",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "bug-01",
+      "category": "Bug修复",
+      "platformTaskType": "Bugfix",
+      "promptSha256": "e64eb893ce5d9a4e59402af95a8b75d742c9ac101edea0e5bd01a633d11c8bee",
+      "goal": "采样进程达到时间上限后自动开启新回合，当前交付的最后一条转移携带新回合首个观测，学习器把它用于上一回合的后续价值，时间上限附近的目标因此随重置结果变化",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "logs/probes.log autoreset actor0 episode1 step12 final=1 delivered=-1; pilot11-result/report.md",
+      "sameSemanticsBudget": "partial resource bound demonstrated in original pilot, final revised prompt requires revalidation",
+      "simplestCompleteChallenge": "preserve pre-reset successor, existing targets already handles terminated",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "B1",
+            "reader_conclusion": "未发现新增必要歧义；固定策略、末步比较、真实子进程及reset/RNG一致性清楚。",
+            "remaining_ambiguities": [],
+            "risk": "保存已有nxt而非delivered仍是常规字段修补。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "B1",
+            "reader_conclusion": "未发现新增必要歧义；固定策略、末步比较、真实子进程及reset/RNG一致性清楚。",
+            "remaining_ambiguities": [],
+            "risk": "保存已有nxt而非delivered仍是常规字段修补。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "B1",
+            "reader_conclusion": "未发现新增必要歧义；固定策略、末步比较、真实子进程及reset/RNG一致性清楚。",
+            "remaining_ambiguities": [],
+            "risk": "保存已有nxt而非delivered仍是常规字段修补。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "failed_pilot_upper_bound",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": 10,
+        "allWrapperAndExecutionUpperBound": 24,
+        "rawCallIdsAvailable": false,
+        "explanation": "original pilot trace.md retained; self-recorded command trace is not complete raw tool trace; even counting wrappers cannot reach50; final changed prompt not rerun"
+      },
+      "terminalProbes": {
+        "status": "original pilot completed, revised final text not full rerun"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pilot subset verified"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "B1",
+          "reader_conclusion": "未发现新增必要歧义；固定策略、末步比较、真实子进程及reset/RNG一致性清楚。",
+          "remaining_ambiguities": [],
+          "risk": "保存已有nxt而非delivered仍是常规字段修补。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    },
+    {
+      "id": "bug-02",
+      "category": "Bug修复",
+      "platformTaskType": "Bugfix",
+      "promptSha256": "1c1c297fc7baaf29fa09d3d6a4e563dcedb3effb1c7e8d526bd862c4643628a8",
+      "goal": "行为动作的对数概率非常小时，模型仍能返回有限的对数概率，学习器的校正却可能抛出数值溢出，整批其他正常轨迹因此不能完成更新；把极小概率统一改成某个固定下限又会改变权重尚未达到上限时的目标",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "logs/probes.log weights(-.1,-1000) raises OverflowError",
+      "sameSemanticsBudget": "pending; baseline benchmark cannot be inherited by this extension",
+      "simplestCompleteChallenge": "pending task-specific challenge",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "B2",
+            "reader_conclusion": "必要歧义已消除：caps均1，有限非正等长输入域、直接/完整入口拒绝与预生成输入排除范围明确。",
+            "remaining_ambiguities": [],
+            "risk": "先比较差值符号再exp即可避免上溢；常规数值稳定分支。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "B2",
+            "reader_conclusion": "必要歧义已消除：caps均1，有限非正等长输入域、直接/完整入口拒绝与预生成输入排除范围明确。",
+            "remaining_ambiguities": [],
+            "risk": "先比较差值符号再exp即可避免上溢；常规数值稳定分支。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "readback-final.md",
+          "readback": {
+            "id": "B2",
+            "reader_conclusion": "必要歧义已消除：caps均1，有限非正等长输入域、直接/完整入口拒绝与预生成输入排除范围明确。",
+            "remaining_ambiguities": [],
+            "risk": "先比较差值符号再exp即可避免上溢；常规数值稳定分支。",
+            "H1": "fail",
+            "H2": "fail",
+            "H3": "fail",
+            "P5": "fail",
+            "P6": "pending"
+          }
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "executedShellReturnsReported": null,
+        "allWrapperAndExecutionUpperBound": null,
+        "rawCallIdsAvailable": false,
+        "explanation": "unrun; do not use project creation/review calls"
+      },
+      "terminalProbes": {
+        "status": "pending"
+      },
+      "objectives": {
+        "functional": "pending full final prompt acceptance",
+        "resourcePerformance": "pending final same-semantics threshold verification",
+        "correctnessBoundary": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final full-target evidence",
+        "functionalAndNumeric": "separately validate against specified reference",
+        "resource": "separately check time/peak/retained count with counterexample exceeding boundary"
+      },
+      "promptReadback": {
+        "reviewer": "/root/blind",
+        "independent": true,
+        "status": "necessary ambiguity resolved in final text; not qualification",
+        "report": "readback-final.md",
+        "fullReadback": "readback-12.md",
+        "record": {
+          "id": "B2",
+          "reader_conclusion": "必要歧义已消除：caps均1，有限非正等长输入域、直接/完整入口拒绝与预生成输入排除范围明确。",
+          "remaining_ambiguities": [],
+          "risk": "先比较差值符号再exp即可避免上溢；常规数值稳定分支。",
+          "H1": "fail",
+          "H2": "fail",
+          "H3": "fail",
+          "P5": "fail",
+          "P6": "pending"
+        }
+      },
+      "independentReview": {
+        "reviewer": "/root/blind",
+        "verdict": "fail",
+        "report": "readback-final.md",
+        "note": "independent textual difficulty review; no full final-prompt solve, budgets not verified"
+      }
+    }
+  ],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/adc-023_提示词_1211.md",
+    "sha256": "462caee3ce4f23af4465579708483bb0e6dd280f11209ea19471a40786e4f5a9",
+    "counts": {
+      "Feature迭代": 8,
+      "功能优化": 2,
+      "Bug修复": 2
+    },
+    "status": "formatted_pending_qualification",
+    "unmet": [
+      "pilot P5 failed",
+      "pilot P6 upper bound below50 and raw IDs unavailable",
+      "10 slots not independently solved",
+      "same semantics budget evidence incomplete",
+      "full model semantic dedup incomplete"
+    ]
+  },
+  "architecture": [
+    {
+      "module": "sampling",
+      "interface": "Actor.sample",
+      "ownership": "private environment, action RNG, hidden and episode cursor",
+      "dependencies": [
+        "environment",
+        "model",
+        "fragments"
+      ],
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/arl/sampling.py",
+      "verification": "logs/demo.log; logs/baseline-check.log",
+      "candidateMapping": "research only; not per-task qualification"
+    },
+    {
+      "module": "fragments",
+      "interface": "Fragment/Transition/replay",
+      "ownership": "immutable trajectory identities, row validity, target-policy replay",
+      "dependencies": [
+        "model"
+      ],
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/arl/fragments.py",
+      "verification": "logs/demo.log; logs/baseline-check.log",
+      "candidateMapping": "research only; not per-task qualification"
+    },
+    {
+      "module": "handoff",
+      "interface": "Samplers/worker",
+      "ownership": "bounded payload channel and child lifecycle",
+      "dependencies": [
+        "sampling"
+      ],
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/arl/handoff.py",
+      "verification": "logs/demo.log; logs/baseline-check.log",
+      "candidateMapping": "research only; not per-task qualification"
+    },
+    {
+      "module": "targets",
+      "interface": "construct",
+      "ownership": "terminal discount and corrected backward target propagation",
+      "dependencies": [],
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/arl/targets.py",
+      "verification": "logs/demo.log; logs/baseline-check.log",
+      "candidateMapping": "research only; not per-task qualification"
+    },
+    {
+      "module": "correction",
+      "interface": "weights",
+      "ownership": "target/behavior probability interpretation",
+      "dependencies": [],
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/arl/correction.py",
+      "verification": "logs/demo.log; logs/baseline-check.log",
+      "candidateMapping": "research only; not per-task qualification"
+    },
+    {
+      "module": "learner",
+      "interface": "evaluate/update",
+      "ownership": "fixed-target recurrent backward, immutable parameter/momentum commit",
+      "dependencies": [
+        "fragments",
+        "targets",
+        "correction",
+        "model"
+      ],
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/arl/learner.py",
+      "verification": "logs/demo.log; logs/baseline-check.log",
+      "candidateMapping": "research only; not per-task qualification"
+    },
+    {
+      "module": "publication",
+      "interface": "Publisher",
+      "ownership": "single coordinator monotone immutable snapshot",
+      "dependencies": [],
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023/../adc-023/arl/publication.py",
+      "verification": "logs/demo.log; logs/baseline-check.log",
+      "candidateMapping": "research only; not per-task qualification"
+    }
+  ],
+  "isolation": {
+    "containers": [
+      "adc023-pilot01",
+      "adc023-pilot11",
+      "adc023-blind"
+    ],
+    "network": "none",
+    "mounts": [],
+    "image": "adc021-contrastive-clean:20261211",
+    "initialFiles": "baseline-manifest.json plus each task.md / reviewer pilot prompts",
+    "evidence": "logs/isolation.log",
+    "restriction": "no host source/audit/skills bind mount; fresh context delegated agents instructed to execute only in their own container",
+    "limitation": "agent harness itself exposes host exec capability; instruction restriction not OS denial of all host access, not strongest sandbox isolation"
+  },
+  "checks": [
+    {
+      "name": "13 unit/integration/numeric tests and compile",
+      "status": "pass",
+      "log": "logs/baseline-check.log"
+    },
+    {
+      "name": "real processes demo",
+      "status": "pass",
+      "log": "logs/demo.log"
+    },
+    {
+      "name": "registered learner benchmark",
+      "status": "pass",
+      "log": "logs/bench.log"
+    },
+    {
+      "name": "Linux clean baseline13 tests",
+      "status": "pass",
+      "log": "logs/linux-check.log"
+    }
+  ],
+  "projectTopicBank": {
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "topicId": "adc-023-asynchronous-recurrent-trajectory-training",
+    "registrationEvidence": "registration.*.json",
+    "latestStatus": "baseline_ready",
+    "events": 38,
+    "projects": 18
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "count": 1202,
+    "added": 0,
+    "status": "no append: formatted only, semantic full review and budgets incomplete",
+    "readCoverage": "all bytes parsed, model full semantic review not complete; no claim of complete novelty"
+  },
+  "review": {
+    "author": "root",
+    "reviewer": "/root/blind",
+    "independent": true,
+    "verdict": "10 P5 fail, 2 pending; no qualified tasks",
+    "report": "readback-final.md"
+  },
+  "batch": {
+    "research": 12,
+    "formatted": 12,
+    "candidates": 0,
+    "qualified": 0,
+    "platformSubmitted": 0,
+    "submissionInstruction": "await explicit user instruction",
+    "p5Fail": 10,
+    "p5Pending": 2
+  },
+  "logs": [
+    "pilot01-result/trace.md",
+    "pilot11-result/trace.md",
+    "blind-pilots.md",
+    "logs/probes.log",
+    "logs/isolation.log"
+  ],
+  "capacityDecision": "No evidence of12 qualified difficult tasks; pilot failure blocks formal expansion. User explicitly requests12 formatted prompts regardless of result; do not silently change locked scope or inflate engine."
+}

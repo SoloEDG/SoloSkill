@@ -1,0 +1,43 @@
+test_nonreading_peer_send_has_deadline (test_transport.Deadlines) ... ERROR
+test_partial_receive_has_deadline (test_transport.Deadlines) ... ERROR
+
+======================================================================
+ERROR: test_nonreading_peer_send_has_deadline (test_transport.Deadlines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/tests/test_transport.py", line 22, in test_nonreading_peer_send_has_deadline
+    self.run_probe("s.send(0,'large',b'x'*8_000_000)")
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/tests/test_transport.py", line 19, in run_probe
+    result=subprocess.run([sys.executable,'-c',script],capture_output=True,text=True,timeout=1)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/Library/Developer/CommandLineTools/usr/bin/python3', '-c', "import multiprocessing as mp, os, time\nfrom contrastive.transport import Session\nparent,child=mp.Pipe()\ns=Session([parent],1,timeout=.05)\nstart=time.monotonic()\ntry:\n s.send(0,'large',b'x'*8_000_000)\nexcept RuntimeError:\n assert time.monotonic()-start<.5\nelse:\n raise AssertionError('deadline not enforced')\nfinally:\n child.close();parent.close()\n"]' timed out after 1 seconds
+
+======================================================================
+ERROR: test_partial_receive_has_deadline (test_transport.Deadlines)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/tests/test_transport.py", line 24, in test_partial_receive_has_deadline
+    self.run_probe("os.write(child.fileno(),b'\\x00\\x10\\x00\\x00x');s.receive('x')")
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/tests/test_transport.py", line 19, in run_probe
+    result=subprocess.run([sys.executable,'-c',script],capture_output=True,text=True,timeout=1)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/Library/Developer/CommandLineTools/usr/bin/python3', '-c', "import multiprocessing as mp, os, time\nfrom contrastive.transport import Session\nparent,child=mp.Pipe()\ns=Session([parent],1,timeout=.05)\nstart=time.monotonic()\ntry:\n os.write(child.fileno(),b'\\x00\\x10\\x00\\x00x');s.receive('x')\nexcept RuntimeError:\n assert time.monotonic()-start<.5\nelse:\n raise AssertionError('deadline not enforced')\nfinally:\n child.close();parent.close()\n"]' timed out after 1 seconds
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.021s
+
+FAILED (errors=2)

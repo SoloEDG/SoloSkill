@@ -1,0 +1,91 @@
+{
+  "purpose": "Baseline behavior supporting bug-02 document; no fix and no qualification claim",
+  "cases": [
+    {
+      "case": "log_scale_outside_model_range",
+      "self_consistent_digest": true,
+      "load_accepted": true,
+      "continuation": "rejected_after_successful_load",
+      "exception": "ValueError",
+      "message": "log scale outside supported range",
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul"
+      ]
+    },
+    {
+      "case": "negative_scale_second_moment",
+      "self_consistent_digest": true,
+      "load_accepted": true,
+      "continuation": "rejected_after_successful_load",
+      "exception": "ValueError",
+      "message": "invalid candidate update",
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "invalid value encountered in sqrt"
+      ]
+    },
+    {
+      "case": "invalid_adam_beta",
+      "self_consistent_digest": true,
+      "load_accepted": true,
+      "continuation": "rejected_after_successful_load",
+      "exception": "ValueError",
+      "message": "invalid optimizer settings",
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul",
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul"
+      ]
+    },
+    {
+      "case": "incompatible_projection_shape",
+      "self_consistent_digest": true,
+      "load_accepted": true,
+      "continuation": "rejected_after_successful_load",
+      "exception": "ValueError",
+      "message": "matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 32 is different from 64)",
+      "warnings": [
+        "divide by zero encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in matmul"
+      ]
+    }
+  ]
+}

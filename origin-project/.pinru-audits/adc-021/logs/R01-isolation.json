@@ -1,0 +1,69 @@
+{
+  "container": "adc021-contrastive-r01",
+  "image": "sha256:0e6db02a8fc85f621e571718c09d09da56348a39046159e9f94464ad94e1b9c4",
+  "mounts": [
+    {
+      "source": "/Users/cool/.codex/auth.json",
+      "destination": "/root/.codex/auth.json",
+      "rw": false
+    }
+  ],
+  "baseline": {
+    "revision": "baseline-contrastive-v1",
+    "sha256": "bbc777780b70b7cddea45e326f6439f02f7c17eb3c5bddb11d34b2d8bb690c62",
+    "files": {
+      ".gitignore": "4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
+      "LICENSE": "69e1c39ad398ce34cc85eb95eda88e90b4cbf5363e3a9aae0ccdbb0f0cbb7b72",
+      "Makefile": "95f9a69987c94a9609cff3808167111eff8c85025f00ec882fc3182f7fc19810",
+      "README.md": "e2691659f7ed56c1bebd8fe5d0f0f99af5cf4eddb9cdadd8e65615ad81a4240c",
+      "benchmarks/fixtures.py": "19f901f0814946e80ff9bd2d92c24456ff7a3a68379c85fa3c364d3ad5961353",
+      "benchmarks/measurement.json": "ef2c00bb2b8b84d130a55308c9ae72e0cc82455b0aa3ac7d84f908a6a73ae840",
+      "benchmarks/run.py": "b42c7bf1cdfd0537f7e11644ef989f1cbf6e1d2bcad5386f65971255b24af3e3",
+      "contrastive/__init__.py": "7b6c0e4dfce985b7804e530e61aab817de83e25e3e64b114b7509a97ce52da0b",
+      "contrastive/__main__.py": "7d98c6a7d55dcd4f63b1a7740ea835de8f1e1da19bab8f946296f5876ec09210",
+      "contrastive/checkpoint.py": "3324e8b30770b3aa4939f74d65637061a92965e13431393caa3fcd86f6c832f4",
+      "contrastive/engine.py": "475611b3ee502419a0a4736f9871f6f28d4940ab4b9f3bdb088c4bb6258f72ff",
+      "contrastive/gradients.py": "d64ecf6b8ae30e0a9730e6afdde55bb075815e99f4c247ce7576007ebe859d80",
+      "contrastive/objective.py": "338a3dcd156195a30e39be6fb710e432ba2e0f7e06fc404ed2bbc19e6a6c2a8a",
+      "contrastive/pairs.py": "f661bd2360952481a2456b653498b0b953ef7bf7e61dda09d193f85d07fa896c",
+      "contrastive/schedule.py": "856c5125106672e99e9d93fa26d6273837bfc79f8c7980cba9df6d642e4cf367",
+      "contrastive/state.py": "73438288d5227f0643fdf234c90614f06db7523a7771dd1f7c38706d4d088b7d",
+      "contrastive/towers.py": "11333fe961e43985012b7ab0861d20617ef154db3b9de183917892e35b6b3141",
+      "contrastive/transport.py": "649ef12c7dc07c1da91b48879e801bb968aa4b967e1eb478137b71896208d3de",
+      "requirements.txt": "5e7cb66d2a3374454132a5ff73596f40061357a52fe40d3f100840077d8cc547",
+      "tests/test_engine.py": "9709f243ad33161660aaa5aa5d0fa9f93db7063992d39f0472fd0d5c994a2785"
+    },
+    "excluded": [
+      "__pycache__",
+      "*.pyc"
+    ],
+    "pilot_sha256": {
+      "R01": "6a5abbf3a02b807cc71ca34c688d6d172d427fc6b1ac25b996fb57bb0e62ac8e",
+      "R02": "2ad8c2b8949f5958319e198776abd14d0e20bf78e318fa77f400fb222ad69309"
+    }
+  },
+  "input_files": [
+    "/work/.gitignore",
+    "/work/LICENSE",
+    "/work/Makefile",
+    "/work/README.md",
+    "/work/benchmarks/fixtures.py",
+    "/work/benchmarks/measurement.json",
+    "/work/benchmarks/run.py",
+    "/work/contrastive/__init__.py",
+    "/work/contrastive/__main__.py",
+    "/work/contrastive/checkpoint.py",
+    "/work/contrastive/engine.py",
+    "/work/contrastive/gradients.py",
+    "/work/contrastive/objective.py",
+    "/work/contrastive/pairs.py",
+    "/work/contrastive/schedule.py",
+    "/work/contrastive/state.py",
+    "/work/contrastive/towers.py",
+    "/work/contrastive/transport.py",
+    "/work/requirements.txt",
+    "/work/tests/test_engine.py",
+    "/work/TASK.md"
+  ],
+  "read_scope": "container rootfs only; single auth file mount; no host workspace, audits, skill directories, docker socket or reference material"
+}

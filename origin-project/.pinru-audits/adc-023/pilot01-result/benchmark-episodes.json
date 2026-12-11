@@ -1,0 +1,60 @@
+{
+  "environment": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "python": "3.12.16",
+  "seed": 23,
+  "actors": 32,
+  "fragments_per_actor": 16,
+  "max_length": 8,
+  "input_fragments": 512,
+  "input_effective_rows": 3065,
+  "complete_episodes": 295,
+  "trained_rows": 2977,
+  "pending_rows": 88,
+  "max_absolute_error": 0.0,
+  "peak_retained_original_rows": 3065,
+  "additional_raw_transition_objects": 0,
+  "additional_raw_row_slots": 0,
+  "reference": {
+    "seconds": [
+      0.006273540988331661,
+      0.0061619270127266645,
+      0.006025890004821122,
+      0.006056523008737713,
+      0.006151632987894118
+    ],
+    "median_seconds": 0.006151632987894118,
+    "update_current_bytes": 352432,
+    "update_peak_bytes": 417472,
+    "input_and_output_current_bytes": 889368,
+    "input_and_output_peak_bytes": 954408
+  },
+  "candidate": {
+    "seconds": [
+      0.0081309630186297,
+      0.008358524006325752,
+      0.008187144994735718,
+      0.0081580109836068,
+      0.008411081013036892
+    ],
+    "median_seconds": 0.008187144994735718,
+    "update_current_bytes": 462280,
+    "update_peak_bytes": 555952,
+    "input_and_output_current_bytes": 1001256,
+    "input_and_output_peak_bytes": 1093808
+  },
+  "candidate_with_duplicates": {
+    "seconds": [
+      0.008431126974755898,
+      0.008379113976843655,
+      0.00830325999413617,
+      0.008311304001836106,
+      0.008435211988398805
+    ],
+    "median_seconds": 0.008379113976843655,
+    "update_current_bytes": 462208,
+    "update_peak_bytes": 555880,
+    "input_and_output_current_bytes": 1062928,
+    "input_and_output_peak_bytes": 1129856
+  },
+  "scope": "time: prebuilt input, update incl collector, outputs retained; separate tracemalloc runs: README update scope and task input+update+results scope; excludes interpreter/startup/IPC. No time threshold asserted."
+}

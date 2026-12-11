@@ -1,0 +1,177 @@
+python3 benchmarks/run.py
+{
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy": "2.0.2",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "parent_maxrss_native": 96354304,
+  "protocol": "warmup1/repeat5/median; process launch excluded; all Python+NumPy traced allocations in parent; RSS high water native units",
+  "raw": [
+    {
+      "n": 256,
+      "round": 0,
+      "reference_seconds": 0.003956999999999988,
+      "distributed_seconds": 0.021406166000000004,
+      "reference_traced_peak": 4193509,
+      "parent_traced_peak": 532692,
+      "wire_bytes_sent": 420436,
+      "max_parameter_error": 2.7755575615628914e-17,
+      "worker_pids": [
+        1445,
+        1446,
+        1447
+      ]
+    },
+    {
+      "n": 256,
+      "round": 1,
+      "reference_seconds": 0.002016624999999994,
+      "distributed_seconds": 0.022939333000000006,
+      "reference_traced_peak": 4172504,
+      "parent_traced_peak": 531832,
+      "wire_bytes_sent": 420436,
+      "max_parameter_error": 2.7755575615628914e-17,
+      "worker_pids": [
+        1445,
+        1446,
+        1447
+      ]
+    },
+    {
+      "n": 256,
+      "round": 2,
+      "reference_seconds": 0.0015661660000000077,
+      "distributed_seconds": 0.017824458000000015,
+      "reference_traced_peak": 4172488,
+      "parent_traced_peak": 531976,
+      "wire_bytes_sent": 420436,
+      "max_parameter_error": 2.7755575615628914e-17,
+      "worker_pids": [
+        1445,
+        1446,
+        1447
+      ]
+    },
+    {
+      "n": 256,
+      "round": 3,
+      "reference_seconds": 0.0013966249999999847,
+      "distributed_seconds": 0.017951083000000034,
+      "reference_traced_peak": 4172488,
+      "parent_traced_peak": 531520,
+      "wire_bytes_sent": 420436,
+      "max_parameter_error": 2.7755575615628914e-17,
+      "worker_pids": [
+        1445,
+        1446,
+        1447
+      ]
+    },
+    {
+      "n": 256,
+      "round": 4,
+      "reference_seconds": 0.0014434580000000086,
+      "distributed_seconds": 0.017367083000000005,
+      "reference_traced_peak": 4172488,
+      "parent_traced_peak": 531520,
+      "wire_bytes_sent": 420436,
+      "max_parameter_error": 2.7755575615628914e-17,
+      "worker_pids": [
+        1445,
+        1446,
+        1447
+      ]
+    },
+    {
+      "n": 1024,
+      "round": 0,
+      "reference_seconds": 0.021559375000000047,
+      "distributed_seconds": 0.07219150000000002,
+      "reference_traced_peak": 60721892,
+      "parent_traced_peak": 2031201,
+      "wire_bytes_sent": 1453585,
+      "max_parameter_error": 5.551115123125783e-17,
+      "worker_pids": [
+        1449,
+        1450,
+        1451
+      ]
+    },
+    {
+      "n": 1024,
+      "round": 1,
+      "reference_seconds": 0.01242620800000005,
+      "distributed_seconds": 0.07436516699999995,
+      "reference_traced_peak": 60721892,
+      "parent_traced_peak": 2031817,
+      "wire_bytes_sent": 1453585,
+      "max_parameter_error": 5.551115123125783e-17,
+      "worker_pids": [
+        1449,
+        1450,
+        1451
+      ]
+    },
+    {
+      "n": 1024,
+      "round": 2,
+      "reference_seconds": 0.012029125000000085,
+      "distributed_seconds": 0.075554334,
+      "reference_traced_peak": 60721892,
+      "parent_traced_peak": 2035321,
+      "wire_bytes_sent": 1453585,
+      "max_parameter_error": 5.551115123125783e-17,
+      "worker_pids": [
+        1449,
+        1450,
+        1451
+      ]
+    },
+    {
+      "n": 1024,
+      "round": 3,
+      "reference_seconds": 0.012271124999999938,
+      "distributed_seconds": 0.07538629200000002,
+      "reference_traced_peak": 60721892,
+      "parent_traced_peak": 2032657,
+      "wire_bytes_sent": 1453585,
+      "max_parameter_error": 5.551115123125783e-17,
+      "worker_pids": [
+        1449,
+        1450,
+        1451
+      ]
+    },
+    {
+      "n": 1024,
+      "round": 4,
+      "reference_seconds": 0.016193707999999973,
+      "distributed_seconds": 0.07312400000000008,
+      "reference_traced_peak": 60721892,
+      "parent_traced_peak": 2033217,
+      "wire_bytes_sent": 1453585,
+      "max_parameter_error": 5.551115123125783e-17,
+      "worker_pids": [
+        1449,
+        1450,
+        1451
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "n": 256,
+      "reference_seconds_median": 0.0015661660000000077,
+      "distributed_seconds_median": 0.017951083000000034
+    },
+    {
+      "n": 1024,
+      "reference_seconds_median": 0.01242620800000005,
+      "distributed_seconds_median": 0.07436516699999995
+    }
+  ]
+}

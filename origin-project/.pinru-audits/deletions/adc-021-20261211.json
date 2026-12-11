@@ -1,0 +1,108 @@
+{
+  "action": "按用户明确指令删除历史 adc-021；覆盖技能默认历史保留规则",
+  "time": "2026-12-11T20:10:56.236951+08:00",
+  "banks": [
+    {
+      "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+      "removed_events": 5,
+      "remaining_events": 30,
+      "remaining_projects": 16,
+      "before_sha256": "c760b61a5619a22a7e3c62f4e4891cdfd081cd149541069b1c09b9c7fcf83dd5",
+      "after_sha256": "de0f7c2f9c76008b184b4c1e6c8cc6f429935434a56e8d4e9b1f9a66d97795f1",
+      "renumbering": [
+        [
+          32,
+          27
+        ],
+        [
+          33,
+          28
+        ],
+        [
+          34,
+          29
+        ],
+        [
+          35,
+          30
+        ]
+      ]
+    },
+    {
+      "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc022-before-32.txt",
+      "removed_events": 5,
+      "remaining_events": 26,
+      "remaining_projects": 15,
+      "before_sha256": "a19a349e2673be5f683917cd78b8b762005f57afae5ec034e61b30925ed71f19",
+      "after_sha256": "a063140eb7532fc1e1fce3ed0405ac5a8650a70c8e4aeffc3143caf4f45ee4df",
+      "renumbering": []
+    },
+    {
+      "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc022-before-33.txt",
+      "removed_events": 5,
+      "remaining_events": 27,
+      "remaining_projects": 16,
+      "before_sha256": "0765c03d6dda8fae2ee292f5d5b1ccc48489be0b63521b40fca624eb33c2715e",
+      "after_sha256": "08fa05986ba783a097eac2f4cd4acb271569adb1f51c26e8e79149c125cd759b",
+      "renumbering": [
+        [
+          32,
+          27
+        ]
+      ]
+    },
+    {
+      "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc022-before-34.txt",
+      "removed_events": 5,
+      "remaining_events": 28,
+      "remaining_projects": 16,
+      "before_sha256": "bc433b91f661fce7346f021b342685f9a5e6697b9815197352ea91b6385e99a6",
+      "after_sha256": "dc2b5f932c3c8264a71e164259cba30f13a473d6fe3f344a336b3c927aea8cdc",
+      "renumbering": [
+        [
+          32,
+          27
+        ],
+        [
+          33,
+          28
+        ]
+      ]
+    },
+    {
+      "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc022-before-35.txt",
+      "removed_events": 5,
+      "remaining_events": 29,
+      "remaining_projects": 16,
+      "before_sha256": "0cfa00ea3bbee550696bc75feb99deab2eb7d4dfbb08d5aa68fff5ad42908d28",
+      "after_sha256": "183e676848677ffacec962eb7091b884e120ea11c9b3e1e9882ab29cda149521",
+      "renumbering": [
+        [
+          32,
+          27
+        ],
+        [
+          33,
+          28
+        ],
+        [
+          34,
+          29
+        ]
+      ]
+    }
+  ],
+  "deleted_paths": [
+    "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc021-before-27.txt",
+    "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc021-before-28.txt",
+    "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc021-before-29.txt",
+    "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc021-before-30.txt",
+    "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/backups/adc021-before-31.txt",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021"
+  ],
+  "prompt_bank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "removed": 0,
+    "unchanged_sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db"
+  }
+}

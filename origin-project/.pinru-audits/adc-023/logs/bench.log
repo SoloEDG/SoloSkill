@@ -1,0 +1,31 @@
+python3 -m benchmarks.run
+{
+  "environment": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.9.6",
+  "seed": 23,
+  "actors": 32,
+  "fragments_per_actor": 16,
+  "max_length": 8,
+  "fragments": 512,
+  "transitions": 3065,
+  "seconds": [
+    0.010712374999999996,
+    0.010365583000000005,
+    0.010399084000000003,
+    0.010134458000000013,
+    0.010020500000000002
+  ],
+  "median_seconds": 0.010365583000000005,
+  "traced_peak_bytes": 467744,
+  "tracked_current_bytes": 466456,
+  "scope": "learner update only, inputs prebuilt, outputs retained; allocation peak separate from timing",
+  "theta": [
+    0.4019917373077955,
+    0.549279937201755,
+    -0.08845974928567538,
+    0.7007993965401018,
+    0.10029720680160419,
+    0.5974099808924175,
+    -0.03401885315139863
+  ]
+}

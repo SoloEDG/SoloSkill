@@ -1,0 +1,64 @@
+{
+  "R01": {
+    "baseline_occurrence_loss": 7.61805041349104,
+    "entity_graph_reference_loss": 6.722567111815856,
+    "parameter_max_difference": 0.001999995883337928,
+    "observation": "baseline occurrence workflow runs but optimizes a different target; not just a missing flag"
+  },
+  "R02": {
+    "raw": [
+      {
+        "round": 0,
+        "parent_peak": 4780428,
+        "worker_peaks": [
+          1105242,
+          1088337,
+          76640172
+        ],
+        "loss": 7.151781429255381
+      },
+      {
+        "round": 1,
+        "parent_peak": 4780051,
+        "worker_peaks": [
+          1104925,
+          1088491,
+          76640177
+        ],
+        "loss": 7.151781429255381
+      },
+      {
+        "round": 2,
+        "parent_peak": 4774235,
+        "worker_peaks": [
+          1104981,
+          1088293,
+          76640225
+        ],
+        "loss": 7.151781429255381
+      },
+      {
+        "round": 3,
+        "parent_peak": 4771908,
+        "worker_peaks": [
+          1105029,
+          1088397,
+          76640177
+        ],
+        "loss": 7.151781429255381
+      },
+      {
+        "round": 4,
+        "parent_peak": 4772948,
+        "worker_peaks": [
+          1104976,
+          1088244,
+          76640177
+        ],
+        "loss": 7.151781429255381
+      }
+    ],
+    "budget": 5548984,
+    "observation": "same complete negative set and exact model; current full-cache workflow exceeds measured small-batch envelope"
+  }
+}

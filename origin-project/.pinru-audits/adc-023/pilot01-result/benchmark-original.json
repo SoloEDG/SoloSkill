@@ -1,0 +1,30 @@
+{
+  "environment": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "python": "3.12.16",
+  "seed": 23,
+  "actors": 32,
+  "fragments_per_actor": 16,
+  "max_length": 8,
+  "fragments": 512,
+  "transitions": 3065,
+  "seconds": [
+    0.006157055991934612,
+    0.006248138990486041,
+    0.006151556997792795,
+    0.0061966390057932585,
+    0.006152264977572486
+  ],
+  "median_seconds": 0.006157055991934612,
+  "traced_peak_bytes": 448768,
+  "tracked_current_bytes": 447184,
+  "scope": "learner update only, inputs prebuilt, outputs retained; allocation peak separate from timing",
+  "theta": [
+    0.4020513372720301,
+    0.5492941360626628,
+    -0.0884081229522374,
+    0.7008027224077266,
+    0.10030147040519143,
+    0.597452282851452,
+    -0.03396692372133133
+  ]
+}

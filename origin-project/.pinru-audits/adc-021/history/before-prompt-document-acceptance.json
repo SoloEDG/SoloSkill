@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "status": "baseline_delivered_collection_gate_failed_awaiting_user_scope_choice",
+  "project": {
+    "id": "adc-021",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "分布式训练数值一致性与训练状态弹性迁移",
+    "stack": "Python3.9.6/macOS ARM64 and Python3.12.16/Linux aarch64, NumPy2.0.2, multiprocessing spawn",
+    "snapshotSha256": "af542049cef56aa3fbd914d8937fb49546c4fddebc8dc01c0f86ce6014421ac4",
+    "baselineRevision": "baseline-contrastive-v2",
+    "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/capacity.md"
+  },
+  "requestedTotal": 12,
+  "requestedCounts": {},
+  "categoryAllocationStatus": "pending_real_capacity",
+  "pilotCounts": {
+    "功能开发": 1,
+    "功能优化": 1
+  },
+  "qualifiedCounts": {},
+  "architecture": {
+    "realModuleCount": 8,
+    "evidence": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/architecture.md"
+  },
+  "isolation": {
+    "scope": "fresh Linux containers; only frozen source and own task; auth-file-only readonly mount",
+    "evidenceGlob": "logs/*-isolation.json",
+    "failedRuntimeAttempts": "logs/runtime-attempt0-*; excluded as environment failures, no task progress"
+  },
+  "checks": [
+    {
+      "name": "macOS compile/unit/integration",
+      "command": "make check",
+      "status": "pass",
+      "tests": 16,
+      "log": "logs/check-v2.log"
+    },
+    {
+      "name": "Linux compile/unit/integration",
+      "command": "python3 -m compileall -q contrastive tests benchmarks && python3 -m unittest discover -s tests -v",
+      "status": "pass",
+      "tests": 16,
+      "log": "logs/check-v2-linux.log"
+    },
+    {
+      "name": "complete-send and partial-receive deadline regression",
+      "status": "pass",
+      "redLog": "logs/transport-red.log",
+      "greenLog": "logs/check-v2.log"
+    },
+    {
+      "name": "same-semantic ordinary numeric benchmark",
+      "status": "pass",
+      "log": "logs/benchmark-v2-linux.json"
+    },
+    {
+      "name": "all-zero-side three-step numeric consistency",
+      "status": "fail_known_gap_retained",
+      "logs": [
+        "logs/known-zero-gap-v2-linux.json",
+        "logs/known-zero-gap-v2-macos.json"
+      ],
+      "contract": "absolute 1e-11 full-batch trajectory",
+      "reason": "genuine unsolved numerical gap; not merged from isolated R02 answer"
+    },
+    {
+      "name": "pilot budget reference calibration",
+      "status": "pass_research_only",
+      "log": "logs/oracle-budgets-linux.json",
+      "baselineRevision": "v1; not an acceptance result for v2 tasks"
+    }
+  ],
+  "projectTopicBank": {
+    "topicId": "adc-021-distributed-contrastive-training",
+    "status": "baseline_ready",
+    "eventsLog": "registry-events.jsonl",
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "sha256": "4e707cc65cec0acaf8629fd22c4b2e74b192b1fe5174a5ce8551061161f83303",
+    "projects": 17,
+    "events": 34,
+    "revision": 4
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "records": 1202,
+    "newEntries": 0,
+    "reason": "only two external pilot drafts, final requested collection not written; not eligible for TXT",
+    "sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "semanticDedupStatus": "research screening and selected-history comparison only; final written-task semantic dedup not completed because collection gate failed"
+  },
+  "review": {
+    "author": "root/current-session",
+    "reviewer": "fresh container CLI independent session",
+    "independent": true,
+    "verdict": "fail_for_expansion",
+    "report": "reviews/BLIND_REVIEW.md",
+    "followup": "reviews/FINAL_REVIEW.md",
+    "followupVerdict": "Neither pilot qualifies for 12-task expansion",
+    "finalBaselineCheck": "v2 corrected I/O/tracing/absolute tests independently checked;16 tests pass; zero-input numerical gap remains documented"
+  },
+  "researchGoals": [
+    {
+      "id": "R01",
+      "status": "pilot_rejected",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p6Workload": {
+        "status": "completed_trace_available",
+        "effectiveCalls": 11,
+        "upperBoundAllReturned": 11,
+        "verdict": "fail_below_50",
+        "independentRecount": "reviews/FINAL_REVIEW.md",
+        "effectiveCallRange": [
+          11,
+          11
+        ],
+        "excludedPurePolls": 0
+      }
+    },
+    {
+      "id": "R02",
+      "status": "pilot_rejected",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p6Workload": {
+        "status": "completed_trace_available",
+        "effectiveCalls": 23,
+        "upperBoundAllReturned": 24,
+        "verdict": "fail_below_50",
+        "independentRecount": "reviews/FINAL_REVIEW.md",
+        "effectiveCallRange": [
+          18,
+          23
+        ],
+        "excludedPurePolls": 1
+      }
+    },
+    {
+      "id": "R03",
+      "status": "merged",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R04",
+      "status": "merged",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R05",
+      "status": "merged",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R06",
+      "status": "already_in_baseline",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R07",
+      "status": "already_in_baseline",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R08",
+      "status": "already_in_baseline",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R09",
+      "status": "semantic_overlap",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R10",
+      "status": "unverified",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R11",
+      "status": "unverified",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "R12",
+      "status": "semantic_overlap",
+      "p5Dimensions": null,
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    }
+  ],
+  "formattedPrompt": null,
+  "tasks": [],
+  "historicalTasks": [],
+  "pilotEvidence": [
+    {
+      "id": "R01",
+      "status": "research_pilot_rejected_not_current_candidate",
+      "baselineRevision": "baseline-contrastive-v1",
+      "baselineSha256": "bbc777780b70b7cddea45e326f6439f02f7c17eb3c5bddb11d34b2d8bb690c62",
+      "promptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/pilots/R01.md",
+      "promptSha256": "6a5abbf3a02b807cc71ca34c688d6d172d427fc6b1ac25b996fb57bb0e62ac8e",
+      "model": [
+        "gpt-6-astra"
+      ],
+      "rawTrace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/traces/R01",
+      "callCountFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/R01-call-count.json",
+      "returnedUniqueCallUpperBound": 11,
+      "p6Verdict": "fail_below_50_even_before_any_exclusions",
+      "p5Verdict": "fail",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "independentReport": "reviews/BLIND_REVIEW.md",
+      "promptReadback": "ambiguous_requires_revision; see independent readback",
+      "implementationSelfReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/solutions/R01/SOLUTION.md",
+      "allObjectivesIndependentlyVerified": "supplied_numeric_memory_crash_acceptance_pass; live_stall_recovery_not_qualified",
+      "qualified": false,
+      "independentEffectiveCallCount": {
+        "lower": 11,
+        "upper": 11,
+        "preferred": 11,
+        "tools": {
+          "exec": {
+            "lower": 11,
+            "upper": 11
+          }
+        },
+        "excludedPurePolls": 0,
+        "disputedMixedDiagnosticPolls": 0,
+        "independentLedger": "reviews/FINAL_REVIEW.md"
+      },
+      "independentResult": {
+        "testsPassed": 20,
+        "numericMaxAbsError": 3.552713678800501e-15,
+        "parentPeakBytes": 1467648,
+        "workerPeakBytes": 1495747,
+        "report": "reviews/FINAL_REVIEW.md",
+        "note": "R02 externally compared with untouched v1 oracle, both model seeds21 and122; qualified count remains0"
+      }
+    },
+    {
+      "id": "R02",
+      "status": "research_pilot_rejected_not_current_candidate",
+      "baselineRevision": "baseline-contrastive-v1",
+      "baselineSha256": "bbc777780b70b7cddea45e326f6439f02f7c17eb3c5bddb11d34b2d8bb690c62",
+      "promptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/pilots/R02.md",
+      "promptSha256": "2ad8c2b8949f5958319e198776abd14d0e20bf78e318fa77f400fb222ad69309",
+      "model": [
+        "gpt-6-astra"
+      ],
+      "rawTrace": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/traces/R02",
+      "callCountFile": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/R02-call-count.json",
+      "returnedUniqueCallUpperBound": 24,
+      "p6Verdict": "fail_below_50_even_before_any_exclusions",
+      "p5Verdict": "fail",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "independentReport": "reviews/BLIND_REVIEW.md",
+      "promptReadback": "ambiguous_requires_revision; see independent readback",
+      "implementationSelfReport": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-021/solutions/R02/SOLUTION.md",
+      "allObjectivesIndependentlyVerified": "supplied_numeric_memory_crash_acceptance_pass; live_stall_recovery_not_qualified",
+      "qualified": false,
+      "independentEffectiveCallCount": {
+        "lower": 18,
+        "upper": 23,
+        "preferred": 23,
+        "tools": {
+          "exec": {
+            "lower": 18,
+            "upper": 23
+          }
+        },
+        "excludedPurePolls": 1,
+        "disputedMixedDiagnosticPolls": 5,
+        "independentLedger": "reviews/FINAL_REVIEW.md"
+      },
+      "independentResult": {
+        "testsPassed": 18,
+        "numericMaxAbsError": 1.6930901125533637e-14,
+        "parentPeakBytes": 4773481,
+        "workerPeakBytes": 1682295,
+        "report": "reviews/FINAL_REVIEW.md",
+        "note": "R02 externally compared with untouched v1 oracle, both model seeds21 and122; qualified count remains0"
+      }
+    }
+  ],
+  "counts": {
+    "researchDirections": 12,
+    "pilotDrafts": 2,
+    "formattedCompleteCollection": 0,
+    "writtenCandidates": 0,
+    "qualifiedTasks": 0,
+    "target": 12
+  },
+  "knownLimits": [
+    "v2 contains a documented real zero-input numerical discrepancy",
+    "v1 pilot solutions stay external; failed P5/P6 evidence is not reused as v2 task qualification",
+    "No current root question document or TXT prompt entries because requested collection was not produced",
+    "No claim of latest live platform history coverage or platform pass rate"
+  ],
+  "platform": {
+    "submissions": 0,
+    "passRate": null,
+    "reason": "not submitted; no invented pass-rate statistic"
+  }
+}

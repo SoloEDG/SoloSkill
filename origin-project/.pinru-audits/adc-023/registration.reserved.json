@@ -1,0 +1,76 @@
+{
+  "beforeSha256": "427c2c777d165fe76f38bf17f1b3a937c43f8ebef17b6a2f61292780304ed622",
+  "afterSha256": "1382f94439785f61517768353009f988f40a9e39c832207b114d3c56260f6d3e",
+  "events": 36,
+  "projects": 18,
+  "event": {
+    "topicId": "adc-023-asynchronous-recurrent-trajectory-training",
+    "projectId": "adc-023",
+    "name": "异步强化学习轨迹训练引擎",
+    "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-023",
+    "domain": "AI Infra 与底层算法",
+    "subdirections": [
+      "分布式训练数值一致性与训练状态弹性迁移"
+    ],
+    "stack": "Python 3.9+ 标准库 CPU真实多进程",
+    "purpose": "采样进程按行为策略生成有记忆轨迹，学习器以滞后轨迹构造离策略训练目标并发布新策略",
+    "inputs": [
+      "轨迹身份、时间位置、观测、动作、奖励和行为对数概率",
+      "片段起始隐藏状态、行为版本和终止/截断标志",
+      "学习器参数、优化器及发布版本"
+    ],
+    "outputs": [
+      "逐转移离策略目标及损失梯度",
+      "训练参数与动量更新",
+      "可供采样端使用的策略快照和轨迹接纳状态"
+    ],
+    "workflow": [
+      "策略领取",
+      "随机过程采样",
+      "轨迹片段封装",
+      "有界跨进程交接",
+      "递归状态重放",
+      "离策略目标构造",
+      "梯度更新",
+      "策略版本发布"
+    ],
+    "capabilities": [
+      "行为采样与版本钉住",
+      "轨迹身份与组装",
+      "有界交接",
+      "终止与截断目标",
+      "重要性比值与迹校正",
+      "循环网络反向及动量更新",
+      "不可变策略发布"
+    ],
+    "contracts": [
+      "行为概率必须属于产生该动作的策略",
+      "隐藏状态对应片段开始之前",
+      "真正终止不引入后继价值，截断保留真实末观测",
+      "一次更新使用同一学习器策略快照",
+      "发布仅引用完整参数"
+    ],
+    "sources": [
+      "https://docs.ray.io/en/latest/rllib/algorithms.html",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-023/capacity.md"
+    ],
+    "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-023",
+    "relatedTopicIds": [],
+    "dedup": {
+      "sha256": "427c2c777d165fe76f38bf17f1b3a937c43f8ebef17b6a2f61292780304ed622",
+      "coveredThrough": 35,
+      "closest": [
+        "adc-011-historical",
+        "adc-016-delayed-feedback-training-replay",
+        "adc-021-distributed-contrastive-training",
+        "adc-022-dp-training-execution-and-accounting"
+      ],
+      "conclusion": "异步环境反馈由动作策略生成，离策略比值、轨迹时间边界与循环记忆共同决定目标；与可分样本积累、迟到标签回放、全局负样本或隐私裁剪的核心训练语义不同。历史题面库完整字节解析，模型语义复核覆盖受输出限制，保留待核项。"
+    },
+    "seq": 36,
+    "revision": 1,
+    "status": "reserved",
+    "reason": "预留题材，12题困难容量待先导验证",
+    "updatedAt": "2026-12-11T21:42:40.267262+08:00"
+  }
+}

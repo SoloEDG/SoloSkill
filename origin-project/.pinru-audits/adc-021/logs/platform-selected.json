@@ -1,0 +1,4686 @@
+[
+  {
+    "id": 54660,
+    "url": "https://solo2.jzxhnh.com/app/submissions/54660",
+    "submitted_date": "2026-12-10",
+    "status": "QC_PASSED",
+    "question_type": "功能开发",
+    "domain": "AI Infra 与底层算法",
+    "user_prompt": "同一组样本换一种设备切分，竟可能进入不同参数版本：现有多步参考把每步的所有微批作为固定周期，有效 Token 数差异大时，按微批数关闭周期就会出现这种问题。我希望训练周期按有效工作量形成，使周期边界、归约分母、动量和最终参数对样本切分保持可核查的一致性。零有效 Token 样本以及最后不足阈值的周期也必须有确定结果。处理耗时和待决样本峰值需要分别与现有固定周期、完整批次参考比较，说明这种周期划分带来的实际成本。",
+    "qc_hit_rule": "",
+    "qc_summary": "打分与描述校验、AI 痕迹检测、错别字检查均通过",
+    "score_delivery": 4,
+    "feedback": "为固定不同切分下的归约顺序，执行中采用逐样本统计，并根据性能分析在loss.py新增evaluate_sample，省去逐样本构造微批对象。审核复跑不同设备切分和多轮训练用例时，周期分母、动量和最终参数保持一致。边界用例也确认，零Token周期采用零梯度并衰减动量，尾周期按实际Token数归约提交。但workload.py每次提交周期时都会复制累计样本标识，小阈值产生大量周期时，复制量会随样本数平方增长。审核让工作量策略和固定周期参考都逐样本提交，观察到前者的相对耗时随样本数增大。成本报告虽已分别给出相对固定周期和完整批次的耗时及待决样本峰值，却将簿记开销概括为线性，基准也只保持少量周期。用户据此估算小阈值长样本流的耗时会偏低。",
+    "qc_checks": [
+      {
+        "category": "FIELD",
+        "check_key": "local_rules",
+        "check_name": "本地规则",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "本地语义规则全部通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup",
+        "check_name": "查重",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup_semantic",
+        "check_name": "查重 C · 题目语义雷同",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重 C 通过：全库无向量相似度 ≥ 0.92 的题目",
+        "detail": "",
+        "evidence": {
+          "rule": "C",
+          "peers_total": 0,
+          "same_session_skipped": 0,
+          "sent": 0,
+          "embed_sent": 0,
+          "embed_error": "",
+          "embed_checked": true,
+          "vector_only": true,
+          "embed_threshold": 0.92,
+          "target_task_type": "",
+          "model": "",
+          "skipped": false,
+          "error": "",
+          "judged": []
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_ancestor",
+        "check_name": "快照规则 K1 · 产物快照未从初始快照起跑",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物快照 9963a144 从初始环境快照 d812bef6 起跑",
+        "detail": "",
+        "evidence": {
+          "env_sha": "d812bef6d523366cbb8849e19942551d70f43071",
+          "artifact_sha": "9963a14463ca4cc1c0ab33df40a93fece6742faf",
+          "repo": "SoloEDG/adc-011-10",
+          "compare_status": "ahead",
+          "rule": "K1",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_diff_floor",
+        "check_name": "快照规则 K2 · 产物改动量不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物改动 1197 行、5 个文件，达到 10 行下限",
+        "detail": "",
+        "evidence": {
+          "threshold": 10,
+          "question_type": "功能开发",
+          "lines": 1197,
+          "lines_all": 1353,
+          "files": 7,
+          "counted_files": 5,
+          "top_files": [
+            "tests/test_workload.py:345",
+            "adc011/workload.py:336",
+            "bench_workload.py:260",
+            "bench_workload_results.json:236",
+            "adc011/loss.py:20"
+          ],
+          "rule": "K2",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_digest",
+        "check_name": "轨迹文件解析",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Claude Code　版本 2.1.319　1 轮真人输入　65 次工具调用　47 个文件",
+        "detail": "",
+        "evidence": {
+          "harness": "Claude Code",
+          "harness_version": "2.1.319",
+          "started_at": "2026-12-09T16:16:31.477000Z",
+          "start_line": 1,
+          "start_field": "timestamp",
+          "round_count": 1,
+          "action_count": 65,
+          "subagent_count": 0,
+          "file_paths": [
+            "/workspace/adc-011-feature迭代-10",
+            "/workspace/adc-011-feature迭代-10/README.md",
+            "/workspace/adc-011-feature迭代-10/adc011/__init__.py",
+            "/workspace/adc-011-feature迭代-10/",
+            "/workspace/adc-011-feature迭代-10/.gitignore",
+            "/workspace/adc-011-feature迭代-10/adc011/sequences.py",
+            "/workspace/adc-011-feature迭代-10/adc011/batching.py",
+            "/workspace/adc-011-feature迭代-10/adc011/loss.py",
+            "/workspace/adc-011-feature迭代-10/adc011/accumulation.py",
+            "/workspace/adc-011-feature迭代-10/adc011/validation.py",
+            "/workspace/adc-011-feature迭代-10/adc011/training.py",
+            "/workspace/adc-011-feature迭代-10/adc011/vector_training.py",
+            "/workspace/adc-011-feature迭代-10/tests/test_training.py",
+            "/workspace/adc-011-feature迭代-10/tests/test_alignment.py",
+            "/workspace/adc-011-feature迭代-10/tests/test_submission.py",
+            "/workspace/adc-011-feature迭代-10/tests/test_durable.py",
+            "/workspace/adc-011-feature迭代-10/tests/test_vector_training.py",
+            "/workspace/adc-011-feature迭代-10/bench.py",
+            "/workspace/adc-011-feature迭代-10/bench_vector.py",
+            "/workspace/adc-011-feature迭代-10/bench_durable.py",
+            "/workspace/adc-011-feature迭代-10/adc011/submission.py",
+            "/workspace/adc-011-feature迭代-10/adc011/durable.py",
+            "/workspace/adc-011-feature迭代-10/adc011/__main__.py",
+            "bench.py",
+            "bench_vector.py",
+            "bench_durable.py",
+            "/workspace/..",
+            "~/.claude.json",
+            "/workspace/adc-011-feature迭代-10/adc011/workload.py",
+            "/workspace/adc-011-feature迭代-10/tests/test_workload.py",
+            "/workspace/adc-011-feature迭代-10/bench_workload.py",
+            "bench_workload.py",
+            "/tmp/bench_workload_out.json",
+            "/tmp/bench_wl_run2.json",
+            "/tmp/bench_wl_err.txt",
+            "/tmp/bw3.json",
+            "/tmp/bw3.err",
+            "/tmp/bw_default2.json",
+            "/tmp/bw_6000.json",
+            "/tmp/main_demo.json",
+            "/workspace/adc-011-feature迭代-10/bench_workload_results.json",
+            "/tmp/bw_final_err.txt",
+            "adc011/workload.py",
+            "tests/test_workload.py",
+            "bench_workload_results.json",
+            "/workspace/adc-011-feature迭代-10/WORKLOAD_CYCLES_REPORT.md",
+            "/tmp/wl_demo_final.json"
+          ],
+          "truncated": false,
+          "notes": [],
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "c3b3f093d66bdd46c82e58f9d4b6604304cb2b143a6f4051a480eeb2a4194aad",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:52:18.543000+08:00",
+            "line": 325,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_single_round",
+        "check_name": "一个 session 只收一轮",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹里只有 1 轮真人输入",
+        "detail": "",
+        "evidence": {
+          "round_count": 1,
+          "continue_count": 0
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_skill",
+        "check_name": "严禁使用 skill",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_standard_leak",
+        "check_name": "严禁把质检标准喂给 AI",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_docker_call",
+        "check_name": "工具调用不得成功执行 docker 命令",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_memory",
+        "check_name": "严禁 memory 作弊",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_session_id",
+        "check_name": "SessionID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "SessionID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_turn_id",
+        "check_name": "TurnID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "TurnID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_user_prompt",
+        "check_name": "User Prompt 为轨迹原文",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "User Prompt 与轨迹逐字一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness",
+        "check_name": "Harness 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Harness 与轨迹一致（Claude Code）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness_version",
+        "check_name": "Harness 版本与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "版本号与轨迹一致（轨迹：2.1.319）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_corrupt_lines",
+        "check_name": "轨迹规则 T7 · 轨迹文件有损坏行",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹 327 行均可按 JSON 解析",
+        "detail": "",
+        "evidence": {
+          "rule": "T7",
+          "corrupt_line_count": 0,
+          "corrupt_lines": [],
+          "nul_line_count": 0,
+          "total_lines": 327
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_submit_window",
+        "check_name": "时效规则 W1 · 超出提交时间",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹完成于 2026-12-10 00:52:18，应在 2026-12-10 24:00:00 前提交，本次提交于 2026-12-10 07:19:30，符合提交时效",
+        "detail": "",
+        "evidence": {
+          "rule": "W1",
+          "ended_at": "2026-12-10 00:52:18",
+          "deadline": "2026-12-10 24:00:00",
+          "submitted_at": "2026-12-10 07:19:30",
+          "submitted_basis": "本次提交",
+          "day_cutoff": "20:00",
+          "same_day_cutoff": "24:00",
+          "next_day_cutoff": "24:00",
+          "extend_minutes": 0,
+          "bucket": "same_day"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_complexity_floor",
+        "check_name": "题目规则 P5 · 题目难度达不到「困难」",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "题目难度核验通过：H1 硬推理约束查实 2 条，H2 多模块整合成立，H3 关键设计取舍成立",
+        "detail": "- 题意理解：把训练周期改为按有效工作量切分，使周期边界、归约分母、动量和最终参数对样本切分保持一致，并对比固定周期与整批参考的开销。\n- H1 状态与并发：✓ 查实，题面「使周期边界、归约分母、动量和最终参数对样本切分保持可核查的一致性」；按微批数关周期会让边界随切分漂移，分母、动量与最终参数随之不同\n- H1 状态与并发：✓ 查实，题面「零有效 Token 样本以及最后不足阈值的周期也必须有确定结果」；零工作量周期分母为 0，常规写法会除零或跳步，零样本落在哪一切分还会改变边界\n- 多模块整合：✓ 查实，题面「我希望训练周期按有效工作量形成，使周期边界、归约分母、动量和最终参数对样本切分保持可核查的一致性」；工作量周期规划、样本级损失/梯度归约、训练状态与动量更新\n- 关键设计取舍：✓ 查实，题面「处理耗时和待决样本峰值需要分别与现有固定周期、完整批次参考比较」；贪心累计到阈值即关周期（保留超调）／先按总量比例预分周期长度；边界落点、尾周期与缓冲峰值不同\n- 轨迹：改动源码涉及 2 个模块（.、adc011），语义调试 0 次，工具调用 65 次，工作量分 66.38（只做展示，不参与裁决）\n- 轨迹相关事实：轨迹复现不同切分下最终参数差0.081，新增20个测试验证切分一致与零Token周期，0次修复循环。",
+        "evidence": {
+          "rule": "P5",
+          "skip_reason": "",
+          "skipped": false,
+          "error": "",
+          "is_hard": true,
+          "exempted": false,
+          "exempt_only": false,
+          "exempt_tool_calls": 0,
+          "exempt_line": 0,
+          "constraints": [
+            {
+              "facet": "state_concurrency",
+              "evidence": "使周期边界、归约分母、动量和最终参数对样本切分保持可核查的一致性",
+              "why": "按微批数关周期会让边界随切分漂移，分母、动量与最终参数随之不同",
+              "rejected": ""
+            },
+            {
+              "facet": "state_concurrency",
+              "evidence": "零有效 Token 样本以及最后不足阈值的周期也必须有确定结果",
+              "why": "零工作量周期分母为 0，常规写法会除零或跳步，零样本落在哪一切分还会改变边界",
+              "rejected": ""
+            }
+          ],
+          "integration": {
+            "claimed": true,
+            "evidence": "我希望训练周期按有效工作量形成，使周期边界、归约分母、动量和最终参数对样本切分保持可核查的一致性",
+            "note": "工作量周期规划、样本级损失/梯度归约、训练状态与动量更新",
+            "rejected": "",
+            "reason": ""
+          },
+          "tradeoff": {
+            "claimed": true,
+            "evidence": "处理耗时和待决样本峰值需要分别与现有固定周期、完整批次参考比较",
+            "note": "贪心累计到阈值即关周期（保留超调）／先按总量比例预分周期长度；边界落点、尾周期与缓冲峰值不同",
+            "rejected": "",
+            "reason": ""
+          },
+          "task_summary": "把训练周期改为按有效工作量切分，使周期边界、归约分母、动量和最终参数对样本切分保持一致，并对比固定周期与整批参考的开销。",
+          "trace_note": "轨迹复现不同切分下最终参数差0.081，新增20个测试验证切分一致与零Token周期，0次修复循环。",
+          "model": "deepseek-flash",
+          "workload_score": 66.38,
+          "components": {
+            "actions": 33.416,
+            "files": 7.5,
+            "written_volume": 10.463,
+            "generation_volume": 15
+          },
+          "tool_calls": 65,
+          "effective_calls": 53.95,
+          "changed_files": 6,
+          "source_modules": [
+            ".",
+            "adc011"
+          ],
+          "shell_mutations": 1,
+          "written_chars": 66961,
+          "file_revisits": 8,
+          "test_runs": 6,
+          "failure_episodes": 0,
+          "repair_cycles": 0,
+          "semantic_repairs": 0,
+          "coupled_repair_files": 0,
+          "output_tokens": 110558,
+          "completion": "test_evidence",
+          "gate_reasons": [],
+          "source_changed": true
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_tool_call_floor",
+        "check_name": "题目规则 P6 · 工具调用次数不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "有效工具调用 65 次，达到下限 50 次",
+        "detail": "",
+        "evidence": {
+          "rule": "P6",
+          "valid_tool_calls": 65,
+          "floor": 50,
+          "by_tool": {
+            "Bash": 29,
+            "Read": 21,
+            "Edit": 9,
+            "Write": 5,
+            "Grep": 1
+          },
+          "excluded_calls": 0,
+          "recorded_calls": 65
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "prompt_joint_goals",
+        "check_name": "题目规则 P9 · 缺少必须同时满足的多个目标",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P9] 具有至少两个必须同时满足的独立验收结果",
+        "detail": "",
+        "evidence": {
+          "answer": "是",
+          "model": "deepseek-flash",
+          "policy_version": "p789-binary-v1",
+          "rule": "P9",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "c3b3f093d66bdd46c82e58f9d4b6604304cb2b143a6f4051a480eeb2a4194aad",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:52:18.543000+08:00",
+            "line": 325,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_terminal_probes",
+        "check_name": "题目规则 P8 · 未体现依赖实际反馈的实质难点",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P8] 实际观测验证了任务中的实质性难点",
+        "detail": "",
+        "evidence": {
+          "rule": "P8",
+          "policy_version": "p789-binary-v1",
+          "answer": "通过",
+          "model": "deepseek-flash",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "c3b3f093d66bdd46c82e58f9d4b6604304cb2b143a6f4051a480eeb2a4194aad",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:52:18.543000+08:00",
+            "line": 325,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_fingerprint",
+        "check_name": "AI 痕迹 · 硬指纹",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未检出 AI 生成内容的排版与话术痕迹",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_anchor",
+        "check_name": "描述锚点与轨迹核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述里提到的 3 个文件、命令或报错在轨迹中均真实存在",
+        "detail": "",
+        "evidence": {
+          "verifiable": true,
+          "detail": {
+            "verifiable": true,
+            "corpus_complete": true,
+            "note": "",
+            "fields": {
+              "feedback": {
+                "found": [
+                  "loss.py",
+                  "workload.py",
+                  "evaluate_sample"
+                ],
+                "missing": [],
+                "kinds": {
+                  "path": 2,
+                  "symbol": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_semantic",
+        "check_name": "描述语义校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "4 分描述先肯定归约顺序、周期分母与动量一致等表现，再指出 workload.py 复制累计样本标识导致平方增长并说明成本估算偏低，主基调合格，问题位置、负面判断与后果三要素齐全，无违规。",
+        "detail": "",
+        "evidence": {
+          "confidence": 86,
+          "dimensions": [
+            {
+              "dimension": "Feedback",
+              "score": 4,
+              "extract": {
+                "WHERE": "workload.py每次提交周期时",
+                "WHAT_BAD": "都会复制累计样本标识，小阈值产生大量周期时，复制量会随样本数平方增长",
+                "HOW_BAD": "复制量随样本数平方增长，且成本报告把簿记开销概括为线性、基准只保持少量周期，导致用户估算小阈值长样本流的耗时会偏低",
+                "ADJECTIVES": "大量、偏低",
+                "EVIDENCE": "workload.py、loss.py、evaluate_sample"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_pattern",
+        "check_name": "描述格式校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述语句通顺，逻辑清晰，无电报式压缩或日志堆叠，且自包含。",
+        "detail": "",
+        "evidence": {
+          "confidence": 95,
+          "dimensions": []
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_readability",
+        "check_name": "可读性 · 电报文核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述的分句均可读，或残缺分句未达打回阈值",
+        "detail": "",
+        "evidence": {
+          "audits": [
+            {
+              "dimension": "Feedback",
+              "clauses": 9,
+              "broken_ids": [],
+              "model_ids": [],
+              "auto_ids": []
+            }
+          ]
+        }
+      },
+      {
+        "category": "TYPO",
+        "check_key": "typo_overall",
+        "check_name": "错别字检查",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现确定性错别字",
+        "detail": "",
+        "evidence": {
+          "typos": [],
+          "dropped": 0
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_feedback_ai_score",
+        "check_name": "AI 痕迹 E5 · Feedback AI 化打分",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback AI 化打分：机器腔 1/9 分、读不通 2/10 分，均未达打回阈值（4 / 4 分）",
+        "detail": "【机器腔】1/9 分（阈值 4 分）\n- 名词化压缩、不像人在说话：1/1（「将簿记开销概括为线性」；「尾周期按实际Token数归约提交」；「待决样本峰值」）\n【读不通】2/10 分（阈值 4 分）\n- 速记式压缩、自造缩略：1/3（「小阈值长样本流」）\n- 搭配生硬、要回读才懂：1/2（「审核让工作量策略和固定周期参考都逐样本提交」；「观察到前者的相对耗时随样本数增大」）",
+        "evidence": {
+          "needs_review": false,
+          "hits": [],
+          "machine_score": 1,
+          "machine_threshold": 4,
+          "machine_max": 9,
+          "readability_score": 2,
+          "readability_threshold": 4,
+          "readability_max": 10,
+          "readability_overall": "个别难懂",
+          "confidence": 60,
+          "model": "deepseek-flash",
+          "from_cache": false,
+          "policy_version": "feedback-ai-v2",
+          "backend_ids": [],
+          "backend_total": 9,
+          "skipped_model": false,
+          "dimensions": [
+            {
+              "key": "non_human_metrics",
+              "title": "写出了只有程序数得出来的量",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "tool_output_dump",
+              "title": "把工具输出直接搬进正文",
+              "group": "machine",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "number_density",
+              "title": "精确数字过密",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "nominalization",
+              "title": "名词化压缩、不像人在说话",
+              "group": "machine",
+              "score": 1,
+              "max_score": 1,
+              "evidence": [
+                "将簿记开销概括为线性",
+                "尾周期按实际Token数归约提交",
+                "待决样本峰值",
+                "固定不同切分下的归约顺序"
+              ],
+              "zeroed": false
+            },
+            {
+              "key": "fragment",
+              "title": "句子成分残缺",
+              "group": "readability",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "compression",
+              "title": "速记式压缩、自造缩略",
+              "group": "readability",
+              "score": 1,
+              "max_score": 3,
+              "evidence": [
+                "小阈值长样本流"
+              ],
+              "zeroed": false
+            },
+            {
+              "key": "choppy",
+              "title": "碎句堆叠、缺少衔接",
+              "group": "readability",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "awkward",
+              "title": "搭配生硬、要回读才懂",
+              "group": "readability",
+              "score": 1,
+              "max_score": 2,
+              "evidence": [
+                "审核让工作量策略和固定周期参考都逐样本提交",
+                "观察到前者的相对耗时随样本数增大"
+              ],
+              "zeroed": false
+            }
+          ]
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_fact_consistency",
+        "check_name": "轨迹规则 V2 · Feedback 与轨迹不符",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback 与轨迹逐条核对：描述与轨迹一致（已证实 3 · 矛盾 0 · 未找到 0 · 无法核验 4 · 会话外 3，置信度 72）",
+        "detail": "以下内容是您在会话外自行验证的结果，抽检不核验也不据此打回；评分依据请以 AI 在本轮会话里的表现为主：\n- 【Feedback】审核复跑不同设备切分和多轮训练用例时，周期分母、动量和最终参数保持一致\n- 【Feedback】审核确认边界用例中零 Token 周期采用零梯度并衰减动量，尾周期按实际 Token 数归约提交\n- 【Feedback】审核让工作量策略和固定周期参考都逐样本提交，观察到前者的相对耗时随样本数增大",
+        "evidence": {
+          "claims": 7,
+          "trace_lines": 327,
+          "trace_actions": 65,
+          "tokens": 123306,
+          "major": 0,
+          "minor": 0,
+          "confidence": 72,
+          "early_rejected": false,
+          "results": [
+            {
+              "id": 1,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "AI 在 loss.py 中新增 evaluate_sample，用逐样本统计固定不同切分下的归约顺序，省去逐样本构造微批对象",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 229,
+              "quote": "def evaluate_sample(sample: Sequence, device: int, weight: float) -> LocalStats:",
+              "note": "loss.py 第 231 行 Edit 新增 evaluate_sample；workload.py 第 239 行把逐样本 Microbatch 包装改为 evaluate_sample(sample, device, weight)，归约顺序固定、省去微批对象构造",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 2,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核复跑不同设备切分和多轮训练用例时，周期分母、动量和最终参数保持一致",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            },
+            {
+              "id": 3,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核确认边界用例中零 Token 周期采用零梯度并衰减动量，尾周期按实际 Token 数归约提交",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            },
+            {
+              "id": 4,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "workload.py 每次提交周期时都会复制累计样本标识，小阈值产生大量周期时复制量随样本数平方增长",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 154,
+              "quote": "consumed_keys=current.consumed_keys + cycle_plan.sample_keys,",
+              "note": "workload.py 每提交周期都拼接累计样本标识（复制），周期数随阈值变小而增多，复制量随样本数呈平方增长，描述与代码一致",
+              "actor": "artifact",
+              "polarity": "negative",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 5,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核让工作量策略和固定周期参考都逐样本提交，观察到前者的相对耗时随样本数增大",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "positive",
+              "kind": "action",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            },
+            {
+              "id": 6,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "成本报告分别给出了相对固定周期和完整批次的耗时以及待决样本峰值",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "未充分检索：报告全文只看到前两节与个别片段，未确认同时给出两种参考耗时与待决样本峰值",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 7,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "成本报告将簿记开销概括为线性，且基准只保持少量周期",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 289,
+              "quote": "溢价随样本数线性、与 token 密度无关地缩放",
+              "note": "报告中把簿记溢价概括为随样本数线性；基准 n=1200 只切出 4 个 threshold 周期，周期数很少，与描述一致",
+              "actor": "ai",
+              "polarity": "negative",
+              "kind": "speech",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            }
+          ],
+          "rule": "V2",
+          "outcome": "PASSED",
+          "needs_review": false
+        }
+      }
+    ]
+  },
+  {
+    "id": 54659,
+    "url": "https://solo2.jzxhnh.com/app/submissions/54659",
+    "submitted_date": "2026-12-10",
+    "status": "DISCARDED",
+    "question_type": "功能开发",
+    "domain": "AI Infra 与底层算法",
+    "user_prompt": "训练已经往后走了几步，才发现某个已提交样本的标签错误，我希望能够撤回这个样本的影响。虽然当前会返回每步参数和动量，只修改当步梯度仍会在后续动量轨迹中留下旧影响。撤回应从该样本首次生效的位置开始作用于后续更新，其余样本身份与相同保留样本顺序的完整重算参考一致。请在首步、尾步和空微批之后分别尝试撤回，记录修正相对全历史重算的耗时；额外状态峰值不得超过保存完整逐步轨迹的参考。",
+    "qc_hit_rule": "P5",
+    "qc_summary": "命中题目规则 P5（题目难度达不到「困难」）：本期只收「困难」「地狱」，本题对照「困难」的定义 —— 需要整合多个模块/系统约束，做关键设计取舍，处理复杂状态、兼容性、权限、并发、性能或异常链路 —— 缺少：\n· H3 关键设计取舍（多种可行方案，选择影响正确性）\n题面里能找到的硬约束：状态与并发「只修改当步梯度仍会在后续动量轨迹中留下旧影响」\n该条数据作废，不可返修：难度是题目本身的属性，改写措辞或调高难度字段都无效。请换一道正确性依赖复杂状态、并发、兼容迁移、权限边界或异常链路，且需要多个模块协同或关键设计取舍的题目重新出题。",
+    "score_delivery": 4,
+    "feedback": "为减少撤回时的额外状态，原模型把身份过滤下移到loss.py和training.py，避免重放时复制整份保留样本计划，并在retraction.py删除旧后缀后重算。审核者复跑逐步对照测试，确认首步撤回和空微批后的参数、动量及保留样本身份顺序与全历史重算一致。首步、尾步和空微批后的修正与重算耗时也已记录。不过，审核者在当前环境直接运行bench_retract.py时，首步场景的额外峰值略高于保存完整轨迹的参考，脚本仍正常结束。README却写成已经确认不超标，用户不能依靠这个基准检查题面要求的硬性内存上限。",
+    "qc_checks": [
+      {
+        "category": "FIELD",
+        "check_key": "local_rules",
+        "check_name": "本地规则",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "本地语义规则全部通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup",
+        "check_name": "查重",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup_semantic",
+        "check_name": "查重 C · 题目语义雷同",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重 C 通过：全库无向量相似度 ≥ 0.92 的题目",
+        "detail": "",
+        "evidence": {
+          "rule": "C",
+          "peers_total": 0,
+          "same_session_skipped": 0,
+          "sent": 0,
+          "embed_sent": 0,
+          "embed_error": "",
+          "embed_checked": true,
+          "vector_only": true,
+          "embed_threshold": 0.92,
+          "target_task_type": "",
+          "model": "",
+          "skipped": false,
+          "error": "",
+          "judged": []
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_ancestor",
+        "check_name": "快照规则 K1 · 产物快照未从初始快照起跑",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物快照 03a5f46b 从初始环境快照 1631ca6a 起跑",
+        "detail": "",
+        "evidence": {
+          "env_sha": "1631ca6a728918639f3e1c5a112a9090d783df35",
+          "artifact_sha": "03a5f46b472817d385a00e77f773ba1c7f832d13",
+          "repo": "SoloEDG/adc-011-9",
+          "compare_status": "ahead",
+          "rule": "K1",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_diff_floor",
+        "check_name": "快照规则 K2 · 产物改动量不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物改动 430 行、5 个文件，达到 10 行下限",
+        "detail": "",
+        "evidence": {
+          "threshold": 10,
+          "question_type": "功能开发",
+          "lines": 430,
+          "lines_all": 432,
+          "files": 6,
+          "counted_files": 5,
+          "top_files": [
+            "adc011/retraction.py:175",
+            "tests/test_retraction.py:123",
+            "bench_retract.py:117",
+            "adc011/training.py:8",
+            "adc011/loss.py:7"
+          ],
+          "rule": "K2",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_digest",
+        "check_name": "轨迹文件解析",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Claude Code　版本 2.1.319　1 轮真人输入　79 次工具调用　38 个文件",
+        "detail": "",
+        "evidence": {
+          "harness": "Claude Code",
+          "harness_version": "2.1.319",
+          "started_at": "2026-12-09T16:01:26.938000Z",
+          "start_line": 1,
+          "start_field": "timestamp",
+          "round_count": 1,
+          "action_count": 79,
+          "subagent_count": 0,
+          "file_paths": [
+            "/workspace/adc-011-feature迭代-9",
+            "README.md",
+            "adc011/__init__.py",
+            "adc011/__main__.py",
+            "adc011/accumulation.py",
+            "adc011/batching.py",
+            "adc011/loss.py",
+            "adc011/sequences.py",
+            "adc011/training.py",
+            "adc011/validation.py",
+            "adc011/durable.py",
+            "adc011/submission.py",
+            "adc011/vector_training.py",
+            "bench.py",
+            "bench_durable.py",
+            "bench_vector.py",
+            "/workspace/adc-011-feature迭代-9/adc011/retraction.py",
+            "/workspace/adc-011-feature迭代-9/tests/test_retraction.py",
+            "/workspace/adc-011-feature迭代-9/bench_retract.py",
+            "bench_retract.py",
+            "/tmp/diag.py",
+            "/tmp/diag2.py",
+            "/tmp/diag3.py",
+            "/workspace/adc-011-feature迭代-9/adc011/loss.py",
+            "/workspace/adc-011-feature迭代-9/adc011/training.py",
+            "adc011/retraction.py",
+            "/tmp/diag4.py",
+            "/tmp/diag5.py",
+            "/tmp/precise.py",
+            "/tmp/precise2.py",
+            "/tmp/alloc.py",
+            "/tmp/step_peak.py",
+            "/tmp/stepwise.py",
+            "/tmp/compare.py",
+            "/tmp/exp.py",
+            "/tmp/samediff.py",
+            "/tmp/checkratio.py",
+            "/workspace/adc-011-feature迭代-9/README.md"
+          ],
+          "truncated": false,
+          "notes": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_single_round",
+        "check_name": "一个 session 只收一轮",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹里只有 1 轮真人输入",
+        "detail": "",
+        "evidence": {
+          "round_count": 1,
+          "continue_count": 0
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_skill",
+        "check_name": "严禁使用 skill",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_standard_leak",
+        "check_name": "严禁把质检标准喂给 AI",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_docker_call",
+        "check_name": "工具调用不得成功执行 docker 命令",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_memory",
+        "check_name": "严禁 memory 作弊",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_session_id",
+        "check_name": "SessionID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "SessionID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_turn_id",
+        "check_name": "TurnID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "TurnID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_user_prompt",
+        "check_name": "User Prompt 为轨迹原文",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "User Prompt 与轨迹逐字一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness",
+        "check_name": "Harness 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Harness 与轨迹一致（Claude Code）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness_version",
+        "check_name": "Harness 版本与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "版本号与轨迹一致（轨迹：2.1.319）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_corrupt_lines",
+        "check_name": "轨迹规则 T7 · 轨迹文件有损坏行",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹 373 行均可按 JSON 解析",
+        "detail": "",
+        "evidence": {
+          "rule": "T7",
+          "corrupt_line_count": 0,
+          "corrupt_lines": [],
+          "nul_line_count": 0,
+          "total_lines": 373
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_submit_window",
+        "check_name": "时效规则 W1 · 超出提交时间",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹完成于 2026-12-10 01:00:47，应在 2026-12-10 24:00:00 前提交，本次提交于 2026-12-10 07:19:28，符合提交时效",
+        "detail": "",
+        "evidence": {
+          "rule": "W1",
+          "ended_at": "2026-12-10 01:00:47",
+          "deadline": "2026-12-10 24:00:00",
+          "submitted_at": "2026-12-10 07:19:28",
+          "submitted_basis": "本次提交",
+          "day_cutoff": "20:00",
+          "same_day_cutoff": "24:00",
+          "next_day_cutoff": "24:00",
+          "extend_minutes": 0,
+          "bucket": "same_day"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_complexity_floor",
+        "check_name": "题目规则 P5 · 题目难度达不到「困难」",
+        "conclusion": "DISCARD",
+        "passed": false,
+        "summary": "命中题目规则 P5（题目难度达不到「困难」）：H1 硬推理约束查实 1 条，H2 多模块整合成立，H3 关键设计取舍不成立",
+        "detail": "- 题意理解：实现按样本首次生效步撤回其对训练参数与动量轨迹的影响，并与全历史重算结果一致。\n- H1 状态与并发：✓ 查实，题面「只修改当步梯度仍会在后续动量轨迹中留下旧影响」；只改当前步梯度会遗漏旧动量；需从首次生效步重放并同步参数与动量。\n- 多模块整合：✓ 查实，题面「撤回应从该样本首次生效的位置开始作用于后续更新」；样本过滤/损失计算、训练更新/动量状态、历史重放\n- 关键设计取舍：不成立（题面已规定从首次生效步起重放后缀，路径基本唯一；记录耗时不是设计取舍。）\n- 轨迹：改动源码涉及 2 个模块（.、adc011），语义调试 0 次，工具调用 79 次，工作量分 68.23（只做展示，不参与裁决）\n- 轨迹相关事实：轨迹新增撤回模块并在 loss/training 加 exclude，测试通过；无断言不符的语义调试。",
+        "evidence": {
+          "rule": "P5",
+          "skip_reason": "",
+          "skipped": false,
+          "error": "",
+          "is_hard": false,
+          "exempted": false,
+          "exempt_only": false,
+          "exempt_tool_calls": 0,
+          "exempt_line": 0,
+          "constraints": [
+            {
+              "facet": "state_concurrency",
+              "evidence": "只修改当步梯度仍会在后续动量轨迹中留下旧影响",
+              "why": "只改当前步梯度会遗漏旧动量；需从首次生效步重放并同步参数与动量。",
+              "rejected": ""
+            }
+          ],
+          "integration": {
+            "claimed": true,
+            "evidence": "撤回应从该样本首次生效的位置开始作用于后续更新",
+            "note": "样本过滤/损失计算、训练更新/动量状态、历史重放",
+            "rejected": "",
+            "reason": ""
+          },
+          "tradeoff": {
+            "claimed": false,
+            "evidence": "",
+            "note": "",
+            "rejected": "",
+            "reason": "题面已规定从首次生效步起重放后缀，路径基本唯一；记录耗时不是设计取舍。"
+          },
+          "task_summary": "实现按样本首次生效步撤回其对训练参数与动量轨迹的影响，并与全历史重算结果一致。",
+          "trace_note": "轨迹新增撤回模块并在 loss/training 加 exclude，测试通过；无断言不符的语义调试。",
+          "model": "deepseek-flash",
+          "workload_score": 68.23,
+          "components": {
+            "actions": 36.549,
+            "files": 7.5,
+            "written_volume": 9.184,
+            "generation_volume": 15
+          },
+          "tool_calls": 79,
+          "effective_calls": 79,
+          "changed_files": 6,
+          "source_modules": [
+            ".",
+            "adc011"
+          ],
+          "shell_mutations": 14,
+          "written_chars": 58775,
+          "file_revisits": 28,
+          "test_runs": 12,
+          "failure_episodes": 2,
+          "repair_cycles": 2,
+          "semantic_repairs": 0,
+          "coupled_repair_files": 0,
+          "output_tokens": 117072,
+          "completion": "test_evidence",
+          "gate_reasons": [],
+          "source_changed": true
+        }
+      }
+    ]
+  },
+  {
+    "id": 54658,
+    "url": "https://solo2.jzxhnh.com/app/submissions/54658",
+    "submitted_date": "2026-12-10",
+    "status": "QC_PASSED",
+    "question_type": "功能开发",
+    "domain": "AI Infra 与底层算法",
+    "user_prompt": "多参数参考已经能够汇总设备局部贡献并更新动量，下一步需要限制整步的梯度幅度。一个样本同时影响多个参数、而各设备梯度方向相反时，逐设备限制与完整批次限制会产生不同更新，我希望能准确对照这种差异。不同微批切分下，全局限制、有效 Token 计权、动量状态和最终参数须与完整批次参考一致；缺报和空批不得暗中改变限制尺度。请比较异常大梯度与常规梯度的处理耗时、峰值中间状态，并确认设备重试后所有参数仍属于同一已确认训练步。",
+    "qc_hit_rule": "",
+    "qc_summary": "打分与描述校验、AI 痕迹检测、错别字检查均通过",
+    "score_delivery": 3,
+    "feedback": "已有测试核对了含空微批时的全局裁剪尺度、动量和参数，结果与完整批次参考一致，但逐设备对照没有覆盖同一设备上报多个微批的情况。执行中新增clip_training.py，将全局裁剪放在有效Token加权归约之后，并用反向梯度样例检查策略差异，还在bench_clip.py测量了常规与大梯度的耗时和峰值内存。compare_clip_policies却把每份微批报告分别裁剪，没有先按设备汇总。审核者保持样本及设备分配不变，只拆开同一设备的报告，程序就把原本非零的参数更新算成了零更新，用户会把切分造成的误差当成两种策略的差异。另一个问题是clip_global_norm直接平方求范数，审核者用数值仍有限的大梯度复核时触发溢出，训练步无法完成裁剪。协调器还会留下因样本重复而被拒绝的最后一份报告。审核者随后重发该报告得不到确认，改正报告内容又被当成冲突拒绝，当前训练步无法继续。",
+    "qc_checks": [
+      {
+        "category": "FIELD",
+        "check_key": "local_rules",
+        "check_name": "本地规则",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "本地语义规则全部通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup",
+        "check_name": "查重",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup_semantic",
+        "check_name": "查重 C · 题目语义雷同",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重 C 通过：全库无向量相似度 ≥ 0.92 的题目",
+        "detail": "",
+        "evidence": {
+          "rule": "C",
+          "peers_total": 0,
+          "same_session_skipped": 0,
+          "sent": 0,
+          "embed_sent": 0,
+          "embed_error": "",
+          "embed_checked": true,
+          "vector_only": true,
+          "embed_threshold": 0.92,
+          "target_task_type": "",
+          "model": "",
+          "skipped": false,
+          "error": "",
+          "judged": []
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_ancestor",
+        "check_name": "快照规则 K1 · 产物快照未从初始快照起跑",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物快照 3540e18f 从初始环境快照 097cb459 起跑",
+        "detail": "",
+        "evidence": {
+          "env_sha": "097cb459b9db939fee052d6feb56feb10c764fae",
+          "artifact_sha": "3540e18fc4faf18ee0f27690e4462907c3da7dbd",
+          "repo": "SoloEDG/adc-011-8",
+          "compare_status": "ahead",
+          "rule": "K1",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_diff_floor",
+        "check_name": "快照规则 K2 · 产物改动量不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物改动 1169 行、4 个文件，达到 10 行下限",
+        "detail": "",
+        "evidence": {
+          "threshold": 10,
+          "question_type": "功能开发",
+          "lines": 1169,
+          "lines_all": 1180,
+          "files": 5,
+          "counted_files": 4,
+          "top_files": [
+            "adc011/clip_training.py:452",
+            "tests/test_clip_training.py:368",
+            "bench_clip.py:305",
+            "adc011/vector_training.py:44"
+          ],
+          "rule": "K2",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_digest",
+        "check_name": "轨迹文件解析",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Claude Code　版本 2.1.319　1 轮真人输入　71 次工具调用　47 个文件",
+        "detail": "",
+        "evidence": {
+          "harness": "Claude Code",
+          "harness_version": "2.1.319",
+          "started_at": "2026-12-09T15:57:49.539000Z",
+          "start_line": 1,
+          "start_field": "timestamp",
+          "round_count": 1,
+          "action_count": 71,
+          "subagent_count": 0,
+          "file_paths": [
+            "/workspace/adc-011-feature迭代-8/README.md",
+            "/workspace/adc-011-feature迭代-8",
+            "/workspace/adc-011-feature迭代-8/..",
+            "/workspace/adc-011-feature迭代-8/adc011/vector_training.py",
+            "/workspace/adc-011-feature迭代-8/adc011/__init__.py",
+            "/workspace/adc-011-feature迭代-8/adc011/batching.py",
+            "/workspace/adc-011-feature迭代-8/adc011/accumulation.py",
+            "/workspace/adc-011-feature迭代-8/adc011/training.py",
+            "/workspace/adc-011-feature迭代-8/adc011/submission.py",
+            "/workspace/adc-011-feature迭代-8/adc011/durable.py",
+            "/workspace/adc-011-feature迭代-8/adc011/loss.py",
+            "/workspace/adc-011-feature迭代-8/adc011/sequences.py",
+            "/workspace/adc-011-feature迭代-8/adc011/validation.py",
+            "/workspace/adc-011-feature迭代-8/adc011/__main__.py",
+            "/workspace/adc-011-feature迭代-8/tests/test_vector_training.py",
+            "/workspace/adc-011-feature迭代-8/bench_vector.py",
+            "/workspace/adc-011-feature迭代-8/bench.py",
+            "/workspace/adc-011-feature迭代-8/bench_durable.py",
+            "/workspace/adc-011-feature迭代-8/tests/test_alignment.py",
+            "/workspace/adc-011-feature迭代-8/tests/test_submission.py",
+            "/workspace/adc-011-feature迭代-8/tests/test_durable.py",
+            "/workspace/adc-011-feature迭代-8/tests/test_training.py",
+            "bench_vector.py",
+            "/workspace/adc-011-feature迭代-8/.git/",
+            "/tmp/proto.py",
+            "proto.py",
+            "/workspace/adc-011-feature迭代-8/adc011/clip_training.py",
+            "/workspace/adc-011-feature迭代-8/tests/test_clip_training.py",
+            "/tmp/demo_out.json",
+            "/workspace/adc-011-feature迭代-8/bench_clip.py",
+            "bench_clip.py",
+            "/tmp/bench_clip.json",
+            "/tmp/bench_clip.err",
+            "/tmp/bc1.json",
+            "/tmp/bc2.json",
+            "/tmp/bcI.json",
+            "/tmp/bcI.err",
+            "/tmp/bcAbs.json",
+            "/tmp/bcAbs.err",
+            "/tmp/pathcheck.py",
+            "/workspace/adc-011-feature迭代-8/pathcheck_proj.py",
+            "/workspace/adc-011-feature迭代-8/.gitignore",
+            "bench.py",
+            "bench_durable.py",
+            "/tmp/bench_clip_final.json",
+            "pathcheck_proj.py",
+            "/tmp/bc_err.txt"
+          ],
+          "truncated": false,
+          "notes": [],
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "be85369bb7a92d0891c2cc660d9b4e334c29c96f86bd7fcdf6bfc0cf30ca34ad",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:20:47.167000+08:00",
+            "line": 333,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_single_round",
+        "check_name": "一个 session 只收一轮",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹里只有 1 轮真人输入",
+        "detail": "",
+        "evidence": {
+          "round_count": 1,
+          "continue_count": 0
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_skill",
+        "check_name": "严禁使用 skill",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_standard_leak",
+        "check_name": "严禁把质检标准喂给 AI",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_docker_call",
+        "check_name": "工具调用不得成功执行 docker 命令",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_memory",
+        "check_name": "严禁 memory 作弊",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_session_id",
+        "check_name": "SessionID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "SessionID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_turn_id",
+        "check_name": "TurnID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "TurnID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_user_prompt",
+        "check_name": "User Prompt 为轨迹原文",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "User Prompt 与轨迹逐字一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness",
+        "check_name": "Harness 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Harness 与轨迹一致（Claude Code）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness_version",
+        "check_name": "Harness 版本与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "版本号与轨迹一致（轨迹：2.1.319）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_corrupt_lines",
+        "check_name": "轨迹规则 T7 · 轨迹文件有损坏行",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹 335 行均可按 JSON 解析",
+        "detail": "",
+        "evidence": {
+          "rule": "T7",
+          "corrupt_line_count": 0,
+          "corrupt_lines": [],
+          "nul_line_count": 0,
+          "total_lines": 335
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_submit_window",
+        "check_name": "时效规则 W1 · 超出提交时间",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹完成于 2026-12-10 00:20:47，应在 2026-12-10 24:00:00 前提交，本次提交于 2026-12-10 07:19:26，符合提交时效",
+        "detail": "",
+        "evidence": {
+          "rule": "W1",
+          "ended_at": "2026-12-10 00:20:47",
+          "deadline": "2026-12-10 24:00:00",
+          "submitted_at": "2026-12-10 07:19:26",
+          "submitted_basis": "本次提交",
+          "day_cutoff": "20:00",
+          "same_day_cutoff": "24:00",
+          "next_day_cutoff": "24:00",
+          "extend_minutes": 0,
+          "bucket": "same_day"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_complexity_floor",
+        "check_name": "题目规则 P5 · 题目难度达不到「困难」",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "题目难度核验通过：H1 硬推理约束查实 3 条，H2 多模块整合成立，H3 关键设计取舍成立",
+        "detail": "- 题意理解：实现全局梯度裁剪并与逐设备裁剪对照，保证微批切分、Token计权、动量、缺报/空批与重试步一致，并做耗时峰值基准。\n- H1 状态与并发：✓ 查实，题面「不同微批切分下，全局限制、有效 Token 计权、动量状态和最终参数须与完整批次参考一致」；逐微批裁剪或平均会改变尺度和计权，须先全批次归约再更新。\n- H1 状态与并发：✓ 查实，题面「缺报和空批不得暗中改变限制尺度」；缺报时用已收部分算范数会缩小尺度，空批须不贡献范数。\n- H1 状态与并发：✓ 查实，题面「设备重试后所有参数仍属于同一已确认训练步」；重试须按 step_id 幂等去重并 fencing，否则重复或跨步提交破坏一致性。\n- 多模块整合：✓ 查实，题面「不同微批切分下，全局限制、有效 Token 计权、动量状态和最终参数须与完整批次参考一致」；梯度汇总/动量、全局裁剪、微批切分与Token加权、缺报重试协调、基准测量\n- 关键设计取舍：✓ 查实，题面「不同微批切分下，全局限制、有效 Token 计权、动量状态和最终参数须与完整批次参考一致」；先全批次归约再裁剪 vs 逐微批裁剪后合并；重试用摘要幂等/步栅栏 vs 锁+版本号\n- 轨迹：改动源码涉及 2 个模块（tmp、workspace），语义调试 0 次，工具调用 71 次，工作量分 66.34（只做展示，不参与裁决）\n- 轨迹相关事实：新增全局裁剪、切分对齐、缺报空批与重试同步模块；25测试通过，语义调试0次，失败修复1次。",
+        "evidence": {
+          "rule": "P5",
+          "skip_reason": "",
+          "skipped": false,
+          "error": "",
+          "is_hard": true,
+          "exempted": false,
+          "exempt_only": false,
+          "exempt_tool_calls": 0,
+          "exempt_line": 0,
+          "constraints": [
+            {
+              "facet": "state_concurrency",
+              "evidence": "不同微批切分下，全局限制、有效 Token 计权、动量状态和最终参数须与完整批次参考一致",
+              "why": "逐微批裁剪或平均会改变尺度和计权，须先全批次归约再更新。",
+              "rejected": ""
+            },
+            {
+              "facet": "state_concurrency",
+              "evidence": "缺报和空批不得暗中改变限制尺度",
+              "why": "缺报时用已收部分算范数会缩小尺度，空批须不贡献范数。",
+              "rejected": ""
+            },
+            {
+              "facet": "state_concurrency",
+              "evidence": "设备重试后所有参数仍属于同一已确认训练步",
+              "why": "重试须按 step_id 幂等去重并 fencing，否则重复或跨步提交破坏一致性。",
+              "rejected": ""
+            }
+          ],
+          "integration": {
+            "claimed": true,
+            "evidence": "不同微批切分下，全局限制、有效 Token 计权、动量状态和最终参数须与完整批次参考一致",
+            "note": "梯度汇总/动量、全局裁剪、微批切分与Token加权、缺报重试协调、基准测量",
+            "rejected": "",
+            "reason": ""
+          },
+          "tradeoff": {
+            "claimed": true,
+            "evidence": "不同微批切分下，全局限制、有效 Token 计权、动量状态和最终参数须与完整批次参考一致",
+            "note": "先全批次归约再裁剪 vs 逐微批裁剪后合并；重试用摘要幂等/步栅栏 vs 锁+版本号",
+            "rejected": "",
+            "reason": ""
+          },
+          "task_summary": "实现全局梯度裁剪并与逐设备裁剪对照，保证微批切分、Token计权、动量、缺报/空批与重试步一致，并做耗时峰值基准。",
+          "trace_note": "新增全局裁剪、切分对齐、缺报空批与重试同步模块；25测试通过，语义调试0次，失败修复1次。",
+          "model": "deepseek-flash",
+          "workload_score": 66.34,
+          "components": {
+            "actions": 34.087,
+            "files": 7.5,
+            "written_volume": 9.749,
+            "generation_volume": 15
+          },
+          "tool_calls": 71,
+          "effective_calls": 58.55,
+          "changed_files": 6,
+          "source_modules": [
+            "tmp",
+            "workspace"
+          ],
+          "shell_mutations": 0,
+          "written_chars": 62395,
+          "file_revisits": 13,
+          "test_runs": 7,
+          "failure_episodes": 1,
+          "repair_cycles": 1,
+          "semantic_repairs": 0,
+          "coupled_repair_files": 0,
+          "output_tokens": 75826,
+          "completion": "test_evidence",
+          "gate_reasons": [],
+          "source_changed": true
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_tool_call_floor",
+        "check_name": "题目规则 P6 · 工具调用次数不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "有效工具调用 71 次，达到下限 50 次",
+        "detail": "",
+        "evidence": {
+          "rule": "P6",
+          "valid_tool_calls": 71,
+          "floor": 50,
+          "by_tool": {
+            "Bash": 29,
+            "Read": 23,
+            "Edit": 14,
+            "Write": 5
+          },
+          "excluded_calls": 0,
+          "recorded_calls": 71
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "prompt_joint_goals",
+        "check_name": "题目规则 P9 · 缺少必须同时满足的多个目标",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P9] 具有至少两个必须同时满足的独立验收结果",
+        "detail": "",
+        "evidence": {
+          "answer": "是",
+          "model": "deepseek-flash",
+          "policy_version": "p789-binary-v1",
+          "rule": "P9",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "be85369bb7a92d0891c2cc660d9b4e334c29c96f86bd7fcdf6bfc0cf30ca34ad",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:20:47.167000+08:00",
+            "line": 333,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_terminal_probes",
+        "check_name": "题目规则 P8 · 未体现依赖实际反馈的实质难点",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P8] 实际观测验证了任务中的实质性难点",
+        "detail": "",
+        "evidence": {
+          "rule": "P8",
+          "policy_version": "p789-binary-v1",
+          "answer": "通过",
+          "model": "deepseek-flash",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "be85369bb7a92d0891c2cc660d9b4e334c29c96f86bd7fcdf6bfc0cf30ca34ad",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:20:47.167000+08:00",
+            "line": 333,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_fingerprint",
+        "check_name": "AI 痕迹 · 硬指纹",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未检出 AI 生成内容的排版与话术痕迹",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_anchor",
+        "check_name": "描述锚点与轨迹核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述里提到的 4 个文件、命令或报错在轨迹中均真实存在",
+        "detail": "",
+        "evidence": {
+          "verifiable": true,
+          "detail": {
+            "verifiable": true,
+            "corpus_complete": true,
+            "note": "",
+            "fields": {
+              "feedback": {
+                "found": [
+                  "clip_training.py",
+                  "bench_clip.py",
+                  "compare_clip_policies",
+                  "clip_global_norm"
+                ],
+                "missing": [],
+                "kinds": {
+                  "path": 2,
+                  "symbol": 2
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_semantic",
+        "check_name": "描述语义校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "3 分描述写清了逐设备汇总缺失、范数溢出、协调器重发报告被卡三处问题及后果，位置与证据齐全；过程与产物都有分析，测试结论落到了空微批下裁剪尺度与完整批次一致这一题面需求上；题面作用对象符合分布式训练/批处理数值对齐子方向。",
+        "detail": "",
+        "evidence": {
+          "confidence": 86,
+          "dimensions": [
+            {
+              "dimension": "Feedback",
+              "score": 3,
+              "extract": {
+                "WHERE": "compare_clip_policies、clip_global_norm 与协调器处理重发报告处",
+                "WHAT_BAD": "compare_clip_policies 未先按设备汇总就把每份微批报告分别裁剪；clip_global_norm 直接平方求范数导致溢出；协调器留下因样本重复被拒绝的最后一份报告",
+                "HOW_BAD": "同一设备的报告被拆开时原本非零的参数更新被算成零更新；数值仍有限的大梯度复核触发溢出使训练步无法完成裁剪；重发该报告得不到确认、改正内容被当成冲突拒绝，当前训练步无法继续",
+                "ADJECTIVES": "无",
+                "EVIDENCE": "clip_training.py、bench_clip.py、compare_clip_policies、clip_global_norm"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_pattern",
+        "check_name": "描述格式校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述语句通顺，逻辑清晰，无电报式压缩或日志堆叠，且自包含。",
+        "detail": "",
+        "evidence": {
+          "confidence": 95,
+          "dimensions": []
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_readability",
+        "check_name": "可读性 · 电报文核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述的分句均可读，或残缺分句未达打回阈值",
+        "detail": "",
+        "evidence": {
+          "audits": [
+            {
+              "dimension": "Feedback",
+              "clauses": 9,
+              "broken_ids": [],
+              "model_ids": [],
+              "auto_ids": []
+            }
+          ]
+        }
+      },
+      {
+        "category": "TYPO",
+        "check_key": "typo_overall",
+        "check_name": "错别字检查",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现确定性错别字",
+        "detail": "",
+        "evidence": {
+          "typos": [],
+          "dropped": 0
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_feedback_ai_score",
+        "check_name": "AI 痕迹 E5 · Feedback AI 化打分",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback AI 化打分：机器腔 0/9 分、读不通 0/10 分，均未达打回阈值（4 / 4 分）",
+        "detail": "",
+        "evidence": {
+          "needs_review": false,
+          "hits": [],
+          "machine_score": 0,
+          "machine_threshold": 4,
+          "machine_max": 9,
+          "readability_score": 0,
+          "readability_threshold": 4,
+          "readability_max": 10,
+          "readability_overall": "通顺",
+          "confidence": 72,
+          "model": "deepseek-flash",
+          "from_cache": false,
+          "policy_version": "feedback-ai-v2",
+          "backend_ids": [],
+          "backend_total": 9,
+          "skipped_model": false,
+          "dimensions": [
+            {
+              "key": "non_human_metrics",
+              "title": "写出了只有程序数得出来的量",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "tool_output_dump",
+              "title": "把工具输出直接搬进正文",
+              "group": "machine",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "number_density",
+              "title": "精确数字过密",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "nominalization",
+              "title": "名词化压缩、不像人在说话",
+              "group": "machine",
+              "score": 0,
+              "max_score": 1,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "fragment",
+              "title": "句子成分残缺",
+              "group": "readability",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "compression",
+              "title": "速记式压缩、自造缩略",
+              "group": "readability",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "choppy",
+              "title": "碎句堆叠、缺少衔接",
+              "group": "readability",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "awkward",
+              "title": "搭配生硬、要回读才懂",
+              "group": "readability",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            }
+          ]
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_fact_consistency",
+        "check_name": "轨迹规则 V2 · Feedback 与轨迹不符",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback 与轨迹逐条核对：描述与轨迹一致（已证实 3 · 矛盾 0 · 未找到 0 · 无法核验 7 · 会话外 2，置信度 70）",
+        "detail": "以下内容是您在会话外自行验证的结果，抽检不核验也不据此打回；评分依据请以 AI 在本轮会话里的表现为主：\n- 【Feedback】审核者保持样本及设备分配不变，只拆开同一设备的报告\n- 【Feedback】审核者随后重发该报告得不到确认，改正报告内容又被当成冲突拒绝，当前训练步无法继续",
+        "evidence": {
+          "claims": 10,
+          "trace_lines": 335,
+          "trace_actions": 71,
+          "tokens": 110111,
+          "major": 0,
+          "minor": 0,
+          "confidence": 70,
+          "early_rejected": false,
+          "results": [
+            {
+              "id": 1,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "已有测试核对了含空微批时的全局裁剪尺度、动量和参数，结果与完整批次参考一致",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 194,
+              "quote": "Because clipping happens after the full-batch reduction, repartitioning the same samples into different microbatches (including empty batches or empty devices) reproduces the full-batch norm, scale, momentum and parameters up to floating-point reduction order only.",
+              "note": "测试枚举含 (0, 0, len(samples)) 等含空微批的切分，并与完整批次参考对照 scale/state，与模块文档一致。",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 2,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "逐设备对照没有覆盖同一设备上报多个微批的情况",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "未充分检索：仅看了 compare_clip_policies 签名与部分文档，未确认测试用例是否覆盖同一设备多微批。",
+              "actor": "ai",
+              "polarity": "negative",
+              "kind": "code",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 3,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "执行中新增 clip_training.py，将全局裁剪放在有效 Token 加权归约之后，并用反向梯度样例检查策略差异",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 194,
+              "quote": "2. device token sums are reduced to the token-weighted mean gradient; 3. one global L2 norm is measured over **all parameters together** and a",
+              "note": "#44 新建 adc011/clip_training.py，裁剪位于 token 加权归约之后；#46 的测试导入 opposing_gradient_samples 构造反向梯度样例做策略对照。",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 4,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "在 bench_clip.py 测量了常规梯度与大梯度的耗时和峰值内存",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "未充分检索：只看到 bench_clip.py 存在并被运行（#57/#58/#69），未打开文件确认是否同时测量常规/大梯度的耗时与 tracemalloc 峰值。",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "action",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 5,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "compare_clip_policies 把每份微批报告分别裁剪，没有先按设备汇总",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 194,
+              "quote": "The device policy clips each part's local token mean with the",
+              "note": "_device_clip 对每份 part 单独 clip_global_norm，compare_clip_policies 按 part 逐个裁剪后按 token 数重组，未先按设备聚合。",
+              "actor": "ai",
+              "polarity": "negative",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 6,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核者保持样本及设备分配不变，只拆开同一设备的报告",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "positive",
+              "kind": "action",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            },
+            {
+              "id": 7,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "拆开同一设备的报告后，程序把原本非零的参数更新算成了零更新",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "未充分检索：未读到把同一设备报告拆成多份后参数更新归零的具体执行结果。",
+              "actor": "artifact",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 8,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "clip_global_norm 直接平方求范数，审核者用数值仍有限的大梯度复核时触发溢出，训练步无法完成裁剪",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "未充分检索：仅见片段显示 norm = sqrt(sum(v*v)) 并对非有限范数抛错，未打开 vector_training.py 中 clip_global_norm 全文及大梯度复核输出确认。",
+              "actor": "artifact",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 9,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "协调器会留下因样本重复而被拒绝的最后一份报告",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "未充分检索：只读到 submit 的冲突/重复分支片段，未确认因样本重复被拒的那份报告是否留存。",
+              "actor": "artifact",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 10,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核者随后重发该报告得不到确认，改正报告内容又被当成冲突拒绝，当前训练步无法继续",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "negative",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            }
+          ],
+          "rule": "V2",
+          "outcome": "PASSED",
+          "needs_review": false
+        }
+      }
+    ]
+  },
+  {
+    "id": 54655,
+    "url": "https://solo2.jzxhnh.com/app/submissions/54655",
+    "submitted_date": "2026-12-10",
+    "status": "QC_PASSED",
+    "question_type": "功能开发",
+    "domain": "AI Infra 与底层算法",
+    "user_prompt": "我想观察压缩梯度连续训练多步的效果，但现有持久贡献只保存完整数值。引入压缩后，下一步需要抵消的残余误差不能因设备迁移而丢失，也不能由两台设备各使用一次。希望样本所有权变化后，这些误差仍只生效一次；恢复得到的参数轨迹，应与相同压缩配置、相同样本顺序的连续运行参考一致。测试时把迁移安排在提交点附近，并加入空贡献。传输量必须低于未压缩参考，额外常驻状态不能超过同配置、未迁移压缩运行的峰值。",
+    "qc_hit_rule": "",
+    "qc_summary": "打分与描述校验、AI 痕迹检测、错别字检查均通过",
+    "score_delivery": 3,
+    "feedback": "旧编码拒绝测试没有登记下一训练步，实际只验证了未登记步骤会被拒绝。原模型在compressed_training.py中按样本身份持久化残余，并修改重送测试，在新旧设备提交同一贡献后继续训练，核对重复提交不会让误差再次生效。迁移和空贡献测试确认，正常路径的逐步参数及最终残余与连续压缩参考一致。但审核者用脚本补查发现，旧设备把上一轮编码作为已登记的本轮贡献发来时，submit会先把旧编码存入数据库，直到最后一份贡献到齐才报错。新设备随后重建的正确贡献被判成冲突，无法替换旧记录。重开程序仍卡在这一步，用户不能靠正常重试继续训练。",
+    "qc_checks": [
+      {
+        "category": "FIELD",
+        "check_key": "local_rules",
+        "check_name": "本地规则",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "本地语义规则全部通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup",
+        "check_name": "查重",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup_semantic",
+        "check_name": "查重 C · 题目语义雷同",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重 C 通过：全库无向量相似度 ≥ 0.92 的题目",
+        "detail": "",
+        "evidence": {
+          "rule": "C",
+          "peers_total": 0,
+          "same_session_skipped": 0,
+          "sent": 0,
+          "embed_sent": 0,
+          "embed_error": "",
+          "embed_checked": true,
+          "vector_only": true,
+          "embed_threshold": 0.92,
+          "target_task_type": "",
+          "model": "",
+          "skipped": false,
+          "error": "",
+          "judged": []
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_ancestor",
+        "check_name": "快照规则 K1 · 产物快照未从初始快照起跑",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物快照 ffe57996 从初始环境快照 7b09d633 起跑",
+        "detail": "",
+        "evidence": {
+          "env_sha": "7b09d633241c2551f6a7a60198e5166b411eb46c",
+          "artifact_sha": "ffe5799662217974b1a280532e9a3731b0bf7149",
+          "repo": "SoloEDG/adc-011-5",
+          "compare_status": "ahead",
+          "rule": "K1",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_diff_floor",
+        "check_name": "快照规则 K2 · 产物改动量不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物改动 898 行、3 个文件，达到 10 行下限",
+        "detail": "",
+        "evidence": {
+          "threshold": 10,
+          "question_type": "功能开发",
+          "lines": 898,
+          "lines_all": 900,
+          "files": 4,
+          "counted_files": 3,
+          "top_files": [
+            "adc011/compressed_training.py:664",
+            "tests/test_compressed_training.py:156",
+            "bench_compressed.py:78"
+          ],
+          "rule": "K2",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_digest",
+        "check_name": "轨迹文件解析",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Claude Code　版本 2.1.319　1 轮真人输入　90 次工具调用　25 个文件",
+        "detail": "",
+        "evidence": {
+          "harness": "Claude Code",
+          "harness_version": "2.1.319",
+          "started_at": "2026-12-09T15:38:23.872000Z",
+          "start_line": 1,
+          "start_field": "timestamp",
+          "round_count": 1,
+          "action_count": 90,
+          "subagent_count": 0,
+          "file_paths": [
+            "/workspace/adc-011-0-1代码生成-5",
+            "/workspace/adc-011-0-1代码生成-5/README.md",
+            "/workspace/adc-011-0-1代码生成-5/bench_durable.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/durable.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/training.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/vector_training.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/submission.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/accumulation.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/loss.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/batching.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/sequences.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/validation.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/__init__.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/__main__.py",
+            "/workspace/adc-011-0-1代码生成-5/tests/test_durable.py",
+            "/workspace/adc-011-0-1代码生成-5/tests/test_training.py",
+            "/workspace/adc-011-0-1代码生成-5/tests/test_vector_training.py",
+            "/workspace/adc-011-0-1代码生成-5/tests/test_submission.py",
+            "/workspace/adc-011-0-1代码生成-5/tests/test_alignment.py",
+            "/workspace/adc-011-0-1代码生成-5/bench.py",
+            "/workspace/adc-011-0-1代码生成-5/bench_vector.py",
+            "/workspace/adc-011-0-1代码生成-5/adc011/compressed_training.py",
+            "/workspace/adc-011-0-1代码生成-5/bench_compressed.py",
+            "bench_compressed.py",
+            "/workspace/adc-011-0-1代码生成-5/tests/test_compressed_training.py"
+          ],
+          "truncated": false,
+          "notes": [],
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "662cad994a68797809a66a7a6fd59e6f070a8007356d8378ffbad576e04b52c5",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:37:24.345000+08:00",
+            "line": 368,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_single_round",
+        "check_name": "一个 session 只收一轮",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹里只有 1 轮真人输入",
+        "detail": "",
+        "evidence": {
+          "round_count": 1,
+          "continue_count": 0
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_skill",
+        "check_name": "严禁使用 skill",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_standard_leak",
+        "check_name": "严禁把质检标准喂给 AI",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_docker_call",
+        "check_name": "工具调用不得成功执行 docker 命令",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_memory",
+        "check_name": "严禁 memory 作弊",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_session_id",
+        "check_name": "SessionID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "SessionID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_turn_id",
+        "check_name": "TurnID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "TurnID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_user_prompt",
+        "check_name": "User Prompt 为轨迹原文",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "User Prompt 与轨迹逐字一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness",
+        "check_name": "Harness 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Harness 与轨迹一致（Claude Code）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness_version",
+        "check_name": "Harness 版本与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "版本号与轨迹一致（轨迹：2.1.319）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_corrupt_lines",
+        "check_name": "轨迹规则 T7 · 轨迹文件有损坏行",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹 370 行均可按 JSON 解析",
+        "detail": "",
+        "evidence": {
+          "rule": "T7",
+          "corrupt_line_count": 0,
+          "corrupt_lines": [],
+          "nul_line_count": 0,
+          "total_lines": 370
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_submit_window",
+        "check_name": "时效规则 W1 · 超出提交时间",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹完成于 2026-12-10 00:37:24，应在 2026-12-10 24:00:00 前提交，本次提交于 2026-12-10 07:19:21，符合提交时效",
+        "detail": "",
+        "evidence": {
+          "rule": "W1",
+          "ended_at": "2026-12-10 00:37:24",
+          "deadline": "2026-12-10 24:00:00",
+          "submitted_at": "2026-12-10 07:19:21",
+          "submitted_basis": "本次提交",
+          "day_cutoff": "20:00",
+          "same_day_cutoff": "24:00",
+          "next_day_cutoff": "24:00",
+          "extend_minutes": 0,
+          "bucket": "same_day"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_complexity_floor",
+        "check_name": "题目规则 P5 · 题目难度达不到「困难」",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "题目难度核验通过：H1 硬推理约束查实 2 条，H2 多模块整合成立，H3 关键设计取舍成立",
+        "detail": "- 题意理解：为压缩梯度训练实现按样本身份持久化的残余误差，保证设备迁移/所有权变化下只生效一次，并从提交点恢复到与连续运行一致的参数轨迹。\n- H1 状态与并发：✓ 查实，题面「下一步需要抵消的残余误差不能因设备迁移而丢失，也不能由两台设备各使用一次」；残余若按设备存会重复消耗、迁移又丢失；须按样本持久化并与参数同事务提交\n- H1 状态与并发：✓ 查实，题面「恢复得到的参数轨迹，应与相同压缩配置、相同样本顺序的连续运行参考一致」；崩溃重开若靠内存态重跑会偏离参考，须从持久提交点原子续跑且拒绝重放\n- 多模块整合：✓ 查实，题面「样本所有权变化后，这些误差仍只生效一次」；压缩/量化、训练状态与参数更新、持久提交存储、样本所有权迁移调度\n- 关键设计取舍：✓ 查实，题面「传输量必须低于未压缩参考，额外常驻状态不能超过同配置、未迁移压缩运行的峰值」；样本键残差+原子提交 / 全量残差快照 / 重放日志水位：状态量与恢复成本各异\n- 轨迹：改动源码涉及 2 个模块（.、adc011），语义调试 0 次，工具调用 90 次，工作量分 66.05（只做展示，不参与裁决）\n- 轨迹相关事实：9 次测试、4 次失败经 4 轮修复，均属构建/命令类；0 次断言不符的语义调试，模型自述 17 项测试通过。",
+        "evidence": {
+          "rule": "P5",
+          "skip_reason": "",
+          "skipped": false,
+          "error": "",
+          "is_hard": true,
+          "exempted": false,
+          "exempt_only": false,
+          "exempt_tool_calls": 0,
+          "exempt_line": 0,
+          "constraints": [
+            {
+              "facet": "state_concurrency",
+              "evidence": "下一步需要抵消的残余误差不能因设备迁移而丢失，也不能由两台设备各使用一次",
+              "why": "残余若按设备存会重复消耗、迁移又丢失；须按样本持久化并与参数同事务提交",
+              "rejected": ""
+            },
+            {
+              "facet": "state_concurrency",
+              "evidence": "恢复得到的参数轨迹，应与相同压缩配置、相同样本顺序的连续运行参考一致",
+              "why": "崩溃重开若靠内存态重跑会偏离参考，须从持久提交点原子续跑且拒绝重放",
+              "rejected": ""
+            }
+          ],
+          "integration": {
+            "claimed": true,
+            "evidence": "样本所有权变化后，这些误差仍只生效一次",
+            "note": "压缩/量化、训练状态与参数更新、持久提交存储、样本所有权迁移调度",
+            "rejected": "",
+            "reason": ""
+          },
+          "tradeoff": {
+            "claimed": true,
+            "evidence": "传输量必须低于未压缩参考，额外常驻状态不能超过同配置、未迁移压缩运行的峰值",
+            "note": "样本键残差+原子提交 / 全量残差快照 / 重放日志水位：状态量与恢复成本各异",
+            "rejected": "",
+            "reason": ""
+          },
+          "task_summary": "为压缩梯度训练实现按样本身份持久化的残余误差，保证设备迁移/所有权变化下只生效一次，并从提交点恢复到与连续运行一致的参数轨迹。",
+          "trace_note": "9 次测试、4 次失败经 4 轮修复，均属构建/命令类；0 次断言不符的语义调试，模型自述 17 项测试通过。",
+          "model": "deepseek-flash",
+          "workload_score": 66.05,
+          "components": {
+            "actions": 36.044,
+            "files": 5,
+            "written_volume": 10.006,
+            "generation_volume": 15
+          },
+          "tool_calls": 90,
+          "effective_calls": 74.3,
+          "changed_files": 4,
+          "source_modules": [
+            ".",
+            "adc011"
+          ],
+          "shell_mutations": 1,
+          "written_chars": 64037,
+          "file_revisits": 26,
+          "test_runs": 9,
+          "failure_episodes": 4,
+          "repair_cycles": 4,
+          "semantic_repairs": 0,
+          "coupled_repair_files": 0,
+          "output_tokens": 100413,
+          "completion": "test_evidence",
+          "gate_reasons": [],
+          "source_changed": true
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_tool_call_floor",
+        "check_name": "题目规则 P6 · 工具调用次数不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "有效工具调用 90 次，达到下限 50 次",
+        "detail": "",
+        "evidence": {
+          "rule": "P6",
+          "valid_tool_calls": 90,
+          "floor": 50,
+          "by_tool": {
+            "Bash": 31,
+            "Read": 28,
+            "Edit": 27,
+            "Write": 4
+          },
+          "excluded_calls": 0,
+          "recorded_calls": 90
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "prompt_joint_goals",
+        "check_name": "题目规则 P9 · 缺少必须同时满足的多个目标",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P9] 具有至少两个必须同时满足的独立验收结果",
+        "detail": "",
+        "evidence": {
+          "answer": "是",
+          "model": "deepseek-flash",
+          "policy_version": "p789-binary-v1",
+          "rule": "P9",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "662cad994a68797809a66a7a6fd59e6f070a8007356d8378ffbad576e04b52c5",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:37:24.345000+08:00",
+            "line": 368,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_terminal_probes",
+        "check_name": "题目规则 P8 · 未体现依赖实际反馈的实质难点",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P8] 实际观测验证了任务中的实质性难点",
+        "detail": "",
+        "evidence": {
+          "rule": "P8",
+          "policy_version": "p789-binary-v1",
+          "answer": "通过",
+          "model": "deepseek-flash",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "662cad994a68797809a66a7a6fd59e6f070a8007356d8378ffbad576e04b52c5",
+            "cohort": "extended",
+            "ended_at": "2026-12-10T00:37:24.345000+08:00",
+            "line": 368,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_fingerprint",
+        "check_name": "AI 痕迹 · 硬指纹",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未检出 AI 生成内容的排版与话术痕迹",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_anchor",
+        "check_name": "描述锚点与轨迹核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述里提到的 1 个文件、命令或报错在轨迹中均真实存在",
+        "detail": "",
+        "evidence": {
+          "verifiable": true,
+          "detail": {
+            "verifiable": true,
+            "corpus_complete": true,
+            "note": "",
+            "fields": {
+              "feedback": {
+                "found": [
+                  "compressed_training.py"
+                ],
+                "missing": [],
+                "kinds": {
+                  "path": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_semantic",
+        "check_name": "描述语义校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "3 分描述三要素齐全，过程与产物均有分析，测试结论落到题面需求，无违规。",
+        "detail": "",
+        "evidence": {
+          "confidence": 88,
+          "dimensions": [
+            {
+              "dimension": "Feedback",
+              "score": 3,
+              "extract": {
+                "WHERE": "旧设备把上一轮编码作为已登记的本轮贡献发来时，submit 会先把旧编码存入数据库",
+                "WHAT_BAD": "旧编码先入库，新设备重建的正确贡献被判成冲突、无法替换旧记录",
+                "HOW_BAD": "重开程序仍卡在这一步，用户不能靠正常重试继续训练",
+                "ADJECTIVES": "无",
+                "EVIDENCE": "compressed_training.py、submit、旧编码存入数据库、正确贡献被判成冲突"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_pattern",
+        "check_name": "描述格式校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述语句通顺，逻辑清晰，无电报式压缩或日志堆叠，且自包含。",
+        "detail": "",
+        "evidence": {
+          "confidence": 95,
+          "dimensions": []
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_readability",
+        "check_name": "可读性 · 电报文核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述的分句均可读，或残缺分句未达打回阈值",
+        "detail": "",
+        "evidence": {
+          "audits": [
+            {
+              "dimension": "Feedback",
+              "clauses": 6,
+              "broken_ids": [],
+              "model_ids": [],
+              "auto_ids": []
+            }
+          ]
+        }
+      },
+      {
+        "category": "TYPO",
+        "check_key": "typo_overall",
+        "check_name": "错别字检查",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现确定性错别字",
+        "detail": "",
+        "evidence": {
+          "typos": [],
+          "dropped": 0
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_feedback_ai_score",
+        "check_name": "AI 痕迹 E5 · Feedback AI 化打分",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback AI 化打分：机器腔 1/9 分、读不通 2/10 分，均未达打回阈值（4 / 4 分）",
+        "detail": "【机器腔】1/9 分（阈值 4 分）\n- 名词化压缩、不像人在说话：1/1（「按样本身份持久化残余」；「正常路径的逐步参数及最终残余与连续压缩参考一致」）\n【读不通】2/10 分（阈值 4 分）\n- 速记式压缩、自造缩略：1/3（「按样本身份持久化残余」；「旧编码拒绝测试没有登记下一训练步」）\n- 搭配生硬、要回读才懂：1/2（「正常路径的逐步参数及最终残余与连续压缩参考一致」）",
+        "evidence": {
+          "needs_review": false,
+          "hits": [],
+          "machine_score": 1,
+          "machine_threshold": 4,
+          "machine_max": 9,
+          "readability_score": 2,
+          "readability_threshold": 4,
+          "readability_max": 10,
+          "readability_overall": "个别难懂",
+          "confidence": 72,
+          "model": "deepseek-flash",
+          "from_cache": false,
+          "policy_version": "feedback-ai-v2",
+          "backend_ids": [],
+          "backend_total": 6,
+          "skipped_model": false,
+          "dimensions": [
+            {
+              "key": "non_human_metrics",
+              "title": "写出了只有程序数得出来的量",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "tool_output_dump",
+              "title": "把工具输出直接搬进正文",
+              "group": "machine",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "number_density",
+              "title": "精确数字过密",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "nominalization",
+              "title": "名词化压缩、不像人在说话",
+              "group": "machine",
+              "score": 1,
+              "max_score": 1,
+              "evidence": [
+                "按样本身份持久化残余",
+                "正常路径的逐步参数及最终残余与连续压缩参考一致"
+              ],
+              "zeroed": false
+            },
+            {
+              "key": "fragment",
+              "title": "句子成分残缺",
+              "group": "readability",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "compression",
+              "title": "速记式压缩、自造缩略",
+              "group": "readability",
+              "score": 1,
+              "max_score": 3,
+              "evidence": [
+                "按样本身份持久化残余",
+                "旧编码拒绝测试没有登记下一训练步"
+              ],
+              "zeroed": false
+            },
+            {
+              "key": "choppy",
+              "title": "碎句堆叠、缺少衔接",
+              "group": "readability",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "awkward",
+              "title": "搭配生硬、要回读才懂",
+              "group": "readability",
+              "score": 1,
+              "max_score": 2,
+              "evidence": [
+                "正常路径的逐步参数及最终残余与连续压缩参考一致"
+              ],
+              "zeroed": false
+            }
+          ]
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_fact_consistency",
+        "check_name": "轨迹规则 V2 · Feedback 与轨迹不符",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback 与轨迹逐条核对：描述与轨迹一致（已证实 3 · 矛盾 0 · 未找到 0 · 无法核验 3 · 会话外 1，置信度 70）",
+        "detail": "",
+        "evidence": {
+          "claims": 6,
+          "trace_lines": 370,
+          "trace_actions": 90,
+          "tokens": 101843,
+          "major": 0,
+          "minor": 0,
+          "confidence": 70,
+          "early_rejected": false,
+          "results": [
+            {
+              "id": 1,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "旧编码拒绝测试没有登记下一训练步，实际只验证了未登记步骤会被拒绝。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "旧编码拒绝测试正文未充分检索（只读过迁移测试片段），无法判断是否登记下一步；未充分检索",
+              "actor": "ai",
+              "polarity": "negative",
+              "kind": "code",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 2,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "原模型在 compressed_training.py 中按样本身份持久化残余，并修改重送测试，在新旧设备提交同一贡献后继续训练，核对重复提交不会让误差再次生效。",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 309,
+              "quote": "The replay above must not have consumed the residual twice, so the # rest of the run still tracks the continuous reference exactly.",
+              "note": "测试被改为在新旧设备提交同一贡献后继续下一步并与参考对齐，代码中残余以 sample.key 持久化",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 3,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "迁移和空贡献测试确认，正常路径的逐步参数及最终残余与连续压缩参考一致。",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 364,
+              "quote": "test_migration_near_commit_point_matches_reference_trajectory (test_compressed_training.CompressedTrainingTests.test_migration_near_commit_point_matches_reference_trajectory) ... ok",
+              "note": "最终测试运行中迁移轨迹对齐与空贡献/重复贡献测试均 ok",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 4,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核者用脚本补查了旧设备把上一轮编码当作已登记的本轮贡献发来的场景。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "positive",
+              "kind": "action",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            },
+            {
+              "id": 5,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "旧设备把上一轮编码作为已登记的本轮贡献发来时，submit 会先把旧编码存入数据库，直到最后一份贡献到齐才报错。",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 114,
+              "quote": "(self.run_id, contribution.step, contribution.part_id, contribution.digest, _payload_json(contribution.samples))) if len(payloads) != len(spec.expected): return None",
+              "note": "submit 先写入该贡献的 payload 行，随后才检查部件是否到齐并返回 None",
+              "actor": "artifact",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 6,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "新设备随后重建的正确贡献被判成冲突，无法替换旧记录，重开程序仍卡在这一步，用户不能靠正常重试继续训练。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "冲突/重开卡死的场景未检索到对应轨迹（预算耗尽）；未充分检索",
+              "actor": "artifact",
+              "polarity": "negative",
+              "kind": "code",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            }
+          ],
+          "rule": "V2",
+          "outcome": "PASSED",
+          "needs_review": false
+        }
+      }
+    ]
+  },
+  {
+    "id": 54654,
+    "url": "https://solo2.jzxhnh.com/app/submissions/54654",
+    "submitted_date": "2026-12-10",
+    "status": "DISCARDED",
+    "question_type": "功能开发",
+    "domain": "AI Infra 与底层算法",
+    "user_prompt": "异步设备可能等下一步参数已经发布，才把旧步结果送回来；直接接纳这些结果，会混合不同参数版本的梯度。现在每个训练步都按固定参数状态计算贡献，我需要在此基础上运行带参数版本的异步训练，让每次已提交更新的样本和归约分母都能追溯到同一版本。相同有效样本顺序下，最终结果应与串行参考一致，包括设备重试、空批及跨两步迟到的情况。处理迟到结果增加的等待不得超过从对应版本重新计算的时间，保留版本的峰值也要与完整重算参考对照。",
+    "qc_hit_rule": "P6",
+    "qc_summary": "[P6] 有效工具调用 37 次，低于下限 50 次，题目工作量达不到收录要求，本条作废",
+    "score_delivery": 3,
+    "feedback": "迟到处理的等待上限没有兑现。审核者用没有有效Token且样本标识较长的输入复核，测得旧版本结果的校验耗时超过参考代码计入的重算时间。原模型在versioned.py中按版本分流贡献并复用串行归约顺序，再用bench_versioned.py的固定负载结果确认等待上限。复跑新增测试时，重试没有重复计入更新，空批和跨步迟到后的完整训练状态也与串行参考一致。版本峰值的对照却只统计内部字典，返回的训练历史仍保存所有参数状态。旧版本从字典删除后并未随之释放，训练步数增加时仍会持续占用内存。",
+    "qc_checks": [
+      {
+        "category": "FIELD",
+        "check_key": "local_rules",
+        "check_name": "本地规则",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "本地语义规则全部通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup",
+        "check_name": "查重",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup_semantic",
+        "check_name": "查重 C · 题目语义雷同",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重 C 通过：全库无向量相似度 ≥ 0.92 的题目",
+        "detail": "",
+        "evidence": {
+          "rule": "C",
+          "peers_total": 0,
+          "same_session_skipped": 0,
+          "sent": 0,
+          "embed_sent": 0,
+          "embed_error": "",
+          "embed_checked": true,
+          "vector_only": true,
+          "embed_threshold": 0.92,
+          "target_task_type": "",
+          "model": "",
+          "skipped": false,
+          "error": "",
+          "judged": []
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_ancestor",
+        "check_name": "快照规则 K1 · 产物快照未从初始快照起跑",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物快照 67a3831e 从初始环境快照 7b09d633 起跑",
+        "detail": "",
+        "evidence": {
+          "env_sha": "7b09d633241c2551f6a7a60198e5166b411eb46c",
+          "artifact_sha": "67a3831e89c3b169fe7829e32b97c53bf7942352",
+          "repo": "SoloEDG/adc-011-4",
+          "compare_status": "ahead",
+          "rule": "K1",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_diff_floor",
+        "check_name": "快照规则 K2 · 产物改动量不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物改动 654 行、3 个文件，达到 10 行下限",
+        "detail": "",
+        "evidence": {
+          "threshold": 10,
+          "question_type": "功能开发",
+          "lines": 654,
+          "lines_all": 656,
+          "files": 4,
+          "counted_files": 3,
+          "top_files": [
+            "adc011/versioned.py:347",
+            "tests/test_versioned.py:234",
+            "bench_versioned.py:73"
+          ],
+          "rule": "K2",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_digest",
+        "check_name": "轨迹文件解析",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Claude Code　版本 2.1.319　1 轮真人输入　37 次工具调用　28 个文件",
+        "detail": "",
+        "evidence": {
+          "harness": "Claude Code",
+          "harness_version": "2.1.319",
+          "started_at": "2026-12-09T15:38:23.794000Z",
+          "start_line": 1,
+          "start_field": "timestamp",
+          "round_count": 1,
+          "action_count": 37,
+          "subagent_count": 0,
+          "file_paths": [
+            "/workspace/adc-011-0-1代码生成-4",
+            "/workspace/adc-011-0-1代码生成-4/README.md",
+            "/workspace/adc-011-0-1代码生成-4/adc011",
+            "/workspace/adc-011-0-1代码生成-4/tests",
+            "/workspace/adc-011-0-1代码生成-4/adc011/training.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/vector_training.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/submission.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/accumulation.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/loss.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/batching.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/sequences.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/validation.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/durable.py",
+            "/workspace/adc-011-0-1代码生成-4/tests/test_training.py",
+            "/workspace/adc-011-0-1代码生成-4/tests/test_vector_training.py",
+            "/workspace/adc-011-0-1代码生成-4/tests/test_submission.py",
+            "/workspace/adc-011-0-1代码生成-4/tests/test_alignment.py",
+            "/workspace/adc-011-0-1代码生成-4/bench_vector.py",
+            "/workspace/adc-011-0-1代码生成-4/bench_durable.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/__main__.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/__init__.py",
+            "/workspace/adc-011-0-1代码生成-4/adc011/versioned.py",
+            "/workspace/adc-011-0-1代码生成-4/tests/test_versioned.py",
+            "/workspace/adc-011-0-1代码生成-4/bench_versioned.py",
+            "bench_versioned.py",
+            "bench.py",
+            "bench_durable.py",
+            "bench_vector.py"
+          ],
+          "truncated": false,
+          "notes": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_single_round",
+        "check_name": "一个 session 只收一轮",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹里只有 1 轮真人输入",
+        "detail": "",
+        "evidence": {
+          "round_count": 1,
+          "continue_count": 0
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_skill",
+        "check_name": "严禁使用 skill",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_standard_leak",
+        "check_name": "严禁把质检标准喂给 AI",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_docker_call",
+        "check_name": "工具调用不得成功执行 docker 命令",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_memory",
+        "check_name": "严禁 memory 作弊",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_session_id",
+        "check_name": "SessionID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "SessionID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_turn_id",
+        "check_name": "TurnID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "TurnID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_user_prompt",
+        "check_name": "User Prompt 为轨迹原文",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "User Prompt 与轨迹逐字一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness",
+        "check_name": "Harness 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Harness 与轨迹一致（Claude Code）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness_version",
+        "check_name": "Harness 版本与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "版本号与轨迹一致（轨迹：2.1.319）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_corrupt_lines",
+        "check_name": "轨迹规则 T7 · 轨迹文件有损坏行",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹 163 行均可按 JSON 解析",
+        "detail": "",
+        "evidence": {
+          "rule": "T7",
+          "corrupt_line_count": 0,
+          "corrupt_lines": [],
+          "nul_line_count": 0,
+          "total_lines": 163
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_submit_window",
+        "check_name": "时效规则 W1 · 超出提交时间",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹完成于 2026-12-10 00:01:25，应在 2026-12-10 24:00:00 前提交，本次提交于 2026-12-10 07:19:18，符合提交时效",
+        "detail": "",
+        "evidence": {
+          "rule": "W1",
+          "ended_at": "2026-12-10 00:01:25",
+          "deadline": "2026-12-10 24:00:00",
+          "submitted_at": "2026-12-10 07:19:18",
+          "submitted_basis": "本次提交",
+          "day_cutoff": "20:00",
+          "same_day_cutoff": "24:00",
+          "next_day_cutoff": "24:00",
+          "extend_minutes": 0,
+          "bucket": "same_day"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_complexity_floor",
+        "check_name": "题目规则 P5 · 题目难度达不到「困难」",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "题目难度核验通过：H1 硬推理约束查实 3 条，H2 多模块整合成立，H3 关键设计取舍成立",
+        "detail": "- 题意理解：在固定参数步进引擎之上实现带参数版本的异步训练：按版本路由迟到结果，保证与串行参考一致，并约束等待与保留峰值。\n- H1 状态与并发：✓ 查实，题面「直接接纳这些结果，会混合不同参数版本的梯度。」；迟到结果须按版本路由与校验，否则旧参数梯度污染新版本更新。\n- H1 状态与并发：✓ 查实，题面「让每次已提交更新的样本和归约分母都能追溯到同一版本」；重试与空批改变分母，须与样本同版本绑定，否则归约结果偏差。\n- H1 算法与推导：✓ 查实，题面「相同有效样本顺序下，最终结果应与串行参考一致，包括设备重试、空批及跨两步迟到的情况。」；须复现同一归约顺序与动量推进，空批零分母也不能跳过。\n- 多模块整合：✓ 查实，题面「异步设备可能等下一步参数已经发布，才把旧步结果送回来；直接接纳这些结果，会混合不同参数版本的梯度。」；版本路由与保留记录、步累积归约（分母与动量）、异步设备重试调度\n- 关键设计取舍：✓ 查实，题面「处理迟到结果增加的等待不得超过从对应版本重新计算的时间，保留版本的峰值也要与完整重算参考对照。」；保留全部版本逐条重算；只保留已提交样本键与分母做校验；丢弃迟到结果\n- 轨迹：改动源码涉及 2 个模块（.、adc011），语义调试 0 次，工具调用 37 次，工作量分 53.44（只做展示，不参与裁决）\n- 轨迹相关事实：新增版本路由与保留校验，23 个测试通过，bench 迟到等待 41µs≤重算 123µs、保留峰值 4 vs 31；无语义调试循环。",
+        "evidence": {
+          "rule": "P5",
+          "skip_reason": "",
+          "skipped": false,
+          "error": "",
+          "is_hard": true,
+          "exempted": false,
+          "exempt_only": false,
+          "exempt_tool_calls": 0,
+          "exempt_line": 0,
+          "constraints": [
+            {
+              "facet": "state_concurrency",
+              "evidence": "直接接纳这些结果，会混合不同参数版本的梯度。",
+              "why": "迟到结果须按版本路由与校验，否则旧参数梯度污染新版本更新。",
+              "rejected": ""
+            },
+            {
+              "facet": "state_concurrency",
+              "evidence": "让每次已提交更新的样本和归约分母都能追溯到同一版本",
+              "why": "重试与空批改变分母，须与样本同版本绑定，否则归约结果偏差。",
+              "rejected": ""
+            },
+            {
+              "facet": "algorithmic",
+              "evidence": "相同有效样本顺序下，最终结果应与串行参考一致，包括设备重试、空批及跨两步迟到的情况。",
+              "why": "须复现同一归约顺序与动量推进，空批零分母也不能跳过。",
+              "rejected": ""
+            }
+          ],
+          "integration": {
+            "claimed": true,
+            "evidence": "异步设备可能等下一步参数已经发布，才把旧步结果送回来；直接接纳这些结果，会混合不同参数版本的梯度。",
+            "note": "版本路由与保留记录、步累积归约（分母与动量）、异步设备重试调度",
+            "rejected": "",
+            "reason": ""
+          },
+          "tradeoff": {
+            "claimed": true,
+            "evidence": "处理迟到结果增加的等待不得超过从对应版本重新计算的时间，保留版本的峰值也要与完整重算参考对照。",
+            "note": "保留全部版本逐条重算；只保留已提交样本键与分母做校验；丢弃迟到结果",
+            "rejected": "",
+            "reason": ""
+          },
+          "task_summary": "在固定参数步进引擎之上实现带参数版本的异步训练：按版本路由迟到结果，保证与串行参考一致，并约束等待与保留峰值。",
+          "trace_note": "新增版本路由与保留校验，23 个测试通过，bench 迟到等待 41µs≤重算 123µs、保留峰值 4 vs 31；无语义调试循环。",
+          "model": "deepseek-flash",
+          "workload_score": 53.44,
+          "components": {
+            "actions": 28.588,
+            "files": 5,
+            "written_volume": 4.855,
+            "generation_volume": 15
+          },
+          "tool_calls": 37,
+          "effective_calls": 29.8,
+          "changed_files": 4,
+          "source_modules": [
+            ".",
+            "adc011"
+          ],
+          "shell_mutations": 0,
+          "written_chars": 31075,
+          "file_revisits": 3,
+          "test_runs": 4,
+          "failure_episodes": 1,
+          "repair_cycles": 1,
+          "semantic_repairs": 0,
+          "coupled_repair_files": 0,
+          "output_tokens": 60512,
+          "completion": "reported_complete",
+          "gate_reasons": [
+            "unresolved_test_failure"
+          ],
+          "source_changed": true
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_tool_call_floor",
+        "check_name": "题目规则 P6 · 工具调用次数不足",
+        "conclusion": "DISCARD",
+        "passed": false,
+        "summary": "[P6] 有效工具调用 37 次，低于下限 50 次，题目工作量达不到收录要求，本条作废",
+        "detail": "有效工具调用按拿到返回的调用计、同一调用 ID 只算一次，轮询 / 配置类工具不计（本条排除 0 次）。按工具拆分：Read 18、Bash 12、Edit 4、Write 3。本条不可返修，请换一道需要至少 50 次工具调用才能完成的题目重新出题提交。",
+        "evidence": {
+          "rule": "P6",
+          "valid_tool_calls": 37,
+          "floor": 50,
+          "by_tool": {
+            "Read": 18,
+            "Bash": 12,
+            "Edit": 4,
+            "Write": 3
+          },
+          "excluded_calls": 0,
+          "recorded_calls": 37
+        }
+      }
+    ]
+  },
+  {
+    "id": 54653,
+    "url": "https://solo2.jzxhnh.com/app/submissions/54653",
+    "submitted_date": "2026-12-10",
+    "status": "DISCARDED",
+    "question_type": "功能开发",
+    "domain": "AI Infra 与底层算法",
+    "user_prompt": "如果某台设备在累计周期末送来了无法表示的梯度，已经收齐的其他贡献该处于什么状态，目前实验没有整步撤销的语义。我想增加混合精度训练：一个周期的参数与动量应一起采用同一次有效计算，或者一起保持原值，重试结果能够与全精度完整批次参考核对误差。请把溢出放在首个非空贡献和尾部周期，再改变设备到达次序，确认溢出判定及最终可见步号一致。恢复耗时与同输入全精度重算作比较，额外暂存峰值不得超过完整周期贡献量。",
+    "qc_hit_rule": "P5",
+    "qc_summary": "命中题目规则 P5（题目难度达不到「困难」）：本期只收「困难」「地狱」，本题对照「困难」的定义 —— 需要整合多个模块/系统约束，做关键设计取舍，处理复杂状态、兼容性、权限、并发、性能或异常链路 —— 缺少：\n· H2 多模块整合（两个以上模块协同，一处变化驱动另一处）\n题面里能找到的硬约束：状态与并发「一个周期的参数与动量应一起采用同一次有效计算，或者一起保持原值」；状态与并发「再改变设备到达次序，确认溢出判定及最终可见步号一致」\n该条数据作废，不可返修：难度是题目本身的属性，改写措辞或调高难度字段都无效。请换一道正确性依赖复杂状态、并发、兼容迁移、权限边界或异常链路，且需要多个模块协同或关键设计取舍的题目重新出题。",
+    "score_delivery": 3,
+    "feedback": "周期末收到溢出梯度时，参数和动量保持原值，已收贡献仍留在暂存区。原模型在mixed_precision.py中增加commit_cycle，把溢出检查放在状态替换之前，并在恢复时降低损失尺度、重算溢出分片。审核者复跑首个非空贡献溢出和尾部周期溢出的测试，确认更换设备到达顺序不改变溢出判定与最终步号。重试结果与完整批次参考的误差也符合用例设定的阈值。但恢复时的峰值统计只计算字典中当前保存的贡献，漏掉了重算期间同时保留的新旧梯度。审核者用单设备周期复现时，两份梯度载荷已经超过完整周期贡献量，报告却仍判定未超限。用户按这个报告估算恢复所需的暂存量，会低估实际峰值。",
+    "qc_checks": [
+      {
+        "category": "FIELD",
+        "check_key": "local_rules",
+        "check_name": "本地规则",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "本地语义规则全部通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup",
+        "check_name": "查重",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup_semantic",
+        "check_name": "查重 C · 题目语义雷同",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重 C 通过：全库无向量相似度 ≥ 0.92 的题目",
+        "detail": "",
+        "evidence": {
+          "rule": "C",
+          "peers_total": 0,
+          "same_session_skipped": 0,
+          "sent": 0,
+          "embed_sent": 0,
+          "embed_error": "",
+          "embed_checked": true,
+          "vector_only": true,
+          "embed_threshold": 0.92,
+          "target_task_type": "",
+          "model": "",
+          "skipped": false,
+          "error": "",
+          "judged": []
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_ancestor",
+        "check_name": "快照规则 K1 · 产物快照未从初始快照起跑",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物快照 71479399 从初始环境快照 a973db3c 起跑",
+        "detail": "",
+        "evidence": {
+          "env_sha": "a973db3c532e8546dac7a94add45829024f687c0",
+          "artifact_sha": "71479399d9c3febe57e5b9fca68ff3f64f72cb5e",
+          "repo": "SoloEDG/adc-011-3",
+          "compare_status": "ahead",
+          "rule": "K1",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_diff_floor",
+        "check_name": "快照规则 K2 · 产物改动量不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物改动 1514 行、4 个文件，达到 10 行下限",
+        "detail": "",
+        "evidence": {
+          "threshold": 10,
+          "question_type": "功能开发",
+          "lines": 1514,
+          "lines_all": 1520,
+          "files": 5,
+          "counted_files": 4,
+          "top_files": [
+            "adc011/mixed_precision.py:540",
+            "adc011/mp_experiment.py:480",
+            "tests/test_mixed_precision.py:372",
+            "bench_mixed_precision.py:122"
+          ],
+          "rule": "K2",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_digest",
+        "check_name": "轨迹文件解析",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Claude Code　版本 2.1.319　1 轮真人输入　91 次工具调用　39 个文件",
+        "detail": "",
+        "evidence": {
+          "harness": "Claude Code",
+          "harness_version": "2.1.319",
+          "started_at": "2026-12-09T15:38:22.528000Z",
+          "start_line": 1,
+          "start_field": "timestamp",
+          "round_count": 1,
+          "action_count": 91,
+          "subagent_count": 0,
+          "file_paths": [
+            "/workspace/adc-011-0-1代码生成-3",
+            "/workspace/adc-011-0-1代码生成-3/README.md",
+            "/workspace/adc-011-0-1代码生成-3/adc011",
+            "/workspace/adc-011-0-1代码生成-3/tests",
+            "/workspace/adc-011-0-1代码生成-3/adc011/submission.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/durable.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/accumulation.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/loss.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/sequences.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/batching.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/validation.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/training.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/vector_training.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/__main__.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/__init__.py",
+            "/workspace/adc-011-0-1代码生成-3/bench.py",
+            "/workspace/adc-011-0-1代码生成-3/bench_durable.py",
+            "/workspace/adc-011-0-1代码生成-3/bench_vector.py",
+            "/workspace/adc-011-0-1代码生成-3/tests/test_submission.py",
+            "/workspace/adc-011-0-1代码生成-3/tests/test_durable.py",
+            "/workspace/adc-011-0-1代码生成-3/tests/test_alignment.py",
+            "/workspace/adc-011-0-1代码生成-3/tests/test_training.py",
+            "/workspace/adc-011-0-1代码生成-3/tests/test_vector_training.py",
+            "/workspace/../",
+            "/workspace/adc-011-0-1代码生成-3/",
+            "/workspace/adc-011-0-1代码生成-3/adc011/mixed_precision.py",
+            "/workspace/adc-011-0-1代码生成-3/adc011/mp_experiment.py",
+            "/workspace/adc-011-0-1代码生成-3/bench_mixed_precision.py",
+            "/workspace/adc-011-0-1代码生成-3/tests/test_mixed_precision.py",
+            "bench_mixed_precision.py",
+            "/tmp/mp_bench.json",
+            "/tmp/mp_bench.err",
+            "tests/test_mixed_precision.py",
+            "bench_vector.py",
+            "bench_durable.py",
+            "adc011/mixed_precision.py",
+            "adc011/mp_experiment.py",
+            "/tmp/mp_bench_final.json",
+            "/tmp/mp_bench_final.err"
+          ],
+          "truncated": false,
+          "notes": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_single_round",
+        "check_name": "一个 session 只收一轮",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹里只有 1 轮真人输入",
+        "detail": "",
+        "evidence": {
+          "round_count": 1,
+          "continue_count": 0
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_skill",
+        "check_name": "严禁使用 skill",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_standard_leak",
+        "check_name": "严禁把质检标准喂给 AI",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_docker_call",
+        "check_name": "工具调用不得成功执行 docker 命令",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_memory",
+        "check_name": "严禁 memory 作弊",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_session_id",
+        "check_name": "SessionID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "SessionID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_turn_id",
+        "check_name": "TurnID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "TurnID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_user_prompt",
+        "check_name": "User Prompt 为轨迹原文",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "User Prompt 与轨迹逐字一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness",
+        "check_name": "Harness 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Harness 与轨迹一致（Claude Code）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness_version",
+        "check_name": "Harness 版本与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "版本号与轨迹一致（轨迹：2.1.319）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_corrupt_lines",
+        "check_name": "轨迹规则 T7 · 轨迹文件有损坏行",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹 414 行均可按 JSON 解析",
+        "detail": "",
+        "evidence": {
+          "rule": "T7",
+          "corrupt_line_count": 0,
+          "corrupt_lines": [],
+          "nul_line_count": 0,
+          "total_lines": 414
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_submit_window",
+        "check_name": "时效规则 W1 · 超出提交时间",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹完成于 2026-12-10 00:16:29，应在 2026-12-10 24:00:00 前提交，本次提交于 2026-12-10 07:19:17，符合提交时效",
+        "detail": "",
+        "evidence": {
+          "rule": "W1",
+          "ended_at": "2026-12-10 00:16:29",
+          "deadline": "2026-12-10 24:00:00",
+          "submitted_at": "2026-12-10 07:19:17",
+          "submitted_basis": "本次提交",
+          "day_cutoff": "20:00",
+          "same_day_cutoff": "24:00",
+          "next_day_cutoff": "24:00",
+          "extend_minutes": 0,
+          "bucket": "same_day"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_complexity_floor",
+        "check_name": "题目规则 P5 · 题目难度达不到「困难」",
+        "conclusion": "DISCARD",
+        "passed": false,
+        "summary": "命中题目规则 P5（题目难度达不到「困难」）：H1 硬推理约束查实 2 条，H2 多模块整合不成立，H3 关键设计取舍成立",
+        "detail": "- 题意理解：在现有实验上实现混合精度训练：周期参数与动量原子提交，溢出退避重试可复用已收贡献，并验证到达次序一致与恢复开销。\n- H1 状态与并发：✓ 查实，题面「一个周期的参数与动量应一起采用同一次有效计算，或者一起保持原值」；多个贡献需先全部判定再整体替换，否则参数与动量可能只写一半\n- H1 状态与并发：✓ 查实，题面「再改变设备到达次序，确认溢出判定及最终可见步号一致」；按到达顺序累加浮点结果与步号会漂移，须规范化归约顺序\n- 多模块整合：不成立（改动集中于单一周期提交子系统，测试与 FP32 基准属验证而非驱动其它模块）\n- 关键设计取舍：✓ 查实，题面「目前实验没有整步撤销的语义」；暂存已收贡献供重试复用 vs 整周期丢弃重算；前者恢复快但多占暂存，后者简单却慢\n- 轨迹：改动源码涉及 2 个模块（.、adc011），语义调试 0 次，工具调用 91 次，工作量分 68.24（只做展示，不参与裁决）\n- 轨迹相关事实：轨迹显示6种到达次序溢出签名与参数逐位一致、26测试通过，无断言失败修复循环",
+        "evidence": {
+          "rule": "P5",
+          "skip_reason": "",
+          "skipped": false,
+          "error": "",
+          "is_hard": false,
+          "exempted": false,
+          "exempt_only": false,
+          "exempt_tool_calls": 0,
+          "exempt_line": 0,
+          "constraints": [
+            {
+              "facet": "state_concurrency",
+              "evidence": "一个周期的参数与动量应一起采用同一次有效计算，或者一起保持原值",
+              "why": "多个贡献需先全部判定再整体替换，否则参数与动量可能只写一半",
+              "rejected": ""
+            },
+            {
+              "facet": "state_concurrency",
+              "evidence": "再改变设备到达次序，确认溢出判定及最终可见步号一致",
+              "why": "按到达顺序累加浮点结果与步号会漂移，须规范化归约顺序",
+              "rejected": ""
+            }
+          ],
+          "integration": {
+            "claimed": false,
+            "evidence": "",
+            "note": "",
+            "rejected": "",
+            "reason": "改动集中于单一周期提交子系统，测试与 FP32 基准属验证而非驱动其它模块"
+          },
+          "tradeoff": {
+            "claimed": true,
+            "evidence": "目前实验没有整步撤销的语义",
+            "note": "暂存已收贡献供重试复用 vs 整周期丢弃重算；前者恢复快但多占暂存，后者简单却慢",
+            "rejected": "",
+            "reason": ""
+          },
+          "task_summary": "在现有实验上实现混合精度训练：周期参数与动量原子提交，溢出退避重试可复用已收贡献，并验证到达次序一致与恢复开销。",
+          "trace_note": "轨迹显示6种到达次序溢出签名与参数逐位一致、26测试通过，无断言失败修复循环",
+          "model": "deepseek-flash",
+          "workload_score": 68.24,
+          "components": {
+            "actions": 35.944,
+            "files": 6.25,
+            "written_volume": 11.047,
+            "generation_volume": 15
+          },
+          "tool_calls": 91,
+          "effective_calls": 73.4,
+          "changed_files": 5,
+          "source_modules": [
+            ".",
+            "adc011"
+          ],
+          "shell_mutations": 0,
+          "written_chars": 70702,
+          "file_revisits": 21,
+          "test_runs": 5,
+          "failure_episodes": 0,
+          "repair_cycles": 0,
+          "semantic_repairs": 0,
+          "coupled_repair_files": 0,
+          "output_tokens": 123709,
+          "completion": "test_evidence",
+          "gate_reasons": [],
+          "source_changed": true
+        }
+      }
+    ]
+  },
+  {
+    "id": 54652,
+    "url": "https://solo2.jzxhnh.com/app/submissions/54652",
+    "submitted_date": "2026-12-10",
+    "status": "QC_PASSED",
+    "question_type": "功能开发",
+    "domain": "AI Infra 与底层算法",
+    "user_prompt": "长序列训练正在进行时，我需要能够增加或减少设备。当前设备分配一旦开始就固定了，重新分配后，旧设备晚到的贡献可能与新设备重算的贡献指向同一批样本。设备拓扑在训练步内变化也应保证每个样本只参与一次有效 Token 分母、梯度和动量更新，多步结果与固定设备完整批次参考一致。空微批、退出设备留下的未完成贡献和交错重试都要纳入验证；迁移暂停须短于同输入整步重算，暂存贡献峰值不能超过整步重算所需的贡献量。",
+    "qc_hit_rule": "",
+    "qc_summary": "打分与描述校验、AI 痕迹检测、错别字检查均通过",
+    "score_delivery": 3,
+    "feedback": "步内扩缩容后的同一步去重可以工作，但跨步迟到贡献会破坏多步训练结果。原模型在adc011/elastic.py中增加样本覆盖账本，并在测试暴露漏样本后，补上保留旧贡献、重新分配剩余样本的处理。最终的交错重试测试核对了有效Token分母，以及权重和动量与完整批次参考的一致性，运行记录显示这些断言成立。审核者另行复现时，下一训练步再次使用同一批样本和相同设备切分，程序把上一训练步的迟到贡献当作本步结果接纳，随后算出的权重和动量偏离参考。StepDriver还会保留已被判定为过期的贡献，峰值统计却只计算协调器接纳的部分。审核者复现连续重分配后，实际缓存的贡献量已经超过整步重算所需容量，报告仍显示未超限，用户无法依靠这份统计控制暂存占用。",
+    "qc_checks": [
+      {
+        "category": "FIELD",
+        "check_key": "local_rules",
+        "check_name": "本地规则",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "本地语义规则全部通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup",
+        "check_name": "查重",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重通过",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "DEDUP",
+        "check_key": "dedup_semantic",
+        "check_name": "查重 C · 题目语义雷同",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "查重 C 通过：全库无向量相似度 ≥ 0.92 的题目",
+        "detail": "",
+        "evidence": {
+          "rule": "C",
+          "peers_total": 0,
+          "same_session_skipped": 0,
+          "sent": 0,
+          "embed_sent": 0,
+          "embed_error": "",
+          "embed_checked": true,
+          "vector_only": true,
+          "embed_threshold": 0.92,
+          "target_task_type": "",
+          "model": "",
+          "skipped": false,
+          "error": "",
+          "judged": []
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_ancestor",
+        "check_name": "快照规则 K1 · 产物快照未从初始快照起跑",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物快照 35b2d308 从初始环境快照 a973db3c 起跑",
+        "detail": "",
+        "evidence": {
+          "env_sha": "a973db3c532e8546dac7a94add45829024f687c0",
+          "artifact_sha": "35b2d30885438f0014548b528fc462a4a1725f9c",
+          "repo": "SoloEDG/adc-011-2",
+          "compare_status": "ahead",
+          "rule": "K1",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "artifact_diff_floor",
+        "check_name": "快照规则 K2 · 产物改动量不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "产物改动 1088 行、4 个文件，达到 10 行下限",
+        "detail": "",
+        "evidence": {
+          "threshold": 10,
+          "question_type": "功能开发",
+          "lines": 1088,
+          "lines_all": 1109,
+          "files": 5,
+          "counted_files": 4,
+          "top_files": [
+            "adc011/elastic.py:420",
+            "tests/test_elastic.py:414",
+            "bench_elastic.py:153",
+            "tests/test_elastic_stress.py:101"
+          ],
+          "rule": "K2",
+          "state": "OK"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_digest",
+        "check_name": "轨迹文件解析",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Claude Code　版本 2.1.319　1 轮真人输入　61 次工具调用　31 个文件",
+        "detail": "",
+        "evidence": {
+          "harness": "Claude Code",
+          "harness_version": "2.1.319",
+          "started_at": "2026-12-09T15:38:22.528000Z",
+          "start_line": 1,
+          "start_field": "timestamp",
+          "round_count": 1,
+          "action_count": 61,
+          "subagent_count": 0,
+          "file_paths": [
+            "/workspace/adc-011-0-1代码生成-2",
+            "/workspace/adc-011-0-1代码生成-2/README.md",
+            "/workspace/adc-011-0-1代码生成-2/adc011/__init__.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/sequences.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/batching.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/loss.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/accumulation.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/validation.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/submission.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/durable.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/training.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/vector_training.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/__main__.py",
+            "/workspace/adc-011-0-1代码生成-2/tests/test_alignment.py",
+            "/workspace/adc-011-0-1代码生成-2/tests/test_submission.py",
+            "/workspace/adc-011-0-1代码生成-2/tests/test_durable.py",
+            "/workspace/adc-011-0-1代码生成-2/tests/test_vector_training.py",
+            "/workspace/adc-011-0-1代码生成-2/tests/test_training.py",
+            "/workspace/adc-011-0-1代码生成-2/bench.py",
+            "/workspace/adc-011-0-1代码生成-2/bench_vector.py",
+            "/workspace/adc-011-0-1代码生成-2/adc011/elastic.py",
+            "/workspace/adc-011-0-1代码生成-2/tests/test_elastic.py",
+            "/workspace/adc-011-0-1代码生成-2/bench_elastic.py",
+            "bench_elastic.py",
+            "/workspace/adc-011-0-1代码生成-2/tests/test_elastic_stress.py",
+            "bench.py",
+            "bench_vector.py",
+            "bench_durable.py",
+            "adc011/elastic.py",
+            "tests/test_elastic.py",
+            "tests/test_elastic_stress.py"
+          ],
+          "truncated": false,
+          "notes": [],
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "0ce1a6201fa0084bfcaaaff15dec92d2319c7b302b3bd981d5e6b28e1ecbd761",
+            "cohort": "extended",
+            "ended_at": "2026-12-09T23:57:47.780000+08:00",
+            "line": 271,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_single_round",
+        "check_name": "一个 session 只收一轮",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹里只有 1 轮真人输入",
+        "detail": "",
+        "evidence": {
+          "round_count": 1,
+          "continue_count": 0
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_skill",
+        "check_name": "严禁使用 skill",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_standard_leak",
+        "check_name": "严禁把质检标准喂给 AI",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_docker_call",
+        "check_name": "工具调用不得成功执行 docker 命令",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_memory",
+        "check_name": "严禁 memory 作弊",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现越线信号。",
+        "detail": "",
+        "evidence": {
+          "grade": "clean",
+          "soft_score": 0,
+          "evidences": []
+        }
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_session_id",
+        "check_name": "SessionID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "SessionID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_turn_id",
+        "check_name": "TurnID 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "TurnID 与轨迹一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_user_prompt",
+        "check_name": "User Prompt 为轨迹原文",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "User Prompt 与轨迹逐字一致",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness",
+        "check_name": "Harness 与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Harness 与轨迹一致（Claude Code）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "CROSS",
+        "check_key": "trace_cross_harness_version",
+        "check_name": "Harness 版本与轨迹一致",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "版本号与轨迹一致（轨迹：2.1.319）",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_corrupt_lines",
+        "check_name": "轨迹规则 T7 · 轨迹文件有损坏行",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹 274 行均可按 JSON 解析",
+        "detail": "",
+        "evidence": {
+          "rule": "T7",
+          "corrupt_line_count": 0,
+          "corrupt_lines": [],
+          "nul_line_count": 0,
+          "total_lines": 274
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_submit_window",
+        "check_name": "时效规则 W1 · 超出提交时间",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "轨迹完成于 2026-12-09 23:57:47，应在 2026-12-10 24:00:00 前提交，本次提交于 2026-12-10 07:19:15，符合提交时效",
+        "detail": "",
+        "evidence": {
+          "rule": "W1",
+          "ended_at": "2026-12-09 23:57:47",
+          "deadline": "2026-12-10 24:00:00",
+          "submitted_at": "2026-12-10 07:19:15",
+          "submitted_basis": "本次提交",
+          "day_cutoff": "20:00",
+          "same_day_cutoff": "24:00",
+          "next_day_cutoff": "24:00",
+          "extend_minutes": 0,
+          "bucket": "next_day"
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_complexity_floor",
+        "check_name": "题目规则 P5 · 题目难度达不到「困难」",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "题目难度核验通过：H1 硬推理约束查实 2 条，H2 多模块整合成立，H3 关键设计取舍成立",
+        "detail": "- 题意理解：训练步内弹性增删设备：迟到/重算/重试贡献去重，多步结果对齐固定设备参考，并满足迁移暂停与暂存上限。\n- H1 状态与并发：✓ 查实，题面「每个样本只参与一次有效 Token 分母、梯度和动量更新」；迟到、重算与重试贡献需按键去重且聚合顺序无关，按设备累加会重复计入。\n- H1 资源约束：✓ 查实，题面「迁移暂停须短于同输入整步重算，暂存贡献峰值不能超过整步重算所需的贡献量」；朴素迁移会整步重算或缓存全部贡献，直接违反暂停与暂存上限。\n- 多模块整合：✓ 查实，题面「设备拓扑在训练步内变化也应保证每个样本只参与一次有效 Token 分母、梯度和动量更新」；弹性设备协调、样本分片覆盖账本、Token 分母与梯度聚合、优化器动量\n- 关键设计取舍：✓ 查实，题面「每个样本只参与一次有效 Token 分母、梯度和动量更新」；按键覆盖账本去重+迁移仅切片，或版本水位/重放日志+整步重算，正确性与开销不同\n- 轨迹：改动源码涉及 2 个模块（.、adc011），语义调试 1 次，工具调用 61 次，工作量分 60.41（只做展示，不参与裁决）\n- 轨迹相关事实：有 1 次断言不符→改源码→重验的语义调试；基准实测暂停比 0.0008、暂存峰值等于上限。",
+        "evidence": {
+          "rule": "P5",
+          "skip_reason": "",
+          "skipped": false,
+          "error": "",
+          "is_hard": true,
+          "exempted": false,
+          "exempt_only": false,
+          "exempt_tool_calls": 0,
+          "exempt_line": 0,
+          "constraints": [
+            {
+              "facet": "state_concurrency",
+              "evidence": "每个样本只参与一次有效 Token 分母、梯度和动量更新",
+              "why": "迟到、重算与重试贡献需按键去重且聚合顺序无关，按设备累加会重复计入。",
+              "rejected": ""
+            },
+            {
+              "facet": "resource",
+              "evidence": "迁移暂停须短于同输入整步重算，暂存贡献峰值不能超过整步重算所需的贡献量",
+              "why": "朴素迁移会整步重算或缓存全部贡献，直接违反暂停与暂存上限。",
+              "rejected": ""
+            }
+          ],
+          "integration": {
+            "claimed": true,
+            "evidence": "设备拓扑在训练步内变化也应保证每个样本只参与一次有效 Token 分母、梯度和动量更新",
+            "note": "弹性设备协调、样本分片覆盖账本、Token 分母与梯度聚合、优化器动量",
+            "rejected": "",
+            "reason": ""
+          },
+          "tradeoff": {
+            "claimed": true,
+            "evidence": "每个样本只参与一次有效 Token 分母、梯度和动量更新",
+            "note": "按键覆盖账本去重+迁移仅切片，或版本水位/重放日志+整步重算，正确性与开销不同",
+            "rejected": "",
+            "reason": ""
+          },
+          "task_summary": "训练步内弹性增删设备：迟到/重算/重试贡献去重，多步结果对齐固定设备参考，并满足迁移暂停与暂存上限。",
+          "trace_note": "有 1 次断言不符→改源码→重验的语义调试；基准实测暂停比 0.0008、暂存峰值等于上限。",
+          "model": "deepseek-flash",
+          "workload_score": 60.41,
+          "components": {
+            "actions": 33.271,
+            "files": 6.25,
+            "written_volume": 10.226,
+            "generation_volume": 10.665
+          },
+          "tool_calls": 61,
+          "effective_calls": 53,
+          "changed_files": 5,
+          "source_modules": [
+            ".",
+            "adc011"
+          ],
+          "shell_mutations": 0,
+          "written_chars": 65448,
+          "file_revisits": 24,
+          "test_runs": 6,
+          "failure_episodes": 3,
+          "repair_cycles": 3,
+          "semantic_repairs": 1,
+          "coupled_repair_files": 1,
+          "output_tokens": 42659,
+          "completion": "finished_unverified",
+          "gate_reasons": [
+            "unresolved_test_failure",
+            "no_completion_evidence"
+          ],
+          "source_changed": true
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_tool_call_floor",
+        "check_name": "题目规则 P6 · 工具调用次数不足",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "有效工具调用 61 次，达到下限 50 次",
+        "detail": "",
+        "evidence": {
+          "rule": "P6",
+          "valid_tool_calls": 61,
+          "floor": 50,
+          "by_tool": {
+            "Edit": 25,
+            "Read": 20,
+            "Bash": 12,
+            "Write": 4
+          },
+          "excluded_calls": 0,
+          "recorded_calls": 61
+        }
+      },
+      {
+        "category": "FIELD",
+        "check_key": "prompt_joint_goals",
+        "check_name": "题目规则 P9 · 缺少必须同时满足的多个目标",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P9] 具有至少两个必须同时满足的独立验收结果",
+        "detail": "",
+        "evidence": {
+          "answer": "是",
+          "model": "deepseek-flash",
+          "policy_version": "p789-binary-v1",
+          "rule": "P9",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "0ce1a6201fa0084bfcaaaff15dec92d2319c7b302b3bd981d5e6b28e1ecbd761",
+            "cohort": "extended",
+            "ended_at": "2026-12-09T23:57:47.780000+08:00",
+            "line": 271,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_terminal_probes",
+        "check_name": "题目规则 P8 · 未体现依赖实际反馈的实质难点",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "[P8] 实际观测验证了任务中的实质性难点",
+        "detail": "",
+        "evidence": {
+          "rule": "P8",
+          "policy_version": "p789-binary-v1",
+          "answer": "通过",
+          "model": "deepseek-flash",
+          "trace_scope": {
+            "cutoff": "2026-12-08T16:00:00+08:00",
+            "source": "0ce1a6201fa0084bfcaaaff15dec92d2319c7b302b3bd981d5e6b28e1ecbd761",
+            "cohort": "extended",
+            "ended_at": "2026-12-09T23:57:47.780000+08:00",
+            "line": 271,
+            "field": "timestamp",
+            "reason": ""
+          }
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_fingerprint",
+        "check_name": "AI 痕迹 · 硬指纹",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未检出 AI 生成内容的排版与话术痕迹",
+        "detail": "",
+        "evidence": {}
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_anchor",
+        "check_name": "描述锚点与轨迹核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述里提到的 2 个文件、命令或报错在轨迹中均真实存在",
+        "detail": "",
+        "evidence": {
+          "verifiable": true,
+          "detail": {
+            "verifiable": true,
+            "corpus_complete": true,
+            "note": "",
+            "fields": {
+              "feedback": {
+                "found": [
+                  "adc011/elastic.py",
+                  "StepDriver"
+                ],
+                "missing": [],
+                "kinds": {
+                  "path": 1,
+                  "symbol": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_semantic",
+        "check_name": "描述语义校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "3 分描述的三要素齐全，过程与产物均有分析，测试结论落到具体断言，任务类型与子方向均匹配。",
+        "detail": "",
+        "evidence": {
+          "confidence": 88,
+          "dimensions": [
+            {
+              "dimension": "Feedback",
+              "score": 3,
+              "extract": {
+                "WHERE": "下一训练步再次使用同一批样本和相同设备切分时",
+                "WHAT_BAD": "程序把上一训练步的迟到贡献当作本步结果接纳，算出的权重和动量偏离参考；StepDriver 保留过期贡献，峰值统计只计算协调器接纳的部分",
+                "HOW_BAD": "复核复现时跨步迟到贡献被当作本步结果接纳，权重和动量偏离完整批次参考；连续重分配后实际缓存贡献量超过整步重算所需容量，报告仍显示未超限",
+                "ADJECTIVES": "过期",
+                "EVIDENCE": "adc011/elastic.py / StepDriver / 有效Token分母 / 权重和动量与完整批次参考"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_overall_desc_pattern",
+        "check_name": "描述格式校验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述语句通顺，逻辑清晰，无电报式压缩或日志堆叠，且自包含。",
+        "detail": "",
+        "evidence": {
+          "confidence": 95,
+          "dimensions": []
+        }
+      },
+      {
+        "category": "LLM",
+        "check_key": "llm_desc_readability",
+        "check_name": "可读性 · 电报文核验",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "描述的分句均可读，或残缺分句未达打回阈值",
+        "detail": "",
+        "evidence": {
+          "audits": [
+            {
+              "dimension": "Feedback",
+              "clauses": 6,
+              "broken_ids": [],
+              "model_ids": [],
+              "auto_ids": []
+            }
+          ]
+        }
+      },
+      {
+        "category": "TYPO",
+        "check_key": "typo_overall",
+        "check_name": "错别字检查",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "未发现确定性错别字",
+        "detail": "",
+        "evidence": {
+          "typos": [],
+          "dropped": 0
+        }
+      },
+      {
+        "category": "AI_TRACE",
+        "check_key": "ai_trace_feedback_ai_score",
+        "check_name": "AI 痕迹 E5 · Feedback AI 化打分",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback AI 化打分：机器腔 0/9 分、读不通 0/10 分，均未达打回阈值（4 / 4 分）",
+        "detail": "",
+        "evidence": {
+          "needs_review": false,
+          "hits": [],
+          "machine_score": 0,
+          "machine_threshold": 4,
+          "machine_max": 9,
+          "readability_score": 0,
+          "readability_threshold": 4,
+          "readability_max": 10,
+          "readability_overall": "通顺",
+          "confidence": 80,
+          "model": "deepseek-flash",
+          "from_cache": false,
+          "policy_version": "feedback-ai-v2",
+          "backend_ids": [],
+          "backend_total": 6,
+          "skipped_model": false,
+          "dimensions": [
+            {
+              "key": "non_human_metrics",
+              "title": "写出了只有程序数得出来的量",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "tool_output_dump",
+              "title": "把工具输出直接搬进正文",
+              "group": "machine",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "number_density",
+              "title": "精确数字过密",
+              "group": "machine",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "nominalization",
+              "title": "名词化压缩、不像人在说话",
+              "group": "machine",
+              "score": 0,
+              "max_score": 1,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "fragment",
+              "title": "句子成分残缺",
+              "group": "readability",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "compression",
+              "title": "速记式压缩、自造缩略",
+              "group": "readability",
+              "score": 0,
+              "max_score": 3,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "choppy",
+              "title": "碎句堆叠、缺少衔接",
+              "group": "readability",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            },
+            {
+              "key": "awkward",
+              "title": "搭配生硬、要回读才懂",
+              "group": "readability",
+              "score": 0,
+              "max_score": 2,
+              "evidence": [],
+              "zeroed": false
+            }
+          ]
+        }
+      },
+      {
+        "category": "TRACE",
+        "check_key": "trace_fact_consistency",
+        "check_name": "轨迹规则 V2 · Feedback 与轨迹不符",
+        "conclusion": "PASS",
+        "passed": true,
+        "summary": "Feedback 与轨迹逐条核对：描述与轨迹一致（已证实 4 · 矛盾 0 · 未找到 0 · 无法核验 6 · 会话外 2，置信度 70）",
+        "detail": "以下内容是您在会话外自行验证的结果，抽检不核验也不据此打回；评分依据请以 AI 在本轮会话里的表现为主：\n- 【Feedback】审核者另行复现时，下一训练步再次使用同一批样本和相同设备切分。\n- 【Feedback】审核者复现了连续重分配。",
+        "evidence": {
+          "claims": 10,
+          "trace_lines": 274,
+          "trace_actions": 61,
+          "tokens": 109786,
+          "major": 0,
+          "minor": 0,
+          "confidence": 70,
+          "early_rejected": false,
+          "results": [
+            {
+              "id": 1,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "步内扩缩容后的同一步去重可以工作。",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 240,
+              "quote": "全部 28 个测试通过。多跑几轮确认无随机性/并发抖动，并验证旧基准不受影响。",
+              "note": "elastic.py 以样本键覆盖账本和幂等/陈旧/抢救三条路径实现步内去重，最终 28 个测试全部通过。",
+              "actor": "artifact",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 2,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "跨步迟到贡献会破坏多步训练结果。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "断言无可检索关键词，也未读到跨步迟到贡献破坏多步结果的实际痕迹，未充分检索。",
+              "actor": "artifact",
+              "polarity": "negative",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 3,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "原模型在 adc011/elastic.py 中增加了样本覆盖账本。",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 97,
+              "quote": "coordinator keeps a per-sample coverage ledger: admission is claimed by sample",
+              "note": "新建的 adc011/elastic.py 文档串明确写了按样本键维护覆盖账本。",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 4,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "在测试暴露漏样本后，补上了保留旧贡献、重新分配剩余样本的处理。",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 135,
+              "quote": "the late work from a departed device is retained exactly once",
+              "note": "L134 定位到漏样本问题后，#31/#32 的编辑加入 salvaged 路径：保留旧贡献并把未覆盖样本重新规划进新分配。",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "code",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 5,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "交错重试测试核对了有效 Token 分母以及权重和动量与完整批次参考的一致性，运行记录显示这些断言成立。",
+              "status": "verified",
+              "status_label": "已证实",
+              "severity": "",
+              "evidence_line": 240,
+              "quote": "全部 28 个测试通过。多跑几轮确认无随机性/并发抖动，并验证旧基准不受影响。",
+              "note": "交错重试测试覆盖有效 token 分母、权重与动量对齐完整批次参考，且最终全套测试通过。",
+              "actor": "ai",
+              "polarity": "positive",
+              "kind": "result",
+              "model_status": "verified",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 6,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核者另行复现时，下一训练步再次使用同一批样本和相同设备切分。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "positive",
+              "kind": "action",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            },
+            {
+              "id": 7,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "程序把上一训练步的迟到贡献当作本步结果接纳，随后算出的权重和动量偏离参考。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "未检索到跨步迟到贡献被当作本步接纳并导致偏离参考的实际运行记录，未充分检索。",
+              "actor": "artifact",
+              "polarity": "negative",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 8,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "StepDriver 会保留已被判定为过期的贡献，峰值统计却只计算协调器接纳的部分。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "只看到 StepDriver 存在与 staged_token_peak 字段，未能读全 StepDriver 保留/峰值统计实现，未充分检索。",
+              "actor": "artifact",
+              "polarity": "negative",
+              "kind": "code",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            },
+            {
+              "id": 9,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "审核者复现了连续重分配。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "评价者会话外行为（评价者会话外行为，不作为打回依据）",
+              "actor": "reviewer",
+              "polarity": "positive",
+              "kind": "action",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": [
+                "reviewer_out_of_trace"
+              ]
+            },
+            {
+              "id": 10,
+              "dimension": "feedback",
+              "dimension_label": "Feedback",
+              "claim": "实际缓存的贡献量已经超过整步重算所需容量，报告仍显示未超限。",
+              "status": "unverifiable",
+              "status_label": "无法核验",
+              "severity": "",
+              "evidence_line": 0,
+              "quote": "",
+              "note": "断言无可检索关键词，未读到暂存贡献量实际超限而报告未超限的证据，未充分检索。",
+              "actor": "artifact",
+              "polarity": "negative",
+              "kind": "result",
+              "model_status": "unverifiable",
+              "model_severity": "",
+              "adjustments": []
+            }
+          ],
+          "rule": "V2",
+          "outcome": "PASSED",
+          "needs_review": false
+        }
+      }
+    ]
+  }
+]

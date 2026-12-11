@@ -1,0 +1,25 @@
+test_atomic_optimizer (test_engine.Core.test_atomic_optimizer) ... ok
+test_checkpoint_corruption (test_engine.Core.test_checkpoint_corruption) ... ok
+test_checkpoint_new_topology (test_engine.Core.test_checkpoint_new_topology) ... ok
+test_empty_batch_is_no_step (test_engine.Core.test_empty_batch_is_no_step) ... ok
+test_failed_worker_does_not_publish (test_engine.Core.test_failed_worker_does_not_publish) ... ok
+test_gradient_ownership_validation (test_engine.Core.test_gradient_ownership_validation) ... ok
+test_invalid_data (test_engine.Core.test_invalid_data) ... ok
+test_objective_finite_difference (test_engine.Core.test_objective_finite_difference) ... ok
+test_reference_multi_step (test_engine.Core.test_reference_multi_step) ... ok
+test_registry_identity (test_engine.Core.test_registry_identity) ... ok
+test_remote_key_gradients (test_engine.Core.test_remote_key_gradients) ... ok
+test_shards_and_tail (test_engine.Core.test_shards_and_tail) ... ok
+test_shared_entity_is_not_retransmission (test_engine.Core.test_shared_entity_is_not_retransmission) ... ok
+test_tower_finite_difference (test_engine.Core.test_tower_finite_difference) ... ok
+test_all_parameter_and_scale_finite_differences (test_entities.Entities.test_all_parameter_and_scale_finite_differences) ... ok
+test_disjoint_tower_owners (test_entities.Entities.test_disjoint_tower_owners) ... ok
+test_equal_positive_weights_and_global_anchor_means (test_entities.Entities.test_equal_positive_weights_and_global_anchor_means) ... ok
+test_failure_atomic_retry_and_empty (test_entities.Entities.test_failure_atomic_retry_and_empty) ... ok
+test_replay_order_and_conflict_retry (test_entities.Entities.test_replay_order_and_conflict_retry) ... ok
+test_three_updates_ownership_empty_shards (test_entities.Entities.test_three_updates_ownership_empty_shards) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.617s
+
+OK

@@ -1,0 +1,78 @@
+python3 -m contrastive --pairs 17 --workers 3 --batch 11 --steps 2
+{
+  "reports": [
+    {
+      "loss": 2.751883761746633,
+      "scale_gradient": 0.5577621103993897,
+      "worker_pids": [
+        1429,
+        1430,
+        1431
+      ],
+      "wire_bytes_sent": 54191,
+      "seconds": 0.06735225,
+      "counts": [
+        4,
+        4,
+        3
+      ],
+      "step": 1,
+      "parameter_max_abs_error": 3.469446951953614e-18
+    },
+    {
+      "loss": 2.0067502058137787,
+      "scale_gradient": 0.49024533410069415,
+      "worker_pids": [
+        1429,
+        1430,
+        1431
+      ],
+      "wire_bytes_sent": 47511,
+      "seconds": 0.0009629999999999916,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "step": 2,
+      "parameter_max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "loss": 2.647836775156634,
+      "scale_gradient": 0.4416523850221086,
+      "worker_pids": [
+        1429,
+        1430,
+        1431
+      ],
+      "wire_bytes_sent": 54191,
+      "seconds": 0.0011054169999999974,
+      "counts": [
+        4,
+        4,
+        3
+      ],
+      "step": 3,
+      "parameter_max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "loss": 1.91694239530085,
+      "scale_gradient": 0.3913197307787632,
+      "worker_pids": [
+        1429,
+        1430,
+        1431
+      ],
+      "wire_bytes_sent": 47511,
+      "seconds": 0.0009219159999999949,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "step": 4,
+      "parameter_max_abs_error": 3.469446951953614e-18
+    }
+  ],
+  "state_sha256": "f40a079c9b4cbecf09e8e00db751a693a061400ddba27178c20450c26c80b8cd"
+}

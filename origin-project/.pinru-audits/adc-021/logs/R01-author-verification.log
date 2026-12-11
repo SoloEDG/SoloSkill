@@ -1,0 +1,244 @@
+test_atomic_optimizer (test_engine.Core.test_atomic_optimizer) ... ok
+test_checkpoint_corruption (test_engine.Core.test_checkpoint_corruption) ... ok
+test_checkpoint_new_topology (test_engine.Core.test_checkpoint_new_topology) ... ok
+test_empty_batch_is_no_step (test_engine.Core.test_empty_batch_is_no_step) ... ok
+test_failed_worker_does_not_publish (test_engine.Core.test_failed_worker_does_not_publish) ... ok
+test_gradient_ownership_validation (test_engine.Core.test_gradient_ownership_validation) ... ok
+test_invalid_data (test_engine.Core.test_invalid_data) ... ok
+test_objective_finite_difference (test_engine.Core.test_objective_finite_difference) ... ok
+test_reference_multi_step (test_engine.Core.test_reference_multi_step) ... ok
+test_registry_identity (test_engine.Core.test_registry_identity) ... ok
+test_remote_key_gradients (test_engine.Core.test_remote_key_gradients) ... ok
+test_shards_and_tail (test_engine.Core.test_shards_and_tail) ... ok
+test_shared_entity_is_not_retransmission (test_engine.Core.test_shared_entity_is_not_retransmission) ... ok
+test_tower_finite_difference (test_engine.Core.test_tower_finite_difference) ... ok
+test_all_parameter_and_scale_finite_differences (test_entities.Entities.test_all_parameter_and_scale_finite_differences) ... ok
+test_disjoint_tower_owners (test_entities.Entities.test_disjoint_tower_owners) ... ok
+test_equal_positive_weights_and_global_anchor_means (test_entities.Entities.test_equal_positive_weights_and_global_anchor_means) ... ok
+test_failure_atomic_retry_and_empty (test_entities.Entities.test_failure_atomic_retry_and_empty) ... ok
+test_replay_order_and_conflict_retry (test_entities.Entities.test_replay_order_and_conflict_retry) ... ok
+test_three_updates_ownership_empty_shards (test_entities.Entities.test_three_updates_ownership_empty_shards) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.645s
+
+OK
+{
+  "protocol": "warmup1/repeat5 consecutive Adam updates; threads1; parent entry through complete report/state; workers after input/model receive through commit and output serialization; all exchange/output buffers included",
+  "limit_bytes": 25680464,
+  "seed": 121,
+  "images": 512,
+  "texts": 768,
+  "records": 1536,
+  "hidden": 32,
+  "embedding": 16,
+  "world": 3,
+  "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+  "numpy": "2.0.2",
+  "platform": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "raw": [
+    {
+      "round": 0,
+      "step": 2,
+      "loss": 6.707129531523373,
+      "directional_losses": [
+        6.9143995780324605,
+        6.499859485014286
+      ],
+      "max_absolute_error_all_gradients_and_state": 3.552713678800501e-15,
+      "reference_seconds": 0.06312345899641514,
+      "distributed_seconds": 0.07950649299891666,
+      "reference_traced_peak_bytes": 25986598,
+      "parent_traced_peak_bytes": 1465623,
+      "worker_traced_peak_bytes": [
+        1495641,
+        1495699,
+        1495309
+      ],
+      "worker_pids": [
+        492,
+        493,
+        494
+      ],
+      "encoded_counts": [
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 170,
+          "right": 256
+        }
+      ],
+      "wire_bytes_sent": 813127
+    },
+    {
+      "round": 1,
+      "step": 3,
+      "loss": 6.692029742797191,
+      "directional_losses": [
+        6.899202137983938,
+        6.484857347610444
+      ],
+      "max_absolute_error_all_gradients_and_state": 1.7763568394002505e-15,
+      "reference_seconds": 0.061932281008921564,
+      "distributed_seconds": 0.09107025299454108,
+      "reference_traced_peak_bytes": 25987155,
+      "parent_traced_peak_bytes": 1464697,
+      "worker_traced_peak_bytes": [
+        1495655,
+        1495561,
+        1495263
+      ],
+      "worker_pids": [
+        492,
+        493,
+        494
+      ],
+      "encoded_counts": [
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 170,
+          "right": 256
+        }
+      ],
+      "wire_bytes_sent": 813127
+    },
+    {
+      "round": 2,
+      "step": 4,
+      "loss": 6.677301128716834,
+      "directional_losses": [
+        6.884388922012512,
+        6.470213335421155
+      ],
+      "max_absolute_error_all_gradients_and_state": 3.552713678800501e-15,
+      "reference_seconds": 0.06142673798603937,
+      "distributed_seconds": 0.08392847300274298,
+      "reference_traced_peak_bytes": 25987973,
+      "parent_traced_peak_bytes": 1467336,
+      "worker_traced_peak_bytes": [
+        1495648,
+        1495648,
+        1495355
+      ],
+      "worker_pids": [
+        492,
+        493,
+        494
+      ],
+      "encoded_counts": [
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 170,
+          "right": 256
+        }
+      ],
+      "wire_bytes_sent": 813127
+    },
+    {
+      "round": 3,
+      "step": 5,
+      "loss": 6.662971718247597,
+      "directional_losses": [
+        6.869985536596527,
+        6.455957899898667
+      ],
+      "max_absolute_error_all_gradients_and_state": 8.881784197001252e-16,
+      "reference_seconds": 0.06425986799877137,
+      "distributed_seconds": 0.08118934600497596,
+      "reference_traced_peak_bytes": 25986479,
+      "parent_traced_peak_bytes": 1466349,
+      "worker_traced_peak_bytes": [
+        1495503,
+        1495602,
+        1495309
+      ],
+      "worker_pids": [
+        492,
+        493,
+        494
+      ],
+      "encoded_counts": [
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 170,
+          "right": 256
+        }
+      ],
+      "wire_bytes_sent": 813127
+    },
+    {
+      "round": 4,
+      "step": 6,
+      "loss": 6.649066472434717,
+      "directional_losses": [
+        6.856015311088866,
+        6.442117633780567
+      ],
+      "max_absolute_error_all_gradients_and_state": 8.881784197001252e-16,
+      "reference_seconds": 0.060573130002012476,
+      "distributed_seconds": 0.07855155199649744,
+      "reference_traced_peak_bytes": 25986773,
+      "parent_traced_peak_bytes": 1466428,
+      "worker_traced_peak_bytes": [
+        1495600,
+        1495556,
+        1495302
+      ],
+      "worker_pids": [
+        492,
+        493,
+        494
+      ],
+      "encoded_counts": [
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 171,
+          "right": 256
+        },
+        {
+          "left": 170,
+          "right": 256
+        }
+      ],
+      "wire_bytes_sent": 813127
+    }
+  ],
+  "summary": {
+    "max_absolute_error": 3.552713678800501e-15,
+    "parent_peak_bytes": 1467336,
+    "worker_peak_bytes": 1495699,
+    "reference_peak_bytes": 25987973,
+    "distributed_seconds_median": 0.08118934600497596,
+    "reference_seconds_median": 0.061932281008921564
+  }
+}

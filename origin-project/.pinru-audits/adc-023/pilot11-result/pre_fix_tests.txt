@@ -1,0 +1,52 @@
+test_every_legal_cut_last_target (test_boundaries.Boundaries.test_every_legal_cut_last_target) ... ok
+test_previous_target_change_leaves_next_episode_unchanged (test_boundaries.Boundaries.test_previous_target_change_leaves_next_episode_unchanged) ... ok
+test_real_successors_and_rng_oracle (test_boundaries.Boundaries.test_real_successors_and_rng_oracle) ... FAIL
+test_reset_observation_does_not_change_previous_target (test_boundaries.Boundaries.test_reset_observation_does_not_change_previous_target) ... FAIL
+test_spawn_transport_preserves_boundaries (test_boundaries.Boundaries.test_spawn_transport_preserves_boundaries) ... ok
+test_terminal_successor_independent (test_boundaries.Boundaries.test_terminal_successor_independent) ... ok
+test_truncation_bootstrap_and_exact_cut_reset (test_boundaries.Boundaries.test_truncation_bootstrap_and_exact_cut_reset) ... FAIL
+
+======================================================================
+FAIL: test_real_successors_and_rng_oracle (test_boundaries.Boundaries.test_real_successors_and_rng_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_boundaries.py", line 55, in test_real_successors_and_rng_oracle
+    self.assertEqual((row.next_observation, row.reward, row.terminated, row.truncated),
+AssertionError: Tuples differ: (-1, 1.0, False, True) != (1, 1.0, False, True)
+
+First differing element 0:
+-1
+1
+
+- (-1, 1.0, False, True)
+?  -
+
++ (1, 1.0, False, True)
+
+======================================================================
+FAIL: test_reset_observation_does_not_change_previous_target (test_boundaries.Boundaries.test_reset_observation_does_not_change_previous_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_boundaries.py", line 93, in test_reset_observation_does_not_change_previous_target
+    self.assertEqual(results, [results[0]] * 3)
+AssertionError: Lists differ: [0.3706410266995017, 1.0305365376540951, 1.5328391588941381] != [0.3706410266995017, 0.3706410266995017, 0.3706410266995017]
+
+First differing element 1:
+1.0305365376540951
+0.3706410266995017
+
+- [0.3706410266995017, 1.0305365376540951, 1.5328391588941381]
++ [0.3706410266995017, 0.3706410266995017, 0.3706410266995017]
+
+======================================================================
+FAIL: test_truncation_bootstrap_and_exact_cut_reset (test_boundaries.Boundaries.test_truncation_bootstrap_and_exact_cut_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_boundaries.py", line 74, in test_truncation_bootstrap_and_exact_cut_reset
+    self.assertAlmostEqual(evaluate(p, last).targets[-1], expected, delta=1e-12)
+AssertionError: 0.801675652713354 != 1.5302341619864581 within 1e-12 delta (0.7285585092731042 difference)
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.966s
+
+FAILED (failures=3)

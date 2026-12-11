@@ -1,0 +1,36 @@
+test_atomic_optimizer (test_engine.Core) ... ok
+test_checkpoint_corruption (test_engine.Core) ... /Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/tests/test_engine.py:82: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_d/wt8tk_h54739w2wcz1c2h8b80000gn/T/tmp1yc7_jmn/s.json' mode='r' encoding='UTF-8'>
+  p=d+'/s.json';save(p,State.fresh(3,4,5,2));text=open(p).read();open(p,'w').write(text.replace('adam-v1','broken'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/tests/test_engine.py:82: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_d/wt8tk_h54739w2wcz1c2h8b80000gn/T/tmp1yc7_jmn/s.json' mode='w' encoding='UTF-8'>
+  p=d+'/s.json';save(p,State.fresh(3,4,5,2));text=open(p).read();open(p,'w').write(text.replace('adam-v1','broken'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_checkpoint_new_topology (test_engine.Core) ... ok
+test_empty_batch_is_no_step (test_engine.Core) ... ok
+test_failed_worker_does_not_publish (test_engine.Core) ... Process SpawnProcess-8:
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/process.py", line 315, in _bootstrap
+    self.run()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/engine.py", line 28, in _worker
+    aa,bb,ix=worker_receive(conn,step,'global')
+  File "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/contrastive/transport.py", line 23, in worker_receive
+    got,kind,value=conn.recv()
+TypeError: cannot unpack non-iterable NoneType object
+ok
+test_gradient_ownership_validation (test_engine.Core) ... ok
+test_invalid_data (test_engine.Core) ... ok
+test_objective_finite_difference (test_engine.Core) ... ok
+test_reference_multi_step (test_engine.Core) ... ok
+test_registry_identity (test_engine.Core) ... ok
+test_remote_key_gradients (test_engine.Core) ... ok
+test_shards_and_tail (test_engine.Core) ... ok
+test_shared_entity_is_not_retransmission (test_engine.Core) ... ok
+test_tower_finite_difference (test_engine.Core) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.456s
+
+OK

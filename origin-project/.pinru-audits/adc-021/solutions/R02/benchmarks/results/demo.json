@@ -1,0 +1,97 @@
+{
+  "reports": [
+    {
+      "loss": 2.751883761746633,
+      "scale_gradient": 0.5577621103993898,
+      "worker_pids": [
+        740,
+        741,
+        742
+      ],
+      "worker_traced_peak_bytes": [
+        64339,
+        64245,
+        63944
+      ],
+      "wire_bytes_sent": 52962,
+      "seconds": 0.0386656720074825,
+      "counts": [
+        4,
+        4,
+        3
+      ],
+      "step": 1,
+      "parameter_max_abs_error": 1.3877787807814457e-17
+    },
+    {
+      "loss": 2.0067502058137787,
+      "scale_gradient": 0.49024533410069415,
+      "worker_pids": [
+        740,
+        741,
+        742
+      ],
+      "worker_traced_peak_bytes": [
+        61660,
+        61674,
+        61667
+      ],
+      "wire_bytes_sent": 47562,
+      "seconds": 0.0033882459974847734,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "step": 2,
+      "parameter_max_abs_error": 1.3877787807814457e-17
+    },
+    {
+      "loss": 2.647836775156634,
+      "scale_gradient": 0.44165238502210846,
+      "worker_pids": [
+        740,
+        741,
+        742
+      ],
+      "worker_traced_peak_bytes": [
+        62343,
+        62161,
+        61530
+      ],
+      "wire_bytes_sent": 52962,
+      "seconds": 0.003515693999361247,
+      "counts": [
+        4,
+        4,
+        3
+      ],
+      "step": 3,
+      "parameter_max_abs_error": 5.551115123125783e-17
+    },
+    {
+      "loss": 1.9169423953008498,
+      "scale_gradient": 0.39131973077876314,
+      "worker_pids": [
+        740,
+        741,
+        742
+      ],
+      "worker_traced_peak_bytes": [
+        61249,
+        61124,
+        61506
+      ],
+      "wire_bytes_sent": 47562,
+      "seconds": 0.0032929209992289543,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "step": 4,
+      "parameter_max_abs_error": 2.7755575615628914e-17
+    }
+  ],
+  "state_sha256": "5d63cc5cdeac9032cdbbf51527c30378bf7eabf4e457244388735a59e3f33439"
+}

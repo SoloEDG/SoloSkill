@@ -1,0 +1,48 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 404B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.16-slim-bookworm
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#4 resolve docker.io/library/python:3.12.16-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 63.39MB 0.2s done
+#5 DONE 0.2s
+
+#6 [2/6] RUN pip install --no-cache-dir numpy==2.0.2
+#6 CACHED
+
+#7 [3/6] COPY codex-linux /usr/local/bin/codex
+#7 CACHED
+
+#8 [4/6] COPY codex-code-mode-host /usr/local/bin/codex-code-mode-host
+#8 DONE 0.2s
+
+#9 [5/6] RUN chmod 755 /usr/local/bin/codex-code-mode-host /usr/local/bin/codex && mkdir -p /work /root/.codex
+#9 DONE 0.2s
+
+#10 [6/6] WORKDIR /work
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.1s done
+#11 exporting manifest sha256:40d6d49b7c921419dce6726765f8b65074131b4300232339bffdadfba9042110
+#11 exporting manifest sha256:40d6d49b7c921419dce6726765f8b65074131b4300232339bffdadfba9042110 done
+#11 exporting config sha256:0483631c2041a6d9221181efac0650458bbc0d7ea0515e72e27e1468b756bc6f done
+#11 exporting attestation manifest sha256:9a1c4772df73bad6d90d82d8c535e425542b8defe11d654b7f68b988b495483f 0.0s done
+#11 exporting manifest list sha256:0e6db02a8fc85f621e571718c09d09da56348a39046159e9f94464ad94e1b9c4 done
+#11 naming to docker.io/library/adc021-contrastive-clean:20261211 done
+#11 unpacking to docker.io/library/adc021-contrastive-clean:20261211
+#11 unpacking to docker.io/library/adc021-contrastive-clean:20261211 0.2s done
+#11 DONE 1.4s

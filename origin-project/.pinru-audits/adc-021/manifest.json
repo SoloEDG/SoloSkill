@@ -1,0 +1,38 @@
+{
+  "revision": "baseline-contrastive-v2",
+  "sha256": "af542049cef56aa3fbd914d8937fb49546c4fddebc8dc01c0f86ce6014421ac4",
+  "files": {
+    ".gitignore": "4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
+    "LICENSE": "69e1c39ad398ce34cc85eb95eda88e90b4cbf5363e3a9aae0ccdbb0f0cbb7b72",
+    "Makefile": "95f9a69987c94a9609cff3808167111eff8c85025f00ec882fc3182f7fc19810",
+    "README.md": "42b5fdca3f91e513befcfacac86110d049f9cda3e74c08325eb00f42e0ae89cf",
+    "benchmarks/diagnose_zero.py": "f0cbb1a52280e1c67988b4568fcaaa00fe10e3b388634209df3cc9bd64f23b7d",
+    "benchmarks/fixtures.py": "19f901f0814946e80ff9bd2d92c24456ff7a3a68379c85fa3c364d3ad5961353",
+    "benchmarks/measurement.json": "ef2c00bb2b8b84d130a55308c9ae72e0cc82455b0aa3ac7d84f908a6a73ae840",
+    "benchmarks/run.py": "0b869011662a04215b6217800531b21e01bc85be64afd487518b5d13e80ced7f",
+    "contrastive/__init__.py": "7b6c0e4dfce985b7804e530e61aab817de83e25e3e64b114b7509a97ce52da0b",
+    "contrastive/__main__.py": "7d98c6a7d55dcd4f63b1a7740ea835de8f1e1da19bab8f946296f5876ec09210",
+    "contrastive/checkpoint.py": "3324e8b30770b3aa4939f74d65637061a92965e13431393caa3fcd86f6c832f4",
+    "contrastive/engine.py": "c87304b3bca317f10a66d8ca43389f555bf5f8c8f601b68e2fc9a759ad68048b",
+    "contrastive/gradients.py": "d64ecf6b8ae30e0a9730e6afdde55bb075815e99f4c247ce7576007ebe859d80",
+    "contrastive/objective.py": "338a3dcd156195a30e39be6fb710e432ba2e0f7e06fc404ed2bbc19e6a6c2a8a",
+    "contrastive/pairs.py": "f661bd2360952481a2456b653498b0b953ef7bf7e61dda09d193f85d07fa896c",
+    "contrastive/schedule.py": "856c5125106672e99e9d93fa26d6273837bfc79f8c7980cba9df6d642e4cf367",
+    "contrastive/state.py": "73438288d5227f0643fdf234c90614f06db7523a7771dd1f7c38706d4d088b7d",
+    "contrastive/towers.py": "11333fe961e43985012b7ab0861d20617ef154db3b9de183917892e35b6b3141",
+    "contrastive/transport.py": "6e1e67d73ebdf6009b56684dfb2ec800fc506cdece223c9c0db0cd1dfdd47af6",
+    "requirements.txt": "5e7cb66d2a3374454132a5ff73596f40061357a52fe40d3f100840077d8cc547",
+    "tests/test_engine.py": "1e23c1714c034f1a8b774170cc7f5d8ff99a8e452060ba59d39d4ceae33bb374",
+    "tests/test_transport.py": "eba8c10f7633cdcd7c9bbac126367ccc32cb7b34815a5effaa398fbcc5d7fffd"
+  },
+  "excluded": [
+    "__pycache__",
+    "*.pyc"
+  ],
+  "changes": "bounded complete I/O and nonblocking cleanup; final gradient serialization included in tracing; absolute regression comparisons and known-zero diagnostic; no pilot answers merged",
+  "pilotEvidence": "v1 failed pilots retained; not evidence of v2 task qualification",
+  "artifactExclusions": [
+    "adc-021_提示词_1211.md"
+  ],
+  "artifactExclusionReason": "题面独立哈希；22个冻结工程文件及其源快照SHA256保持不变"
+}

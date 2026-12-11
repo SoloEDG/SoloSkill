@@ -1,0 +1,140 @@
+{
+  "source": "prompts-final.md",
+  "scope": "初稿12题完整回读后仅核对修订句子；未追加实现、长跑或扩大审查。未看作者审计/solver结果。",
+  "status": "仅formatted；合格候选0。补句不提升困难等级，全部无pass。",
+  "summary": "本轮一次性列出的必要歧义已消除或明确为实现需报告的设计选择；F4/F7的P5 pending，其余P5 fail，全部P6 pending。",
+  "items": [
+    {
+      "id": "F1",
+      "reader_conclusion": "必要歧义已消除：指定回合集合共同一次更新，限定可接收时判定错误，输入构造至结果存活的工作集覆盖README默认。",
+      "remaining_ambiguities": [],
+      "risk": "常规组装后整回合复用仍可短解。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "F2",
+      "reader_conclusion": "必要歧义已消除：唯一身份/序号、不可用时冻结动作及环境RNG、撤销后旧策略继续、生效点均明确。",
+      "remaining_ambiguities": [],
+      "risk": "完整前缀重放参照允许等于，未逼迫困难替代算法。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "F3",
+      "reader_conclusion": "必要歧义已消除：调用者提供确认边界恢复状态，允许确定性重执行未确认后缀，批次及提交次序固定。",
+      "remaining_ambiguities": [],
+      "risk": "外部给定恢复状态降低了恢复推理要求；常规snapshot与epoch去重风险仍在。",
+      "H1": "fail",
+      "H2": "pending",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "F4",
+      "reader_conclusion": "必要歧义已消除：数值计算CPU总量与IPC墙钟分开，错误结果限可核验来源/身份/区间。",
+      "remaining_ambiguities": [],
+      "risk": "真实跨进程依赖值得保留为pending；未实现、未证实两条困难策略。",
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending",
+      "P5": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F5",
+      "reader_conclusion": "必要歧义已消除：调用者提供带策略版本的窗口入口hidden，不读前缀；终止和截断都封回合，截断保留bootstrap。",
+      "remaining_ambiguities": [],
+      "risk": "窗口缓存与幂等提交仍可能常规短解。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "F6",
+      "reader_conclusion": "必要歧义已消除：资格与参数无关，目标禁动作策略loss/gradient为0，空集合在RNG/环境推进前拒绝。",
+      "remaining_ambiguities": [],
+      "risk": "二动作三种非空集合可常规分支处理。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "F7",
+      "reader_conclusion": "必要数值歧义已补：累计校正目标的人口均值/标准差、初始化、1e-4下限、批前统计损失、真实单位优势、批后统计生效均明确。允许任务适配参数，需报告共享/任务状态。",
+      "remaining_ambiguities": [],
+      "risk": "具体适配架构仍为允许设计选择；须与独立参照用同模型和统计计划核查，不凭补句认定困难。",
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "pending",
+      "P5": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F8",
+      "reader_conclusion": "必要歧义已消除：删除未定义概率限制；每轮沿基线目标/学习率/动量，当前轮失败保留已完成轮，整批仅发布最终一次。",
+      "remaining_ambiguities": [],
+      "risk": "外层循环复用现有update加不可变状态提交，可常规短解。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "O1",
+      "reader_conclusion": "必要歧义已消除：数值微扰固定目标与优势，计入所有重算。",
+      "remaining_ambiguities": [],
+      "risk": "逐回合即时归并释放即可低于整批保留峰值，门槛仍允许常规短解。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "O2",
+      "reader_conclusion": "必要歧义已消除：保持horizon13，64仅请求上限；高滞后版本0/8和目标参数+0.1固定。",
+      "remaining_ambiguities": [],
+      "risk": "已有重复forward/replay可消除；实际吞吐及全部负载无实测，不可报性能通过。",
+      "H1": "fail",
+      "H2": "pending",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "B1",
+      "reader_conclusion": "未发现新增必要歧义；固定策略、末步比较、真实子进程及reset/RNG一致性清楚。",
+      "remaining_ambiguities": [],
+      "risk": "保存已有nxt而非delivered仍是常规字段修补。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    },
+    {
+      "id": "B2",
+      "reader_conclusion": "必要歧义已消除：caps均1，有限非正等长输入域、直接/完整入口拒绝与预生成输入排除范围明确。",
+      "remaining_ambiguities": [],
+      "risk": "先比较差值符号再exp即可避免上溢；常规数值稳定分支。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "P5": "fail",
+      "P6": "pending"
+    }
+  ]
+}

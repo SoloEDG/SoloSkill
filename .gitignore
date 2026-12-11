@@ -1,0 +1,6 @@
+
+
+# Local audit binaries and generated arrays
+/origin-project/.pinru-audits/adc-021/container-build/codex-linux
+/origin-project/.pinru-audits/adc-021/container-build/codex-code-mode-host
+/origin-project/.pinru-audits/adc-021/reviews/followup-artifacts/r02-acceptance/bounded_arrays.npz

@@ -1,0 +1,464 @@
+[
+  {
+    "a": "feature-04",
+    "b": "feature-08",
+    "longestCommonCharacters": 22,
+    "text": "，目标误差1e-10、梯度和参数误差1e-9",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-01",
+    "longestCommonCharacters": 13,
+    "text": "不得超过输入有效转移数，重",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-02",
+    "longestCommonCharacters": 12,
+    "text": "差不超过1e-10。固定",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "opt-02",
+    "b": "bug-01",
+    "longestCommonCharacters": 12,
+    "text": "32个actor各16段",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-06",
+    "longestCommonCharacters": 11,
+    "text": "、32个采样端各16段",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-08",
+    "longestCommonCharacters": 11,
+    "text": "逐转移目标、策略与价值",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-02",
+    "longestCommonCharacters": 11,
+    "text": "五轮中位耗时与独立峰值",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-01",
+    "longestCommonCharacters": 11,
+    "text": "误差不超过1e-12，",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-06",
+    "longestCommonCharacters": 11,
+    "text": "误差不超过1e-10。",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-01",
+    "longestCommonCharacters": 11,
+    "text": "绝对误差不超过1e-1",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-02",
+    "longestCommonCharacters": 11,
+    "text": "最大绝对差不超过1e-",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-06",
+    "longestCommonCharacters": 10,
+    "text": "梯度误差不超过1e-",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-02",
+    "longestCommonCharacters": 10,
+    "text": "差不超过1e-10。",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-01",
+    "longestCommonCharacters": 10,
+    "text": "误差1e-10、梯度",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-08",
+    "b": "opt-01",
+    "longestCommonCharacters": 10,
+    "text": "误差1e-10、梯度",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "opt-01",
+    "longestCommonCharacters": 9,
+    "text": "绝对误差1e-10",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-03",
+    "longestCommonCharacters": 9,
+    "text": "误差不超过1e-1",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-05",
+    "longestCommonCharacters": 9,
+    "text": "差不超过1e-9；",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-01",
+    "longestCommonCharacters": 9,
+    "text": "误差不超过1e-1",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-08",
+    "b": "bug-01",
+    "longestCommonCharacters": 9,
+    "text": "超过输入有效转移数",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "opt-01",
+    "b": "opt-02",
+    "longestCommonCharacters": 9,
+    "text": "真正终止和时间截断",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-02",
+    "longestCommonCharacters": 8,
+    "text": "差不超过1e-1",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-07",
+    "longestCommonCharacters": 8,
+    "text": "误差1e-10、",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-08",
+    "longestCommonCharacters": 8,
+    "text": "误差1e-10、",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-07",
+    "b": "opt-01",
+    "longestCommonCharacters": 8,
+    "text": "误差1e-10、",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "opt-01",
+    "b": "bug-02",
+    "longestCommonCharacters": 8,
+    "text": "梯度、参数及动量",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-04",
+    "longestCommonCharacters": 7,
+    "text": "误差1e-10",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-07",
+    "longestCommonCharacters": 7,
+    "text": "误差1e-10",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "opt-02",
+    "longestCommonCharacters": 7,
+    "text": "。固定种子23",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-01",
+    "longestCommonCharacters": 7,
+    "text": "，五轮中位耗时",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-05",
+    "longestCommonCharacters": 7,
+    "text": "差不超过1e-",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-08",
+    "longestCommonCharacters": 7,
+    "text": "的五轮中位时间",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-06",
+    "longestCommonCharacters": 7,
+    "text": "校正目标、损失",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-06",
+    "longestCommonCharacters": 7,
+    "text": "差不超过1e-",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-01",
+    "longestCommonCharacters": 7,
+    "text": "真正终止和时间",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-01",
+    "longestCommonCharacters": 7,
+    "text": "差不超过1e-",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-02",
+    "longestCommonCharacters": 7,
+    "text": "目标、损失梯度",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-07",
+    "b": "bug-02",
+    "longestCommonCharacters": 7,
+    "text": "独立参照一致，",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "bug-01",
+    "b": "bug-02",
+    "longestCommonCharacters": 7,
+    "text": "按正常资料口径",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-02",
+    "longestCommonCharacters": 6,
+    "text": "五轮中位耗时",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-03",
+    "longestCommonCharacters": 6,
+    "text": "1e-10。",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-08",
+    "longestCommonCharacters": 6,
+    "text": "的直接参照，",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-02",
+    "longestCommonCharacters": 6,
+    "text": "五轮中位耗时",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-02",
+    "longestCommonCharacters": 6,
+    "text": "。固定种子2",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-01",
+    "longestCommonCharacters": 6,
+    "text": "的同语义参照",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-02",
+    "longestCommonCharacters": 6,
+    "text": "误差1e-1",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-08",
+    "longestCommonCharacters": 6,
+    "text": "峰值不得高于",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-01",
+    "longestCommonCharacters": 6,
+    "text": "五轮中位耗时",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-07",
+    "b": "bug-01",
+    "longestCommonCharacters": 6,
+    "text": "的同语义参照",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-08",
+    "b": "opt-02",
+    "longestCommonCharacters": 6,
+    "text": "峰值不得高于",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-08",
+    "b": "bug-02",
+    "longestCommonCharacters": 6,
+    "text": "逐转移目标、",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "opt-01",
+    "b": "bug-01",
+    "longestCommonCharacters": 6,
+    "text": "目标绝对误差",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "opt-02",
+    "b": "bug-02",
+    "longestCommonCharacters": 6,
+    "text": "五轮中位耗时",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-05",
+    "longestCommonCharacters": 5,
+    "text": "逐转移目标",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-04",
+    "longestCommonCharacters": 5,
+    "text": "完整前缀的",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-07",
+    "longestCommonCharacters": 5,
+    "text": "保持不变，",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-04",
+    "longestCommonCharacters": 5,
+    "text": "1e-10",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-07",
+    "longestCommonCharacters": 5,
+    "text": "1e-10",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-01",
+    "longestCommonCharacters": 5,
+    "text": "1e-10",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-05",
+    "longestCommonCharacters": 5,
+    "text": "及一次更新",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-08",
+    "longestCommonCharacters": 5,
+    "text": "逐转移目标",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-02",
+    "longestCommonCharacters": 5,
+    "text": "，真正终止",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-07",
+    "longestCommonCharacters": 5,
+    "text": "、校正目标",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-07",
+    "b": "opt-02",
+    "longestCommonCharacters": 5,
+    "text": "参照一致，",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-02",
+    "longestCommonCharacters": 4,
+    "text": "行为概率",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-07",
+    "longestCommonCharacters": 4,
+    "text": "片段不能",
+    "manualFinding": "shared numeric/measurement or domain wording only; not a full shared appendix; not semantic dedup proof"
+  }
+]

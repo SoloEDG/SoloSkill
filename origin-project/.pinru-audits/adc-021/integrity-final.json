@@ -1,0 +1,28 @@
+{
+  "snapshot": "af542049cef56aa3fbd914d8937fb49546c4fddebc8dc01c0f86ce6014421ac4",
+  "sourceFileCount": 22,
+  "sourceUnchangedSinceV2Freeze": true,
+  "pilotSolutionsAbsentFromSource": true,
+  "projectTopicBank": {
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "sha256": "427c2c777d165fe76f38bf17f1b3a937c43f8ebef17b6a2f61292780304ed622",
+    "projects": 17,
+    "events": 35,
+    "topicId": "adc-021-distributed-contrastive-training",
+    "status": "baseline_ready",
+    "revision": 5,
+    "eventsLog": "registry-events.jsonl"
+  },
+  "promptBank": {
+    "sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "records": 1202,
+    "newEntries": 0
+  },
+  "rootPromptDocument": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-021/adc-021_提示词_1211.md",
+    "sha256": "3c7ff84b954484a2be2e3292b5245f94e69c1b29daa2dff1d9017595245b8ef5",
+    "total": 12,
+    "status": "formatted_pending_qualification"
+  },
+  "platformSubmissions": 0
+}

@@ -1,0 +1,18 @@
+test_actor_continuation (test_engine.Numeric.test_actor_continuation) ... ok
+test_bad_fragment (test_engine.Numeric.test_bad_fragment) ... ok
+test_behavior_logp (test_engine.Numeric.test_behavior_logp) ... ok
+test_empty_update (test_engine.Numeric.test_empty_update) ... ok
+test_finite_large_logits (test_engine.Numeric.test_finite_large_logits) ... ok
+test_gradient (test_engine.Numeric.test_gradient) ... ok
+test_immutable_and_future (test_engine.Numeric.test_immutable_and_future) ... ok
+test_permutation (test_engine.Numeric.test_permutation) ... ok
+test_publication (test_engine.Numeric.test_publication) ... ok
+test_terminal (test_engine.Numeric.test_terminal) ... ok
+test_trace_identity (test_engine.Numeric.test_trace_identity) ... ok
+test_truncation_contract (test_engine.Numeric.test_truncation_contract) ... ok
+test_end_to_end (test_engine.Processes.test_end_to_end) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.062s
+
+OK
