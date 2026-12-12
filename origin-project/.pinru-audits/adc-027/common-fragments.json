@@ -1,0 +1,398 @@
+[
+  {
+    "a": "feature-01",
+    "b": "opt-01",
+    "length": 16,
+    "text": "拒绝。固定65536元素、32层"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-02",
+    "length": 16,
+    "text": "实际double存储峰值不得高于"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-03",
+    "length": 15,
+    "text": "。五轮完整反向中位耗时不得高于"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-02",
+    "length": 14,
+    "text": "。固定65536元素、32层"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-01",
+    "length": 14,
+    "text": "。固定65536元素、32层"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-01",
+    "length": 13,
+    "text": "。固定65536元素、16"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-06",
+    "length": 12,
+    "text": "add/mul/tanh"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-02",
+    "length": 12,
+    "text": "add/mul/tanh"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-02",
+    "length": 12,
+    "text": "add/mul/tanh"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-03",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-04",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-01",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-03",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-04",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-04",
+    "length": 11,
+    "text": "，最大绝对误差1e-9"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-01",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-04",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-01",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-01",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-01",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-02",
+    "length": 11,
+    "text": "外部持有的Tensor"
+  },
+  {
+    "a": "opt-01",
+    "b": "bug-01",
+    "length": 11,
+    "text": "。固定65536元素、"
+  },
+  {
+    "a": "opt-01",
+    "b": "bug-02",
+    "length": 11,
+    "text": "梯度，最大绝对差1e-"
+  },
+  {
+    "a": "opt-03",
+    "b": "bug-01",
+    "length": 11,
+    "text": "梯度误差不超过1e-9"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-04",
+    "length": 10,
+    "text": "最大绝对误差1e-9"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-03",
+    "length": 10,
+    "text": "梯度误差不超过1e-"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-01",
+    "length": 10,
+    "text": "梯度误差不超过1e-"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-06",
+    "length": 9,
+    "text": "。完整建图、前反向"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-02",
+    "length": 9,
+    "text": "持有的Tensor"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-06",
+    "length": 9,
+    "text": "和32层有限算子，"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-03",
+    "length": 9,
+    "text": "差不超过1e-9。"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-02",
+    "length": 9,
+    "text": "梯度绝对误差1e-"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-05",
+    "length": 8,
+    "text": "中位耗时不得高于"
+  },
+  {
+    "a": "feature-01",
+    "b": "opt-03",
+    "length": 8,
+    "text": "中位耗时不得高于"
+  },
+  {
+    "a": "feature-01",
+    "b": "opt-04",
+    "length": 8,
+    "text": "和保留图重复反向"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-02",
+    "length": 8,
+    "text": "double存储"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-04",
+    "length": 8,
+    "text": "mul/tanh"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-01",
+    "length": 8,
+    "text": "公开叶子梯度保持"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-02",
+    "length": 8,
+    "text": "。固定8个叶子、"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-04",
+    "length": 8,
+    "text": "mul/tanh"
+  },
+  {
+    "a": "opt-01",
+    "b": "opt-02",
+    "length": 8,
+    "text": "double存储"
+  },
+  {
+    "a": "opt-02",
+    "b": "opt-04",
+    "length": 8,
+    "text": "mul/tanh"
+  },
+  {
+    "a": "opt-02",
+    "b": "bug-02",
+    "length": 8,
+    "text": "double存储"
+  },
+  {
+    "a": "opt-03",
+    "b": "opt-04",
+    "length": 8,
+    "text": "于冻结参照，梯度"
+  },
+  {
+    "a": "bug-01",
+    "b": "bug-02",
+    "length": 8,
+    "text": "存储峰值不得高于"
+  },
+  {
+    "a": "feature-01",
+    "b": "opt-02",
+    "length": 7,
+    "text": "add/mul"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-05",
+    "length": 7,
+    "text": "65536元素"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-06",
+    "length": 7,
+    "text": "add/mul"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-03",
+    "length": 7,
+    "text": "65536元素"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-05",
+    "length": 7,
+    "text": "65536元素"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-02",
+    "length": 7,
+    "text": "绝对误差1e-"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-03",
+    "length": 7,
+    "text": "65536元素"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-05",
+    "length": 7,
+    "text": "65536元素"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-01",
+    "length": 7,
+    "text": "65536元素"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-04",
+    "length": 7,
+    "text": "绝对误差1e-"
+  },
+  {
+    "a": "opt-01",
+    "b": "opt-03",
+    "length": 7,
+    "text": "65536元素"
+  },
+  {
+    "a": "opt-04",
+    "b": "bug-01",
+    "length": 7,
+    "text": "保留图重复反向"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-01",
+    "length": 6,
+    "text": "double"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-02",
+    "length": 6,
+    "text": "double"
+  },
+  {
+    "a": "opt-01",
+    "b": "opt-04",
+    "length": 6,
+    "text": "五轮完整建图"
+  },
+  {
+    "a": "opt-02",
+    "b": "opt-03",
+    "length": 6,
+    "text": "double"
+  },
+  {
+    "a": "opt-03",
+    "b": "bug-02",
+    "length": 6,
+    "text": "double"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-02",
+    "length": 5,
+    "text": "差1e-9"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-06",
+    "length": 5,
+    "text": "核对，梯度"
+  },
+  {
+    "a": "opt-02",
+    "b": "bug-01",
+    "length": 5,
+    "text": "65536"
+  },
+  {
+    "a": "opt-04",
+    "b": "bug-02",
+    "length": 5,
+    "text": "，最大绝对"
+  }
+]

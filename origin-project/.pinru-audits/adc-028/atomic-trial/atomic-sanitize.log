@@ -1,0 +1,12 @@
+batch rep=0 ms=1.83787
+batch rep=1 ms=1.91433
+batch rep=2 ms=2.97508
+batch rep=3 ms=1.96879
+batch rep=4 ms=1.97983
+serial rep=0 ms=323.976
+serial rep=1 ms=324.671
+serial rep=2 ms=295.981
+serial rep=3 ms=296.055
+serial rep=4 ms=422.83
+median batch=1.96879 serial=323.976 live_bytes_end_samples_batch=1036800 serial_peak_between_operations=1036800
+PASS core/concurrent_conflict/old_snapshot/reinsert/invalid/duplicate/budget_samples

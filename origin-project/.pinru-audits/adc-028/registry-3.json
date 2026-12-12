@@ -1,0 +1,8 @@
+{
+  "before": "903b8f1eeb01e36fe611402ef06f85c2adccf29cc116c30348b4c2dcbaeaf3d8",
+  "after": "a17803f694135aba45001ecbc27489d4b157933f4c912ce697a7648f11fa301e",
+  "events": 53,
+  "projects": 23,
+  "status": "baseline_ready",
+  "topicId": "adc-028-filtered-exact-vector-kernel"
+}

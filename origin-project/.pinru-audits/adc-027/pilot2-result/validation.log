@@ -1,0 +1,419 @@
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/backward.cpp -o build/demo
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/main.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/backward.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tests/test.cpp src/backward.cpp -o build/tests
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from tests/test.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/backward.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+./build/tests
+6 native scenarios passed; storage returned to baseline
+./build/demo
+{"loss":0.020263739855022982,"gradient":[0,0,0.079300673791414644,0,0.15451398690850437,0,0.22205782780042263,0],"storage_peak":136,"storage_live":136,"seconds":2.0665999999999998e-05}
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tests/vjp.cpp src/backward.cpp -o build/vjp_tests
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from tests/vjp.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/backward.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+./build/vjp_tests
+vjp boundaries, finite differences, repeat, failure recovery, version isolation passed
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tools/vjp_bench.cpp src/backward.cpp -o build/vjp_bench
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from tools/vjp_bench.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Tensor ad::Graph::get(ad::Id) const’ at include/ad/tape.hpp:29:61:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Tensor ad::Graph::get(ad::Id) const’ at include/ad/tape.hpp:29:61:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Id ad::Graph::leaf(std::vector<double>)’ at include/ad/tape.hpp:20:71,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:105:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Id ad::Graph::leaf(std::vector<double>)’ at include/ad/tape.hpp:20:71,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:105:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::tanh(ad::Id)’ at include/ad/tape.hpp:24:50,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:165:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::tanh(ad::Id)’ at include/ad/tape.hpp:24:50,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:165:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::mul(ad::Id, ad::Id)’ at include/ad/tape.hpp:23:55,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:165:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::mul(ad::Id, ad::Id)’ at include/ad/tape.hpp:23:55,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:165:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::add(ad::Id, ad::Id)’ at include/ad/tape.hpp:22:55,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:165:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::add(ad::Id, ad::Id)’ at include/ad/tape.hpp:22:55,
+    inlined from ‘Model::Model()’ at tools/vjp_bench.cpp:19:165:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::mul(ad::Id, ad::Id)’ at include/ad/tape.hpp:23:55,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad independent()’ at tools/vjp_bench.cpp:23:159:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::mul(ad::Id, ad::Id)’ at include/ad/tape.hpp:23:55,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad independent()’ at tools/vjp_bench.cpp:23:159:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad independent()’ at tools/vjp_bench.cpp:23:159:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad independent()’ at tools/vjp_bench.cpp:23:159:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = double]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = double]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_deallocate(pointer, std::size_t) [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:387:19,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::~_Vector_base() [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:366:15,
+    inlined from ‘std::vector<_Tp, _Alloc>::~vector() [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:733:7,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad independent()’ at tools/vjp_bench.cpp:23:159:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = double]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = double]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:378:33,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const double*; _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:1687:25,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:677:21,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad independent()’ at tools/vjp_bench.cpp:23:159:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::mul(ad::Id, ad::Id)’ at include/ad/tape.hpp:23:55,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad shared(bool)’ at tools/vjp_bench.cpp:21:167:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:12:36,
+    inlined from ‘ad::Id ad::Graph::mul(ad::Id, ad::Id)’ at include/ad/tape.hpp:23:55,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad shared(bool)’ at tools/vjp_bench.cpp:21:167:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘std::__allocated_ptr<_Alloc>::~__allocated_ptr() [with _Alloc = std::allocator<std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:74:45,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:976:2,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad shared(bool)’ at tools/vjp_bench.cpp:21:167:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = std::_Sp_counted_ptr_inplace<ad::Storage, std::allocator<void>, __gnu_cxx::_S_atomic>]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::__allocated_ptr<_Alloc> std::__allocate_guarded(_Alloc&) [with _Alloc = allocator<_Sp_counted_ptr_inplace<ad::Storage, allocator<void>, __gnu_cxx::_S_atomic> >]’ at /usr/include/c++/12/bits/allocated_ptr.h:98:69,
+    inlined from ‘std::__shared_count<_Lp>::__shared_count(_Tp*&, std::_Sp_alloc_shared_tag<_Alloc>, _Args&& ...) [with _Tp = ad::Storage; _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:969:9,
+    inlined from ‘std::__shared_ptr<_Tp, _Lp>::__shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage; __gnu_cxx::_Lock_policy _Lp = __gnu_cxx::_S_atomic]’ at /usr/include/c++/12/bits/shared_ptr_base.h:1712:14,
+    inlined from ‘std::shared_ptr<_Tp>::shared_ptr(std::_Sp_alloc_shared_tag<_Tp>, _Args&& ...) [with _Alloc = std::allocator<void>; _Args = {std::vector<double, std::allocator<double> >}; _Tp = ad::Storage]’ at /usr/include/c++/12/bits/shared_ptr.h:464:59,
+    inlined from ‘std::shared_ptr<typename std::enable_if<(! std::is_array< <template-parameter-1-1> >::value), _Tp>::type> std::make_shared(_Args&& ...) [with _Tp = ad::Storage; _Args = {vector<double, allocator<double> >}]’ at /usr/include/c++/12/bits/shared_ptr.h:1010:39,
+    inlined from ‘static ad::Tensor ad::Tensor::from(std::vector<double>)’ at include/ad/view.hpp:9:115,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad shared(bool)’ at tools/vjp_bench.cpp:21:167:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In function ‘void operator delete(void*, size_t)’,
+    inlined from ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = double]’ at /usr/include/c++/12/bits/new_allocator.h:158:26,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = double]’ at /usr/include/c++/12/bits/alloc_traits.h:496:23,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_deallocate(pointer, std::size_t) [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:387:19,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::~_Vector_base() [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:366:15,
+    inlined from ‘std::vector<_Tp, _Alloc>::~vector() [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:733:7,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad shared(bool)’ at tools/vjp_bench.cpp:21:167:
+tools/vjp_bench.cpp:14:63: warning: ‘void operator delete(void*)’ called on pointer returned from a mismatched allocation function [-Wmismatched-new-delete]
+   14 | void operator delete(void* p,size_t)noexcept{::operator delete(p);}void operator delete[](void* p,size_t)noexcept{::operator delete(p);}
+      |                                              ~~~~~~~~~~~~~~~~~^~~
+In function ‘void* operator new(size_t)’,
+    inlined from ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = double]’ at /usr/include/c++/12/bits/new_allocator.h:137:48,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = double]’ at /usr/include/c++/12/bits/alloc_traits.h:464:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:378:33,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const double*; _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:1687:25,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(std::initializer_list<_Tp>, const allocator_type&) [with _Tp = double; _Alloc = std::allocator<double>]’ at /usr/include/c++/12/bits/stl_vector.h:677:21,
+    inlined from ‘ad::Tensor ad::forward(Op, const Tensor&, const Tensor&)’ at include/ad/kernels.hpp:8:93,
+    inlined from ‘ad::Id ad::Graph::sum(ad::Id)’ at include/ad/tape.hpp:25:48,
+    inlined from ‘ad::Id Model::root(int)’ at tools/vjp_bench.cpp:19:291,
+    inlined from ‘Grad shared(bool)’ at tools/vjp_bench.cpp:21:167:
+tools/vjp_bench.cpp:11:75: note: returned from ‘void* malloc(size_t)’
+   11 | void* operator new(size_t n){auto p=static_cast<heap::Header*>(std::malloc(sizeof(heap::Header)+n));if(!p)throw std::bad_alloc();p->size=n;p->is_double=false;heap::live+=n;heap::peak=std::max(heap::peak,heap::live);return p+1;}
+      |                                                                ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/backward.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+./build/vjp_bench
+{"max_error":1.1368683772161603e-13,"shared_median_seconds":0.024055231999999999,"reference_median_seconds":0.379973332,"shared_native_heap_peak_bytes":67176728,"reference_native_heap_peak_bytes":118530872,"shared_storage_peak_bytes":58720384,"reference_storage_peak_bytes":54788104,"heap_live_after":80,"storage_live_after":0}
+double_peak_bytes shared=67109120 reference=118489104

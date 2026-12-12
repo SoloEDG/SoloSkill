@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/adc029_history",
+  "projectEvents": 56,
+  "projectCount": 24,
+  "projectSHA256": "75556a60ea6a1e9f59e3cb63375269991415cd8b423ad4e03d01f1eb035b4714",
+  "projectCoveredThrough": 56,
+  "projectAllDistinctSemanticSummariesRead": true,
+  "projectIdConflict": false,
+  "directoryExistsAtReview": true,
+  "promptEntries": 1202,
+  "promptSHA256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+  "promptMachineParsing": "parseBank complete and continuous",
+  "promptSemanticCoverage": "All 1..1202 initial core-target snippets screened; full text read for retrieved statistical/SMC-like neighboring goals and 1098..1112. Not every full prompt read; older entries contain original ellipsis. No full semantic certification.",
+  "conclusion": "No project-number conflict or identified SMC filtering/smoothing semantic duplicate; per-question full semantic gate remains pending.",
+  "initialSnapshot": {
+    "events": 54,
+    "projects": 23,
+    "sha256": "ff95b6a7f22dd433cfdd00f2b5667a1d54d9f9cdf7fffb0323de94414cb28f68",
+    "projectIdConflict": false,
+    "directoryExists": false
+  },
+  "concurrentOwnRegistration": "seq55 reserved and seq56 building added by parent while review running; same authorized adc-029-nonlinear-particle-smoothing identity, not external conflict"
+}

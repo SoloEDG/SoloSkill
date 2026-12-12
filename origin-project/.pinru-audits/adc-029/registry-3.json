@@ -1,0 +1,8 @@
+{
+  "before": "744d29db8d076d9b797baaeda5a4e6908baca7968158c577123afa23d9cb8395",
+  "after": "c7c49925042e77bb45b70dae116fef516d4fb1e97a4178b690e5be9cb7ad25f8",
+  "events": 61,
+  "projects": 25,
+  "status": "baseline_ready",
+  "topicId": "adc-029-nonlinear-particle-smoothing"
+}

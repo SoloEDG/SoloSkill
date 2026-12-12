@@ -1,0 +1,16 @@
+{
+  "ordinary_dense_step_parameters": [
+    1.0,
+    -0.2,
+    0.0
+  ],
+  "known_solution": [
+    2.0,
+    -0.7,
+    0.3
+  ],
+  "max_parameter_error": 1.0,
+  "iterations": 0,
+  "seconds": 0.00013287499999999064,
+  "conclusion": "tiny regression is ordinary linear algebra, not a hard candidate by itself"
+}

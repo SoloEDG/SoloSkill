@@ -1,0 +1,51 @@
+{
+  "container": "adc026-native-r02",
+  "image": "sha256:c22d6d38d53d1b4d51bbcca4d4ff96e0639448ab45484f27f6b7cd4cea04f9ff",
+  "mounts": [
+    {
+      "source": "/Users/cool/.codex/auth.json",
+      "destination": "/root/.codex/auth.json",
+      "rw": false
+    }
+  ],
+  "baseline": {
+    "files": {
+      ".gitignore": "c8c0afdc5074bf8b61a9f08dff10187e262dcdeb035e81dddc910ecc3f8a6a2a",
+      "LICENSE": "b5d7483d549c7d80c55d44020779e3f019ca899ece9ae5a0c8d31bd5f523ab12",
+      "Makefile": "139d98096412ff635f78365e70acf0f0fb7079bad05fa07ead375bc509107c8c",
+      "README.md": "90f1c5649f4defe0219bfac3820597182d9c1d39cfe87ec6e5cd000906bed9b1",
+      "app.cpp": "e74efdeb75c7612eee17f2f4024852ad127d47e84ff590771919cf998627626e",
+      "benchmarks/bench.cpp": "77732e9967183ae793cebaaa4bbbdf670c38301f88f3fdaab7c53c60d2dbe00a",
+      "include/nnls/solver.hpp": "4532f7c5ce322c7f7b9734ea69ffd82339bf2b17370058c690bb4c53cdc53135",
+      "src/acceptance.cpp": "1ee8f32dda6adf8a7f9f70c70f55044e94c8ac568328feeed8561fc044ba0713",
+      "src/analysis.cpp": "8b03b615107c478c9eb42bd2fa6e5962508841a2e21d15c3499304f743ab6692",
+      "src/cache.cpp": "cb18eca17f26e0954090103d246167a8942c73d82c35aeaaa09b7816cc844b97",
+      "src/graph.cpp": "dac9912d1fd7edf39e99d76594d881ffde543ae20e95b4e8d3467404337e06ce",
+      "src/linear.cpp": "cbd40faf034b5baebd8099459190eb579cf8cb5604c2aa53e241a273541046b7",
+      "src/residual.cpp": "36790799377d90e70c1954a132adde6eaece8c1b53501b7e16bc745e994bdcaf",
+      "src/sparse.cpp": "5755a4744c3fc0f090cea1ff0596f99cf88b93f11958d0e60fef247ad7a2cd9a",
+      "tests/tests.cpp": "e47ee79797481eb1c25b103652900833fb2d5ddac628580403de2c6dadf9ca04"
+    },
+    "revision": "native-v1",
+    "sha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+  },
+  "input_files": [
+    "/work/.gitignore",
+    "/work/LICENSE",
+    "/work/Makefile",
+    "/work/README.md",
+    "/work/app.cpp",
+    "/work/benchmarks/bench.cpp",
+    "/work/include/nnls/solver.hpp",
+    "/work/src/acceptance.cpp",
+    "/work/src/analysis.cpp",
+    "/work/src/cache.cpp",
+    "/work/src/graph.cpp",
+    "/work/src/linear.cpp",
+    "/work/src/residual.cpp",
+    "/work/src/sparse.cpp",
+    "/work/tests/tests.cpp",
+    "/work/TASK.md"
+  ],
+  "read_scope": "container rootfs only; single auth file mount; no host workspace, audits, skill directories, docker socket or reference material"
+}

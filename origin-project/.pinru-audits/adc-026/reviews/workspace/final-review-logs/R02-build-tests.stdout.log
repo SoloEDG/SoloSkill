@@ -1,0 +1,4 @@
+mkdir -p build
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/tests.cpp -o build/tests
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/coordination.cpp -o build/coordination-tests
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp benchmarks/reference.cpp benchmarks/coordination.cpp -o build/coordination

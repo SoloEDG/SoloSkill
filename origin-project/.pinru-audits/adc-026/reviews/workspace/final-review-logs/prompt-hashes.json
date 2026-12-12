@@ -1,0 +1,74 @@
+[
+  {
+    "category": "Feature迭代",
+    "number": 1,
+    "line": 3,
+    "sha256": "95c27f74b8af4564be0ac86f44eeffe722e9bc0f420c0140159c69d86c484644"
+  },
+  {
+    "category": "Feature迭代",
+    "number": 2,
+    "line": 5,
+    "sha256": "f4856a785514e39450ebc383b5b18a4f585c5b701f7693d18cb209cb38c2a08f"
+  },
+  {
+    "category": "Feature迭代",
+    "number": 3,
+    "line": 7,
+    "sha256": "7865737f3bdd74bcdc5cae2f415d37545d67e06029579f6241487b2c212b7951"
+  },
+  {
+    "category": "Feature迭代",
+    "number": 4,
+    "line": 9,
+    "sha256": "7aaf37b8f46c184d113b1632ba490c9b12515d4e21c2cf9caf11180fcdc6de09"
+  },
+  {
+    "category": "Feature迭代",
+    "number": 5,
+    "line": 11,
+    "sha256": "5152cc4b7b4a781cd3ebb37306a32824ba1f8796ea2eee1aa74782cff2e6444c"
+  },
+  {
+    "category": "Feature迭代",
+    "number": 6,
+    "line": 13,
+    "sha256": "964c561c6f950836f5912611291bdd9de3a47871ae5a011f75a68b1ade52864c"
+  },
+  {
+    "category": "功能优化",
+    "number": 1,
+    "line": 17,
+    "sha256": "730dd08ba6dcdb33569a718dbb571d256a46c68020282a390fcb43da4b8f5a23"
+  },
+  {
+    "category": "功能优化",
+    "number": 2,
+    "line": 19,
+    "sha256": "56f6ebe3ffcd4ff6a5c1f42e4389fdf4304b901c25f81936dabf828790c37951"
+  },
+  {
+    "category": "功能优化",
+    "number": 3,
+    "line": 21,
+    "sha256": "dda780200447d159fff0d34162a7e3f38cf114abb6732ecf520c62b8ed59c433"
+  },
+  {
+    "category": "功能优化",
+    "number": 4,
+    "line": 23,
+    "sha256": "940c79a03ddc26dc9920b5be41eef4a4a6a5116270123bcd32b571cd03b548ae"
+  },
+  {
+    "category": "功能优化",
+    "number": 5,
+    "line": 25,
+    "sha256": "6e92b60551223935d062c93bac41fc92221da944a407a3f304a693fb0204ca2e"
+  },
+  {
+    "category": "Bug修复",
+    "number": 1,
+    "line": 29,
+    "sha256": "f1b751c3616c8aae18a868ff16b65fa2dadcf5b38bf8c74c199c12ca1079b950"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "event": {
+    "seq": 48,
+    "topicId": "adc-027-native-view-autograd",
+    "revision": 1,
+    "projectId": "adc-027",
+    "name": "支持张量视图与重计算的原生自动微分引擎",
+    "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-027",
+    "domain": "AI Infra 与底层算法",
+    "subdirections": [
+      "C/C++/Rust 极限性能优化"
+    ],
+    "stack": "C++17 CPU double，Autograd1.8独立参照",
+    "purpose": "执行有限向量算子并记录动态反向图，为共享存储视图和重复反向提供梯度及激活重计算",
+    "inputs": [
+      "浮点叶子与共享存储视图",
+      "add/mul/tanh/sum动态图",
+      "反向种子、保留图及丢弃激活请求"
+    ],
+    "outputs": [
+      "前向向量/标量",
+      "共享叶子累积梯度",
+      "激活存储峰值与版本错误"
+    ],
+    "workflow": [
+      "存储与视图",
+      "原生前向",
+      "图记录",
+      "保存版本",
+      "反向调度",
+      "叶子汇合",
+      "重计算与释放"
+    ],
+    "capabilities": [
+      "shared_ptr存储所有权",
+      "步长视图",
+      "有限算子核",
+      "拓扑记录与版本前置检查",
+      "逆拓扑反向",
+      "叶子累积",
+      "可丢弃tanh激活重建"
+    ],
+    "contracts": [
+      "视图别名写入共享版本",
+      "保存值修改后反向拒绝",
+      "重复保留反向累积叶子梯度",
+      "已消费图拒绝再次反向",
+      "存储释放按实际共享所有权"
+    ],
+    "status": "reserved",
+    "reason": "目录身份无冲突；原生工具链和独立参照可用，12题资格容量待先导",
+    "updatedAt": "2026-12-12T21:34:09.212729+08:00",
+    "sources": [
+      "https://docs.pytorch.org/docs/2.15/notes/autograd.html"
+    ],
+    "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-027",
+    "relatedTopicIds": [],
+    "dedup": {
+      "sha256": "07b49e94f94f7a0b7439f2a9f2a0a108d54bb7bffac0827a9fee18492581f968",
+      "coveredThrough": 47,
+      "closest": [
+        "adc-011-historical",
+        "adc-013-historical",
+        "adc-023-asynchronous-recurrent-trajectory-training"
+      ],
+      "conclusion": "旧项目为固定训练或权重内核；本项目为运行期动态求导图、共享存储版本及激活重建，核心输入输出不同。完整题目语义复核限制另记。"
+    }
+  },
+  "beforeSha256": "07b49e94f94f7a0b7439f2a9f2a0a108d54bb7bffac0827a9fee18492581f968",
+  "afterSha256": "053f32570000fb701158bc921335dcb9e4f54ba1bc62c63d007de5b6db1b5485",
+  "events": 48,
+  "projects": 22
+}

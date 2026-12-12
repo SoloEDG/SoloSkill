@@ -1,0 +1,5 @@
+c++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tools/bench.cpp src/backward.cpp -o build/bench
+./build/bench
+{"drop":false,"seconds":[0.0084503749999999996,0.0066584169999999998,0.0067416250000000002,0.006226166,0.0065690000000000002],"checksum":41946.240995588974,"storage_peak":17301512,"storage_live_after":0}
+./build/bench recompute
+{"drop":true,"seconds":[0.085536458999999995,0.083873541999999995,0.083127916999999996,0.085526500000000005,0.084317417000000006],"checksum":41946.240995588974,"storage_peak":17301512,"storage_live_after":0}

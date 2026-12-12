@@ -1,0 +1,17 @@
+{
+  ".gitignore": "c7cd0fc55d4b88bc4ed87b1cdc33670d9046174ab762188a0f2ce10290bb56e0",
+  "LICENSE": "6d2b50a112e80de9f4ac5c1272b66868439ad5cb9ed7f2e4b25a9629496def78",
+  "Makefile": "1f7bb3b51bf72f67435a6fcc028c38e536cbc85727b5b57eb87b90b619894b50",
+  "README.md": "d24158d73fc5df626b260a7090a420d420e63436e8def54104c23663304bc4c3",
+  "include/ad/accumulate.hpp": "69b4c4f5a3a364b9dd19635899dfd0ccab4d8f308238b8cf058f5c24e3954e9c",
+  "include/ad/kernels.hpp": "a55c73937613aceeeba3ced388b6c8f01c8dcc3ed768a1fc2e769026f43ddc8b",
+  "include/ad/saved.hpp": "f780475bb7d230d3f2516d3b76f93d49e28e6bc93c727fb0e6488497b8847948",
+  "include/ad/storage.hpp": "2a403d3475f48a3757368dee20ef0d6dff349a7da8a99eff6f5785a2c2de408b",
+  "include/ad/tape.hpp": "3f3cf062462062d88488215ac5342d4adf0c84625e3dad677f20e9fb0d94cad7",
+  "include/ad/view.hpp": "2bb43649839ba389652f86765a9f816347731fc9f5d54b5a00c5e04a4777c906",
+  "src/backward.cpp": "960195266872b5d298ffdd73b08b5ec6237cf4eb2b9beb1c23f50c2132466a25",
+  "src/main.cpp": "d43269f93b94cf4efcd6269a782a50d794adc0877c2cc7f4f601b178ea1f13a9",
+  "tests/test.cpp": "9aef9e8c68739da4318b3d6cba0e1126c72060aace53b8bf2872f895bc1f1e05",
+  "tools/bench.cpp": "10df3987301a8bf3f2ff5c26d29e45159d85a39b4b295a05bcf61c9866fe02b1",
+  "tools/reference.py": "c3ab96538684ce07153133b2e7dfd43ebbf867a397d2e3cf1c039fb684a17af6"
+}

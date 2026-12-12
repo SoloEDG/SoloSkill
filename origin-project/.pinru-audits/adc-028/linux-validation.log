@@ -1,0 +1,22 @@
+mkdir -p build
+g++ -std=c++20 -O3 -g -Wall -Wextra -Wpedantic -ffp-contract=off -pthread -Iinclude src/blocks.cpp src/catalog.cpp src/distance.cpp src/filter.cpp src/scan.cpp src/snapshot.cpp src/topk.cpp tests/test.cpp -o build/test
+src/scan.cpp: In function ‘adc::Result adc::search(const Snapshot&, std::span<const float>, size_t, std::optional<int>, const std::function<void(long unsigned int)>&)’:
+src/scan.cpp:6:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+    6 |  if(q.size()!=s.dimension)throw std::invalid_argument("query dimension");for(float x:q)if(!std::isfinite(x))throw std::invalid_argument("non-finite query");
+      |  ^~
+src/scan.cpp:6:74: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+    6 |  if(q.size()!=s.dimension)throw std::invalid_argument("query dimension");for(float x:q)if(!std::isfinite(x))throw std::invalid_argument("non-finite query");
+      |                                                                          ^~~
+./build/test
+PASS ordering/filter/update/reinsert/reject/empty/merge; 6300 differential queries; paused deletion/reuse/reclamation
+mkdir -p build
+g++ -std=c++20 -O3 -g -Wall -Wextra -Wpedantic -ffp-contract=off -pthread -Iinclude -O1 -fsanitize=address,undefined src/blocks.cpp src/catalog.cpp src/distance.cpp src/filter.cpp src/scan.cpp src/snapshot.cpp src/topk.cpp tests/test.cpp -o build/sanitize
+src/scan.cpp: In function ‘adc::Result adc::search(const Snapshot&, std::span<const float>, size_t, std::optional<int>, const std::function<void(long unsigned int)>&)’:
+src/scan.cpp:6:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+    6 |  if(q.size()!=s.dimension)throw std::invalid_argument("query dimension");for(float x:q)if(!std::isfinite(x))throw std::invalid_argument("non-finite query");
+      |  ^~
+src/scan.cpp:6:74: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+    6 |  if(q.size()!=s.dimension)throw std::invalid_argument("query dimension");for(float x:q)if(!std::isfinite(x))throw std::invalid_argument("non-finite query");
+      |                                                                          ^~~
+./build/sanitize
+PASS ordering/filter/update/reinsert/reject/empty/merge; 6300 differential queries; paused deletion/reuse/reclamation

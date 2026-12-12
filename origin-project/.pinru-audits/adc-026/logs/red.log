@@ -1,0 +1,46 @@
+mkdir -p build
+c++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -Iinclude  tests/tests.cpp -o build/tests
+Undefined symbols for architecture arm64:
+  "nnls::regression(int, int)", referenced from:
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+  "nnls::solve_linear(nnls::Csr const&, double, double, int)", referenced from:
+      _main in tests-71929f.o
+  "nnls::StructureCache::get(nnls::Graph const&)", referenced from:
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+  "nnls::Graph::add_factor(nnls::Factor)", referenced from:
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+  "nnls::Graph::set_weight(unsigned long long, double)", referenced from:
+      _main in tests-71929f.o
+  "nnls::Graph::add_variable(unsigned long long, double)", referenced from:
+      _main in tests-71929f.o
+  "nnls::Graph::remove_factor(unsigned long long)", referenced from:
+      _main in tests-71929f.o
+  "nnls::assess(nnls::Graph const&, nnls::Pattern const&, nnls::Csr const&, std::__1::vector<double, std::__1::allocator<double>> const&)", referenced from:
+      _main in tests-71929f.o
+  "nnls::analyze(nnls::Graph const&)", referenced from:
+      _main in tests-71929f.o
+  "nnls::evaluate(nnls::Factor const&, std::__1::map<unsigned long long, double, std::__1::less<unsigned long long>, std::__1::allocator<std::__1::pair<unsigned long long const, double>>> const&)", referenced from:
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+  "nnls::optimize(nnls::Graph&, nnls::StructureCache&, nnls::Options)", referenced from:
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+  "nnls::linearize(nnls::Graph const&, nnls::Pattern const&)", referenced from:
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+      _main in tests-71929f.o
+  "nnls::Csr::multiply(std::__1::vector<double, std::__1::allocator<double>> const&, double) const", referenced from:
+      _main in tests-71929f.o
+ld: symbol(s) not found for architecture arm64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [build/tests] Error 1

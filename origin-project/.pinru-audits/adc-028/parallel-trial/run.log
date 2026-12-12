@@ -1,0 +1,11 @@
+round=0 mode=serial ms=5.03137
+round=0 mode=parallel ms=6.81817
+round=1 mode=serial ms=4.85042
+round=1 mode=parallel ms=6.46242
+round=2 mode=serial ms=4.9025
+round=2 mode=parallel ms=5.88758
+round=3 mode=serial ms=4.91075
+round=3 mode=parallel ms=6.15479
+round=4 mode=serial ms=4.82088
+round=4 mode=parallel ms=6.52808
+PASS differential=480 snapshot-delete-reinsert fault-recovery concurrency sink=7680

@@ -1,0 +1,34 @@
+{
+  "sourceSnapshotSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+  "sourceFiles": 15,
+  "sourceUnchanged": true,
+  "frozenCopyMatches": true,
+  "promptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-026/adc-026_提示词_1212.md",
+  "promptSha256": "c3cf25e8e19c9fe0ded9c68b47360f86e5102c8f943a75f59ed9cdcac6e92411",
+  "promptBytes": 15964,
+  "formattedCount": 12,
+  "candidateCount": 0,
+  "qualifiedCount": 0,
+  "topicBank": {
+    "topicId": "adc-026-incremental-sparse-nnls",
+    "status": "baseline_ready",
+    "eventsLog": "registry-events.jsonl",
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "revision": 4,
+    "events": 57,
+    "projects": 24,
+    "sha256": "7e92b3fc6737c8dde8c697b10d3008e51aeb2fe6bf3f761e75d698948249371b",
+    "lastAppendBefore": "75556a60ea6a1e9f59e3cb63375269991415cd8b423ad4e03d01f1eb035b4714",
+    "lastAppendAfter": "7e92b3fc6737c8dde8c697b10d3008e51aeb2fe6bf3f761e75d698948249371b"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "records": 1202,
+    "newEntries": 0,
+    "reason": "only formatted12; per-task budget, full semantic dedup, independent reader/P5/P6 gates incomplete",
+    "semanticDedupStatus": "research screening and full1202 text precheck; complete12 per-goal semantic qualification pending; not archived"
+  },
+  "submissions": 0
+}

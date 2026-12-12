@@ -1,0 +1,9 @@
+{
+  "project_events": 49,
+  "projects": 22,
+  "project_before_sha256": "1427e3be94512ea95a656e8740ac4c0b15645b94ee0520388c4394e6b6bbf7de",
+  "prompt_sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+  "prompt_entries": 1202,
+  "numberConflict": false,
+  "historyLimit": "完整机器读取与编号检查；语义审查覆盖项目所有不同概要和题目检索/版本/生命周期相近记录，未声称逐字全库人工覆盖。"
+}

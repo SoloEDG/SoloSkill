@@ -1,0 +1,10 @@
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/backward.cpp -o build/demo
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tests/test.cpp src/backward.cpp -o build/tests
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tests/online.cpp src/backward.cpp -o build/online_tests
+./build/tests
+6 native scenarios passed; storage returned to baseline
+./build/online_tests
+5 online scenarios passed; finite difference max tolerance 1e-10; no Storage leak
+./build/demo
+{"loss":0.020263739855022982,"gradient":[0,0,0.079300673791414644,0,0.15451398690850437,0,0.22205782780042263,0],"storage_peak":136,"storage_live":136,"seconds":2.7333000000000001e-05}
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tools/online_bench.cpp src/backward.cpp -o build/online_bench

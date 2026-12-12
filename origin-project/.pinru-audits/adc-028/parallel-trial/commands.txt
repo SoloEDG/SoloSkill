@@ -1,0 +1,10 @@
+Tool chronology (read and substantive implementation/probe commands only; polling excluded):
+1. Read optimization pilot, README, public declarations and scan/distance/topk/snapshot sources.
+2. Copy baseline without build into this directory; write reader-before.txt and input file hashes.
+3. Write persistent worker implementation and independent differential/concurrency/benchmark probe; compile clang++ C++20 O3 ffp-contract=off; run -> run.log.
+4. Inspect run.log; add destructive heap drain to avoid finish copying candidates; compile/run -> run-drain.log.
+5. Cache at most five map split iterators with an owning snapshot pin; compile/run -> run-cached.log.
+6. Compile/run O1 ASan+UBSan -> sanitize.log.
+7. Read sanitizer output and platform.
+8. Correct benchmark random seed reset after correctness generation; compile/run -> run-final.log.
+Reporting/notification/polling excluded. No artificial 50-call expansion.

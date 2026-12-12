@@ -1,0 +1,14 @@
+./build/tests
+6 native scenarios passed; storage returned to baseline
+./build/online_tests
+5 online scenarios passed; finite difference max tolerance 1e-10; no Storage leak
+./build/demo
+{"loss":0.020263739855022982,"gradient":[0,0,0.079300673791414644,0,0.15451398690850437,0,0.22205782780042263,0],"storage_peak":136,"storage_live":136,"seconds":9.4251000000000003e-05}
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tools/online_bench.cpp src/backward.cpp -o build/online_bench
+tools/online_bench.cpp: In function ‘Result run(bool, size_t, bool)’:
+tools/online_bench.cpp:19:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   19 |  if(Memory::live)throw std::runtime_error("storage leak");return r;
+      |  ^~
+tools/online_bench.cpp:19:59: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   19 |  if(Memory::live)throw std::runtime_error("storage leak");return r;
+      |                                                           ^~~~~~

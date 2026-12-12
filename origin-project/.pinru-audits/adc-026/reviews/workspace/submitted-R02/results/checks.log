@@ -1,0 +1,28 @@
+./build/tests
+{"checks":13,"status":"pass","cost":1.76472e-24}
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp app.cpp -o build/demo
+src/residual.cpp: In function ‘nnls::Row nnls::evaluate(const Factor&, const std::map<long unsigned int, double>&)’:
+src/residual.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      | ^~
+src/residual.cpp:10:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      |                                                                               ^~~
+./build/demo 8
+{"status":"converged","initial_cost":143.24774609509191,"final_cost":3.4980200008990245e-22,"accepted":5,"rejected":0,"linear_iterations":39,"gradient_inf":1.0057288335474368e-11,"predicted":2.7553613484704545e-11,"linear_residual":6.1854640988037814e-16,"linear_target":8.6084949706484313e-15,"linear_reason":"residual","sparse_multiplies":49,"sparse_nonzeros":3871,"pattern_builds":1,"pattern_hits":0}
+g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-fast-math -fno-omit-frame-pointer -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/tests.cpp -o build/sanitize
+./build/sanitize
+{"checks":13,"status":"pass","cost":1.76558e-24}
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/coordination.cpp -o build/coordination-tests
+src/residual.cpp: In function ‘nnls::Row nnls::evaluate(const Factor&, const std::map<long unsigned int, double>&)’:
+src/residual.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      | ^~
+src/residual.cpp:10:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      |                                                                               ^~~
+In file included from tests/coordination.cpp:1:
+tests/fixtures.hpp: In function ‘std::pair<double, double> evidence(const nnls::Graph&)’:
+tests/fixtures.hpp:16:49: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   16 | std::pair<double,double> evidence(const Graph& g){
+      |                                                 ^

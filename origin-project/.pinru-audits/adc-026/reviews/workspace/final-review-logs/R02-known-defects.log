@@ -1,0 +1,3 @@
+structural attempts=0 status=iteration_limit reported=31.351578776941334 fresh=31.351578776941334
+structural attempts=1 status=iteration_limit reported=17.652543358610551 fresh=17.652543358610551
+extreme cost=5.0000000000000002e+200 converged=0 reason=nonpositive_curvature iterations=34 reported_residual=inf robust_relative=1.5796326442316096e-16

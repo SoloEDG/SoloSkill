@@ -1,0 +1,12 @@
+test_admission_order (test_core.Core.test_admission_order) ... ok
+test_history_bounds (test_core.Core.test_history_bounds) ... ok
+test_neutral_finite (test_core.Core.test_neutral_finite) ... ok
+test_oracle (test_core.Core.test_oracle) ... ok
+test_repeatability (test_core.Core.test_repeatability) ... ok
+test_resampling (test_core.Core.test_resampling) ... ok
+test_weights (test_core.Core.test_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.029s
+
+OK

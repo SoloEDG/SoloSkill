@@ -1,0 +1,11 @@
+{
+  "simple_complete_challenge": "stable log normalization, separate normalized particle weights and evidence, genealogical fixed-lag backtracking in bounded ring; N*(L+1) storage",
+  "constant_likelihood_expected_log_increment": -2.0,
+  "stable_normalization_actual": -1.9999999999999982,
+  "weight_sum": 0.9999999999999989,
+  "environment": {
+    "numpy": "2.0.2",
+    "particles": null
+  },
+  "capacity": "7 natural duties feasible; 12 difficult independent diagnostics unproven; no budget tightened"
+}

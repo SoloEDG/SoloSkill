@@ -1,0 +1,208 @@
+{
+  "projectId": "adc-028",
+  "stack": "C++20 Apple Clang21 ARM64 CPU; Linux GCC补充验证",
+  "requestedCounts": {
+    "Feature迭代": 9,
+    "功能优化": 3
+  },
+  "baseline": {
+    "status": "passed",
+    "snapshotSHA256": "c1cacbbc8c110dd5ba2121184ea906e2fddf83a392ea06467c26739ae8c72744",
+    "manifest": "manifest.json",
+    "fileScope": "all project source, README, Makefile, LICENSE, .gitignore, current prompt; excludes build/",
+    "tests": [
+      "make check",
+      "make bench",
+      "make sanitize",
+      "Docker make CXX=g++ check",
+      "Docker make CXX=g++ sanitize"
+    ],
+    "logs": [
+      "baseline.log",
+      "sanitize.log",
+      "linux-validation.log"
+    ],
+    "notes": "项目级通过不代替逐题验收；并行线程创建故障、RSS和所有扩展目标未验"
+  },
+  "researchGoals": [
+    {
+      "id": "F1",
+      "status": "rejected_p5",
+      "p5": "fail",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F2",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F3",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F4",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F5",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F6",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F7",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F8",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "F9",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "O1",
+      "status": "rejected_p5",
+      "p5": "fail",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "O2",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "O3",
+      "status": "pending",
+      "p5": "pending",
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    }
+  ],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-028/adc-028_提示词_1212.md",
+    "count": 12,
+    "sha256": "5f764c2a9efd827d00b592bad3676ca3dfa3a522709be31f3e424382ca043cc2",
+    "status": "format_complete_unqualified",
+    "readerCheck": "not_passed",
+    "readerReport": "final-reader.md",
+    "missing": [
+      "10个扩展槽位未实跑证明缺口及同语义预算",
+      "两先导P5失败，最终题文不同于原先导，不继承通过证据",
+      "F6/F7公开语义歧义",
+      "扩展负载及可执行参照入口不全",
+      "逐条全历史人工语义核验未完成",
+      "全部题完整P6未执行及隔离未达标"
+    ]
+  },
+  "tasks": [],
+  "historicalTasks": [],
+  "qualifiedCounts": {
+    "Feature迭代": 0,
+    "功能优化": 0
+  },
+  "pilots": [
+    {
+      "id": "F1-original",
+      "effectiveCounterexampleCalls": 6,
+      "fullP6EffectiveCalls": null,
+      "fullP6Status": "not_executed",
+      "p5": {
+        "H1": "fail",
+        "H2": "fail",
+        "H3": "fail"
+      },
+      "report": "atomic-review.md",
+      "isolation": "host copy only; not qualified hard isolation"
+    },
+    {
+      "id": "O1-original",
+      "effectiveCounterexampleCalls": 8,
+      "fullP6EffectiveCalls": null,
+      "fullP6Status": "not_executed",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "fail"
+      },
+      "report": "parallel-review.md",
+      "isolation": "host copy only; not qualified hard isolation"
+    }
+  ],
+  "dedup": {
+    "project": "semantic summaries checked; no number/directory conflict",
+    "prompt": "1202 records fully parsed; semantic nearest reviewed; full semantic certification pending",
+    "promptNewEntries": 0,
+    "promptBeforeSHA256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "promptAfterSHA256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "registry": "registry-3.json"
+  },
+  "counts": {
+    "baseline": 1,
+    "researchSlots": 12,
+    "rejectedPilots": 2,
+    "pendingResearch": 10,
+    "formatted": 12,
+    "candidates": 0,
+    "qualified": 0,
+    "promptTxtAdded": 0
+  },
+  "overallStatus": "awaiting_capacity_choice_not_qualified",
+  "platformSubmitted": false,
+  "lockedConditionsChanged": false
+}

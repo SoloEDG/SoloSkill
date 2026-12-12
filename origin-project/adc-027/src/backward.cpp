@@ -1,0 +1,29 @@
+#include "ad/tape.hpp"
+#include "ad/accumulate.hpp"
+#include <functional>
+namespace ad {
+void Graph::backward(Id root,bool retain,double seed){
+ if(consumed_)throw std::runtime_error("graph consumed");
+ if(nodes_.at(root).length!=1)throw std::invalid_argument("scalar root required");
+ std::vector<Id> order;std::vector<bool> seen(nodes_.size(),false);
+ std::function<void(Id)> visit=[&](Id id){if(seen[id])return;seen[id]=true;for(auto p:nodes_[id].inputs)visit(p);order.push_back(id);};visit(root);
+ // Preflight relevant saved versions before changing any public leaf gradient.
+ for(auto id:order)for(const auto&s:nodes_[id].stamps)s.validate();
+ std::vector<std::vector<double>> grads(nodes_.size());grads[root]={seed};
+ for(auto it=order.rbegin();it!=order.rend();++it){
+  Id id=*it;const auto&n=nodes_[id];const auto&g=grads[id];
+  if(n.leaf)continue;
+  auto a=n.inputs[0];std::vector<double> ga(nodes_[a].length,0.0);
+  if(n.op==Op::View){for(size_t i=0;i<n.length;++i)ga[n.start+i*n.step]+=g[i];}
+  else if(n.op==Op::Sum){for(auto&x:ga)x=g[0];}
+  else if(n.op==Op::Add){ga=g;accumulate(grads[n.inputs[1]],g);}
+  else if(n.op==Op::Mul){auto av=get(a),bv=get(n.inputs[1]);std::vector<double> gb(n.length);for(size_t i=0;i<n.length;++i){ga[i]=g[i]*bv.at(i);gb[i]=g[i]*av.at(i);}accumulate(grads[n.inputs[1]],gb);}
+  else if(n.op==Op::Tanh){auto y=get(id);for(size_t i=0;i<n.length;++i)ga[i]=g[i]*(1-y.at(i)*y.at(i));}
+  accumulate(grads[a],ga);
+ }
+ std::vector<std::pair<size_t,std::vector<double>>> changes;
+ for(auto id:order)if(nodes_[id].leaf)changes.emplace_back(id,std::move(grads[id]));
+ leaf_grads_.commit(changes);
+ if(!retain){for(auto&n:nodes_)if(!n.leaf)n.value.reset();consumed_=true;}
+}
+}

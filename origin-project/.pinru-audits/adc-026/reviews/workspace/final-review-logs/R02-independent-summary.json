@@ -1,0 +1,418 @@
+[
+  {
+    "case": [
+      "32",
+      "0",
+      "0",
+      "1"
+    ],
+    "time_ratio": 0.8235142677454432,
+    "product_ratio": 0.6385542168674698,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "0",
+      "0",
+      "0.0001"
+    ],
+    "time_ratio": 0.6409429913783262,
+    "product_ratio": 0.6470588235294118,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "0",
+      "0",
+      "1e-08"
+    ],
+    "time_ratio": 0.6406596027950529,
+    "product_ratio": 0.6470588235294118,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "0",
+      "0",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 0.643877857988686,
+    "product_ratio": 0.6470588235294118,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "0",
+      "1",
+      "1"
+    ],
+    "time_ratio": 0.8216799400996952,
+    "product_ratio": 0.6213460844460483,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "0",
+      "1",
+      "0.0001"
+    ],
+    "time_ratio": 0.820629446998716,
+    "product_ratio": 0.6043362335110861,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "0",
+      "1",
+      "1e-08"
+    ],
+    "time_ratio": 0.8270979859140812,
+    "product_ratio": 0.5886944818304173,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "0",
+      "1",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 0.8419484451988604,
+    "product_ratio": 0.5880319148936171,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "0",
+      "1"
+    ],
+    "time_ratio": 0.4294103517318522,
+    "product_ratio": 0.6626420454545454,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "0",
+      "0.0001"
+    ],
+    "time_ratio": 0.7427117478324481,
+    "product_ratio": 0.8991552956465237,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "0",
+      "1e-08"
+    ],
+    "time_ratio": 0.7572605632793081,
+    "product_ratio": 0.8925490196078432,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "0",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 0.7388877563916483,
+    "product_ratio": 0.8931088488645262,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "1",
+      "1"
+    ],
+    "time_ratio": 0.7655865801851163,
+    "product_ratio": 0.5763157894736842,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "1",
+      "0.0001"
+    ],
+    "time_ratio": 0.7834615111876078,
+    "product_ratio": 0.5775352707102376,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "1",
+      "1e-08"
+    ],
+    "time_ratio": 0.813565556818744,
+    "product_ratio": 0.5770247536649844,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "32",
+      "1",
+      "1",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 0.8289311709217096,
+    "product_ratio": 0.5771078549123229,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "0",
+      "1"
+    ],
+    "time_ratio": 0.6174684492422564,
+    "product_ratio": 0.6651162790697674,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "0",
+      "0.0001"
+    ],
+    "time_ratio": 0.6378435521103423,
+    "product_ratio": 0.6329787234042553,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "0",
+      "1e-08"
+    ],
+    "time_ratio": 0.6462884595964972,
+    "product_ratio": 0.6329787234042553,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "0",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 0.6670590099691245,
+    "product_ratio": 0.6329787234042553,
+    "cost_delta": 0.0,
+    "status": "converged",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "1",
+      "1"
+    ],
+    "time_ratio": 0.8976358461283169,
+    "product_ratio": 0.6190054495912807,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "1",
+      "0.0001"
+    ],
+    "time_ratio": 0.9446620055268933,
+    "product_ratio": 0.5947508896797153,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "1",
+      "1e-08"
+    ],
+    "time_ratio": 0.9293565114625733,
+    "product_ratio": 0.5956184478322645,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "0",
+      "1",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 0.9198329455571883,
+    "product_ratio": 0.5956714591618232,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "0",
+      "1"
+    ],
+    "time_ratio": 0.6361816448442759,
+    "product_ratio": 0.8696425044440055,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "0",
+      "0.0001"
+    ],
+    "time_ratio": 0.6591394085874205,
+    "product_ratio": 0.8638619201725998,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "0",
+      "1e-08"
+    ],
+    "time_ratio": 0.6113485739795355,
+    "product_ratio": 0.854100589034889,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "0",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 1.1086596305711383,
+    "product_ratio": 0.8539682539682539,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "1",
+      "1"
+    ],
+    "time_ratio": 0.6047714988495492,
+    "product_ratio": 0.566778143373429,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "1",
+      "0.0001"
+    ],
+    "time_ratio": 0.8637976482824471,
+    "product_ratio": 0.5669347965054337,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "1",
+      "1e-08"
+    ],
+    "time_ratio": 0.8620660735818796,
+    "product_ratio": 0.5668744007670182,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  },
+  {
+    "case": [
+      "128",
+      "1",
+      "1",
+      "9.9999999999999998e-13"
+    ],
+    "time_ratio": 0.8721095148109199,
+    "product_ratio": 0.5667377398720682,
+    "cost_delta": 0.0,
+    "status": "iteration_limit",
+    "memory_pass": true
+  }
+]

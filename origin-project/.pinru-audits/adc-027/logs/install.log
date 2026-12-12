@@ -1,0 +1,7 @@
+Collecting autograd==1.8.0
+  Downloading autograd-1.8.0-py3-none-any.whl (51 kB)
+Requirement already satisfied: numpy<3 in /Users/cool/Library/Python/3.9/lib/python/site-packages (from autograd==1.8.0) (2.0.2)
+Installing collected packages: autograd
+Successfully installed autograd-1.8.0
+WARNING: You are using pip version 21.2.4; however, version 26.0.1 is available.
+You should consider upgrading via the '/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-027/env/bin/python3 -m pip install --upgrade pip' command.

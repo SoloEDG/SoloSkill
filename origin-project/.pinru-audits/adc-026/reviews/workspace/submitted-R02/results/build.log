@@ -1,0 +1,50 @@
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/tests.cpp -o build/tests
+src/residual.cpp: In function ‘nnls::Row nnls::evaluate(const Factor&, const std::map<long unsigned int, double>&)’:
+src/residual.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      | ^~
+src/residual.cpp:10:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      |                                                                               ^~~
+./build/tests
+{"checks":13,"status":"pass","cost":1.76472e-24}
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/coordination.cpp -o build/coordination-tests
+src/residual.cpp: In function ‘nnls::Row nnls::evaluate(const Factor&, const std::map<long unsigned int, double>&)’:
+src/residual.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      | ^~
+src/residual.cpp:10:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      |                                                                               ^~~
+In file included from tests/coordination.cpp:1:
+tests/fixtures.hpp: In function ‘std::pair<double, double> evidence(const nnls::Graph&)’:
+tests/fixtures.hpp:16:49: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   16 | std::pair<double,double> evidence(const Graph& g){
+      |                                                 ^
+g++ -O3 -std=c++20 -Wall -Wextra -Wpedantic -fno-fast-math -fno-fast-math -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/linear.cpp src/residual.cpp src/sparse.cpp benchmarks/reference.cpp benchmarks/coordination.cpp -o build/coordination
+src/residual.cpp: In function ‘nnls::Row nnls::evaluate(const Factor&, const std::map<long unsigned int, double>&)’:
+src/residual.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      | ^~
+src/residual.cpp:10:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      |                                                                               ^~~
+benchmarks/reference.cpp: In function ‘nnls::LinearResult nnls::strict_solve_linear(const Csr&, double, double, int)’:
+benchmarks/reference.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(out.reason.empty())out.reason="iteration_limit";return out;}
+      | ^~
+benchmarks/reference.cpp:10:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(out.reason.empty())out.reason="iteration_limit";return out;}
+      |                                                    ^~~~~~
+benchmarks/reference.cpp: In function ‘nnls::Report nnls::strict_optimize(Graph&, StructureCache&, Options)’:
+benchmarks/reference.cpp:22:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   22 | if(r.status.empty())r.status="iteration_limit";r.pattern_builds=cache.builds;r.pattern_hits=cache.hits;return r;}
+      | ^~
+benchmarks/reference.cpp:22:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   22 | if(r.status.empty())r.status="iteration_limit";r.pattern_builds=cache.builds;r.pattern_hits=cache.hits;return r;}
+      |                                                ^
+In file included from benchmarks/coordination.cpp:21:
+benchmarks/../tests/fixtures.hpp: In function ‘std::pair<double, double> evidence(const nnls::Graph&)’:
+benchmarks/../tests/fixtures.hpp:16:49: note: parameter passing for argument of type ‘std::pair<double, double>’ when C++17 is enabled changed to match C++14 in GCC 10.1
+   16 | std::pair<double,double> evidence(const Graph& g){
+      |                                                 ^

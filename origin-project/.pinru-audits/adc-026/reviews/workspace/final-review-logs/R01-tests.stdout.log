@@ -1,0 +1,8 @@
+mkdir -p build
+g++ -O3 -std=c++20 -fno-fast-math -Wall -Wextra -Wpedantic -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/incremental.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/tests.cpp -o build/tests
+g++ -O3 -std=c++20 -fno-fast-math -Wall -Wextra -Wpedantic -Iinclude src/acceptance.cpp src/analysis.cpp src/cache.cpp src/graph.cpp src/incremental.cpp src/linear.cpp src/residual.cpp src/sparse.cpp tests/incremental.cpp -o build/incremental
+./build/tests
+{"checks":13,"status":"pass","cost":1.76472e-24}
+./build/incremental
+correctness solve_each=0 edits=200 final_cost=1.8044404346025425e-28 final_gradient_inf=1.3180345703744934e-13 max_cost_abs=0 max_gradient_relative=0 max_operator_relative=0 max_candidate_cost_abs=0 max_final_parameter_relative=0 max_true_linear_relative=9.9948117443601084e-11 edit_rows=642953 accepted=152 reference_accepted=152 rejected=48 reference_rejected=48
+correctness solve_each=1 edits=200 final_cost=1.3644502724675019e-24 final_gradient_inf=1.7080064296229109e-13 max_cost_abs=0 max_gradient_relative=0 max_operator_relative=0 max_candidate_cost_abs=0 max_final_parameter_relative=0 max_true_linear_relative=9.8580752796055724e-11 edit_rows=5964 accepted=259 reference_accepted=259 rejected=28 reference_rejected=28

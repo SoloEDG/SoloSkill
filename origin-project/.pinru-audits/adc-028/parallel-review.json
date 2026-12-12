@@ -1,0 +1,54 @@
+{
+  "reviewer": "/root/pilot_parallel",
+  "isolation": "separate host filesystem copy only, no OS access boundary; not qualified clean sandbox",
+  "effectiveSubstantiveCommands": 8,
+  "p6": "fail-under-50; not a full successful all-target solve",
+  "p5": {
+    "H1": "pending below difficult risk",
+    "H2": "pending below difficult risk",
+    "H3": "fail-insufficient-difficult-design-tradeoff"
+  },
+  "benchmark": {
+    "serial": [
+      6.36946,
+      6.41638,
+      6.45658,
+      6.35617,
+      6.34271
+    ],
+    "parallel": [
+      4.46708,
+      4.55454,
+      4.85575,
+      4.38125,
+      4.55504
+    ]
+  },
+  "medians_ms": {
+    "serial": 6.36946,
+    "parallel": 4.55454
+  },
+  "snapshotManifest": {
+    "Makefile": "275eb714b6a23495e2a5a4cb92ad21ea90fefaa856a958c4ebde0aa15f809c03",
+    "README.md": "41727ff575c1ce913982be0dd96657563ca3081b744ee04f29b1c004b7c0070e",
+    "reader-before.txt": "ccbeaf1f7cab805240c6bb9e0350f2a7ead30d96de0b8a075a1ff3fe6f371e57",
+    "include/kernel.hpp": "a4fcf80a5c1044e1625591856756034527fad9cd9c0cafaa648b48861e4e6055",
+    "tests/test.cpp": "06ecdec6bceb317d9e919e194b2b9976aec575332bbc8efae959257ff378b214",
+    "benchmarks/bench.cpp": "01f0245fd764bd806b20689a884e28f6ba18f58e4599f868b333df8a2b8d1b2b",
+    "src/scan.cpp": "5906503888d87a50dedd85bc5f8221e4691ab1f54494fef903894095cd2f25e3",
+    "src/filter.cpp": "7b4bda78875ca7aa6b387a08536f4d1fd75f616cb11ac4b44c629c4461e922a6",
+    "src/snapshot.cpp": "18a4c27e11acf92bcc003f716cb2e61164e768f9981e532672f8bd1848987e82",
+    "src/topk.cpp": "662015b95354d8e5cd8c5c88470d5624a3fff0bd2efa89d40968a082d82af5d0",
+    "src/distance.cpp": "a29b8a774da53749ced69981489974b2f360f0fc899b808144dae7dd061f028a",
+    "src/catalog.cpp": "9bd338b7818e2cff09370c9b02e83da7c220f16f9839a989897916a80e8dce4d",
+    "src/blocks.cpp": "42a7938b1f57ac25495ca1b5d22503ba5aca0dda4d121d4112108f7df3e2a00d"
+  },
+  "logs": [
+    "run.log",
+    "run-drain.log",
+    "run-cached.log",
+    "run-final.log",
+    "sanitize.log"
+  ],
+  "allTargets": "not_passed"
+}

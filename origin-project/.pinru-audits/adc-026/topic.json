@@ -1,0 +1,52 @@
+{
+  "topicId": "adc-026-incremental-sparse-nnls",
+  "projectId": "adc-026",
+  "name": "增量稀疏非线性最小二乘求解器",
+  "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-026",
+  "domain": "AI Infra 与底层算法",
+  "subdirections": [
+    "C/C++/Rust 极限性能优化"
+  ],
+  "stack": "C++20标准库，Apple clang21 ARM64原生CPU；无现成非线性求解器依赖",
+  "purpose": "根据参数残差关系反复线性化、稀疏求解和候选评估，结构增删后维持目标与收敛判断可信",
+  "inputs": [
+    "稳定身份参数及Exp/Prior/Difference残差图",
+    "观测、权重和结构增删",
+    "非线性迭代及线性容差配置"
+  ],
+  "outputs": [
+    "残差和稀疏雅可比",
+    "稀疏子问题步及真实残差",
+    "被接受参数与明确收敛/失败/迭代上限状态"
+  ],
+  "workflow": [
+    "依赖图登记",
+    "残差及导数计算",
+    "结构计划",
+    "稀疏组装及乘法",
+    "线性子问题",
+    "候选目标与预测下降比较",
+    "结构版本和缓存失效"
+  ],
+  "capabilities": [
+    "图身份与修改版本",
+    "解析雅可比",
+    "稀疏结构签名",
+    "CSR计算核",
+    "阻尼线性求解",
+    "原子候选评估",
+    "结构计划缓存"
+  ],
+  "contracts": [
+    "结构变化后不能复用过期索引",
+    "拒绝步不发布参数",
+    "线性不收敛不得冒充外层收敛",
+    "数据权重/目标及预测使用同一快照"
+  ],
+  "sources": [
+    "https://ceres-solver.org/nnls_solving.html",
+    "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-026/capacity.md"
+  ],
+  "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-026",
+  "relatedTopicIds": []
+}

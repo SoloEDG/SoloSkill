@@ -1,0 +1,8 @@
+{
+  "standard_output_matches_full_path": true,
+  "model_failure_retry_rng_time_evidence_atomic": true,
+  "standard_log_evidence": -1127.6857838712428,
+  "python": "3.12.16",
+  "numpy": "2.0.2",
+  "machine": "aarch64"
+}

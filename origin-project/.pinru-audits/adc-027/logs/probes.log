@@ -1,0 +1,4 @@
+read=new_read_rejected: saved storage modified
+old_backward_rejected: saved storage modified
+independent_root_rejected: graph consumed
+storage_after_all=0

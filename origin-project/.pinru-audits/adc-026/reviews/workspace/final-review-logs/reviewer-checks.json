@@ -1,0 +1,26 @@
+{
+  "protected_inputs_changed": [],
+  "blind_sha256": "d21a6efefb94c575f9c61138b39cf057bc66a036717e38fe7e250740d79d913f",
+  "outer_call_classes": {
+    "R01": {
+      "G": 18,
+      "P": 2,
+      "U": 7,
+      "M": 4
+    },
+    "R02": {
+      "G": 20,
+      "P": 1,
+      "U": 6,
+      "M": 3
+    }
+  },
+  "final_document_counts": {
+    "Feature": 6,
+    "Optimization": 5,
+    "Bug": 1
+  },
+  "pilot_final_prompt_identity": false,
+  "R02_measured_rows": 320,
+  "R01_preserved_state_rows": 400
+}

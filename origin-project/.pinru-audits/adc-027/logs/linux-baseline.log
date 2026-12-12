@@ -1,0 +1,47 @@
+mkdir -p build
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/backward.cpp -o build/demo
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/main.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/backward.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Iinclude tests/test.cpp src/backward.cpp -o build/tests
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from tests/test.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+In file included from include/ad/kernels.hpp:2,
+                 from include/ad/tape.hpp:2,
+                 from src/backward.cpp:1:
+include/ad/view.hpp: In member function ‘void ad::Tensor::assign(const std::vector<double>&)’:
+include/ad/view.hpp:17:3: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |   ^~~
+include/ad/view.hpp:17:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |   for(size_t i=0;i<length;++i)owner->data.at(offset+i*stride)=v[i];++owner->version;
+      |                                                                    ^~
+./build/tests
+6 native scenarios passed; storage returned to baseline
+./build/demo
+{"loss":0.020263739855022982,"gradient":[0,0,0.079300673791414644,0,0.15451398690850437,0,0.22205782780042263,0],"storage_peak":136,"storage_live":136,"seconds":2.0417000000000001e-05}

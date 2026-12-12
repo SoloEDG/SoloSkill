@@ -1,0 +1,29 @@
+mkdir -p build
+clang++ -std=c++20 -O3 -g -Wall -Wextra -Wpedantic -ffp-contract=off -pthread -Iinclude src/blocks.cpp src/catalog.cpp src/distance.cpp src/filter.cpp src/scan.cpp src/snapshot.cpp src/topk.cpp tests/test.cpp -o build/test
+./build/test
+PASS ordering/filter/update/reinsert/reject/empty/merge; 6300 differential queries; paused deletion/reuse/reclamation
+mkdir -p build
+clang++ -std=c++20 -O3 -g -Wall -Wextra -Wpedantic -ffp-contract=off -pthread -Iinclude src/blocks.cpp src/catalog.cpp src/distance.cpp src/filter.cpp src/scan.cpp src/snapshot.cpp src/topk.cpp benchmarks/bench.cpp -o build/bench
+./build/bench
+seed=28 n=4000 d=64 k=10 query_batch=64 warmup=1 repetitions=5 load_ms=848.129 vector_live_bytes=1024000
+search attr=-1 rep=0 ms=5.0995
+search attr=-1 rep=1 ms=4.85433
+search attr=-1 rep=2 ms=4.86696
+search attr=-1 rep=3 ms=5.12662
+search attr=-1 rep=4 ms=4.84296
+search attr=0 rep=0 ms=0.065958
+search attr=0 rep=1 ms=0.066583
+search attr=0 rep=2 ms=0.065875
+search attr=0 rep=3 ms=0.066167
+search attr=0 rep=4 ms=0.066084
+exhaustive_filter rep=0 ms=1.40604
+exhaustive_filter rep=1 ms=1.38775
+exhaustive_filter rep=2 ms=1.39517
+exhaustive_filter rep=3 ms=1.39508
+exhaustive_filter rep=4 ms=1.36696
+updates count=100 rep=0 ms=41.2037
+updates count=100 rep=1 ms=40.0973
+updates count=100 rep=2 ms=37.5506
+updates count=100 rep=3 ms=43.0331
+updates count=100 rep=4 ms=42.5085
+sink=10880

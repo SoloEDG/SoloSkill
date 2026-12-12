@@ -1,0 +1,38 @@
+{
+  "n": 2000,
+  "t": 300,
+  "lag": 8,
+  "seed": 29,
+  "warmup": 1,
+  "repetitions": 5,
+  "timing_scope": "Engine construction excluded; transitions, observation, weights, resampling, ancestry and summary included; tracemalloc active for all measured rounds",
+  "runs_ms_history_bytes_frames": [
+    [
+      111.30368302110583,
+      432000,
+      9
+    ],
+    [
+      112.45266598416492,
+      432000,
+      9
+    ],
+    [
+      114.88700099289417,
+      432000,
+      9
+    ],
+    [
+      114.19549502898008,
+      432000,
+      9
+    ],
+    [
+      113.92484203679487,
+      432000,
+      9
+    ]
+  ],
+  "median_ms": 113.92484203679487,
+  "tracemalloc_peak_bytes": 687805
+}

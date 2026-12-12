@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "status": "formatted_document_delivered_qualification_not_met",
+  "project": {
+    "id": "adc-026",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "C/C++/Rust 极限性能优化",
+    "stack": "C++20 native standard library; Apple clang21 ARM64; independent Linux GCC12",
+    "snapshotSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+    "baselineRevision": "native-v1",
+    "capacityLog": "capacity.md"
+  },
+  "architecture": {
+    "realModuleCount": 7,
+    "modules": [
+      "graph",
+      "residual",
+      "analysis",
+      "sparse",
+      "linear",
+      "acceptance",
+      "cache"
+    ],
+    "evidence": "logs/check.log and README.md",
+    "scalarBlockSize": 1
+  },
+  "requestedCounts": {
+    "Feature迭代": 6,
+    "功能优化": 5,
+    "Bug修复": 1
+  },
+  "qualifiedCounts": {
+    "Feature迭代": 0,
+    "功能优化": 0,
+    "Bug修复": 0
+  },
+  "counts": {
+    "researchDirections": 12,
+    "formattedPromptCount": 12,
+    "writtenCandidates": 0,
+    "qualifiedTasks": 0
+  },
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-026/adc-026_提示词_1212.md",
+    "sha256": "c3cf25e8e19c9fe0ded9c68b47360f86e5102c8f943a75f59ed9cdcac6e92411",
+    "counts": {
+      "Feature迭代": 6,
+      "功能优化": 5,
+      "Bug修复": 1
+    },
+    "items": [
+      {
+        "id": "feature-01",
+        "category": "Feature迭代",
+        "promptSha256": "95c27f74b8af4564be0ac86f44eeffe722e9bc0f420c0140159c69d86c484644",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "有限上下界下可行更新与一阶收敛",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "feature-02",
+        "category": "Feature迭代",
+        "promptSha256": "f4856a785514e39450ebc383b5b18a4f585c5b701f7693d18cb209cb38c2a08f",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "鲁棒目标、导数和编辑版本一致",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "feature-03",
+        "category": "Feature迭代",
+        "promptSha256": "7865737f3bdd74bcdc5cae2f415d37545d67e06029579f6241487b2c212b7951",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "窗口移除后冻结二次信息等价",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "feature-04",
+        "category": "Feature迭代",
+        "promptSha256": "7aaf37b8f46c184d113b1632ba490c9b12515d4e21c2cf9caf11180fcdc6de09",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "单位圆方向的切向更新与收敛",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "feature-05",
+        "category": "Feature迭代",
+        "promptSha256": "5152cc4b7b4a781cd3ebb37306a32824ba1f8796ea2eee1aa74782cff2e6444c",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "固定及重新激活变量",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "feature-06",
+        "category": "Feature迭代",
+        "promptSha256": "964c561c6f950836f5912611291bdd9de3a47871ae5a011f75a68b1ade52864c",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "并发编辑与候选版本发布",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "optimize-01",
+        "category": "功能优化",
+        "promptSha256": "730dd08ba6dcdb33569a718dbb571d256a46c68020282a390fcb43da4b8f5a23",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "局部编辑后的数值增量复用",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks",
+        "relatedPilot": "R01",
+        "evidenceLimit": "pilot text differs; no P5/P6 or all-target pass inherited by final wording"
+      },
+      {
+        "id": "optimize-02",
+        "category": "功能优化",
+        "promptSha256": "56f6ebe3ffcd4ff6a5c1f42e4389fdf4304b901c25f81936dabf828790c37951",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "同形残差批算与组装",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "optimize-03",
+        "category": "功能优化",
+        "promptSha256": "dda780200447d159fff0d34162a7e3f38cf114abb6732ecf520c62b8ed59c433",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "同点拒绝重试的数值复用",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "optimize-04",
+        "category": "功能优化",
+        "promptSha256": "940c79a03ddc26dc9920b5be41eef4a4a6a5116270123bcd32b571cd03b548ae",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "内层工作量与外层可信进展",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks",
+        "relatedPilot": "R02",
+        "evidenceLimit": "pilot text differs; no P5/P6 or all-target pass inherited by final wording"
+      },
+      {
+        "id": "optimize-05",
+        "category": "功能优化",
+        "promptSha256": "6e92b60551223935d062c93bac41fc92221da944a407a3f304a693fb0204ca2e",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "稀疏布局与稳定身份",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      },
+      {
+        "id": "bug-01",
+        "category": "Bug修复",
+        "promptSha256": "f1b751c3616c8aae18a868ff16b65fa2dadcf5b38bf8c74c199c12ca1079b950",
+        "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+        "status": "formatted_pending_qualification",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed_for_this_final_prompt_hash",
+          "effectiveCalls": null
+        },
+        "budgetStatus": "explicit_reference_contract; full same-semantics reachability measurements pending",
+        "readerReview": {
+          "status": "performed_unresolved",
+          "report": "reviews/FINAL_REVIEW.md",
+          "scope": "independent readback for each final item; ambiguities and budget provenance unresolved"
+        },
+        "qualified": false,
+        "goal": "图替换后的缓存归属",
+        "dedupStatus": "full1202 text precheck and research-near-item screening only; per-goal semantic qualification pending",
+        "allTargetsAcceptance": "not_passed; no inheritance from baseline13 checks"
+      }
+    ],
+    "total": 12,
+    "status": "formatted_pending_qualification"
+  },
+  "tasks": [],
+  "historicalTasks": [],
+  "checks": [
+    {
+      "command": "make check",
+      "status": "pass",
+      "checks": 13,
+      "log": "logs/check.log"
+    },
+    {
+      "command": "make sanitize",
+      "status": "pass",
+      "checks": 13,
+      "log": "logs/sanitize.log",
+      "meaning": "ASan/UBSan smoke, not complete numerical or problem-domain validation"
+    },
+    {
+      "command": "make demo",
+      "status": "pass",
+      "log": "logs/demo.json"
+    },
+    {
+      "command": "make bench",
+      "status": "pass_baseline_only",
+      "log": "logs/benchmark.log",
+      "protocol": "same-size warmup1/repeat5; O3, new/new[] payload peak; no RSS substitution"
+    },
+    {
+      "name": "naive versus ordinary damped dense challenge",
+      "status": "ordinary_small_case_solved",
+      "logs": [
+        "logs/simple-challenge-naive.json",
+        "logs/simple-challenge.json"
+      ]
+    },
+    {
+      "name": "graph-replacement hot cache",
+      "status": "fail_known_gap",
+      "log": "logs/cache-gap.json",
+      "meaning": "warm fails while cold succeeds after same-address equal-version graph replacement"
+    },
+    {
+      "name": "complete12 doc format/text precheck",
+      "status": "pass_format_only",
+      "log": "logs/prompt-check.log"
+    }
+  ],
+  "isolation": {
+    "scope": "fresh native compiler runtime; frozen project and own pilot; auth-file-only readonly mount; no host workspace/author audits/skills/answers",
+    "evidence": "logs/*-isolation.json"
+  },
+  "review": {
+    "author": "root/current-session",
+    "reviewer": "fresh isolated CLI independent execution",
+    "independent": true,
+    "status": "completed_with_unresolved_gates",
+    "verdict": "not_qualified",
+    "report": "reviews/FINAL_REVIEW.md",
+    "blindReport": "reviews/BLIND_REVIEW.md",
+    "scope": "two independent pilot solves plus blind review; final12 reader check; no12 full solves"
+  },
+  "pilotEvidence": [
+    {
+      "id": "R01",
+      "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+      "promptSha256": "d865d1d9e33c9ce20d62a335718ab766450b5b5d4d5d97941c95d26635c3cb0c",
+      "prompt": "pilots/R01.md",
+      "solution": "solutions/R01",
+      "model": [
+        "gpt-6-astra"
+      ],
+      "rawTraces": "traces/R01",
+      "countReport": "R01-count.json",
+      "p6Workload": {
+        "returnedOuterUpperBound": 31,
+        "independentEffectiveCalls": 22,
+        "excluded": 2,
+        "verdict": "fail_below50",
+        "review": "reviews/FINAL_REVIEW.md",
+        "uncertainWithheld": 7,
+        "effectiveUpperIncludingUncertain": 29,
+        "countsAreConservativeLowerBound": true,
+        "toolBreakdown": {
+          "exec": 22
+        }
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "allTargetsAcceptance": "supplied numerical and resource suite passes; limited generator, known extreme norm/final-evidence defects remain",
+      "status": "rejected_as_difficult_pilot",
+      "answersMerged": false
+    },
+    {
+      "id": "R02",
+      "baselineSha256": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9",
+      "promptSha256": "255eb949d63a7f9f3ff08d4a7934582b12996719fd09864589f83423c303714c",
+      "prompt": "pilots/R02.md",
+      "solution": "solutions/R02",
+      "model": [
+        "gpt-6-astra"
+      ],
+      "rawTraces": "traces/R02",
+      "countReport": "R02-count.json",
+      "p6Workload": {
+        "returnedOuterUpperBound": 30,
+        "independentEffectiveCalls": 23,
+        "excluded": 1,
+        "verdict": "fail_below50",
+        "review": "reviews/FINAL_REVIEW.md",
+        "uncertainWithheld": 6,
+        "effectiveUpperIncludingUncertain": 29,
+        "countsAreConservativeLowerBound": true,
+        "toolBreakdown": {
+          "exec": 23
+        }
+      },
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "allTargetsAcceptance": "numerical suite passes; resource fail: 128 scaled wide prior1e-12 timing ratio1.108659631; no retry",
+      "status": "rejected_as_difficult_pilot",
+      "answersMerged": false
+    }
+  ],
+  "projectTopicBank": {
+    "topicId": "adc-026-incremental-sparse-nnls",
+    "status": "baseline_ready",
+    "eventsLog": "registry-events.jsonl",
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "revision": 4,
+    "events": 57,
+    "projects": 24,
+    "sha256": "7e92b3fc6737c8dde8c697b10d3008e51aeb2fe6bf3f761e75d698948249371b",
+    "lastAppendBefore": "75556a60ea6a1e9f59e3cb63375269991415cd8b423ad4e03d01f1eb035b4714",
+    "lastAppendAfter": "7e92b3fc6737c8dde8c697b10d3008e51aeb2fe6bf3f761e75d698948249371b"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "records": 1202,
+    "newEntries": 0,
+    "reason": "only formatted12; per-task budget, full semantic dedup, independent reader/P5/P6 gates incomplete",
+    "semanticDedupStatus": "research screening and full1202 text precheck; complete12 per-goal semantic qualification pending; not archived"
+  },
+  "platform": {
+    "submissions": 0,
+    "passRate": null
+  },
+  "researchGoals": [
+    {
+      "id": "feature-01",
+      "goal": "有限上下界下可行更新与一阶收敛",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "feature-02",
+      "goal": "鲁棒目标、导数和编辑版本一致",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "feature-03",
+      "goal": "窗口移除后冻结二次信息等价",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "feature-04",
+      "goal": "单位圆方向的切向更新与收敛",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "feature-05",
+      "goal": "固定及重新激活变量",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "feature-06",
+      "goal": "并发编辑与候选版本发布",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "optimize-01",
+      "goal": "局部编辑后的数值增量复用",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "optimize-02",
+      "goal": "同形残差批算与组装",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "optimize-03",
+      "goal": "同点拒绝重试的数值复用",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "optimize-04",
+      "goal": "内层工作量与外层可信进展",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "optimize-05",
+      "goal": "稀疏布局与稳定身份",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    },
+    {
+      "id": "bug-01",
+      "goal": "图替换后的缓存归属",
+      "status": "research_only_not_qualified_capacity",
+      "sourceBaseline": "2bbdce89d035d7b4f0b4a10c51d4d41e42575b5a1f51cf6754ee82044ed900a9"
+    }
+  ],
+  "knownBaselineDefects": [
+    {
+      "id": "graph_identity_collision",
+      "evidence": "logs/cache-gap.json; reviews/BLIND_REVIEW.md",
+      "status": "retained_real_gap"
+    },
+    {
+      "id": "overflow_true_linear_residual",
+      "evidence": "probes/blind_review_probe.cpp; reviews/BLIND_REVIEW.md section4",
+      "status": "retained_not_universal_correctness_oracle"
+    },
+    {
+      "id": "stale_final_gradient_report",
+      "evidence": "probes/blind_review_probe.cpp; reviews/BLIND_REVIEW.md section4",
+      "status": "retained; independent final evidence required"
+    }
+  ]
+}

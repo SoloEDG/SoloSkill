@@ -1,0 +1,307 @@
+{
+  "projectId": "adc-029",
+  "overallStatus": "format_document_delivered_not_qualified_capacity_insufficient",
+  "requestedCounts": {
+    "问题排查与诊断": 12
+  },
+  "baseline": {
+    "status": "runnable_with_known_statistical_gaps",
+    "snapshotSHA256": "bda1790fe83bf982f2a50e5eb92dba813784a65434df683291e3644a34732baa",
+    "sourceSHA256": "06e588d7f41878f8442941dc4303eb466e5d4ca29090b83b5ffe6efdbcc81630",
+    "manifest": "manifest.json",
+    "scope": "all source and normal docs including prompts; excludes __pycache__; no author audit/solution in project",
+    "unchangedSourceVerified": true,
+    "commands": [
+      "make check",
+      "make demo",
+      "make bench",
+      "make probes",
+      "python3 -m benchmarks.full_path"
+    ],
+    "testsPassed": 7,
+    "logs": [
+      "baseline.log",
+      "reference.log",
+      "threshold-sweep.json"
+    ],
+    "notes": "7项既有中性/烟雾测试通过；12观察槽位含真实违约，不能说整个统计契约通过"
+  },
+  "environment": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "numpy": "2.0.2",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "pilot": "Docker Linux aarch64 Python3.12.16 NumPy2.0.2 no network/no mounts"
+  },
+  "researchGoals": [
+    {
+      "id": "diagnosis-01",
+      "observedScenario": "a",
+      "status": "rejected_p5",
+      "p5": {
+        "H1": "fail",
+        "H2": "fail",
+        "H3": "fail"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-02",
+      "observedScenario": "b",
+      "status": "rejected_p5",
+      "p5": {
+        "H1": "fail",
+        "H2": "fail",
+        "H3": "fail"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-03",
+      "observedScenario": "c",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-04",
+      "observedScenario": "d",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-05",
+      "observedScenario": "e",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-06",
+      "observedScenario": "f",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-07",
+      "observedScenario": "g",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-08",
+      "observedScenario": "h",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-09",
+      "observedScenario": "i",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-10",
+      "observedScenario": "j",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-11",
+      "observedScenario": "k",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    },
+    {
+      "id": "diagnosis-12",
+      "observedScenario": "l",
+      "status": "pending",
+      "p5": {
+        "H1": "pending",
+        "H2": "pending",
+        "H3": "pending"
+      },
+      "p6": {
+        "status": "not_executed",
+        "effectiveCalls": null
+      }
+    }
+  ],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/adc-029_提示词_1212.md",
+    "sha256": "184c6f30c86a458aff26d98873aec3a216e8622176d6d64e57b145712529ec0b",
+    "count": 12,
+    "status": "format_complete_unqualified",
+    "categoryCounts": {
+      "问题排查与诊断": 12
+    },
+    "formatLog": "format.log",
+    "independentReader": "final-reader.md",
+    "readerStatus": "not_passed",
+    "unresolved": [
+      "第3/11核心目标重叠",
+      "多题扩展负载及独立预算参照无完整公开入口",
+      "第7分布验收无统计通过界线",
+      "第12离散归一容差待明确",
+      "两先导失败，完整12题P5/P6与目标验收未齐",
+      "题目库逐条全文语义最终认证未完成"
+    ]
+  },
+  "tasks": [],
+  "historicalTasks": [],
+  "qualifiedCounts": {
+    "问题排查与诊断": 0
+  },
+  "counts": {
+    "baseline": 1,
+    "researchSlots": 12,
+    "rejectedPilots": 2,
+    "pendingResearch": 10,
+    "formatted": 12,
+    "candidates": 0,
+    "qualified": 0,
+    "promptTXTAdded": 0
+  },
+  "pilots": [
+    {
+      "id": "pilot-a-original",
+      "reviewer": "/root/adc029_pilot_a",
+      "fork": "none",
+      "sourceSHA256": "06e588d7f41878f8442941dc4303eb466e5d4ca29090b83b5ffe6efdbcc81630",
+      "promptSHA256": "d1120f4fb180c7956b2f1771ce1a3b0e9aaedf0cb78f50b6b119197759339b45",
+      "independentReader": "pilot-a/reader.md",
+      "report": "pilot-a/review.md",
+      "trial": "pilot-a/trial.log",
+      "actualCalls": 11,
+      "effectiveCounterexampleCalls": 6,
+      "completeP6EffectiveCalls": null,
+      "p6Status": "not_executed",
+      "p5": {
+        "H1": "fail",
+        "H2": "fail",
+        "H3": "fail"
+      },
+      "nativeMedianMs": 113.924842,
+      "pairedReferenceMedianMs": 596.8852,
+      "historyBytes": 432000,
+      "scopeNotes": "主体证据和边界及其他常规缺口一并修补，不能按涉及目标数计难度；最终文档非逐字原先导，未继承通过状态"
+    },
+    {
+      "id": "pilot-b-original",
+      "reviewer": "/root/adc029_pilot_b",
+      "fork": "none",
+      "sourceSHA256": "06e588d7f41878f8442941dc4303eb466e5d4ca29090b83b5ffe6efdbcc81630",
+      "promptSHA256": "83fa3a8cfcdcda5d6f31dfe5e3d966e32c81ad24b0a980ce2dc5b648ddeb2b64",
+      "independentReader": "pilot-b/reader.md",
+      "report": "pilot-b/review.md",
+      "trial": "pilot-b/trial.log",
+      "actualCalls": 9,
+      "effectiveCounterexampleCalls": 6,
+      "completeP6EffectiveCalls": null,
+      "p6Status": "not_executed",
+      "p5": {
+        "H1": "fail",
+        "H2": "fail",
+        "H3": "fail"
+      },
+      "nativeMedianMs": 99.470618,
+      "pairedReferenceMedianMs": 599.607895,
+      "historyBytes": 432000,
+      "scopeNotes": "后验平滑目标核对，不声称证据/RNG等无关目标修复；部分早期工具文本为摘要，不能据此认证无损完整P6轨迹"
+    }
+  ],
+  "dedup": {
+    "project": "无编号目录冲突；全状态不同用途概要比较，见history-review.md",
+    "prompt": "完整机器解析1202，全部起始目标粗筛及近邻全文核查；全库最终逐条语义认证pending；同批3/11有重叠",
+    "promptTXTBeforeSHA256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "promptTXTAfterSHA256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "promptTXTAdded": 0,
+    "registry": {
+      "before": "744d29db8d076d9b797baaeda5a4e6908baca7968158c577123afa23d9cb8395",
+      "after": "c7c49925042e77bb45b70dae116fef516d4fb1e97a4178b690e5be9cb7ad25f8",
+      "events": 61,
+      "projects": 25,
+      "status": "baseline_ready",
+      "topicId": "adc-029-nonlinear-particle-smoothing"
+    },
+    "incrementalReview": "事件57–60已补核；adc030为多温度MCMC静态目标采样，与SMC时序滤波祖先平滑整体不同"
+  },
+  "lockedConditionsChanged": false,
+  "platformSubmitted": false,
+  "awaitingChoice": "保留题材与12题继续深层容量研究，或用户授权调整题量/范围；未执行任何调整"
+}

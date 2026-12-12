@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "C/C++/Rust 极限性能优化",
+    "stack": "C++17 CPU double; Autograd1.8/NumPy2 independent oracle",
+    "snapshotSha256": "d7c9abad7b11fcb032565bbfc4609eaccdeee43430c92b27d96d45ee25c2bd55",
+    "baselineRevision": "v1 frozen after LeafGradients state boundary",
+    "capacityLog": "capacity.md"
+  },
+  "architecture": [
+    {
+      "module": "storage",
+      "responsibility": "Storage owns data/version/RAII payload count",
+      "evidence": "architecture.md; logs/final-check-bench.log; logs/linux-baseline.log; logs/sanitize.log"
+    },
+    {
+      "module": "view",
+      "responsibility": "Tensor owns owner-range/stride alias addressing and writes",
+      "evidence": "architecture.md; logs/final-check-bench.log; logs/linux-baseline.log; logs/sanitize.log"
+    },
+    {
+      "module": "kernels",
+      "responsibility": "forward CPU double add/mul/tanh/sum",
+      "evidence": "architecture.md; logs/final-check-bench.log; logs/linux-baseline.log; logs/sanitize.log"
+    },
+    {
+      "module": "tape",
+      "responsibility": "Graph records IDs/parents/logical values",
+      "evidence": "architecture.md; logs/final-check-bench.log; logs/linux-baseline.log; logs/sanitize.log"
+    },
+    {
+      "module": "src/backward.cpp",
+      "responsibility": "ancestor scheduling/local VJP and request transaction",
+      "evidence": "architecture.md; logs/final-check-bench.log; logs/linux-baseline.log; logs/sanitize.log"
+    },
+    {
+      "module": "accumulate",
+      "responsibility": "LeafGradients owns public state and atomic candidate-swap commit",
+      "evidence": "architecture.md; logs/final-check-bench.log; logs/linux-baseline.log; logs/sanitize.log"
+    },
+    {
+      "module": "saved",
+      "responsibility": "Stamp version identity and get/drop reconstruction contract",
+      "evidence": "architecture.md; logs/final-check-bench.log; logs/linux-baseline.log; logs/sanitize.log"
+    }
+  ],
+  "requestedCounts": {
+    "Feature迭代": 6,
+    "功能优化": 4,
+    "Bug修复": 2
+  },
+  "qualifiedCounts": {
+    "Feature迭代": 0,
+    "功能优化": 0,
+    "Bug修复": 0
+  },
+  "researchGoals": [
+    {
+      "id": "feature-01",
+      "category": "Feature迭代",
+      "body": "当前激活只有手动丢弃入口，调用者必须知道具体节点；在前向结束才丢弃虽然能触发重计算，却没有降低完整运行的存储峰值。请提供在线激活预算下的训练，图按实际算子执行顺序建立，不要求预先知道整个图；已有add、mul、tanh、sum和一维共享视图保持语义。预算限制引擎持有的非叶子double底层存储，同一owner只计一次；输入叶子、消费者显式持有的Tensor、梯度及图元数据分别报告，不得用排除项暗存被丢弃激活。外部仍持有的值不能被覆盖，释放后剩余预算应可复用。无法在预算内完成当前前向算子时应原子拒绝，不发布半个节点，之前的图仍可用；保存值发生外部修改后，相关反向必须在改变公开叶子梯度前拒绝。固定65536元素、32层tanh链及含add/mul共享分支，预算取同图直接全重算参照的实测最高在途非叶子存储和全保存参照峰值两档，实际峰值不得越界，首次和保留图重复反向与全保存梯度的最大绝对差不超过1e-10。完整建图、前反向及清理的五轮中位耗时不得高于每次所需值均从叶子重建的同语义直接参照；梯度、元数据和RSS分列。消费者持有计划、重计算计量及输入均须与参照一致，不能只量反向开始之后，也不能通过改变算子执行顺序或丢失共享分支来满足预算。参照前向按节点创建序，反向按该图逆拓扑，单节点输入按记录次序从左向右求值；输入与输出同时在途的存储都计入峰值。外部持有仅指调用方显式保留的Tensor，不能把引擎缓存归为外部；持有计划是两边相同的测试输入。",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "bbd5bcfe3cee987557cd69224b78b383ff1eaef77d1d5c1c52a8ac0e104a9583",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "final-check-bench.log: drop at end same17301512B peak; probes/README",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "两个现成端点没有迫使困难调度",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "owner共享、节点原子发布、保存版本和重建之间存在真实正确性交接",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "全保存/全重算/缓存主要是速度内存差",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "original pilot subset measured"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "original pilot returned; final revised text not fully rerun",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "手动丢弃太晚，完整峰值仍高；输入是65536元素32层链与共享分支、两档实测预算及一致的外持计划；输出预算内前向、重复反向和计量。预算不足原子拒绝，版本失败不发布grad；误差1e-10、五轮不慢于直接全重算。必要歧义：直接参照的求值顺序、当前算子输入输出在途存储及外持归属未固定。无显式算法泄露，但低档采用全重算参照自身、高档全保存已是最简单候选。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "incomplete_qualification",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": 18,
+        "reportedEffectiveReturns": 17,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": "pilot1-result/trace.md",
+        "note": "below50 reported calls, no artificial split; final revised prompt not rerun"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature迭代",
+      "body": "当前反向会累积公开叶子梯度，非保留反向又使整个Graph失效，调用者不能对同一共享视图图提出相互独立、无副作用的求导查询。请支持一次请求指定多个标量根及其种子和需要返回导数的叶子，返回这些根加权总和的梯度，不修改公开grad，也不消费其他请求仍可使用的图。重复根的种子按相同逻辑输出相加，共享祖先及零步长视图的重复贡献不能丢失，不连通指定叶子返回形状相符的零。相关保存值修改后查询明确失败，不依赖该值的查询仍可成功；失败不得返回一部分成功梯度。请求按顺序执行，不要求并发。根与种子数量不匹配、非法身份或把非叶子作为查询对象都应明确拒绝，空根集合返回全零，错误前后的公开梯度及图可用性保持原样。固定65536元素、32层含tanh/add/mul的共享分支、16个标量根和8个叶子，包含重叠及零步长视图，对照为每个根独立建立等价图、求导后按种子求和的直接参照，最大绝对误差1e-9。首次、重复和错误后正常请求分别验收；完整五轮中位耗时及实际double存储峰值不得高于独立图参照，梯度、临时汇合状态与图元数据也需计量，不能以修改公开grad再清零冒充无副作用。身份沿基线同Graph整数ID语义，本题非法ID指越界，不额外要求跨Graph句柄识别。第i个根从第i模8及第(i+1)模8叶子开始，32层依次循环add、mul、tanh后sum，视图计划作为两边相同的公开输入；不通过改变共享拓扑比较。",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "d9d3188931d4c33e12e55e67e5bce9733ed4990dd74bb3f184b8e736cdc1d2e1",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "public accumulation and global consume as actual probes; pilot2 baseline trace",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "常规多源反向即可",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "相关子图预检、视图散加基线已有，新增主要是移除副作用",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "逐根与并集差异主要为时间内存",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "original pilot subset measured"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "original pilot returned; final revised text not fully rerun",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "公开累积和全图消费妨碍独立查询；输入是多个标量根、种子、叶选择及16根8叶共享图；输出加权VJP和无关叶零。非法ID/数量/非叶及相关历史修改整体拒绝，空根全零；误差1e-9、五轮时间峰值不高于独立图参照。必要歧义：基线Id只是size_t，非法身份是否要求跨Graph句柄检测；具体共享拓扑未给定。未泄露代码，最简单完整解是祖先并集、合并种子、原反向局部数组、不commit、不consume。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "incomplete_qualification",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": 11,
+        "reportedEffectiveReturns": 11,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": "pilot2-result/trace.md",
+        "note": "below50 reported calls, no artificial split; final revised prompt not rerun"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature迭代",
+      "body": "基线的外部写不记录导数，向共享视图写入后旧图可能因版本变化拒绝反向，无法表达把一个中间结果写回非叶子工作张量再继续计算的合法程序。请支持可微的原地赋值语义：写入对象只能是非叶子张量的非重叠视图，右侧由同图算子产生，写入前后其他别名仍共享同一数据存储；叶子或重叠零步长写明确拒绝。结果既要反映后续读取看到新值，也要在反向中保留写入前已经使用旧值的路径，不能用最终存储替代旧前向。对被覆盖位置和未覆盖位置的梯度必须分别符合等价纯非原地程序；同一存储有多条别名链、右侧读取目标的部分区域及连续两次不相交覆盖都要有确定结果。首次与保留图重复反向相同，非法写不能留下部分数据、图节点或梯度变化。固定65536元素、16次视图覆盖和32层有限算子，与完整保存每次写入前后值的纯非原地参照核对，前向及梯度最大绝对误差1e-9。完整计算五轮中位耗时、实际存储峰值均不得高于该参照，旧值保存、写入暂存和反向中间量全部计入；不能把每次写入退化为让所有别名改指向一个新对象，也不能通过拒绝题面允许的合法写入获得正确性。右值按整次写入开始之前的当前状态求值。写入成功后，既有别名作为后续算子输入时都读取新状态；已经记录的消费者仍指向其原先逻辑值，不因同一个整数ID被再次使用而改写历史。",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "4e5d85cbdb0f6ba49796b66b20f441b835f112de88eeaa251122810e3b6ec7e8",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending task-specific full load: README/source limitations are not qualification proof",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "物理别名、旧逻辑值和写后读取必须同时正确",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "物理写、图身份、历史保存和反向覆盖规则相互制约",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "逻辑epoch加别名读取重绑定，或可逆写事件加反向历史回放，两路线分别需解决全别名身份更新与重复反向/外持当前值恢复，困难并非只有性能差",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "pending implementation evidence",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "外部写无法表达可微工作张量更新；输入是同图右值、非叶非重叠目标、多别名链、右值自读及两次不相交覆盖；输出共享物理存储的新值与保留旧消费者语义的梯度。叶/重叠写原子拒绝；16次覆盖32层，误差1e-9，五轮时间峰值不高于纯函数参照。必要歧义：既有Id写后作为新输入时怎样选择逻辑epoch、右值求值时点；禁止别名全改指针是语义要求，未直接给解法。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature迭代",
+      "body": "已有重计算只允许单个tanh节点丢弃，包含逐元素乘法、多个视图入口和多个输出的计算区域仍须保留内部激活；逐个调用现有入口不能表达区域边界上的别名关系。请允许调用者在前向实际执行中指定一个有限算子区域，区域内add/mul/tanh及视图可共享输入并产生多个输出，区域结束后只保留正确重建所需状态，后续反向按原来的程序语义恢复内部值。外部可继续读取区域输出，区域内视图与输入共享的存储不能因重建而指向另一逻辑输入；来自区域外的梯度须对所有出口正确汇合，区域内部同一叶子被多次使用仍只按真实边累计。重计算不能向原图追加第二套节点，首次与保留图重复反向的节点数及梯度应稳定；边界输入被外部修改时拒绝相关反向，不得重建成修改后程序的导数。固定65536元素、8个区域、每区8个算子及2个出口，前向和梯度与全保存同图最大绝对差不超过1e-9。存储峰值须低于全保存参照，五轮完整前反向中位时间不得高于每个出口单独从区域入口完整重建的直接参照；共享边界、输出持有、重建临时值和元数据均按生命周期计量。未完成区域或构建失败不能发布可反向的伪出口。外部保留区域内部值时按实际owner计入存储，不得强行释放；出口是入口视图时仍保留该入口owner。区域构建失败不能出现新的可反向出口，但先前已交付且被外部持有的Tensor不失效。",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "e3a48c0a1b815ef006f75b31ba2f7fa022b89a0d6cd8a08c39f6f7c424863f56",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending task-specific full load: README/source limitations are not qualification proof",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "多出口汇合与别名入口映射需要统一重放语义",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "边界记录、owner、保存版本和反向恢复存在真实交接",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "重放解释器/闭包/缓存仍是常规区域重算，第二条困难路线未证明",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "单tanh丢弃不能表达别名区域边界；输入是在线8区域、各8算子2出口和共享入口；输出正确出口、重建及稳定节点数/重复梯度。未闭合区域不发布伪出口，边界写拒绝；误差1e-9、峰值低于全保存、时间不高于逐出口完整重建。必要歧义：内部值被外持、出口视图引用入口时保留规则及失败后的可读性；区域边界不是算法泄露。最简单解为独立区域执行记录加请求内联合重放，禁止向原图录第二套节点。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature迭代",
+      "body": "共享分支图目前只在一个线程中逆序反向，多个独立分支即使没有数据依赖也不能并行处理。请提供有限算子反向的多线程执行，支持1、2、4个工作线程，依赖未满足的节点不能提前执行，同一节点的多条入边全部汇合后才能向其父节点传播。共享叶子、重复输入及重叠读视图的梯度与串行参照相符，不能把每个线程的部分梯度独立发布成多次更新；任何工作线程遇到版本错误或分配失败，本次公开叶子梯度保持调用前状态，后续合法请求仍可执行。图只读、外部不在反向期间写入，不要求支持竞争写；线程退出与任务失败不能造成等待永不结束。固定8个叶子、64个宽分支、每分支16层、每向量65536元素，和同样图的串行原生反向核对，梯度绝对误差1e-8，重复运行不丢贡献且资源最终回到初始基线。五轮完整反向中位耗时不得高于把每个分支独立复制后由线程各自完整执行再汇合的直接并行参照，峰值存储与梯度暂存不得高于该参照；报告实际线程数、CPU时间和墙钟，不能将线程启动或汇合移出计时，也不能借减少分支工作量或关闭版本校验获得加速。每档线程数与同线程数参照比较；分支i由叶i模8和(i+1)模8出发，每层tanh后与另一路逐元素组合，固定同一构图输入。失败注入在任一任务开始或提交其父贡献前，调度必须收束；外部修改仅发生在反向开始前。",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "d4b595c161d338668902087d8b602814db8f4e3f928253fa235ef05a6b1d9fe4",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending task-specific full load: README/source limitations are not qualification proof",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "失败取消、贡献完成和线程退出有真实并发推理",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "调度、汇合、异常、公开梯度事务与资源回收共同约束",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "常规队列/线程局部累加/串行归并不能作为困难H3补偿",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "串行不能处理并行分支；输入1/2/4线程、8叶64分支各16层65536元素；输出收齐入边后的梯度与线程/CPU/墙钟。工作线程版本或分配失败不发布grad、不死锁，误差1e-8、五轮时间与峰值不高于复制分支并行参照。必要歧义：1线程是否同线程数参照、具体共享拓扑及失败注入点；依赖收齐是语义要求，未给同步算法。最简单候选是依赖计数任务队列、私有贡献缓冲和统一事务提交。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "feature-06",
+      "category": "Feature迭代",
+      "body": "当前张量只有一维逻辑长度，二维转置必须先复制成独立向量，转置两侧共享工作存储时就失去别名关系。请在既有有限算子范围内支持二维张量及转置、按行列正步长取子视图，保持共享存储，逐元素add/mul/tanh要求相同逻辑形状，sum仍归约全部元素；本题不要求矩阵乘或广播。不同布局表示同一逻辑数据时前向结果和对原始叶子的梯度应与独立复制布局参照一致，转置后的梯度应回到对应原始位置，而不是按物理连续顺序写入。视图链可多次转置或取子区域，允许空行列；越界形状和重叠写必须在改变图或存储前拒绝。外部写任一别名后，相关保存值遵循既有版本失败契约，不得让转置包装拥有独立而失效的版本。固定256×256和257×129的double张量、16条交错视图链和32层有限算子，用独立框架及平滑点有限差分核对，梯度误差不超过1e-8。完整建图、前反向、输出逻辑值读取的五轮中位时间和峰值存储不得高于每个转置及切片都复制成连续数组的直接参照；元数据和反向散射暂存分列，不能通过更换输入布局掩盖原始非连续访问成本。二维算子不混用一维形状，不隐式展平或广播；空维的任意另一维仍保留其声明形状，元素数为零。二维只要求正步长取片，既有一维零步长读保持原功能，不新增二维零步长接口。",
+      "platformTaskType": "功能开发",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "9d4b0b1db3b9f6285f274966f5a6b5f513be553513874ab979c617a6cd57e4b1",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending task-specific full load: README/source limitations are not qualification proof",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "常规二维stride寻址与逆散射",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "owner与版本直接复用，改动广度不是困难交接",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "通用stride与连续专用路径主要是性能差",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "复制转置丢失别名；输入两种二维shape、16条转置/正步长链和32层算子；输出逻辑值及原叶梯度，允许空维。越界/重叠写原子拒绝、别名共享版本；误差1e-8、五轮时间峰值不高于复制布局。必要歧义：一维二维混用、空维边界、既有零步长读是否也适用二维；未给实现，但标准shape/stride与视图逆映射足以完成。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "opt-01",
+      "category": "功能优化",
+      "body": "同一段tanh链在丢弃激活后反向，每层都可能重新读取并重建相同前缀，当前基准中梯度checksum相同，但重计算耗时远高于全保存。请减少同一反向请求内的重复重建，在维持既有手动drop入口及保存版本契约的同时控制临时激活存活。不能恢复成永久全保存，不能跨外部写继续使用旧缓存；首次及保留图第二次反向分别从相应请求的有效状态开始，已消费图依然明确拒绝。固定65536元素、32层和64层tanh及sum，按相同drop位置，与冻结基线逐值核对前向及叶子梯度，最大绝对差1e-10。预热1轮后五轮完整建图、drop、反向及释放中位耗时须严格低于同负载冻结参照，double存储峰值不高于该参照，实际重建算子次数应可核查；梯度及缓存元数据不能从总峰值报告中漏掉。交错插入共享视图、重复根请求、外部持有中间Tensor和无关分支，不能因缓存改变别名、节点数量或错误发生前的公开grad。计时范围必须包含缓存准备、清理和图销毁，不得把前缀预计算移到计时之外。测量主链中全部tanh节点均被drop，两次反向都retain；缓存只能在当前请求有效，不能作为跨请求永久激活。含共享视图及外持的额外用例须由同一公开调用计划生成，缓存payload算在峰值内。",
+      "platformTaskType": "功能优化",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "fd671e0369f70ab697333654c6957f7be734a4cf05b26e126296f1bdd686750e",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "final-check-bench.log: 8.765083ms saved vs83.380958ms dropped",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "常规缓存生命周期",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "请求缓存不跨写即可沿用已有预检",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "缓存粒度与检查点主要是时间内存权衡",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "丢弃后每层重复重建前缀；输入32/64层65536元素、相同drop计划及外持/共享视图/重复请求；输出误差1e-10的值梯度和重建次数。不能永久全保存或跨写用缓存，消费图拒绝；预热后五轮严格更快、double峰值不增，含缓存准备销毁。必要歧义：请求内允许缓存多少、具体drop位置和第二请求状态；题面已指出请求内复用方向，最简单解是作用域缓存加用后释放。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "opt-02",
+      "category": "功能优化",
+      "body": "基线逐元素核对每个元素重复做索引和范围访问，连续张量与步长视图都走同一标量路径，较大向量的前反向吞吐无法发挥原生CPU能力。请优化add/mul/tanh和相应反向的实际热点，在不改变double语义、输入布局及共享视图梯度归属的前提下提高吞吐。连续、步长2、步长7和零步长读视图都需正确，不允许把非连续输入静默当成连续，也不能通过启用破坏契约的浮点近似来改变tanh梯度。固定向量长度1、257、65536及1048576，输入为正常资料中的确定序列，覆盖重复乘法输入、空向量和共享叶子分支，与冻结标量实现逐项比较，前向及梯度绝对误差1e-10，有限差分检查只用于平滑有效点。五轮完整算子前反向中位耗时在每种布局下不得高于同机同编译器冻结参照，最大连续负载须严格降低；double存储和临时工作区峰值不得增加。需用真实编译优化报告或采样证据解释热点变化，不能只展示理论SIMD宽度或挑选最快一次；输入创建、公共编译参数与计量范围两边一致，保留所有原始样本。确定输入为sin(i*0.1)*0.2，每个长度与每种布局分别比较同一负载，不用跨长度平均值替代；编译器版本、优化开关及线程数两边相同，禁fast-math。",
+      "platformTaskType": "功能优化",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "fa2a8eef61630ee44d760c0f71f003654c588032bdac538d108c6f0ef335d0b6",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending task-specific full load: README/source limitations are not qualification proof",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "常规kernel优化",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "局部访问优化即可保留现有梯度散射",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "SIMD/展开/消除检查只构成速度差",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "索引/范围访问限制吞吐；输入四种长度、连续/步长2/7/0及重复输入、空和共享分支；输出逐项值梯度、优化报告或采样和原样本。误差1e-10，不改变布局/浮点契约；各布局五轮不慢、最大连续严格快、工作区峰值不增。必要歧义：“正常资料”的确定序列指哪里、每布局是否约束每长度及CPU环境；题面已指索引热点，最简单解是连续指针路径与保留步长路径。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "opt-03",
+      "category": "功能优化",
+      "body": "当前反向为图中每个节点准备局部梯度向量，某些贡献传播完后仍占着内存直到整次调用结束，宽分支图的反向峰值明显高于正在等待的有效依赖量。请降低局部梯度工作区的峰值，同时保持共享子图只有在贡献收齐后才传播、重复输入贡献不会因回收而丢失。公开叶子梯度仍在整次反向成功后一次提交，失败前不能暴露已经释放工作区中的部分结果；保留图再反向须与首次同样正确，复用空间不得残留上次的种子或梯度。固定64个分支、每分支16层、65536元素，包含交错共享节点和步长视图，使用相同执行图及请求顺序，对照冻结实现，全部叶子梯度误差不超过1e-9。五轮完整反向中位耗时不得高于冻结参照，梯度payload峰值须严格降低，激活及图元数据峰值不得增加；实际梯度空间单独计量，不能只报告Storage计数器。依次执行不同种子、zero_grad和失败版本请求，检查错误隔离与最终资源回收；不能通过逐叶子重新执行完整图或把临时梯度藏进未计费容器制造峰值改善。梯度内存按向量实际capacity乘double大小计量，包含候选提交副本、返回梯度及复用池保留区；主负载前32个分支共享每4层的祖先节点，后32个分支仅共享叶子，同一构图用于两边。",
+      "platformTaskType": "功能优化",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "8177fabeb25184d35f982c159e3eca4a76c8c9cf0e7f4ccafc58f4692f56caa8",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending task-specific full load: README/source limitations are not qualification proof",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "用后释放是简单完整方向",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "保留叶梯度至原commit即可，局部回收未新增困难协议",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "池化/即时释放/生命周期分配是常规内存路线",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "传播后的局部向量存到调用结束；输入64支16层65536元素的共享步长图及种子/zero_grad/失败序列；输出误差1e-9梯度及独立payload计量。成功一次commit、失败隔离、复用无残留；五轮不慢、梯度峰值严格下降、激活元数据不增。必要歧义：具体交错结构、计量vector容量还是size及commit副本；题面几乎指出最短解：现有逆拓扑保证收齐后，节点传播完即释放其局部向量。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "opt-04",
+      "category": "功能优化",
+      "body": "共享视图较多时，当前每条视图反向都创建与父逻辑长度相同的零梯度向量，再将少量有效位置写回；只涉及父张量少数位置的图仍产生大量清零和分配。请优化稀疏位置视图的反向贡献处理，保持重叠位置按真实使用次数相加、零步长重复值不丢失，不能把共享同一存储的不同逻辑节点误合并。固定一个1048576元素叶子、128个长度16至256的步长视图，包含互不相交、部分重叠及零步长，后接既有mul/tanh/sum，结果与冻结密集梯度参照相同，最大绝对误差1e-9，未被访问位置的梯度为零。五轮完整建图及反向中位耗时须低于冻结参照，梯度暂存峰值也须严格降低，公开叶子完整梯度输出仍按原形状返回并计入资源；不能用省略最终零位置改变输出契约。共享分支和保留图重复反向应保持稳定，失败版本请求不能改变旧公开梯度。统计包含稀疏贡献组织、最终汇合和清理开销，按相同CPU、编译器、布局及种子测量，不将线程并行或输入变换当作本题加速来源。本题性能负载的视图父节点均为输入叶子；计算按逻辑节点身份汇合，不能因多个节点共享owner而误合并。最终完整梯度及其所有返回副本计入峰值，其他中间节点视图仅需保持原有正确性。",
+      "platformTaskType": "功能优化",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "27104c35069679f42915a8517de35324d76f2f76eb638a6b583d48d3f92e71f4",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "pending task-specific full load: README/source limitations are not qualification proof",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "普通稀疏散加/归并",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "按逻辑Id而非owner汇合即可，困难不足",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "列表/映射/密集缓冲选择只属通常时间内存权衡",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "短视图反向反复为整父向量清零；输入1048576元素叶、128个短步长/交叠/零步长视图及mul/tanh/sum；输出完整梯度、未访位置零。误差1e-9、五轮时间暂存严格下降，含最终密集输出和清理；重复稳定，失败不改旧grad。必要歧义：父是否仅叶还是可为中间节点、逻辑叶共享构造及输出复制计量；稀疏贡献方向已提示。最简单候选按逻辑Id组织稀疏索引贡献，最终散加到完整叶buffer。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "bug-01",
+      "category": "Bug修复",
+      "body": "对叶子或其别名做不记录梯度的外部写之后，当前连读取叶子的新值、用它建立一条全新分支也会报保存值修改，调用者无法在保留旧图供错误检测的同时开始合法的新前向。请恢复当前值读取与历史保存值的独立语义：外部写后直接读取和新建分支使用新值，旧分支若反向确实需要已经改变的保存内容则明确拒绝，新分支的梯度应与用修改后数据重新建图的参照一致。同一存储的步长视图共享写入版本，不能通过复制一份视图版本绕过旧图检查；不需要旧数值的纯加法或sum路径应按其真实导数需求判断，不能一概因输入变化而拒绝。失败请求前公开叶子梯度保持原样，随后合法新分支仍能完成，保留图重复反向和zero_grad不应把新旧历史混在一起。固定65536元素、16条共享视图链和交替写入/前向/反向计划，与独立框架和适用平滑输入下的有限差分核对，成功梯度误差不超过1e-9，错误路径不得发布部分结果。五轮完整工作流中位时间及存储峰值不得高于每次写后复制全部当前值、分别保留新旧图的直接参照；新旧值暂存与版本元数据均计量，不能以丢弃所有旧图或禁止合法读取修复症状。旧tanh输出未改变且仍被保存时，其反向可用该次前向输出，不因不再需要的输入被修改而失败；若输出已drop且重建依赖的旧输入已改变，则应拒绝，不能借新输入重建旧输出。",
+      "platformTaskType": "Bugfix",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "2c185b13e582687fe198762ae7201b063c04c1894857cc7e0af8ca9659d84d4f",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "logs/probes.log new_read_rejected after assign",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "必须区分真实所需历史与当前读取，不能只取消所有校验",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "get/record当前值、共享版本、保存需求和backward预检需一致调整",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "按算子保存需求及版本规则是常规路线，没有第二种困难补偿",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "外部写后get连合法新前向也拒绝；输入65536元素16视图链的写/前向/反向计划；输出当前新值、新图梯度，旧图按真实导数历史需求成功或拒绝，纯add/sum不因无用旧值变化失败。失败不改grad，误差1e-9、五轮不慢且峰值不高于每写复制全部当前值的独立图参照。必要歧义：旧tanh输出未变但输入改了能否成功、历史需求表和计划未固定；缺陷定位已明显，最简单解分离当前读取并按局部导数保存需求预检。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    },
+    {
+      "id": "bug-02",
+      "category": "Bug修复",
+      "body": "一个标量根以非保留模式完成反向后，当前整个Graph被标记为已消费；即使另一标量根完全不依赖前一个分支，也不能再求梯度。请将资源释放限制到本次成功反向实际消费的依赖范围，独立分支继续可用，共享分支则依据仍可满足的保存值与明确保留语义决定是否可以再次反向，不能在缺少必要激活时悄悄重算另一条语义。对于共享祖先，第一次请求若未要求保留其所需状态，后续依赖已释放保存值的请求应确定拒绝；不需要保存数值即可计算的路径不应因同Graph其他根被消费而失效。释放过程中外部持有的Tensor继续可读，不能让存储重用污染独立根。固定8个叶子、16个根、共享和不共享分支混合，按预先给定请求与retain计划，对照每根使用独立等价图的参照核对所有应成功梯度，最大绝对差1e-9；应拒绝的请求在公开grad变化前失败，错误后独立根仍可成功。五轮完整请求序列中位时间和实际double存储峰值不得高于全部独立图同时保留的直接参照，图和梯度元数据也需报告；不能通过永远retain所有分支获得可用性，也不能把第一次非保留请求改成无条件全图销毁。手动drop表示仍允许按原语义重建，非保留消费表示相关保存值的使用资格结束，两者须可区分。节点若从未需要数值保存，其导数仍可继续计算；需要被消费历史的路径即使外部仍持有某个Tensor，也不自动恢复图内保存资格。",
+      "platformTaskType": "Bugfix",
+      "subdirection": "C/C++/Rust 极限性能优化",
+      "promptSha256": "af8512149f3875515b3c6d9bdb40aee68cd28cc39becbc253c963b9b10f44574",
+      "status": "formatted_pending_qualification",
+      "baselineEvidence": "logs/probes.log independent_root_rejected",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "可再次反向依赖真实保存需求，手动drop与消费要区分",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "reason": "可达范围、保存生命周期、外持owner与局部导数共同决定根可用性",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "reason": "逐节点状态、引用计数与可达释放是常规方案，不足H3",
+          "evidence": "readback.md / readback-final.md",
+          "scope": "static independent difficulty judgement, not implemented final task acceptance"
+        }
+      },
+      "p5FinalStatus": "fail static challenge",
+      "objectives": {
+        "functional": "pending final prompt full acceptance",
+        "resourcePerformance": "pending complete same-semantics budget and all requested memory scopes",
+        "numericalReliability": "pending"
+      },
+      "independentOutcomes": {
+        "status": "pending final all-target verification",
+        "output": "correct primal and independent leaf gradients",
+        "quality": "separate budget/time and failed-request state checks, not merely same-output fields"
+      },
+      "terminalProbes": {
+        "status": "not_executed",
+        "logs": [
+          "logs/probes.log",
+          "logs/final-check-bench.log"
+        ]
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc027_blind",
+        "text": "一个根非保留反向使独立根也失效；输入8叶16根混合共享图及retain计划；输出应成功梯度、确定拒绝和可读外持Tensor。无值需求路径可继续，需要已释放历史则拒绝且不偷偷重算；误差1e-9、五轮时间峰值不高于同时保留独立图，不能永久retain。必要歧义：逐节点保留定义、手动drop可重算与消费不可重算状态区别、具体请求计划；最简单候选按局部导数保存需求标记释放状态，仅消费祖先实际保存。",
+        "report": "readback.md; readback-final.md"
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffectiveReturns": null,
+        "rawIds": "some chunk IDs only, not complete audited raw call IDs",
+        "trace": null,
+        "note": "creation/review calls excluded"
+      },
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final isolated full-target solve for all12; original pilots cannot qualify amended text; P6/semantic dedup incomplete"
+      }
+    }
+  ],
+  "tasks": [],
+  "historicalTasks": [],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-027/adc-027_提示词_1212.md",
+    "sha256": "3bce8f622af8b70e00ac6111581bd62a7205e2a763ccf7ae49cd935efe272b06",
+    "bytes": 18517,
+    "counts": {
+      "Feature迭代": 6,
+      "功能优化": 4,
+      "Bug修复": 2
+    },
+    "status": "formatted_pending_qualification",
+    "unmet": [
+      "11 static difficulty fails; F3 static pass not implemented",
+      "no audited P6>=50",
+      "all same semantic budget evidence incomplete",
+      "final whole-target runs incomplete",
+      "exhaustive model semantic dedup incomplete"
+    ]
+  },
+  "checks": [
+    {
+      "name": "native6 scenarios macOS",
+      "status": "pass",
+      "log": "logs/final-check-bench.log"
+    },
+    {
+      "name": "native6 scenarios Linux",
+      "status": "pass",
+      "log": "logs/linux-baseline.log"
+    },
+    {
+      "name": "ASan+UBSan6 scenarios",
+      "status": "pass",
+      "log": "logs/sanitize.log"
+    },
+    {
+      "name": "Autograd and finite difference",
+      "status": "pass",
+      "log": "logs/reference.log"
+    },
+    {
+      "name": "large-chain independent checksum",
+      "status": "pass",
+      "log": "logs/framework-chain.log"
+    },
+    {
+      "name": "five-round benchmark run",
+      "status": "pass",
+      "log": "logs/final-check-bench.log"
+    }
+  ],
+  "isolation": {
+    "evidence": "logs/isolation.log",
+    "initialSnapshot": "baseline.tar",
+    "mounts": [],
+    "network": "none",
+    "containers": [
+      "adc027-pilot1",
+      "adc027-pilot2",
+      "adc027-review"
+    ],
+    "limitation": "container code processes not host-mounted; agent harness access restricted by instruction, not OS-wide host denial"
+  },
+  "projectTopicBank": {
+    "event": {
+      "seq": 54,
+      "topicId": "adc-027-native-view-autograd",
+      "revision": 3,
+      "projectId": "adc-027",
+      "name": "支持张量视图与重计算的原生自动微分引擎",
+      "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-027/../adc-027",
+      "domain": "AI Infra 与底层算法",
+      "subdirections": [
+        "C/C++/Rust 极限性能优化"
+      ],
+      "stack": "C++17 CPU double，Autograd1.8独立参照",
+      "purpose": "执行有限向量算子并记录动态反向图，为共享存储视图和重复反向提供梯度及激活重计算",
+      "inputs": [
+        "浮点叶子与共享存储视图",
+        "add/mul/tanh/sum动态图",
+        "反向种子、保留图及丢弃激活请求"
+      ],
+      "outputs": [
+        "前向向量/标量",
+        "共享叶子累积梯度",
+        "激活存储峰值与版本错误"
+      ],
+      "workflow": [
+        "存储与视图",
+        "原生前向",
+        "图记录",
+        "保存版本",
+        "反向调度",
+        "叶子汇合",
+        "重计算与释放"
+      ],
+      "capabilities": [
+        "shared_ptr存储所有权",
+        "步长视图",
+        "有限算子核",
+        "拓扑记录与版本前置检查",
+        "逆拓扑反向",
+        "叶子累积",
+        "可丢弃tanh激活重建"
+      ],
+      "contracts": [
+        "视图别名写入共享版本",
+        "保存值修改后反向拒绝",
+        "重复保留反向累积叶子梯度",
+        "已消费图拒绝再次反向",
+        "存储释放按实际共享所有权"
+      ],
+      "status": "baseline_ready",
+      "reason": "macOS/Linux原生6场景通过，ASan/UBSan及Autograd差分通过；12题文档，代表题隔离试跑与盲审未完成全部资格，候选/合格均0，未提交",
+      "updatedAt": "2026-12-12T21:49:23.170847+08:00",
+      "sources": [
+        "https://docs.pytorch.org/docs/2.15/notes/autograd.html"
+      ],
+      "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-027/../.pinru-audits/adc-027",
+      "relatedTopicIds": [],
+      "dedup": {
+        "sha256": "a17803f694135aba45001ecbc27489d4b157933f4c912ce697a7648f11fa301e",
+        "coveredThrough": 53,
+        "closest": [
+          "adc-011-historical",
+          "adc-013-historical",
+          "adc-023-asynchronous-recurrent-trajectory-training"
+        ],
+        "conclusion": "旧项目为固定训练或权重内核；本项目为运行期动态求导图、共享存储版本及激活重建，核心输入输出不同。完整题目语义复核限制另记。"
+      }
+    },
+    "beforeSha256": "a17803f694135aba45001ecbc27489d4b157933f4c912ce697a7648f11fa301e",
+    "afterSha256": "ff95b6a7f22dd433cfdd00f2b5667a1d54d9f9cdf7fffb0323de94414cb28f68",
+    "events": 54,
+    "projects": 23
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "count": 1202,
+    "sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "parse": "all entries continuous/all statuses",
+    "semanticReview": "related projects and representative targets inspected; exhaustive model all-text review incomplete; no candidate archive",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "added": 0,
+    "reason": "formatted only; not a candidate set"
+  },
+  "review": {
+    "author": "root",
+    "reviewer": "/root/adc027_blind",
+    "independent": true,
+    "reports": [
+      "pilots-blind.md",
+      "readback.md",
+      "readback-final.md"
+    ],
+    "verdict": "11 static difficulty fail; F3 three dimensions static pass but unimplemented/quality pending"
+  },
+  "batch": {
+    "research": 12,
+    "formatted": 12,
+    "candidates": 0,
+    "qualified": 0,
+    "staticDifficultyFail": 11,
+    "staticDifficultyPassNotQualified": 1,
+    "platformSubmitted": 0
+  },
+  "measurementProtocol": "README and measurement.md",
+  "decision": "No locked conditions changed; representatives do not establish12 qualified capacity. User explicitly requests12 documents regardless; retain formatted-only state."
+}

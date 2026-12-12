@@ -1,0 +1,3 @@
+macOS Darwin25.5 ARM64; Apple clang21.0.0; C++20; -O3 -ffp-contract=off -pthread
+Linux aarch64 OrbStack; Debian GCC12.2.0; same language/optimization contract
+Container adc028-pilot-base no mounts ([]); only frozen.tar copied into /work for project-level portability tests; stopped after run. Pilot solving uses host isolated copies, not strict sandbox.

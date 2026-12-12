@@ -1,0 +1,64 @@
+[
+  {
+    "label": "R01-tests",
+    "command": [
+      "make",
+      "-B",
+      "check"
+    ],
+    "cwd": "/work/submitted-R01",
+    "exit_code": 0,
+    "seconds": 12.340571880340576
+  },
+  {
+    "label": "R01-benchmark",
+    "command": [
+      "make",
+      "incremental-bench"
+    ],
+    "cwd": "/work/submitted-R01",
+    "exit_code": 0,
+    "seconds": 12.773781538009644
+  },
+  {
+    "label": "R02-build-tests",
+    "command": [
+      "make",
+      "-B",
+      "build/tests",
+      "build/coordination-tests",
+      "build/coordination"
+    ],
+    "cwd": "/work/submitted-R02",
+    "exit_code": 0,
+    "seconds": 6.908257722854614
+  },
+  {
+    "label": "R02-ordinary",
+    "command": [
+      "./build/tests"
+    ],
+    "cwd": "/work/submitted-R02",
+    "exit_code": 0,
+    "seconds": 0.0012729167938232422
+  },
+  {
+    "label": "R02-acceptance",
+    "command": [
+      "./build/coordination-tests",
+      "/work/final-review-logs/R02-trials.csv"
+    ],
+    "cwd": "/work/submitted-R02",
+    "exit_code": 0,
+    "seconds": 6.043353080749512
+  },
+  {
+    "label": "R02-benchmark",
+    "command": [
+      "./build/coordination"
+    ],
+    "cwd": "/work/submitted-R02",
+    "exit_code": 1,
+    "seconds": 71.89130663871765
+  }
+]

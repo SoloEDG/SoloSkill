@@ -1,0 +1,42 @@
+src/acceptance.cpp: In function ‘nnls::Report nnls::optimize(Graph&, StructureCache&, Options)’:
+src/acceptance.cpp:11:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   11 | if(r.status.empty())r.status="iteration_limit";r.pattern_builds=cache.builds;r.pattern_hits=cache.hits;return r;}
+      | ^~
+src/acceptance.cpp:11:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   11 | if(r.status.empty())r.status="iteration_limit";r.pattern_builds=cache.builds;r.pattern_hits=cache.hits;return r;}
+      |                                                ^
+src/linear.cpp: In function ‘nnls::LinearResult nnls::solve_linear(const Csr&, double, double, int)’:
+src/linear.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(out.reason.empty())out.reason="iteration_limit";return out;}
+      | ^~
+src/linear.cpp:10:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(out.reason.empty())out.reason="iteration_limit";return out;}
+      |                                                    ^~~~~~
+src/residual.cpp: In function ‘nnls::Row nnls::evaluate(const Factor&, const std::map<long unsigned int, double>&)’:
+src/residual.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      | ^~
+src/residual.cpp:10:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      |                                                                               ^~~
+src/acceptance.cpp: In function ‘nnls::Report nnls::optimize(Graph&, StructureCache&, Options)’:
+src/acceptance.cpp:11:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   11 | if(r.status.empty())r.status="iteration_limit";r.pattern_builds=cache.builds;r.pattern_hits=cache.hits;return r;}
+      | ^~
+src/acceptance.cpp:11:48: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   11 | if(r.status.empty())r.status="iteration_limit";r.pattern_builds=cache.builds;r.pattern_hits=cache.hits;return r;}
+      |                                                ^
+src/linear.cpp: In function ‘nnls::LinearResult nnls::solve_linear(const Csr&, double, double, int)’:
+src/linear.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(out.reason.empty())out.reason="iteration_limit";return out;}
+      | ^~
+src/linear.cpp:10:52: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(out.reason.empty())out.reason="iteration_limit";return out;}
+      |                                                    ^~~~~~
+src/residual.cpp: In function ‘nnls::Row nnls::evaluate(const Factor&, const std::map<long unsigned int, double>&)’:
+src/residual.cpp:10:1: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      | ^~
+src/residual.cpp:10:79: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   10 | if(!std::isfinite(row.residual))throw std::domain_error("nonfinite residual");for(auto [id,j]:row.jacobian){(void)id;if(!std::isfinite(j))throw std::domain_error("nonfinite derivative");}return row;}
+      |                                                                               ^~~

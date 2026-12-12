@@ -1,0 +1,110 @@
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:7: RuntimeWarning: divide by zero encountered in matmul
+  center=x[0];delta=x-center;d=float(w@delta)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:7: RuntimeWarning: overflow encountered in matmul
+  center=x[0];delta=x-center;d=float(w@delta)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:7: RuntimeWarning: invalid value encountered in matmul
+  center=x[0];delta=x-center;d=float(w@delta)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:9: RuntimeWarning: divide by zero encountered in matmul
+  return float(center+d),float(w@((delta-d)**2)),float(x[order[i]])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:9: RuntimeWarning: overflow encountered in matmul
+  return float(center+d),float(w@((delta-d)**2)),float(x[order[i]])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:9: RuntimeWarning: invalid value encountered in matmul
+  return float(center+d),float(w@((delta-d)**2)),float(x[order[i]])
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:18: RuntimeWarning: divide by zero encountered in matmul
+  if 1/(w@w)<.5*n:
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:18: RuntimeWarning: overflow encountered in matmul
+  if 1/(w@w)<.5*n:
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-029/benchmarks/full_path.py:18: RuntimeWarning: invalid value encountered in matmul
+  if 1/(w@w)<.5*n:
+{
+  "timing_scope": "same as benchmarks.run; full trajectory representation; includes two summaries and evidence",
+  "runs": [
+    [
+      205.19312499999998,
+      4800000,
+      -1127.6857838712428,
+      [
+        [
+          -1.8457099549859848,
+          22.921828812076022,
+          -3.5425696701570724
+        ],
+        [
+          -5.242913204990189,
+          16.41767670238726,
+          -6.6137664744317455
+        ]
+      ]
+    ],
+    [
+      200.56825,
+      4800000,
+      -1127.6857838712428,
+      [
+        [
+          -1.8457099549859848,
+          22.921828812076022,
+          -3.5425696701570724
+        ],
+        [
+          -5.242913204990189,
+          16.41767670238726,
+          -6.6137664744317455
+        ]
+      ]
+    ],
+    [
+      196.85429200000004,
+      4800000,
+      -1127.6857838712428,
+      [
+        [
+          -1.8457099549859848,
+          22.921828812076022,
+          -3.5425696701570724
+        ],
+        [
+          -5.242913204990189,
+          16.41767670238726,
+          -6.6137664744317455
+        ]
+      ]
+    ],
+    [
+      199.2810840000001,
+      4800000,
+      -1127.6857838712428,
+      [
+        [
+          -1.8457099549859848,
+          22.921828812076022,
+          -3.5425696701570724
+        ],
+        [
+          -5.242913204990189,
+          16.41767670238726,
+          -6.6137664744317455
+        ]
+      ]
+    ],
+    [
+      214.35350000000008,
+      4800000,
+      -1127.6857838712428,
+      [
+        [
+          -1.8457099549859848,
+          22.921828812076022,
+          -3.5425696701570724
+        ],
+        [
+          -5.242913204990189,
+          16.41767670238726,
+          -6.6137664744317455
+        ]
+      ]
+    ]
+  ],
+  "median_ms": 200.56825,
+  "tracemalloc_peak_bytes": 14453816
+}

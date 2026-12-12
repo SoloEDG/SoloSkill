@@ -1,0 +1,30 @@
+{
+  "coveredThrough": 56,
+  "sha256": "75556a60ea6a1e9f59e3cb63375269991415cd8b423ad4e03d01f1eb035b4714",
+  "newEventsSinceOwnLast52": [
+    {
+      "seq": 53,
+      "topicId": "adc-028-filtered-exact-vector-kernel",
+      "purpose": "持续增删向量集的属性过滤精确Top-K，统一版本可见性、并列和旧块生命周期",
+      "conclusion": "dynamic autograd/shared-storage state and filtered exact vector TopK have different inputs, outputs and complete workflows from iterative nonlinear residual graph updates"
+    },
+    {
+      "seq": 54,
+      "topicId": "adc-027-native-view-autograd",
+      "purpose": "执行有限向量算子并记录动态反向图，为共享存储视图和重复反向提供梯度及激活重计算",
+      "conclusion": "dynamic autograd/shared-storage state and filtered exact vector TopK have different inputs, outputs and complete workflows from iterative nonlinear residual graph updates"
+    },
+    {
+      "seq": 55,
+      "topicId": "adc-029-nonlinear-particle-smoothing",
+      "purpose": "从连续含缺失观测估计非线性隐状态，并用粒子权重及祖先回溯输出当前与固定滞后平滑诊断",
+      "conclusion": "Temporal hidden-state particle weighting, resampling ancestry and fixed-lag smoothing differ from deterministic residual-parameter graph linearization, sparse subproblem and trial acceptance. Nonlinear terminology does not make the workflows interchangeable."
+    },
+    {
+      "seq": 56,
+      "topicId": "adc-029-nonlinear-particle-smoothing",
+      "purpose": "从连续含缺失观测估计非线性隐状态，并用粒子权重及祖先回溯输出当前与固定滞后平滑诊断",
+      "conclusion": "Temporal hidden-state particle weighting, resampling ancestry and fixed-lag smoothing differ from deterministic residual-parameter graph linearization, sparse subproblem and trial acceptance. Nonlinear terminology does not make the workflows interchangeable."
+    }
+  ]
+}

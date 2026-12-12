@@ -1,0 +1,4 @@
+mkdir -p build
+clang++ -std=c++20 -O3 -g -Wall -Wextra -Wpedantic -ffp-contract=off -pthread -Iinclude -O1 -fsanitize=address,undefined src/blocks.cpp src/catalog.cpp src/distance.cpp src/filter.cpp src/scan.cpp src/snapshot.cpp src/topk.cpp tests/test.cpp -o build/sanitize
+./build/sanitize
+PASS ordering/filter/update/reinsert/reject/empty/merge; 6300 differential queries; paused deletion/reuse/reclamation
