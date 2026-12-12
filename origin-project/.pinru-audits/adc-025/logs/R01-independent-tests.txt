@@ -1,0 +1,30 @@
+test_ancestor_barrier_and_rejection (test_predicates.Predicates.test_ancestor_barrier_and_rejection) ... ok
+test_every_cut_and_byte_encodings (test_predicates.Predicates.test_every_cut_and_byte_encodings) ... ok
+test_failure_after_match_and_cleanup (test_predicates.Predicates.test_failure_after_match_and_cleanup) ... ok
+test_fixed_workload_oracle_and_random_cuts (test_predicates.Predicates.test_fixed_workload_oracle_and_random_cuts) ... ok
+test_invalid_input_at_every_cut (test_predicates.Predicates.test_invalid_input_at_every_cut) ... ok
+test_namespace_failures_after_match (test_predicates.Predicates.test_namespace_failures_after_match) ... ok
+test_nested_candidates_and_tail (test_predicates.Predicates.test_nested_candidates_and_tail) ... ok
+test_no_delivery_history (test_predicates.Predicates.test_no_delivery_history) ... ok
+test_parsed_whitespace_and_entities (test_predicates.Predicates.test_parsed_whitespace_and_entities) ... ok
+test_paths_and_default_namespace (test_predicates.Predicates.test_paths_and_default_namespace) ... ok
+test_strict_subset (test_predicates.Predicates.test_strict_subset) ... ok
+test_all_single_cuts (test_stream.Stream.test_all_single_cuts) ... ok
+test_default_not_attribute (test_stream.Stream.test_default_not_attribute) ... ok
+test_dtd_rejected (test_stream.Stream.test_dtd_rejected) ... ok
+test_duplicate_expanded_attribute (test_stream.Stream.test_duplicate_expanded_attribute) ... ok
+test_error_terminal (test_stream.Stream.test_error_terminal) ... ok
+test_independent_fragment (test_stream.Stream.test_independent_fragment) ... ok
+test_namespace (test_stream.Stream.test_namespace) ... ok
+test_nested_order (test_stream.Stream.test_nested_order) ... ok
+test_static_prefix (test_stream.Stream.test_static_prefix) ... ok
+test_text_callback_invariance (test_stream.Stream.test_text_callback_invariance) ... ok
+test_truncation (test_stream.Stream.test_truncation) ... ok
+test_unbound_prefix (test_stream.Stream.test_unbound_prefix) ... ok
+test_unsupported_is_explicit (test_stream.Stream.test_unsupported_is_explicit) ... ok
+test_utf16 (test_stream.Stream.test_utf16) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.684s
+
+OK

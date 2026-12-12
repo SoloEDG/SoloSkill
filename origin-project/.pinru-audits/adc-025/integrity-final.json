@@ -1,0 +1,31 @@
+{
+  "sourceSnapshotSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+  "sourceFiles": 15,
+  "sourceUnchanged": true,
+  "promptPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-025/adc-025_提示词_1212.md",
+  "promptSha256": "ddc87463396a076d0023b0bfb8168cdf9448853ce2afb74ece44444d4b0bd535",
+  "promptBytes": 16957,
+  "formattedCount": 12,
+  "candidateCount": 0,
+  "qualifiedCount": 0,
+  "topicBank": {
+    "topicId": "adc-025-xml-stream-selection",
+    "status": "baseline_ready",
+    "eventsLog": "registry-events.jsonl",
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "revision": 4,
+    "events": 45,
+    "projects": 20,
+    "sha256": "abe7aecd4b2d06f5fe5f9aed7816581a4ca443f0d15c37d19e74c473efc397b2"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "records": 1202,
+    "newEntries": 0,
+    "reason": "格式完整文档不等于成文候选；不虚构入库",
+    "semanticDedupStatus": "研究初筛/文字预检；完整逐题语义待验"
+  },
+  "submissions": 0
+}

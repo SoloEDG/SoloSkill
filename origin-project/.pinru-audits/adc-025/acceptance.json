@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "adc-025",
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "流式 Parser 任意切分状态机",
+    "stack": "Python3.9.6/macOS及Python3.12/Linux；标准库Expat/SAX",
+    "snapshotSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+    "baselineRevision": "xml-v1",
+    "capacityLog": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-025/capacity.md"
+  },
+  "status": "delivered_formatted_document; qualification_not_met",
+  "architecture": {
+    "realModuleCount": 7,
+    "modules": [
+      "lexer",
+      "namespaces",
+      "structure",
+      "query",
+      "matching",
+      "retention",
+      "results"
+    ],
+    "endToEndEvidence": "logs/check.log"
+  },
+  "requestedCounts": {
+    "Feature迭代": 9,
+    "功能优化": 2,
+    "Bug修复": 1
+  },
+  "qualifiedCounts": {
+    "Feature迭代": 0,
+    "功能优化": 0,
+    "Bug修复": 0
+  },
+  "researchGoals": 12,
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-025/adc-025_提示词_1212.md",
+    "sha256": "ddc87463396a076d0023b0bfb8168cdf9448853ce2afb74ece44444d4b0bd535",
+    "counts": {
+      "Feature迭代": 9,
+      "功能优化": 2,
+      "Bug修复": 1
+    },
+    "total": 12,
+    "status": "formatted_pending_qualification",
+    "items": [
+      {
+        "id": "feature-01",
+        "category": "Feature迭代",
+        "promptSha256": "bfe946615ab967c91ee74b50618d8df3ae2b9df68990daea6041a35f54d7e972",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-02",
+        "category": "Feature迭代",
+        "promptSha256": "4e0e3d8d1f84a684d2e808e6c85e398c37a440ce68b7f8cb4725fee8fd303f22",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-03",
+        "category": "Feature迭代",
+        "promptSha256": "16660248fe50f9902a9d8ee9618357ca2e9313d29f082e66218bb9be9179bc77",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-04",
+        "category": "Feature迭代",
+        "promptSha256": "f8d401af309bdd6436de56543e80617fa4de3864a17d0e2f089d47093c7d0ba7",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-05",
+        "category": "Feature迭代",
+        "promptSha256": "fda98fe5bd60f03d6e24dd055442aedd5ce0614e9e39f4ecd00890f3d111a6f2",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-06",
+        "category": "Feature迭代",
+        "promptSha256": "52be99985c2786affb582b7bec4826a79df41b5b986a0ce2d01d5d0d36abfbfc",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-07",
+        "category": "Feature迭代",
+        "promptSha256": "6e445ada9f94471239fb94728b80a6932804324b248fe09743f6fe1e16677e9f",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-08",
+        "category": "Feature迭代",
+        "promptSha256": "64bf024345f579eff021eedd3f061000056a3ced877073ed8b24b9a3eaea8492",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "feature-09",
+        "category": "Feature迭代",
+        "promptSha256": "6a80f8ee455764a82df5a36a1e46ae8b8dc0684de4fa3a3d6314f5ad0e7cddcd",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "optimize-01",
+        "category": "功能优化",
+        "promptSha256": "8d5916f2cb6be8902e4bea72d35cb4ec9ea890f25301e0fe0a7a84d91da40e97",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "optimize-02",
+        "category": "功能优化",
+        "promptSha256": "ea870bcbbf9b8afa803bff091e23d511c3063c8c2cbac122643a71d66ea33485",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      },
+      {
+        "id": "bug-01",
+        "category": "Bug修复",
+        "promptSha256": "49b382f50c5a4d8219aedf8ee167364ab9f842e7a21e2bb81fa8b332d9300bc6",
+        "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+        "status": "formatted_pending_qualification",
+        "budgetStatus": "reference_contract_unmeasured_for_current_task",
+        "p5Dimensions": {
+          "H1": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H2": {
+            "level": "待验证",
+            "verdict": "pending"
+          },
+          "H3": {
+            "level": "待验证",
+            "verdict": "pending"
+          }
+        },
+        "p6Workload": {
+          "status": "not_executed",
+          "effectiveCalls": null
+        },
+        "readerReview": "not_executed",
+        "qualified": false
+      }
+    ],
+    "unmetGates": [
+      "全部题目预算可达性/同语义实测尚未齐备",
+      "新题完整独立读者/P5/P6尚未完成",
+      "TXT文字预检不代表完整逐题语义排重"
+    ]
+  },
+  "tasks": [],
+  "historicalTasks": [],
+  "checks": [
+    {
+      "command": "make check",
+      "status": "pass",
+      "tests": 14,
+      "log": "logs/check.log"
+    },
+    {
+      "command": "python3 benchmarks/run.py",
+      "status": "pass_baseline_only",
+      "log": "logs/benchmark.json",
+      "limitation": "tree只计发现，未序列化，不能冒充同语义完整输出预算"
+    },
+    {
+      "name": "invalid-prefix visibility versus chunk cuts",
+      "status": "fail_known_gap",
+      "log": "logs/invalid-prefix-gap.json",
+      "meaning": "同一错误输入单块无结果，两块有局部结果，保留为真实待解Bug"
+    },
+    {
+      "name": "prompt shape and full TXT text precheck",
+      "status": "pass_format_only",
+      "log": "logs/prompt-check.log"
+    },
+    {
+      "name": "UTF8/UTF16 exhaustive single-cuts plus randomized schedules",
+      "status": "pass",
+      "log": "logs/cut-matrix.json",
+      "singleCuts": [
+        88,
+        169
+      ],
+      "randomSchedulesPerEncoding": 100
+    }
+  ],
+  "review": {
+    "author": "root/current-session",
+    "reviewer": "fresh isolated CLI",
+    "independent": true,
+    "status": "complete_for_two_pilots_only",
+    "report": "reviews/BLIND_REVIEW.md",
+    "verdict": "fail_P5_and_P6_for_both_pilots",
+    "finalReport": "reviews/FINAL_REVIEW.md"
+  },
+  "isolation": {
+    "evidence": "logs/*-isolation.json",
+    "scope": "clean runtime, frozen15 files and own pilot only; auth-file read-only mount; no host audits/skills/reference answers"
+  },
+  "pilotEvidence": [
+    {
+      "id": "R01",
+      "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+      "promptPath": "pilots/R01.md",
+      "model": [
+        "gpt-6-astra"
+      ],
+      "rawTrace": "traces/R01",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "p6": {
+        "allReturnedUniqueCallUpperBound": 13,
+        "effectiveCalls": 13,
+        "independentRecount": "reviews/FINAL_REVIEW.md",
+        "verdict": "fail_below_50",
+        "toolDistribution": {
+          "exec": 13
+        },
+        "purePollingExcluded": 0,
+        "mixedCalls": 4,
+        "conservativeRange": [
+          9,
+          13
+        ]
+      },
+      "implementation": "solutions/R01/SOLUTION.md",
+      "allObjectiveStatus": "supplied_tests_and_budget_pass; namespace_QName_correctness_failure_persists",
+      "qualified": false,
+      "independentAcceptance": {
+        "testCount": 25,
+        "report": "reviews/FINAL_REVIEW.md",
+        "measuredResourcePass": true,
+        "fullXmlCorrectness": false,
+        "baselineAnswersMerged": false
+      }
+    },
+    {
+      "id": "R02",
+      "baselineSha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+      "promptPath": "pilots/R02.md",
+      "model": [
+        "gpt-6-astra"
+      ],
+      "rawTrace": "traces/R02",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail"
+        }
+      },
+      "p5Verdict": "fail",
+      "p6": {
+        "allReturnedUniqueCallUpperBound": 10,
+        "effectiveCalls": 10,
+        "independentRecount": "reviews/FINAL_REVIEW.md",
+        "verdict": "fail_below_50",
+        "toolDistribution": {
+          "exec": 10
+        },
+        "purePollingExcluded": 0,
+        "mixedCalls": 1,
+        "conservativeRange": [
+          9,
+          10
+        ]
+      },
+      "implementation": "solutions/R02/SOLUTION.md",
+      "allObjectiveStatus": "supplied_tests_and_budget_pass; namespace_QName_correctness_failure_persists",
+      "qualified": false,
+      "independentAcceptance": {
+        "testCount": 24,
+        "report": "reviews/FINAL_REVIEW.md",
+        "measuredResourcePass": true,
+        "fullXmlCorrectness": false,
+        "baselineAnswersMerged": false
+      }
+    }
+  ],
+  "projectTopicBank": {
+    "topicId": "adc-025-xml-stream-selection",
+    "status": "baseline_ready",
+    "eventsLog": "registry-events.jsonl",
+    "path": "/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt",
+    "revision": 4,
+    "events": 45,
+    "projects": 20,
+    "sha256": "abe7aecd4b2d06f5fe5f9aed7816581a4ca443f0d15c37d19e74c473efc397b2"
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "records": 1202,
+    "newEntries": 0,
+    "reason": "格式完整文档不等于成文候选；不虚构入库",
+    "semanticDedupStatus": "研究初筛/文字预检；完整逐题语义待验"
+  },
+  "platform": {
+    "submissions": 0,
+    "passRate": null
+  },
+  "knownBaselineGaps": [
+    {
+      "name": "invalid-prefix visibility depends on input chunks",
+      "evidence": "logs/invalid-prefix-gap.json",
+      "documentTask": "bug-01"
+    },
+    {
+      "name": "literal CR from character reference loses string value on fragment roundtrip",
+      "evidence": "reviews/BLIND_REVIEW.md",
+      "status": "reviewer_reproduced_unfixed"
+    },
+    {
+      "name": "NCName validation incomplete for colonized raw names",
+      "evidence": "reviews/BLIND_REVIEW.md",
+      "status": "reviewer_reproduced_unfixed"
+    },
+    {
+      "name": "error cleanup leaves structure/namespace attribute state",
+      "evidence": "reviews/BLIND_REVIEW.md",
+      "status": "reviewer_reproduced_unfixed"
+    }
+  ],
+  "counts": {
+    "researchDirections": 12,
+    "pilotRuns": 2,
+    "formattedPromptCount": 12,
+    "writtenCandidateCount": 0,
+    "qualifiedCount": 0
+  }
+}

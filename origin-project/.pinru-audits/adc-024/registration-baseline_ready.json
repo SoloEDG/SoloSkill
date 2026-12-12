@@ -1,0 +1,72 @@
+{
+  "event": {
+    "seq": 45,
+    "topicId": "adc-024-arrow-ipc-stream-decoding",
+    "revision": 3,
+    "projectId": "adc-024",
+    "name": "Arrow IPC流式列批解码引擎",
+    "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024",
+    "domain": "AI Infra 与底层算法",
+    "subdirections": [
+      "流式 Parser 任意切分状态机"
+    ],
+    "stack": "Python3.9+，自写FlatBuffers/IPC/数组；lz4原语；PyArrow仅夹具和独立参照",
+    "purpose": "从任意字节分块Arrow IPC流发布带字典版本和缓冲区所有权的可读列数组",
+    "inputs": [
+      "IPC Schema/DictionaryBatch/RecordBatch字节流",
+      "消费者持有与释放操作",
+      "消息大小与在途批次数限制"
+    ],
+    "outputs": [
+      "带类型和null语义的嵌套数组视图",
+      "字典版本绑定的批次",
+      "消费量/背压/截断及非法布局错误"
+    ],
+    "workflow": [
+      "消息定界",
+      "FlatBuffers元数据读取",
+      "Schema类型树",
+      "字典版本更新",
+      "缓冲布局校验和解压",
+      "递归数组视图",
+      "发布与释放"
+    ],
+    "capabilities": [
+      "IPC任意切分边界",
+      "类型树和字典索引类型",
+      "字典替换与delta",
+      "缓冲范围与数组偏移",
+      "LZ4解压和body生命周期",
+      "List/Struct递归视图",
+      "消费者credit与批次发布"
+    ],
+    "contracts": [
+      "不完整消息不发布",
+      "旧批次使用发布时字典",
+      "消费者释放前数据可读",
+      "类型/缓冲布局错误不发布部分批次",
+      "输入未消费部分由调用者重送"
+    ],
+    "status": "baseline_ready",
+    "reason": "6 tests含真实IPC全单切口/逐字节/随机块/截断通过；两个隔离先导H3失败或待验、P6未达证据，12题仅格式文档，候选0合格0、不提交",
+    "updatedAt": "2026-12-12T09:13:41.372613+08:00",
+    "sources": [
+      "https://arrow.apache.org/docs/format/Columnar.html"
+    ],
+    "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../.pinru-audits/adc-024",
+    "relatedTopicIds": [],
+    "dedup": {
+      "sha256": "e08953f2c15bef881ce6800562f28ad6f178afeedaf595acf9f7b458886b64e9",
+      "coveredThrough": 44,
+      "closest": [
+        "adc-012-historical",
+        "adc-016-delayed-feedback-training-replay"
+      ],
+      "conclusion": "adc012是交错通道消息输送而非类型化列数组，adc016是事件时间训练回放。当前核心为Arrow布局、字典编码与消费者buffer存活共同决定数组语义；不是换名。题目全库语义复核覆盖限制另记。"
+    }
+  },
+  "beforeSha256": "e08953f2c15bef881ce6800562f28ad6f178afeedaf595acf9f7b458886b64e9",
+  "afterSha256": "abe7aecd4b2d06f5fe5f9aed7816581a4ca443f0d15c37d19e74c473efc397b2",
+  "events": 45,
+  "projects": 20
+}

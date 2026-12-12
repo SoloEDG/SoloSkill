@@ -1,0 +1,107 @@
+R01 coarse-filter semantic cuts: 6 expected results; UTF8/UTF16 every single cut and bytewise passed
+R01 late-error/truncation probes passed
+{
+  "stream01": [
+    {
+      "peak_bytes": 140227,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 133471,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 134372,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 132310,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 133176,
+      "result": 2731
+    }
+  ],
+  "tree01": [
+    {
+      "peak_bytes": 2133537,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 2133578,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 2133718,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 2133535,
+      "result": 2731
+    },
+    {
+      "peak_bytes": 2133672,
+      "result": 2731
+    }
+  ],
+  "stream02": [
+    {
+      "peak_bytes": 6637654,
+      "result": [
+        96,
+        6293556
+      ]
+    },
+    {
+      "peak_bytes": 6637654,
+      "result": [
+        96,
+        6293556
+      ]
+    },
+    {
+      "peak_bytes": 6637654,
+      "result": [
+        96,
+        6293556
+      ]
+    },
+    {
+      "peak_bytes": 6637654,
+      "result": [
+        96,
+        6293556
+      ]
+    },
+    {
+      "peak_bytes": 6637654,
+      "result": [
+        96,
+        6293556
+      ]
+    }
+  ],
+  "tree02": [
+    {
+      "peak_bytes": 822019,
+      "result": 96
+    },
+    {
+      "peak_bytes": 821747,
+      "result": 96
+    },
+    {
+      "peak_bytes": 822019,
+      "result": 96
+    },
+    {
+      "peak_bytes": 821700,
+      "result": 96
+    },
+    {
+      "peak_bytes": 821747,
+      "result": 96
+    }
+  ]
+}

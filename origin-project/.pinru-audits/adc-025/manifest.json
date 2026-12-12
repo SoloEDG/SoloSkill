@@ -1,0 +1,24 @@
+{
+  "files": {
+    ".gitignore": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+    "LICENSE": "3f14413281bdaf6b2c347aa961a9663aaf5af006fc1f9bbb54dd52f82020b16c",
+    "Makefile": "22be73cf9bf4d99f7b76249e3ea02963ebfdb3437a56c2f906c4181ad97d1e9c",
+    "README.md": "dd9a76696522832d010b12c9e7ced3c8b7b8cd98650bba34688dba39c4ed00ed",
+    "benchmarks/run.py": "9ff817ca334f1f3cf039d721b4bd01e44a2c455c44687d0b625d722648964894",
+    "tests/test_stream.py": "8c45bc58a248e1811451e820d222862608b60613fd5bdf44ad9535a2b116891e",
+    "xmlstream/__init__.py": "52a62ddf4818fdf8847b9623f91a98aa95efa22076793002155a68e4ea648832",
+    "xmlstream/__main__.py": "e832843b63a8ade2ee1cb1cdc867a074c016225219270b3d0c43a1ac4474d1cf",
+    "xmlstream/lexer.py": "7f65dce879354ba8a14dd49402a886ff0bc1c20a1b429cb1709cece821af5923",
+    "xmlstream/matching.py": "96469b0cc34c8e7424283ed7aef69faee51917159b0140304fbf76ffc5e9282d",
+    "xmlstream/namespaces.py": "a8573710b76e58fe27ae4444b9a18e4af5b23f4e9b6f70487138fac5b8b2e076",
+    "xmlstream/query.py": "b12346ba0ceb60415fe893f00b676ee318c808010ed29757a3e788faff37037a",
+    "xmlstream/results.py": "3ca355103e8a6a061806ef468559a25a1d467c67581b45ad6f05fc855fa65a20",
+    "xmlstream/retention.py": "e2579e5c04fd94e7c5ace1f6d512ac41dc4a946f01c95b5eeac836fa1cc1e572",
+    "xmlstream/structure.py": "27ebd055f1d57a60831d500f21485ce17a199f4b782d4eb36b6f9b9d8463c1fe"
+  },
+  "sha256": "c7ed311041b8c6a0bccaecb015ce7d37c5ed77394f65b31ddb1a4d7be525763b",
+  "revision": "xml-v1",
+  "artifactExclusions": [
+    "adc-025_提示词_1212.md"
+  ]
+}

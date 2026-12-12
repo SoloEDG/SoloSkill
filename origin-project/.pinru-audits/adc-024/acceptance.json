@@ -1,0 +1,1111 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "domain": "AI Infra 与底层算法",
+    "subdirection": "流式 Parser 任意切分状态机",
+    "stack": "Python3.9+ lz4; PyArrow21 fixture/oracle only",
+    "snapshotSha256": "edc76e627d226cd89cda9d0e07e70ad0248c516919b190ad465f367462175624",
+    "baselineRevision": "v1",
+    "capacityLog": "capacity.md",
+    "environment": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "architecture": [
+    {
+      "module": "framing",
+      "responsibility": "prefix/metadata/body/EOS and pending input",
+      "publicInterface": "Framer",
+      "actualCaller": "stream",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/ipc/framing.py",
+      "verification": "logs/check.log; logs/linux-check.log"
+    },
+    {
+      "module": "schema",
+      "responsibility": "fixed type tree and dictionary types",
+      "publicInterface": "parse/dictionary_types",
+      "actualCaller": "stream",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/ipc/schema.py",
+      "verification": "logs/check.log; logs/linux-check.log"
+    },
+    {
+      "module": "dictionary",
+      "responsibility": "immutable current snapshots and delta revisions",
+      "publicInterface": "Dictionaries.install",
+      "actualCaller": "stream",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/ipc/dictionary.py",
+      "verification": "logs/check.log; logs/linux-check.log"
+    },
+    {
+      "module": "layout",
+      "responsibility": "node/buffer/type correspondence and complete validation",
+      "publicInterface": "decode",
+      "actualCaller": "stream",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/ipc/layout.py",
+      "verification": "logs/check.log; logs/linux-check.log"
+    },
+    {
+      "module": "ownership",
+      "responsibility": "per-buffer decompression and immutable body views",
+      "publicInterface": "materialize",
+      "actualCaller": "layout",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/ipc/ownership.py",
+      "verification": "logs/check.log; logs/linux-check.log"
+    },
+    {
+      "module": "arrays",
+      "responsibility": "nested/null/dictionary indexed access and storage retention",
+      "publicInterface": "Array/Concat",
+      "actualCaller": "layout and consumer",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/ipc/arrays.py",
+      "verification": "logs/check.log; logs/linux-check.log"
+    },
+    {
+      "module": "stream",
+      "responsibility": "batch atomic publication,credit,leases,fail-stop",
+      "publicInterface": "Decoder/Batch",
+      "actualCaller": "consumer",
+      "source": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/ipc/stream.py",
+      "verification": "logs/check.log; logs/linux-check.log"
+    }
+  ],
+  "checks": [
+    {
+      "name": "macOS six tests including thousands of cuts",
+      "status": "pass",
+      "log": "logs/check.log"
+    },
+    {
+      "name": "Linux same frozen six tests",
+      "status": "pass",
+      "log": "logs/linux-check.log"
+    },
+    {
+      "name": "same-semantics positive PyArrow fixture comparison",
+      "status": "pass",
+      "log": "logs/fixtures.log"
+    },
+    {
+      "name": "baseline five-round benchmark",
+      "status": "pass",
+      "log": "logs/bench.log"
+    }
+  ],
+  "baselineKnownGaps": [
+    "logs/compression-probe.log",
+    "logs/reference.log",
+    "logs/features-probe.log"
+  ],
+  "isolation": {
+    "containers": [
+      "adc024-pilot1",
+      "adc024-pilot2",
+      "adc024-review"
+    ],
+    "mounts": [],
+    "network": "none",
+    "initialSnapshot": "baseline.tar and per-run task only",
+    "evidence": "logs/isolation.log",
+    "limitation": "container processes no host mounts; agent harness constrained by instructions, not globally OS-denied host tools"
+  },
+  "requestedCounts": {
+    "Feature迭代": 8,
+    "功能优化": 2,
+    "Bug修复": 2
+  },
+  "qualifiedCounts": {
+    "Feature迭代": 0,
+    "功能优化": 0,
+    "Bug修复": 0
+  },
+  "researchGoals": [
+    {
+      "id": "feature-01",
+      "category": "Feature迭代",
+      "body": "当前在途额度只统计父批次，消费者保留其中一列或嵌套子数组后释放父批次，解析器会接收更多消息，旧存储仍存活却未纳入额度。请为非压缩输入提供覆盖整个解码生命周期的payload预算，未完成输入、元数据暂存、当前字典、排队批次及消费者仍持有数组依赖的字节存储都计入，同一底层存储被多个视图引用时只计一次；Python对象头、解释器底座和调用者尚未交出的输入后缀不计入payload，另报实际Python峰值。消费者须能显式持有和释放列或子数组，父批次释放后，仍被持有的子数组保持可读，最后一个依赖释放后额度可复用。字典替换与delta不能改变旧数组含义。预算不足时暂停并返回精确已消费字节数，重送未消费后缀不会重复发布；单条消息及必需当前字典独自就超过额度时明确拒绝，不得永久等待。已发布且仍持有的数据在拒绝后保持有效。本题不要求压缩输入继续可用，可明确拒绝。对相同嵌套、字典替换和delta的真实IPC流，在逐字节、所有单切口和随机分块下核对值、null、发布顺序及释放后的可用性。预算基数采用同输入、同消费者计划下，完整单消息解码并保留不可变存储的直接参照实际生命周期payload峰值，必须包括schema元数据和消息暂存，不能只加已发布body；分别在该峰值1倍、2倍及无法容纳单消息的额度下验收，峰值不得越界。预热一次、五轮中位和独立内存测量遵循正常资料，重复持有只增加业务引用，不应增加存储计费。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "ea8bfe020d95eaa2f96b2ffbca06a7561eb1bd7d915e70246a5eb7e0fc485a23",
+      "baselineEvidence": "README lease limitation; pilot1-result/report.md",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1有真实峰值、精确消费、永久不可容纳与暂时背压的联立状态推理；H2横跨framing复制移交、ownership、字典、Array和stream原子提交；H3未给出两条完整合理路线各自被迫付出的困难补偿，常规refcount不能充数。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1有真实峰值、精确消费、永久不可容纳与暂时背压的联立状态推理；H2横跨framing复制移交、ownership、字典、Array和stream原子提交；H3未给出两条完整合理路线各自被迫付出的困难补偿，常规refcount不能充数。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1有真实峰值、精确消费、永久不可容纳与暂时背压的联立状态推理；H2横跨framing复制移交、ownership、字典、Array和stream原子提交；H3未给出两条完整合理路线各自被迫付出的困难补偿，常规refcount不能充数。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "pilot_incomplete_or_insufficient_evidence",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": 10,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": "pilot1-result/trace.md",
+        "note": "final prompt revised after pilot; do not inherit old attempt as final pass"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "父Batch释放后保留的列/子Array存储脱离credit；以显式子租约、共享owner去重及精确背压解决，正确结果是旧值/null/流序不变、父释放后子仍可读、最后依赖释放可复用，根本放不下单消息及当前字典时确定拒绝且旧数据有效。1x/2x以完整消息直接参照的全生命周期payload峰值（含metadata）为基数，已消除pilot的metadata基数冲突，Python峰值另报。必要歧义：参照的消费者持有计划需冻结；单消息容量判定宜明确是否包含完整metadata/body同时存活和提交暂存。无明显解法泄露，仅规定所有权语义。最简单路线仍是owner账本、分段输入、显式租约和事务发布。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "original pilot only",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1有真实峰值、精确消费、永久不可容纳与暂时背压的联立状态推理；H2横跨framing复制移交、ownership、字典、Array和stream原子提交；H3未给出两条完整合理路线各自被迫付出的困难补偿，常规refcount不能充数。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "feature-02",
+      "category": "Feature迭代",
+      "body": "现有字典每次delta保留嵌套连接，长期单值追加后，最新批次沿历史层级查值，足够长时发生递归深度错误；替换和旧批次并存时又不能直接丢掉旧版本。请使连续增量字典能够长期稳定消费，并回收不再被任何消费者依赖的历史存储。增量只影响之后发布的批次，旧批次继续使用原版本；字典中的相同字符串仍是不同位置，不能去重后改变索引。清理不应重排现有索引，旧批次释放前始终可读，最后依赖释放后其独占存储不再被解码器保留。负载以一个初始值开始连续2048次单值增量，每64次保留一个批次至结束，所有增量结束后进行同ID完整替换并继续64次增量；每次消费首、中、尾索引及null，包含嵌套字段的字典引用。与每次增量完整复制字典、各活跃版本保留独立副本的直接参照，对照同一真实IPC消息流、相同保留和释放计划，结果须完全一致；非法delta不得改变已经发布的批次。本题释放操作沿用正常资料的批次释放，不要求支持额外脱离父批次的子视图租约。payload峰值不得高于直接参照，五轮完整解码及消费的中位耗时也不得更高，峰值计入当前版本、仍活跃旧版本、消息暂存和清理临时数据；只在函数返回后采样不能代替峰值。不同字节切分下结果与释放后可用性不变，Python峰值及实际RSS与payload分列报告。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "708f8c7ed83f3cd842a16d1e1e5f9a33babf6f2ba9cf79e950f85c64fcd58cf1",
+      "baselineEvidence": "pilots-blind.md Concat2048 RecursionError; pilot2-result/report.md",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1的2048规模未排除标准分段索引；H2现有Array.dictionary不可变绑定及release已承担大部跨职责协议，未证困难；H3共享与完整复制的常规内存/速度差不足。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1的2048规模未排除标准分段索引；H2现有Array.dictionary不可变绑定及release已承担大部跨职责协议，未证困难；H3共享与完整复制的常规内存/速度差不足。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1的2048规模未排除标准分段索引；H2现有Array.dictionary不可变绑定及release已承担大部跨职责协议，未证困难；H3共享与完整复制的常规内存/速度差不足。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "pilot_incomplete_or_insufficient_evidence",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": 18,
+        "reportedEffective": 17,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": "pilot2-result/trace.md",
+        "note": "final prompt revised after pilot; do not inherit old attempt as final pass"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "2048单值delta触发递归历史访问；初始1值、每64次保留Batch，2048后替换再64次delta，读取首中尾/null与嵌套引用；正确结果是位置不去重、旧快照不变、批次最后依赖释放后独占存储不再由Decoder持有。预算含当前/旧版本/消息/清理暂存，payload与完整消费中位不超逐次完整复制且活跃版本独立副本参照，Python/RSS另报。替换时机和Batch释放均已明确；仍需冻结完整复制参照的物理表示。无解法泄露。扁平不可变chunk tuple+累计长度二分直接解决，引用可达性自然回收替换后的历史；其O(n)版本引用复制未受Python空间上界排除。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "original pilot only",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1的2048规模未排除标准分段索引；H2现有Array.dictionary不可变绑定及release已承担大部跨职责协议，未证困难；H3共享与完整复制的常规内存/速度差不足。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "feature-03",
+      "category": "Feature迭代",
+      "body": "当前读取嵌套宽表时会验证和构造所有字段，即使消费者只使用一个小列，也会解压或保留其他大列；将未选字段直接从Schema删除后，又不能正确解释后续buffer和字典位置。请提供按稳定字段路径选择输出列的解码能力，支持选择整个Struct或其中子字段，以及List中的值字段；返回值应与完整解码后按同样路径选择的结果一致，父层null语义不能在子字段输出中消失。Schema中同名字段不能靠名称误合并，调用者以从根开始的字段序号路径指定选择，非法路径在消费数据前拒绝。未选择的数据允许不解释其逻辑值，但仍须验证消息边界、元数据和所有buffer范围，不能越界读取或因跳过列改变后续批次的字典身份；未选压缩buffer可不展开，选中字段依赖的字典须使用对应版本。输出为空集合仍须正确推进批次计数和EOS，不能将其误作空输入。固定128列、每列4096行，含两层List/Struct及大binary列，分别选择1列、整个嵌套父字段和空集合；在非压缩及LZ4下对照完整解码后选择的独立参照，值与null逐项相同。选中数据的payload及必要元数据之外，未选列不得保留解压后的数据；完整处理五轮中位耗时及峰值不得高于同语义完整解码再选择参照。消费者持有旧选中列时，新字典和新批次不能串改旧结果，畸形未选buffer描述仍应阻止整批发布。选择List内部路径时，输出保留路径经过的全部List层级与null父掩码，仅裁去未选择的Struct字段，不展开为更多行；选择多个路径时按Schema原字段顺序组合。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "93eb04677900bb0b5be22f97df91391dde922e1943ba63b9ea8d956f89305ac4",
+      "baselineEvidence": "pending task-specific reference and full actual workload; README limitation alone not qualifying",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1涉及物理游标与选择逻辑分离及嵌套父null语义；H2跨Schema、layout、ownership、字典和发布；H3直接跳过未选数据即满足资源方向，未见两路线困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1涉及物理游标与选择逻辑分离及嵌套父null语义；H2跨Schema、layout、ownership、字典和发布；H3直接跳过未选数据即满足资源方向，未见两路线困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1涉及物理游标与选择逻辑分离及嵌套父null语义；H2跨Schema、layout、ownership、字典和发布；H3直接跳过未选数据即满足资源方向，未见两路线困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "宽表全解码保留未选大列；128列4096行、两层List/Struct、binary，选单列/整个父字段/空集合，含非压缩与LZ4。正确输出为全解码后同路径选择且保留父null，未选逻辑值可不验但全buffer范围/消息边界必须验，字典身份按原Schema推进；非法未选描述阻止发布。payload不能保有未选解压数据，完整处理时间/峰值不超完整解码再选参照。歧义：List子字段输出的嵌套容器形式及父null传播需一个示例；非法路径在消费数据前拒绝应指Schema后首个数据消息前。无直接算法泄露。最简单路线是按原Schema推进节点/buffer游标，仅对依赖闭包构造/解压，并将父有效性保留在输出结构。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1涉及物理游标与选择逻辑分离及嵌套父null语义；H2跨Schema、layout、ownership、字典和发布；H3直接跳过未选数据即满足资源方向，未见两路线困难补偿。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "feature-04",
+      "category": "Feature迭代",
+      "body": "上游改用ZSTD压缩buffer后，当前解码器在已有合法Schema下拒绝批次，消费者无法继续使用同一类型范围的数据。请增加这种压缩输入的完整消费能力，保持现有非压缩和LZ4语义；同一消息的各buffer可能压缩也可能以原样标志保存，空buffer、声明输出长度为零以及字符串值跨传输块都要有一致结果。解压失败或输出长度不符时，当前批次不能部分发布，已经交付的旧批次保持可读，解码器之后按正常资料的失败终止契约拒绝继续输入。预算不足须在形成超限输出前停止，不能先展开整个buffer再发现越界；既要对真实输出计费，也不能完全信任输入中的声明长度。用同一逻辑嵌套列批分别生成非压缩、LZ4、ZSTD输入，与独立Arrow参照逐项核对值和null；覆盖每个字节切口、最后一帧截断、压缩尾部附加数据以及小声明对应大展开量。固定16批、每批4096行、4个变长字段与两层嵌套，输出峰值不得超过正常资料配置的解码payload预算，压缩输入暂存和原生解压工作区分列计量。五轮完整解码中位耗时及总峰值不得高于逐个完整buffer解压后构造相同输出的直接参照，参照使用相同codec、相同输入和消费者保留计划；不允许以丢弃压缩列或提前失效旧批次换取预算。本题输出预算沿正常资料的单消息max_decoded语义，覆盖该消息各buffer实际输出之和；消费者已持有旧批次另列生命周期峰值，不要求旧批次与本消息共同限制在单消息额度内。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "ef0281cfae12d05414201ceffc021ed706cd366d287fef87ee82fab8161fa1fa",
+      "baselineEvidence": "logs/features-probe.log unsupported codec",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1的预算范围尚有单消息/全生命周期歧义，常规codec集成本身不构成硬推理；H2确实跨解压实际输出、storage、layout原子发布和旧消费者有效性；H3未强制两种合理路线的困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1的预算范围尚有单消息/全生命周期歧义，常规codec集成本身不构成硬推理；H2确实跨解压实际输出、storage、layout原子发布和旧消费者有效性；H3未强制两种合理路线的困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1的预算范围尚有单消息/全生命周期歧义，常规codec集成本身不构成硬推理；H2确实跨解压实际输出、storage、layout原子发布和旧消费者有效性；H3未强制两种合理路线的困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "合法Schema遇ZSTD当前拒绝；需非压缩/LZ4/ZSTD、原样标志、空buffer、零声明和任意传输切分均正确，损坏/尾随/长度不符fail-stop且不发布失败批次。16批4096行四变长字段两层嵌套，输出峰值受正常max_decoded约束，压缩暂存/原生工作区另计，时间及总峰值不超同codec完整buffer展开参照。歧义：正常max_decoded原义为单消息逻辑长度，题面输出峰值是否跨旧批次需明确；合法输入若原生工作区使总峰值更大则参照必须同等计量。无明显解法泄露。最简单方案是codec分派与有界增量输出、严格核验帧结束/尾随和长度，然后复用layout。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1的预算范围尚有单消息/全生命周期歧义，常规codec集成本身不构成硬推理；H2确实跨解压实际输出、storage、layout原子发布和旧消费者有效性；H3未强制两种合理路线的困难补偿。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "feature-05",
+      "category": "Feature迭代",
+      "body": "网络中断后当前解析器只能从头重新读取，来源若只保留尚未确认的后缀，就无法重建已经完整接收的Schema和字典。请支持在消息边界保存可恢复的解码状态，并在新进程继续相同IPC后缀；确认点由调用者在某条完整消息处理后提出，只有该点之前完整接收的消息进入保存状态，半条消息不得被当成已确认数据。恢复需包含类型、字典版本及批次交付确认的语义，不能只保存输入偏移。已被消费者确认的批次不再次发布，已经排队但未确认的批次在恢复后仍可领取；旧进程持有且未确认的批次采用重新交付语义，旧租约不能在新进程释放新批次。保存失败时旧状态继续可用，损坏保存数据不得被当作新Schema接纳。以字典初始、替换、delta和连续嵌套批次混合流验证，在每个完整消息边界中断并由实际新进程恢复，恢复后的批次身份、值、null、字典版本和顺序与不中断参照一致。源端已确认前缀在恢复进程不可读取；确认之后的可重送后缀允许重复传输，但不能重复交付已确认身份。保存payload体积和恢复峰值不得高于保留完整已确认原始前缀并重放的同语义参照，恢复五轮中位计算时间不得更高；持久化I/O与进程启动单列，不从计量中隐藏恢复所需的字典展开。调用者指定唯一流身份；输入消息与输出批次各自在流内从零顺序编号。保存的输入确认点与已交付批次确认集合属于同一次状态，恢复只承认保存时已固化的批次确认；保存之后发生但未保存的外部确认需重新确认，不要求凭空推断。待领取输出包含在保存范围内，恢复的新租约与旧进程租约身份不同。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "65441d0c69c24de55edd10207bb6ede086d8a99867ff4a472d4fc850b7c0b22e",
+      "baselineEvidence": "logs/features-probe.log schema missing after prefix removed",
+      "p5Dimensions": {
+        "H1": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1有重传、确认与重新交付身份的状态机推理；H2跨framing边界、schema/dictionary/queue/leases及持久化失败原子性；H3语义快照与原始日志重放可能形成路线差异，但现有上界未证明简单序列化快照不直接完成，保留pending而非困难通过。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1有重传、确认与重新交付身份的状态机推理；H2跨framing边界、schema/dictionary/queue/leases及持久化失败原子性；H3语义快照与原始日志重放可能形成路线差异，但现有上界未证明简单序列化快照不直接完成，保留pending而非困难通过。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1有重传、确认与重新交付身份的状态机推理；H2跨framing边界、schema/dictionary/queue/leases及持久化失败原子性；H3语义快照与原始日志重放可能形成路线差异，但现有上界未证明简单序列化快照不直接完成，保留pending而非困难通过。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "来源不能重给已确认前缀；需在完整消息后保存类型、字典、批次身份与确认状态，新进程只读后缀，确认Batch不再交付，排队/旧进程未确认Batch重新交付，旧租约不能释放新进程对象。每个消息边界实际新进程恢复并对照不中断流，重复后缀不得重复确认身份；损坏保存拒绝、保存失败旧状态可继续。保存payload/恢复峰值及恢复计算中位不超完整前缀重放，I/O和启动另列。歧义：消息处理确认点与Batch交付确认的独立API、重送后缀从哪个已知偏移开始需明确；部分消息到达后要求回到最近完整点还是直接拒绝应给契约。无解法泄露。最简单路线是序号化确认/交付账本加类型/字典/未确认批次的可序列化快照。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1有重传、确认与重新交付身份的状态机推理；H2跨framing边界、schema/dictionary/queue/leases及持久化失败原子性；H3语义快照与原始日志重放可能形成路线差异，但现有上界未证明简单序列化快照不直接完成，保留pending而非困难通过。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "feature-06",
+      "category": "Feature迭代",
+      "body": "当前一次解析只能接受一个Schema，显式EOS后继续接入另一个独立IPC流会失败；业务端希望在同一可分块字节通道上连续发送多份独立列批流，且相邻流可能复用字典ID而具有不同类型。请提供这种连续输入的消费能力，每份流以显式EOS关闭，之后才允许新Schema开始，禁止把没有显式EOS的消息边界静默解释成新流。输出须带从零递增的流序号及流内批次序号，值与分别独立解码各流再顺序连接的参照一致。流切换应建立新的Schema和字典域，上一流仍被消费者持有的数组继续使用旧字典，不得因为数字ID相同而引用新值；空流和只含Schema及字典的流仍占流序号。错误定位应包含流号和绝对输入位置，坏流终止后不在任意字节中搜索下一Schema，未发生错误前已发布数据保持可读。固定64个流，每流0至8批，交替使用int32字典、utf8字典及嵌套非字典字段，在EOS、Schema和字典消息每个字节边界切分核对发布序列。不同流的在途额度共同受限，不能每切换一次就额外获得一套额度；释放前一流的最后数组后，其独占存储应可回收。峰值payload不得高于分别独立解码且同时保留相同活跃输出的直接参照，五轮总中位耗时不得高于该参照的完整连接流程，原始输入和结果的计量范围应保持一致。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "ac65c903863714b299772a806514dcd98c5a9fe69d6982cf3275892706723561",
+      "baselineEvidence": "logs/features-probe.log bytes after EOS",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1域切换及计数是常规协调状态机，未显示困难推理；H2共享额度、旧租约、字典域与绝对定位有真实跨职责约束；H3外层协调与重置内核未被施加有困难补偿的取舍。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1域切换及计数是常规协调状态机，未显示困难推理；H2共享额度、旧租约、字典域与绝对定位有真实跨职责约束；H3外层协调与重置内核未被施加有困难补偿的取舍。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1域切换及计数是常规协调状态机，未显示困难推理；H2共享额度、旧租约、字典域与绝对定位有真实跨职责约束；H3外层协调与重置内核未被施加有困难补偿的取舍。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "相同通道EOS后新Schema被拒绝；64流每流0至8批、复用ID而类型不同，要求显式EOS隔域、空流计号、批次带流号及流内号。正确值等于各流独立解码顺接，旧输出仍绑定旧字典，全流共享额度，坏流fail-stop且报告流号和绝对偏移；内存/中位不超独立Decoder同时保有活跃输出参照。歧义：错误位置指检测字节还是致错字段起点需冻结，源码目前只有文本异常无偏移契约。无解法泄露。最简单路线为外层连接Decoder协调器，每个EOS切换schema字典域、全局active账本及累计偏移；无需改变底层格式算法。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1域切换及计数是常规协调状态机，未显示困难推理；H2共享额度、旧租约、字典域与绝对定位有真实跨职责约束；H3外层协调与重置内核未被施加有困难补偿的取舍。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "feature-07",
+      "category": "Feature迭代",
+      "body": "当前遇到Utf8View或BinaryView字段会拒绝Schema，改成普通变长字符串的上游转码又会物化大量重复长值，消费者无法在原有内存预算中保持这些视图。请支持这两类字段与现有List、Struct及普通列混合出现的真实IPC流，按对应的视图语义解释内联短值、外部buffer长值及每批变化的附加buffer数量；同一段长值可被多个视图共享，逻辑顺序不要求对应外部数据连续排列。交付可读取的列数组和与原输入一致的null语义，长值前缀、buffer编号、偏移或长度非法时整批拒绝，不能把另一个字段的附加buffer当作本字段的数据。消费者保留嵌套子视图后，上游释放其输入块或推进新批次，旧视图仍应保持有效，直到消费者明确释放对应依赖。固定每批4096行、4个view字段及两层嵌套，分别覆盖12字节附近的短长边界、空值、零长度、长值重叠共享和附加buffer数随批次变化；对照独立Arrow参照，逐值字节及utf8含义完全一致。payload峰值不得高于把所有长值展开为独立bytes后返回相同逻辑输出的直接参照，重复长值不能在所有权统计中被计算成多份底层存储；五轮中位耗时和Python峰值分列，不能用已释放结果或只测构造视图而未读取值来证明预算。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "3ea1d97cde346f895c2a2199b91d7cd4d1ec0d9cc47326714336a6086b2c4f7a",
+      "baselineEvidence": "logs/features-probe.log unsupported type24",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1标准view解码规则复杂但未证明有超越规范实现的硬推理，暂pending；H2动态buffer归属与嵌套Array生命周期跨Schema/layout/ownership/arrays；H3共享视图优于展开参照是自然方向，不能作两条困难路线证据。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "困难",
+          "verdict": "pass",
+          "evidence": "H1标准view解码规则复杂但未证明有超越规范实现的硬推理，暂pending；H2动态buffer归属与嵌套Array生命周期跨Schema/layout/ownership/arrays；H3共享视图优于展开参照是自然方向，不能作两条困难路线证据。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1标准view解码规则复杂但未证明有超越规范实现的硬推理，暂pending；H2动态buffer归属与嵌套Array生命周期跨Schema/layout/ownership/arrays；H3共享视图优于展开参照是自然方向，不能作两条困难路线证据。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "Schema拒绝view；需内联短值/外部长值、变动附加buffer、共享重叠且非连续顺序，4096行四view字段两层嵌套。正确值/null对Arrow，前缀/编号/偏移/长度非法整批拒绝，不能串用别字段buffer，显式保留子视图在输入回收/后批推进后仍可读。payload不超长值独立bytes展开参照，共享owner只计一次，实际读取纳入时间且Python峰值另报。歧义：本题单独使用时显式子租约API需自建，原README只有Batch release；未要求F1全部预算协议不应隐含引入。题面描述格式语义属于必要规范，无解法泄露。最简单路线为Schema类型分支、variadic buffer游标与view描述校验、owner绑定的Array读取。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1标准view解码规则复杂但未证明有超越规范实现的硬推理，暂pending；H2动态buffer归属与嵌套Array生命周期跨Schema/layout/ownership/arrays；H3共享视图优于展开参照是自然方向，不能作两条困难路线证据。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "feature-08",
+      "category": "Feature迭代",
+      "body": "收到大端Schema时，当前引擎会明确拒绝，即使字段仍属于既有整数、字符串和嵌套范围，也无法交付数组；直接按小端解释body则会生成错误的整数和偏移。请支持同一已有类型子集的大端消息体，消息边界与元数据仍按IPC自身规则读取，类型位宽、有效性位图和布尔位不得因转换而错位。字典索引、List偏移、utf8/binary偏移及嵌套子字段都应解释为正确逻辑值，字典替换后旧批次保持原值；压缩输入在解压后仍服从Schema声明的字节序。本题不要求混合字节序在同一固定Schema流内变化，独立流分别测试即可。用独立构造的成对小端/大端真实IPC样本，覆盖负整数、64位边界、空列表、null父结构、共享字典以及LZ4buffer，在逐字节、随机分块和全部单切口下输出必须逐项相同；非法偏移在转换前后都不能变成可访问的伪合法区间。固定16批、每批4096行，完整解码与读取的五轮中位耗时和峰值不得高于先把全部body缓冲转换成小端再进行完整解码的同语义参照；只读字段也不能通过修改调用者输入来节省副本。消费者仍持有数组期间，原输入被调用者改写或回收不得改变结果，所有转换及压缩临时数据均计入峰值。",
+      "platformTaskType": "功能开发",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "c40a5886695acb260adb914fd0265f2c81e1d3deb82a10afd77801e99b4c0444",
+      "baselineEvidence": "pending task-specific reference and full actual workload; README limitation alone not qualifying",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1端序参数化是常规实现；H2跨Schema/layout/arrays但既有body不可变已解决调用者改写问题，未证困难；H3直接按声明读取已避免整缓冲转换，未迫出困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1端序参数化是常规实现；H2跨Schema/layout/arrays但既有body不可变已解决调用者改写问题，未证困难；H3直接按声明读取已避免整缓冲转换，未迫出困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1端序参数化是常规实现；H2跨Schema/layout/arrays但既有body不可变已解决调用者改写问题，未证困难；H3直接按声明读取已避免整缓冲转换，未迫出困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "Schema大端被拒或小端读错整数与偏移；同类型大端body，元数据仍按IPC字节序规则，压缩后按Schema解释，16批4096行覆盖负数、i64、null、嵌套/字典/LZ4。成对样本各切分值相同，非法偏移不能转换成伪合法区间、旧输入被改写不能改已交付值。时间与峰值不超全body转小端再解码参照，转换/解压暂存均计。必要歧义：独立构造真实大端样本的生成及验证来源需固定，但不影响读者理解。无解法泄露。最简单路线是Schema保留字节序，将Array索引/整数/偏移和layout偏移验证中的硬编码小端统一参数化，framing继续复制到不可变body。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1端序参数化是常规实现；H2跨Schema/layout/arrays但既有body不可变已解决调用者改写问题，未证困难；H3直接按声明读取已避免整缓冲转换，未迫出困难补偿。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "opt-01",
+      "category": "功能优化",
+      "body": "当前每次只投递一个字节时，解析器频繁推进消息状态并构造短暂对象，完成相同列批的耗时明显高于整块输入；如果简单把所有输入先聚齐再读，首批发布又会被不必要地拖到最后。请优化任意切分下的消息接收路径，保持精确消费量、credit暂停和完整批次原子发布，不得要求调用者加大输入块或等整个流结束才返回首批。Schema、长度前缀、零body消息、显式EOS的每个切分点都应与整段参照产生相同值和错误位置，空块不消费新字节，允许推进此前已收齐的消息，但不能重复发布。固定已提交的嵌套及字典替换夹具各重复100条独立流，另用单字节、31字节和整块三种投递方式，完整解码及读取全部值的五轮中位耗时须分别不高于冻结基线，单字节负载须严格低于基线；额外峰值payload及Python内存不得增加。消费者credit为1并在每批领取后才释放的同语义场景也要覆盖，暂停期间不能丢弃未消费后缀。计时包括feed、布局验证、值读取及释放，预生成输入不计，保留所有五轮样本，不得只比较整块最快一次。证明第一批发布位置仍是其完整消息结束处，而非后续EOS或整个输入结束处；输入错误后维持失败终止语义，不能靠跳过验证获得加速。",
+      "platformTaskType": "功能优化",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "17b6b816210119361cf74b2e8ba0534326b66daad85fe148c6bff95e5b591bce",
+      "baselineEvidence": "pending task-specific reference and full actual workload; README limitation alone not qualifying",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1性能目标是否迫使困难算法不能凭现象认定，直接热点减分配可能足够；H2主要局限stream/framing接收路径，保持既有发布协议不自动等于跨职责困难；H3不允许用速度差替代两种路线及困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1性能目标是否迫使困难算法不能凭现象认定，直接热点减分配可能足够；H2主要局限stream/framing接收路径，保持既有发布协议不自动等于跨职责困难；H3不允许用速度差替代两种路线及困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1性能目标是否迫使困难算法不能凭现象认定，直接热点减分配可能足够；H2主要局限stream/framing接收路径，保持既有发布协议不自动等于跨职责困难；H3不允许用速度差替代两种路线及困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "单字节feed状态推进和短对象成本高；nested/replacement各100独立流，以1字节/31字节/整块及credit1验证。值/错误位置/精确消费/首批消息结束处发布不变，空块无重复，fail-stop保留。全部输入粒度中位不高于冻结基线、单字节严格更低，payload与Python峰值不增，计时含校验读取释放并保留五轮。歧义：冻结基线应指定提交或代码副本；现有源码未定义错误位置接口，需固定检测位置定义；空块无进度与README允许推进已收齐零body应明确兼容。无解法泄露。最简单候选是feed缓存局部状态、避免每字节memoryview切片与重复ready检查，满足速度与峰值需实测。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1性能目标是否迫使困难算法不能凭现象认定，直接热点减分配可能足够；H2主要局限stream/framing接收路径，保持既有发布协议不自动等于跨职责困难；H3不允许用速度差替代两种路线及困难补偿。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "opt-02",
+      "category": "功能优化",
+      "body": "嵌套数组构造时，当前验证路径会多次访问同一子树，List与Struct层数增加后，明明有效buffer数相同，完整校验和发布成本却随父层重复读取增长。请降低这类重复工作，使既有类型范围的完整批次校验与消费更快，不能把值校验推迟到消费者第一次读取后才报错。发布之前仍须确认所有索引、utf8和偏移均合法，null父字段不允许掩盖其物理buffer范围越界；字典版本绑定以及父子长度约束保持不变。固定种子24、4096行、深度分别1、4、8，交替List/Struct并在叶子放int64、utf8及字典索引，使用相同逻辑值和同一null计划构造真实IPC，与直接冻结实现核对值、异常类型和未发布批次数。五轮完整解码及全部逻辑值读取中位耗时均不得高于冻结参照，深度8须严格降低；额外payload和Python峰值不得增加，校验暂存和返回数组都计入。至少构造坏utf8、越界末偏移及错误字典索引分别处于深层和浅层的输入，任何一次失败都不能留下可领取的部分列。资源比较必须在相同Schema、相同输出和同一消费者释放计划下进行，不能删除深层字段、展开成平表或改变null解释来减少工作。",
+      "platformTaskType": "功能优化",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "28a5e523ea3f627119e4e30c9972b7c6a62aa15d878323b3a3cfb75d267ffd0c",
+      "baselineEvidence": "pending task-specific reference and full actual workload; README limitation alone not qualifying",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1移除父重复逻辑读取、保留叶验证是局部直接修正；H2主要在layout，字典与消费者协议既有，未证困难；H3无两种合理完整解的困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1移除父重复逻辑读取、保留叶验证是局部直接修正；H2主要在layout，字典与消费者协议既有，未证困难；H3无两种合理完整解的困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1移除父重复逻辑读取、保留叶验证是局部直接修正；H2主要在layout，字典与消费者协议既有，未证困难；H3无两种合理完整解的困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "build每层调用a.value遍历，List/Struct使子树反复读；种子24、4096行、深1/4/8，叶int64/utf8/字典，合法值与浅深层非法utf8/偏移/索引在发布前同基线接受拒绝，不允许父null遮物理越界。完整解码加全部读取中位不增且深8严格降，payload/Python峰值不增。歧义：真实嵌套fixture同逻辑值与null计划如何跨深度定义需冻结；错误类型与未发布批次数可清晰验证。无直接实现泄露，但症状直接指向重复遍历。最简单解是每个build只验证本节点物理结构，叶utf8/字典各遍历一次，父节点不再a.value递归，消费保持原Array逻辑。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1移除父重复逻辑读取、保留叶验证是局部直接修正；H2主要在layout，字典与消费者协议既有，未证困难；H3无两种合理完整解的困难补偿。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "bug-01",
+      "category": "Bug修复",
+      "body": "真实输入中某字段声明没有null，但有效性位图包含空值时，当前解码器仍会发布该批次，消费者得到的空值数量与消息元数据自相矛盾；反向声明也未被一致拒绝。请恢复布局与空值统计的一致校验，发布前确认所有层级声明的null数量与有效性语义相符，位图末字节超出数组长度的填充位不能算作有效行。null数量为零时允许合法省略有效性buffer，空数组、全部为空、List父为空而子节点仍有物理值、Struct父子各自为空都应按各层自身语义判断，不能要求父子null数量相等。固定真实IPC夹具逐层修改声明数量或位图位，错误批次没有任何列可领取；之前已发布的批次仍可读取，后续feed遵循正常资料的失败终止契约。对合法输入，逐字节、全部单切口与整段读取的结果完全相同，不能以强制所有字段物化位图破坏原有省略语义。种子24生成16批4096行、1至3层嵌套，对照独立逐行位图计数参照判断接受与拒绝，空数组和末字节填充位单列覆盖。完整解码与读取的五轮中位耗时及额外峰值不得高于在发布前额外完整遍历每个数组位图并重新构造全批的直接参照；计时包含失败输入的检查，不能只测无null的有利负载。",
+      "platformTaskType": "Bugfix",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "99251f360f4b70ab4aca6249d94b774bf4eaa62a274f68374219bce3ab558827",
+      "baselineEvidence": "logs/reference.log declared0 yet [1,null,-4,9] published",
+      "p5Dimensions": {
+        "H1": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1普通位图popcount/末尾mask；H2单点layout即可且已有decode完成后发布；H3宽松重构参照没有路线困难补偿，普通边界检查不计。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1普通位图popcount/末尾mask；H2单点layout即可且已有decode完成后发布；H3宽松重构参照没有路线困难补偿，普通边界检查不计。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1普通位图popcount/末尾mask；H2单点layout即可且已有decode完成后发布；H3宽松重构参照没有路线困难补偿，普通边界检查不计。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "声明null数与bitmap实际不一致仍发布；逐层改metadata/bitmap，空数组、全null、父子独立null及末字节padding，合法省略bitmap均需正确。错误当前批次无列、旧批次可读、后feed fail-stop；16批4096行1至3层对逐行计数参照，分块结果一致。中位/额外峰值不超额外完整遍历bitmap并重构全批参照，失败输入也计。歧义：无必要阻塞歧义；已有代码只校验nulls范围及bitmap长度，缺少数量相等比较。无解法泄露。最简单解在build中统计前n位有效位、屏蔽末尾padding，缺省bitmap按全有效，再与nulls相等比较。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1普通位图popcount/末尾mask；H2单点layout即可且已有decode完成后发布；H3宽松重构参照没有路线困难补偿，普通边界检查不计。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    },
+    {
+      "id": "bug-02",
+      "category": "Bug修复",
+      "body": "对压缩buffer的声明输出长度小于实际展开长度的输入，当前引擎虽然最终拒绝批次，却可能在拒绝前分配远超配置上限的输出，其他未释放批次因此承受不受控的内存压力。请使现有LZ4输入在整个解压和批次构造过程中遵守输出预算，声明长度只用于验证，不能作为允许无限实际展开的依据；帧尾不完整、输出过长或过短、同buffer包含多帧或多余尾部字节都应确定拒绝，当前批次不能部分发布。合法-1原样buffer及零长度buffer仍能解码，同一消息内混用压缩和原样数据不能错算额度。固定32KiB解码上限，分别构造声明1字节但实际展开2MiB、合法恰等于上限和超出1字节的真实IPC输入，按每个切口以及随机分块核对接受结果与错误阶段；旧批次在失败后仍可读，后续输入按正常失败终止契约处理。解压输出实际存储峰值不得超过配置上限，原生工作区、压缩暂存及消费者已持有payload分别报告，不能以Python分配器看不到C内存为由判定达标。对合法输入，值与独立完整解压参照完全一致，完整解码五轮中位耗时及总峰值不得高于同输入逐buffer完整展开再验证的直接参照；故障输入也应证明拒绝发生在超限分配之前，而非仅检查最终返回值。",
+      "platformTaskType": "Bugfix",
+      "subdirection": "流式 Parser 任意切分状态机",
+      "status": "formatted_pending_qualification",
+      "promptSha256": "d8c8d6aa8213462d3e90e0756b96e6f3c5d18a61bccd9f28042768282dabcbde",
+      "baselineEvidence": "logs/compression-probe.log declared1 actual2097152 max32768 Pythonpeak19906946",
+      "p5Dimensions": {
+        "H1": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1需要库API是否能在不超限输出分配时检测额外输出的具体证据，当前未验证，不能仅凭压缩bomb称困难；H2现有ownership单点可封装增量解压，layout和发布本已有原子性，未证困难；H3流式对完整解压的常规内存差不算困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H2": {
+          "level": "待验证",
+          "verdict": "pending",
+          "evidence": "H1需要库API是否能在不超限输出分配时检测额外输出的具体证据，当前未验证，不能仅凭压缩bomb称困难；H2现有ownership单点可封装增量解压，layout和发布本已有原子性，未证困难；H3流式对完整解压的常规内存差不算困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        },
+        "H3": {
+          "level": "不足困难",
+          "verdict": "fail",
+          "evidence": "H1需要库API是否能在不超限输出分配时检测额外输出的具体证据，当前未验证，不能仅凭压缩bomb称困难；H2现有ownership单点可封装增量解压，layout和发布本已有原子性，未证困难；H3流式对完整解压的常规内存差不算困难补偿。",
+          "report": "readback.md; readback-final.md",
+          "scope": "independent reader/static challenge, not final implemented acceptance"
+        }
+      },
+      "p6Workload": {
+        "status": "not_executed",
+        "effectiveCalls": null,
+        "reportedExecutionReturns": null,
+        "reportedEffective": null,
+        "rawFullCallIds": "unavailable; solver self-recorded trace and some chunk IDs retained",
+        "trace": null,
+        "note": "no runs; project creation/review calls excluded"
+      },
+      "promptReadback": {
+        "independent": true,
+        "reviewer": "/root/adc024_blind",
+        "readback": "虚假小声明导致完整decompress先膨胀再拒绝；32KiB上限测试声明1实际2MiB、恰上限、超1，以及截断/多帧/尾随、-1原样和零buffer。所有切口接受/拒绝阶段一致、失败当前Batch不发布且旧Batch有效；实际输出存储峰值不超上限，原生工作区/输入暂存/旧payload分列，总峰值和合法中位不超完整解压参照。歧义：如何在不额外分配第32769字节的情况下判别溢出需明确允许codec内部原生工作区的口径，但不能拿它藏完整输出；消费者旧payload显式另列较F4清楚。无明显解法泄露。最简单路线采用LZ4增量decompress受限输出，按实际累计额度分配，检查帧完成、unused_data与声明，临时结果验证后才交给layout。",
+        "report": "readback.md; readback-final.md",
+        "finalTextSolved": false
+      },
+      "objectives": {
+        "functional": "pending final full-target verification",
+        "resourcePerformance": "pending credible same-semantics full-lifecycle budget",
+        "boundaryReliability": "pending final independent acceptance"
+      },
+      "independentOutcomes": {
+        "status": "pending",
+        "outcome1": "exact logical values/nulls and stable published versions",
+        "outcome2": "resource/performance threshold and no invalid partial publication; must independently fail and be measured"
+      },
+      "terminalProbes": {
+        "status": "incomplete",
+        "logs": [
+          "logs/features-probe.log",
+          "logs/compression-probe.log",
+          "logs/reference.log"
+        ]
+      },
+      "simplestCompleteChallenge": "H1需要库API是否能在不超限输出分配时检测额外输出的具体证据，当前未验证，不能仅凭压缩bomb称困难；H2现有ownership单点可封装增量解压，layout和发布本已有原子性，未证困难；H3流式对完整解压的常规内存差不算困难补偿。",
+      "acceptance": {
+        "status": "pending",
+        "reason": "No final all-target solve, incomplete budgets and P6; H3 not passed"
+      }
+    }
+  ],
+  "tasks": [],
+  "historicalTasks": [],
+  "formattedPrompt": {
+    "path": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024/adc-024_提示词_1212.md",
+    "sha256": "233418dd1263d27e7088d6061590b004981b21895de7c6d98d2433b93409edf2",
+    "bytes": 18160,
+    "counts": {
+      "Feature迭代": 8,
+      "功能优化": 2,
+      "Bug修复": 2
+    },
+    "status": "formatted_pending_qualification",
+    "unmet": [
+      "H3:11 fail1pending",
+      "P6 all unqualified/no complete raw ID trace",
+      "same semantic budgets not all measured",
+      "full model semantic dedup incomplete",
+      "final all-target isolated runs not completed"
+    ]
+  },
+  "projectTopicBank": {
+    "event": {
+      "seq": 45,
+      "topicId": "adc-024-arrow-ipc-stream-decoding",
+      "revision": 3,
+      "projectId": "adc-024",
+      "name": "Arrow IPC流式列批解码引擎",
+      "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../adc-024",
+      "domain": "AI Infra 与底层算法",
+      "subdirections": [
+        "流式 Parser 任意切分状态机"
+      ],
+      "stack": "Python3.9+，自写FlatBuffers/IPC/数组；lz4原语；PyArrow仅夹具和独立参照",
+      "purpose": "从任意字节分块Arrow IPC流发布带字典版本和缓冲区所有权的可读列数组",
+      "inputs": [
+        "IPC Schema/DictionaryBatch/RecordBatch字节流",
+        "消费者持有与释放操作",
+        "消息大小与在途批次数限制"
+      ],
+      "outputs": [
+        "带类型和null语义的嵌套数组视图",
+        "字典版本绑定的批次",
+        "消费量/背压/截断及非法布局错误"
+      ],
+      "workflow": [
+        "消息定界",
+        "FlatBuffers元数据读取",
+        "Schema类型树",
+        "字典版本更新",
+        "缓冲布局校验和解压",
+        "递归数组视图",
+        "发布与释放"
+      ],
+      "capabilities": [
+        "IPC任意切分边界",
+        "类型树和字典索引类型",
+        "字典替换与delta",
+        "缓冲范围与数组偏移",
+        "LZ4解压和body生命周期",
+        "List/Struct递归视图",
+        "消费者credit与批次发布"
+      ],
+      "contracts": [
+        "不完整消息不发布",
+        "旧批次使用发布时字典",
+        "消费者释放前数据可读",
+        "类型/缓冲布局错误不发布部分批次",
+        "输入未消费部分由调用者重送"
+      ],
+      "status": "baseline_ready",
+      "reason": "6 tests含真实IPC全单切口/逐字节/随机块/截断通过；两个隔离先导H3失败或待验、P6未达证据，12题仅格式文档，候选0合格0、不提交",
+      "updatedAt": "2026-12-12T09:13:41.372613+08:00",
+      "sources": [
+        "https://arrow.apache.org/docs/format/Columnar.html"
+      ],
+      "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-024/../.pinru-audits/adc-024",
+      "relatedTopicIds": [],
+      "dedup": {
+        "sha256": "e08953f2c15bef881ce6800562f28ad6f178afeedaf595acf9f7b458886b64e9",
+        "coveredThrough": 44,
+        "closest": [
+          "adc-012-historical",
+          "adc-016-delayed-feedback-training-replay"
+        ],
+        "conclusion": "adc012是交错通道消息输送而非类型化列数组，adc016是事件时间训练回放。当前核心为Arrow布局、字典编码与消费者buffer存活共同决定数组语义；不是换名。题目全库语义复核覆盖限制另记。"
+      }
+    },
+    "beforeSha256": "e08953f2c15bef881ce6800562f28ad6f178afeedaf595acf9f7b458886b64e9",
+    "afterSha256": "abe7aecd4b2d06f5fe5f9aed7816581a4ca443f0d15c37d19e74c473efc397b2",
+    "events": 45,
+    "projects": 20
+  },
+  "promptBank": {
+    "path": "/Users/cool/.codex/visualizations/2026/11/27/01a21d4b-86ba-73a0-b1c4-477d380ae305/prompt_excerpt.txt",
+    "sha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "count": 1202,
+    "parse": "all entries and statuses continuous",
+    "semantic": "keyword/relevant targets inspected; exhaustive model full-text review incomplete; no candidate archive",
+    "beforeSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "afterSha256": "98419cb45f26a90c75ca9029ad21465d9b50c71bcfe645f929f5f9226f45e3db",
+    "added": 0,
+    "reason": "formatted documents only; no candidate archive"
+  },
+  "review": {
+    "author": "root",
+    "reviewer": "/root/adc024_blind",
+    "independent": true,
+    "report": "readback.md; readback-final.md; pilots-blind.md",
+    "verdict": "11 H3 fail,1 pending; no task qualified"
+  },
+  "batch": {
+    "research": 12,
+    "formatted": 12,
+    "candidates": 0,
+    "qualified": 0,
+    "platformSubmitted": 0,
+    "p5Fail": 11,
+    "p5Pending": 1
+  },
+  "measurementProtocol": "README.md; capacity.md; measurement.md",
+  "logs": [
+    "logs/",
+    "pilot1-result/",
+    "pilot2-result/"
+  ],
+  "decision": "No lock condition changed. Stop formal expansion on failed pilot, user explicitly requests 12 documents regardless. Keep all qualification deficits."
+}

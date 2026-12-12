@@ -1,0 +1,118 @@
+{
+  "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+  "platform": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "candidates": 2048,
+  "text_bytes_per_candidate": 512,
+  "protocol": "one full workload warmup, five measured rounds per mode; tracemalloc includes input generation, parsing, all retained pending results, and immediate result serialization/consumption",
+  "raw": {
+    "stream": [
+      {
+        "seconds": 0.37955508299637586,
+        "peak_bytes": 4532987,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.36419641398242675,
+        "peak_bytes": 4532627,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.4244734389940277,
+        "peak_bytes": 4532299,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.3535524299950339,
+        "peak_bytes": 4531939,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.3457075780024752,
+        "peak_bytes": 4531611,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      }
+    ],
+    "tree": [
+      {
+        "seconds": 0.13193081601639278,
+        "peak_bytes": 5798666,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.1331517999933567,
+        "peak_bytes": 5798666,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.13191810800344683,
+        "peak_bytes": 5798666,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.15010032302234322,
+        "peak_bytes": 5798666,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      },
+      {
+        "seconds": 0.1328173039946705,
+        "peak_bytes": 5798666,
+        "counts": {
+          "ancestor": 1,
+          "rejected": 0,
+          "candidate": 683,
+          "descendant": 2048
+        }
+      }
+    ]
+  },
+  "median_seconds": {
+    "stream": 0.36419641398242675,
+    "tree": 0.1328173039946705
+  },
+  "peak_requirement_passed": true
+}

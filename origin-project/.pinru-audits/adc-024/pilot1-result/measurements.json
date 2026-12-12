@@ -1,0 +1,91 @@
+{
+  "fixtures": {
+    "nested": {
+      "reference_distinct_storage": 368,
+      "successful_generous_budget_payload_peak": 792,
+      "measurements": [
+        {
+          "factor": 1,
+          "budget": 368,
+          "peak_payload": 4,
+          "complete": false,
+          "error": "message and current dictionaries cannot fit payload budget",
+          "consumed_return": null
+        },
+        {
+          "factor": 2,
+          "budget": 736,
+          "peak_payload": 608,
+          "complete": false,
+          "error": "paused: outstanding consumers prevent stage admission",
+          "consumed_return": 1464
+        }
+      ]
+    },
+    "replacement": {
+      "reference_distinct_storage": 96,
+      "successful_generous_budget_payload_peak": 240,
+      "measurements": [
+        {
+          "factor": 1,
+          "budget": 96,
+          "peak_payload": 4,
+          "complete": false,
+          "error": "message and current dictionaries cannot fit payload budget",
+          "consumed_return": null
+        },
+        {
+          "factor": 2,
+          "budget": 192,
+          "peak_payload": 192,
+          "complete": false,
+          "error": "paused: outstanding consumers prevent stage admission",
+          "consumed_return": 528
+        }
+      ]
+    },
+    "delta": {
+      "reference_distinct_storage": 88,
+      "successful_generous_budget_payload_peak": 240,
+      "measurements": [
+        {
+          "factor": 1,
+          "budget": 88,
+          "peak_payload": 4,
+          "complete": false,
+          "error": "message and current dictionaries cannot fit payload budget",
+          "consumed_return": null
+        },
+        {
+          "factor": 2,
+          "budget": 176,
+          "peak_payload": 168,
+          "complete": false,
+          "error": "message and current dictionaries cannot fit payload budget",
+          "consumed_return": null
+        }
+      ]
+    }
+  },
+  "benchmark": {
+    "warmups": 1,
+    "rounds": 5,
+    "streams_per_round": 100,
+    "seconds": [
+      0.027187757019419223,
+      0.028475718019763008,
+      0.027975249016890302,
+      0.027712140989024192,
+      0.02829035499598831
+    ],
+    "median_seconds": 0.027975249016890302,
+    "independent_peak_process": {
+      "payload_peak": 792,
+      "tracemalloc_peak": 661401,
+      "rss_high_water_bytes": 16572416,
+      "batches": 200
+    },
+    "native_decompression_temporary_bytes": 0,
+    "scope": "nested decode+to_pydict; results held; raw input prebuilt excluded from payload and tracemalloc; RSS is Linux process high-water including interpreter and prebuilt input"
+  }
+}

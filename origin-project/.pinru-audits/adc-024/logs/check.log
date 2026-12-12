@@ -1,0 +1,13 @@
+../.pinru-audits/adc-024/env/bin/python -m unittest discover -s tests -v
+test_eos (test_ipc.DecodeTests) ... ok
+test_fail_sticky (test_ipc.DecodeTests) ... ok
+test_old_dictionary_and_credit (test_ipc.DecodeTests) ... ok
+test_oracle_and_all_single_cuts (test_ipc.DecodeTests) ... ok
+test_random_chunks (test_ipc.DecodeTests) ... ok
+test_truncation (test_ipc.DecodeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.931s
+
+OK
+../.pinru-audits/adc-024/env/bin/python -m compileall -q ipc

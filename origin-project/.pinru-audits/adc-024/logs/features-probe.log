@@ -1,0 +1,4 @@
+{"goal": "ZSTD", "error": "FormatError: unsupported codec"}
+{"goal": "UTF8View", "error": "FormatError: unsupported type 24"}
+{"goal": "concatenated streams", "error": "FormatError: bytes after EOS"}
+{"goal": "restore with suffix without schema", "error": "FormatError: schema missing"}

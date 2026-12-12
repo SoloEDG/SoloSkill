@@ -1,0 +1,17 @@
+../.pinru-audits/adc-024/env/bin/python tools/benchmark.py
+{
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.9.6",
+  "streams": 100,
+  "batches": 200,
+  "seconds": [
+    0.024559540999999997,
+    0.02453783300000001,
+    0.024951917000000018,
+    0.02461925000000001,
+    0.024541250000000014
+  ],
+  "median": 0.024559540999999997,
+  "tracemalloc_peak": 563496,
+  "scope": "100 streams decode+materialize outputs retained; prebuilt raw excluded; one warmup,5 timing,1 separate peak"
+}

@@ -1,0 +1,65 @@
+{
+  "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "protocol": "warmup1 repeat5 median time; all actual traced peaks retained",
+  "raw": {
+    "stream": [
+      {
+        "seconds": 0.339062416,
+        "peak_bytes": 83723,
+        "results": 10000
+      },
+      {
+        "seconds": 0.33506487500000004,
+        "peak_bytes": 55465,
+        "results": 10000
+      },
+      {
+        "seconds": 0.33832045899999996,
+        "peak_bytes": 56713,
+        "results": 10000
+      },
+      {
+        "seconds": 0.342467667,
+        "peak_bytes": 56705,
+        "results": 10000
+      },
+      {
+        "seconds": 0.330308917,
+        "peak_bytes": 56769,
+        "results": 10000
+      }
+    ],
+    "tree": [
+      {
+        "seconds": 0.02447937500000008,
+        "peak_bytes": 10492680,
+        "results": 10000
+      },
+      {
+        "seconds": 0.023968458999999998,
+        "peak_bytes": 10492680,
+        "results": 10000
+      },
+      {
+        "seconds": 0.024477167000000133,
+        "peak_bytes": 10492680,
+        "results": 10000
+      },
+      {
+        "seconds": 0.024758166999999887,
+        "peak_bytes": 10492680,
+        "results": 10000
+      },
+      {
+        "seconds": 0.02488216700000012,
+        "peak_bytes": 10492680,
+        "results": 10000
+      }
+    ]
+  },
+  "median_seconds": {
+    "stream": 0.33832045899999996,
+    "tree": 0.02447937500000008
+  }
+}

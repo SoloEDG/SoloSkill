@@ -1,0 +1,27 @@
+{
+  "all_single_cuts": 76,
+  "expanded_names": "[(('urn:a', 'r'), {}), (('urn:a', 'x'), {(None, 'id'): '1'}), (('urn:b', 'x'), {}), (('urn:a', 'z'), {})]",
+  "ordinary_sax_already_solves_namespace_and_chunking": true,
+  "measurements_including_collected_output": [
+    {
+      "seconds": 0.07788208299999999,
+      "peak": 9576704
+    },
+    {
+      "seconds": 0.07511025000000002,
+      "peak": 9573276
+    },
+    {
+      "seconds": 0.079984625,
+      "peak": 9452684
+    },
+    {
+      "seconds": 0.078346625,
+      "peak": 9452684
+    },
+    {
+      "seconds": 0.07899170900000002,
+      "peak": 9452684
+    }
+  ]
+}

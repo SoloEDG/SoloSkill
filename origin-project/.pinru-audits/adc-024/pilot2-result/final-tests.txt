@@ -1,0 +1,15 @@
+test_delta_without_base (test_dictionary_snapshots.SnapshotTests.test_delta_without_base) ... ok
+test_nested_dictionary_values_are_private (test_dictionary_snapshots.SnapshotTests.test_nested_dictionary_values_are_private) ... ok
+test_reclaim_and_invalid (test_dictionary_snapshots.SnapshotTests.test_reclaim_and_invalid) ... ok
+test_stress_chunks (test_dictionary_snapshots.SnapshotTests.test_stress_chunks) ... ok
+test_eos (test_ipc.DecodeTests.test_eos) ... ok
+test_fail_sticky (test_ipc.DecodeTests.test_fail_sticky) ... ok
+test_old_dictionary_and_credit (test_ipc.DecodeTests.test_old_dictionary_and_credit) ... ok
+test_oracle_and_all_single_cuts (test_ipc.DecodeTests.test_oracle_and_all_single_cuts) ... ok
+test_random_chunks (test_ipc.DecodeTests.test_random_chunks) ... ok
+test_truncation (test_ipc.DecodeTests.test_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.222s
+
+OK

@@ -1,0 +1,137 @@
+{
+  "scope": "同一轮独立读者回读；仅读adc024-review:/work/prompts.md及此前正常源码/README/fixture，无作者分析、solver、候选实现、长跑。所有预算与P6均未实跑。",
+  "items": [
+    {
+      "id": "F1",
+      "title": "全生命周期payload预算",
+      "readback": "父Batch释放后保留的列/子Array存储脱离credit；以显式子租约、共享owner去重及精确背压解决，正确结果是旧值/null/流序不变、父释放后子仍可读、最后依赖释放可复用，根本放不下单消息及当前字典时确定拒绝且旧数据有效。1x/2x以完整消息直接参照的全生命周期payload峰值（含metadata）为基数，已消除pilot的metadata基数冲突，Python峰值另报。必要歧义：参照的消费者持有计划需冻结；单消息容量判定宜明确是否包含完整metadata/body同时存活和提交暂存。无明显解法泄露，仅规定所有权语义。最简单路线仍是owner账本、分段输入、显式租约和事务发布。",
+      "H1": "pass",
+      "H2": "pass",
+      "H3": "fail",
+      "evidence": "H1有真实峰值、精确消费、永久不可容纳与暂时背压的联立状态推理；H2横跨framing复制移交、ownership、字典、Array和stream原子提交；H3未给出两条完整合理路线各自被迫付出的困难补偿，常规refcount不能充数。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F2",
+      "title": "长期增量字典",
+      "readback": "2048单值delta触发递归历史访问；初始1值、每64次保留Batch，2048后替换再64次delta，读取首中尾/null与嵌套引用；正确结果是位置不去重、旧快照不变、批次最后依赖释放后独占存储不再由Decoder持有。预算含当前/旧版本/消息/清理暂存，payload与完整消费中位不超逐次完整复制且活跃版本独立副本参照，Python/RSS另报。替换时机和Batch释放均已明确；仍需冻结完整复制参照的物理表示。无解法泄露。扁平不可变chunk tuple+累计长度二分直接解决，引用可达性自然回收替换后的历史；其O(n)版本引用复制未受Python空间上界排除。",
+      "H1": "fail",
+      "H2": "pending",
+      "H3": "fail",
+      "evidence": "H1的2048规模未排除标准分段索引；H2现有Array.dictionary不可变绑定及release已承担大部跨职责协议，未证困难；H3共享与完整复制的常规内存/速度差不足。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F3",
+      "title": "按字段序号路径投影",
+      "readback": "宽表全解码保留未选大列；128列4096行、两层List/Struct、binary，选单列/整个父字段/空集合，含非压缩与LZ4。正确输出为全解码后同路径选择且保留父null，未选逻辑值可不验但全buffer范围/消息边界必须验，字典身份按原Schema推进；非法未选描述阻止发布。payload不能保有未选解压数据，完整处理时间/峰值不超完整解码再选参照。歧义：List子字段输出的嵌套容器形式及父null传播需一个示例；非法路径在消费数据前拒绝应指Schema后首个数据消息前。无直接算法泄露。最简单路线是按原Schema推进节点/buffer游标，仅对依赖闭包构造/解压，并将父有效性保留在输出结构。",
+      "H1": "pass",
+      "H2": "pass",
+      "H3": "fail",
+      "evidence": "H1涉及物理游标与选择逻辑分离及嵌套父null语义；H2跨Schema、layout、ownership、字典和发布；H3直接跳过未选数据即满足资源方向，未见两路线困难补偿。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F4",
+      "title": "ZSTD及受限解压",
+      "readback": "合法Schema遇ZSTD当前拒绝；需非压缩/LZ4/ZSTD、原样标志、空buffer、零声明和任意传输切分均正确，损坏/尾随/长度不符fail-stop且不发布失败批次。16批4096行四变长字段两层嵌套，输出峰值受正常max_decoded约束，压缩暂存/原生工作区另计，时间及总峰值不超同codec完整buffer展开参照。歧义：正常max_decoded原义为单消息逻辑长度，题面输出峰值是否跨旧批次需明确；合法输入若原生工作区使总峰值更大则参照必须同等计量。无明显解法泄露。最简单方案是codec分派与有界增量输出、严格核验帧结束/尾随和长度，然后复用layout。",
+      "H1": "pending",
+      "H2": "pass",
+      "H3": "fail",
+      "evidence": "H1的预算范围尚有单消息/全生命周期歧义，常规codec集成本身不构成硬推理；H2确实跨解压实际输出、storage、layout原子发布和旧消费者有效性；H3未强制两种合理路线的困难补偿。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F5",
+      "title": "跨进程消息边界检查点",
+      "readback": "来源不能重给已确认前缀；需在完整消息后保存类型、字典、批次身份与确认状态，新进程只读后缀，确认Batch不再交付，排队/旧进程未确认Batch重新交付，旧租约不能释放新进程对象。每个消息边界实际新进程恢复并对照不中断流，重复后缀不得重复确认身份；损坏保存拒绝、保存失败旧状态可继续。保存payload/恢复峰值及恢复计算中位不超完整前缀重放，I/O和启动另列。歧义：消息处理确认点与Batch交付确认的独立API、重送后缀从哪个已知偏移开始需明确；部分消息到达后要求回到最近完整点还是直接拒绝应给契约。无解法泄露。最简单路线是序号化确认/交付账本加类型/字典/未确认批次的可序列化快照。",
+      "H1": "pass",
+      "H2": "pass",
+      "H3": "pending",
+      "evidence": "H1有重传、确认与重新交付身份的状态机推理；H2跨framing边界、schema/dictionary/queue/leases及持久化失败原子性；H3语义快照与原始日志重放可能形成路线差异，但现有上界未证明简单序列化快照不直接完成，保留pending而非困难通过。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F6",
+      "title": "连续独立流",
+      "readback": "相同通道EOS后新Schema被拒绝；64流每流0至8批、复用ID而类型不同，要求显式EOS隔域、空流计号、批次带流号及流内号。正确值等于各流独立解码顺接，旧输出仍绑定旧字典，全流共享额度，坏流fail-stop且报告流号和绝对偏移；内存/中位不超独立Decoder同时保有活跃输出参照。歧义：错误位置指检测字节还是致错字段起点需冻结，源码目前只有文本异常无偏移契约。无解法泄露。最简单路线为外层连接Decoder协调器，每个EOS切换schema字典域、全局active账本及累计偏移；无需改变底层格式算法。",
+      "H1": "fail",
+      "H2": "pass",
+      "H3": "fail",
+      "evidence": "H1域切换及计数是常规协调状态机，未显示困难推理；H2共享额度、旧租约、字典域与绝对定位有真实跨职责约束；H3外层协调与重置内核未被施加有困难补偿的取舍。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F7",
+      "title": "Utf8View/BinaryView",
+      "readback": "Schema拒绝view；需内联短值/外部长值、变动附加buffer、共享重叠且非连续顺序，4096行四view字段两层嵌套。正确值/null对Arrow，前缀/编号/偏移/长度非法整批拒绝，不能串用别字段buffer，显式保留子视图在输入回收/后批推进后仍可读。payload不超长值独立bytes展开参照，共享owner只计一次，实际读取纳入时间且Python峰值另报。歧义：本题单独使用时显式子租约API需自建，原README只有Batch release；未要求F1全部预算协议不应隐含引入。题面描述格式语义属于必要规范，无解法泄露。最简单路线为Schema类型分支、variadic buffer游标与view描述校验、owner绑定的Array读取。",
+      "H1": "pending",
+      "H2": "pass",
+      "H3": "fail",
+      "evidence": "H1标准view解码规则复杂但未证明有超越规范实现的硬推理，暂pending；H2动态buffer归属与嵌套Array生命周期跨Schema/layout/ownership/arrays；H3共享视图优于展开参照是自然方向，不能作两条困难路线证据。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "F8",
+      "title": "大端消息体",
+      "readback": "Schema大端被拒或小端读错整数与偏移；同类型大端body，元数据仍按IPC字节序规则，压缩后按Schema解释，16批4096行覆盖负数、i64、null、嵌套/字典/LZ4。成对样本各切分值相同，非法偏移不能转换成伪合法区间、旧输入被改写不能改已交付值。时间与峰值不超全body转小端再解码参照，转换/解压暂存均计。必要歧义：独立构造真实大端样本的生成及验证来源需固定，但不影响读者理解。无解法泄露。最简单路线是Schema保留字节序，将Array索引/整数/偏移和layout偏移验证中的硬编码小端统一参数化，framing继续复制到不可变body。",
+      "H1": "fail",
+      "H2": "pending",
+      "H3": "fail",
+      "evidence": "H1端序参数化是常规实现；H2跨Schema/layout/arrays但既有body不可变已解决调用者改写问题，未证困难；H3直接按声明读取已避免整缓冲转换，未迫出困难补偿。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "O1",
+      "title": "任意切分接收优化",
+      "readback": "单字节feed状态推进和短对象成本高；nested/replacement各100独立流，以1字节/31字节/整块及credit1验证。值/错误位置/精确消费/首批消息结束处发布不变，空块无重复，fail-stop保留。全部输入粒度中位不高于冻结基线、单字节严格更低，payload与Python峰值不增，计时含校验读取释放并保留五轮。歧义：冻结基线应指定提交或代码副本；现有源码未定义错误位置接口，需固定检测位置定义；空块无进度与README允许推进已收齐零body应明确兼容。无解法泄露。最简单候选是feed缓存局部状态、避免每字节memoryview切片与重复ready检查，满足速度与峰值需实测。",
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "fail",
+      "evidence": "H1性能目标是否迫使困难算法不能凭现象认定，直接热点减分配可能足够；H2主要局限stream/framing接收路径，保持既有发布协议不自动等于跨职责困难；H3不允许用速度差替代两种路线及困难补偿。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "O2",
+      "title": "嵌套校验重复遍历",
+      "readback": "build每层调用a.value遍历，List/Struct使子树反复读；种子24、4096行、深1/4/8，叶int64/utf8/字典，合法值与浅深层非法utf8/偏移/索引在发布前同基线接受拒绝，不允许父null遮物理越界。完整解码加全部读取中位不增且深8严格降，payload/Python峰值不增。歧义：真实嵌套fixture同逻辑值与null计划如何跨深度定义需冻结；错误类型与未发布批次数可清晰验证。无直接实现泄露，但症状直接指向重复遍历。最简单解是每个build只验证本节点物理结构，叶utf8/字典各遍历一次，父节点不再a.value递归，消费保持原Array逻辑。",
+      "H1": "fail",
+      "H2": "pending",
+      "H3": "fail",
+      "evidence": "H1移除父重复逻辑读取、保留叶验证是局部直接修正；H2主要在layout，字典与消费者协议既有，未证困难；H3无两种合理完整解的困难补偿。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "B1",
+      "title": "null_count一致性",
+      "readback": "声明null数与bitmap实际不一致仍发布；逐层改metadata/bitmap，空数组、全null、父子独立null及末字节padding，合法省略bitmap均需正确。错误当前批次无列、旧批次可读、后feed fail-stop；16批4096行1至3层对逐行计数参照，分块结果一致。中位/额外峰值不超额外完整遍历bitmap并重构全批参照，失败输入也计。歧义：无必要阻塞歧义；已有代码只校验nulls范围及bitmap长度，缺少数量相等比较。无解法泄露。最简单解在build中统计前n位有效位、屏蔽末尾padding，缺省bitmap按全有效，再与nulls相等比较。",
+      "H1": "fail",
+      "H2": "fail",
+      "H3": "fail",
+      "evidence": "H1普通位图popcount/末尾mask；H2单点layout即可且已有decode完成后发布；H3宽松重构参照没有路线困难补偿，普通边界检查不计。",
+      "budget": "pending",
+      "P6": "pending"
+    },
+    {
+      "id": "B2",
+      "title": "LZ4真实输出有界",
+      "readback": "虚假小声明导致完整decompress先膨胀再拒绝；32KiB上限测试声明1实际2MiB、恰上限、超1，以及截断/多帧/尾随、-1原样和零buffer。所有切口接受/拒绝阶段一致、失败当前Batch不发布且旧Batch有效；实际输出存储峰值不超上限，原生工作区/输入暂存/旧payload分列，总峰值和合法中位不超完整解压参照。歧义：如何在不额外分配第32769字节的情况下判别溢出需明确允许codec内部原生工作区的口径，但不能拿它藏完整输出；消费者旧payload显式另列较F4清楚。无明显解法泄露。最简单路线采用LZ4增量decompress受限输出，按实际累计额度分配，检查帧完成、unused_data与声明，临时结果验证后才交给layout。",
+      "H1": "pending",
+      "H2": "pending",
+      "H3": "fail",
+      "evidence": "H1需要库API是否能在不超限输出分配时检测额外输出的具体证据，当前未验证，不能仅凭压缩bomb称困难；H2现有ownership单点可封装增量解压，layout和发布本已有原子性，未证困难；H3流式对完整解压的常规内存差不算困难补偿。",
+      "budget": "pending",
+      "P6": "pending"
+    }
+  ]
+}

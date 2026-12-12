@@ -1,0 +1,14 @@
+[
+  {
+    "encoding": "utf-8",
+    "all_single_cuts": 88,
+    "random_cut_schedules": 100,
+    "status": "pass"
+  },
+  {
+    "encoding": "utf-16",
+    "all_single_cuts": 169,
+    "random_cut_schedules": 100,
+    "status": "pass"
+  }
+]

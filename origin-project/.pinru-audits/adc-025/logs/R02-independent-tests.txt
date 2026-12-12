@@ -1,0 +1,29 @@
+test_abort_pending_and_truncation (test_handles.Handles.test_abort_pending_and_truncation) ... ok
+test_byte_callbacks_coalesce (test_handles.Handles.test_byte_callbacks_coalesce) ... ok
+test_cancellation_unblocks_and_releases (test_handles.Handles.test_cancellation_unblocks_and_releases) ... ok
+test_every_cut_and_single_bytes (test_handles.Handles.test_every_cut_and_single_bytes) ... ok
+test_invalid_xml_at_every_cut (test_handles.Handles.test_invalid_xml_at_every_cut) ... ok
+test_name_attribute_subset_and_terminal_confirmation (test_handles.Handles.test_name_attribute_subset_and_terminal_confirmation) ... ok
+test_overlap_release_and_read_leases (test_handles.Handles.test_overlap_release_and_read_leases) ... ok
+test_progress_and_abandoned_handles (test_handles.Handles.test_progress_and_abandoned_handles) ... ok
+test_reader_snapshot_during_later_appends (test_handles.Handles.test_reader_snapshot_during_later_appends) ... ok
+test_reader_survives_error_and_close (test_handles.Handles.test_reader_survives_error_and_close) ... ok
+test_all_single_cuts (test_stream.Stream.test_all_single_cuts) ... ok
+test_default_not_attribute (test_stream.Stream.test_default_not_attribute) ... ok
+test_dtd_rejected (test_stream.Stream.test_dtd_rejected) ... ok
+test_duplicate_expanded_attribute (test_stream.Stream.test_duplicate_expanded_attribute) ... ok
+test_error_terminal (test_stream.Stream.test_error_terminal) ... ok
+test_independent_fragment (test_stream.Stream.test_independent_fragment) ... ok
+test_namespace (test_stream.Stream.test_namespace) ... ok
+test_nested_order (test_stream.Stream.test_nested_order) ... ok
+test_static_prefix (test_stream.Stream.test_static_prefix) ... ok
+test_text_callback_invariance (test_stream.Stream.test_text_callback_invariance) ... ok
+test_truncation (test_stream.Stream.test_truncation) ... ok
+test_unbound_prefix (test_stream.Stream.test_unbound_prefix) ... ok
+test_unsupported_is_explicit (test_stream.Stream.test_unsupported_is_explicit) ... ok
+test_utf16 (test_stream.Stream.test_utf16) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.545s
+
+OK

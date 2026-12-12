@@ -1,0 +1,1 @@
+{"declared_output": 1, "actual_expanded": 2097152, "configured_decoded": 32768, "compressed_body": 8696, "python_peak": 19906946, "result": "FormatError: decompressed size", "finding": "reject after full decompression; native transient may be larger"}

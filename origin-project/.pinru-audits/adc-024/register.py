@@ -1,0 +1,12 @@
+# coding: utf-8
+import json,pathlib,os,hashlib,shutil,datetime,sys
+A=pathlib.Path(__file__).parent;P=pathlib.Path('/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt');lock=P.with_suffix('.txt.lock');fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+try:
+ raw=P.read_bytes();r=[json.loads(l) for l in raw.decode().splitlines() if l and not l.startswith('#')];rev={}
+ for i,x in enumerate(r,1):
+  assert x['seq']==i;rev[x['topicId']]=rev.get(x['topicId'],0)+1;assert x['revision']==rev[x['topicId']]
+ tid='adc-024-arrow-ipc-stream-decoding';assert all(x['topicId']==tid for x in r if x['projectId']=='adc-024')
+ e=dict(seq=len(r)+1,topicId=tid,revision=rev.get(tid,0)+1,projectId='adc-024',name='Arrow IPC流式列批解码引擎',projectPath=str(A.parent.parent/'adc-024'),domain='AI Infra 与底层算法',subdirections=['流式 Parser 任意切分状态机'],stack='Python3.9+，自写FlatBuffers/IPC/数组；lz4原语；PyArrow仅夹具和独立参照',purpose='从任意字节分块Arrow IPC流发布带字典版本和缓冲区所有权的可读列数组',inputs=['IPC Schema/DictionaryBatch/RecordBatch字节流','消费者持有与释放操作','消息大小与在途批次数限制'],outputs=['带类型和null语义的嵌套数组视图','字典版本绑定的批次','消费量/背压/截断及非法布局错误'],workflow=['消息定界','FlatBuffers元数据读取','Schema类型树','字典版本更新','缓冲布局校验和解压','递归数组视图','发布与释放'],capabilities=['IPC任意切分边界','类型树和字典索引类型','字典替换与delta','缓冲范围与数组偏移','LZ4解压和body生命周期','List/Struct递归视图','消费者credit与批次发布'],contracts=['不完整消息不发布','旧批次使用发布时字典','消费者释放前数据可读','类型/缓冲布局错误不发布部分批次','输入未消费部分由调用者重送'],status=sys.argv[1],reason=sys.argv[2],updatedAt=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(),sources=['https://arrow.apache.org/docs/format/Columnar.html'],auditPath=str(A),relatedTopicIds=[],dedup={'sha256':hashlib.sha256(raw).hexdigest(),'coveredThrough':len(r),'closest':['adc-012-historical','adc-016-delayed-feedback-training-replay'],'conclusion':'adc012是交错通道消息输送而非类型化列数组，adc016是事件时间训练回放。当前核心为Arrow布局、字典编码与消费者buffer存活共同决定数组语义；不是换名。题目全库语义复核覆盖限制另记。'})
+ shutil.copy2(P,A/('topics-before-'+sys.argv[1]+'.txt'));out=raw+(json.dumps(e,ensure_ascii=False)+'\n').encode();tmp=P.with_suffix('.adc024.tmp');tmp.write_bytes(out);os.replace(tmp,P);assert P.read_bytes().startswith(raw)
+ (A/('registration-'+sys.argv[1]+'.json')).write_text(json.dumps({'event':e,'beforeSha256':hashlib.sha256(raw).hexdigest(),'afterSha256':hashlib.sha256(out).hexdigest(),'events':len(r)+1,'projects':len(set(x['topicId'] for x in r)|{tid})},ensure_ascii=False,indent=2));print(e['status'],len(r)+1)
+finally:os.close(fd);lock.unlink()

@@ -1,0 +1,11 @@
+test_eos (test_ipc.DecodeTests.test_eos) ... ok
+test_fail_sticky (test_ipc.DecodeTests.test_fail_sticky) ... ok
+test_old_dictionary_and_credit (test_ipc.DecodeTests.test_old_dictionary_and_credit) ... ok
+test_oracle_and_all_single_cuts (test_ipc.DecodeTests.test_oracle_and_all_single_cuts) ... ok
+test_random_chunks (test_ipc.DecodeTests.test_random_chunks) ... ok
+test_truncation (test_ipc.DecodeTests.test_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.956s
+
+OK

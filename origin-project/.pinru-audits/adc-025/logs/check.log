@@ -1,0 +1,21 @@
+python3 -m compileall -q xmlstream tests benchmarks
+python3 -m unittest discover -s tests -v
+test_all_single_cuts (test_stream.Stream) ... ok
+test_default_not_attribute (test_stream.Stream) ... ok
+test_dtd_rejected (test_stream.Stream) ... ok
+test_duplicate_expanded_attribute (test_stream.Stream) ... ok
+test_error_terminal (test_stream.Stream) ... ok
+test_independent_fragment (test_stream.Stream) ... ok
+test_namespace (test_stream.Stream) ... ok
+test_nested_order (test_stream.Stream) ... ok
+test_static_prefix (test_stream.Stream) ... ok
+test_text_callback_invariance (test_stream.Stream) ... ok
+test_truncation (test_stream.Stream) ... ok
+test_unbound_prefix (test_stream.Stream) ... ok
+test_unsupported_is_explicit (test_stream.Stream) ... ok
+test_utf16 (test_stream.Stream) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.006s
+
+OK

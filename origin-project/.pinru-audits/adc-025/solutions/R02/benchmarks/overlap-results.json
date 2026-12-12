@@ -1,0 +1,101 @@
+{
+  "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+  "platform": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "protocol": "same fixed input; warmup 1, measured 5 per mode; full reads; tracemalloc includes driver and indexes",
+  "depth": 24,
+  "text_bytes": 262144,
+  "queries": 4,
+  "input_bytes": 262312,
+  "largest_result_bytes": 262312,
+  "payload_bound_bytes": 524624,
+  "raw": {
+    "stream": [
+      {
+        "seconds": 0.039619270974071696,
+        "peak_bytes": 362445,
+        "payload_peak_bytes": 262381,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.03933687199605629,
+        "peak_bytes": 361821,
+        "payload_peak_bytes": 262381,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.03944744699401781,
+        "peak_bytes": 361501,
+        "payload_peak_bytes": 262381,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.07468182599404827,
+        "peak_bytes": 361149,
+        "payload_peak_bytes": 262381,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.03928512500715442,
+        "peak_bytes": 360829,
+        "payload_peak_bytes": 262381,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      }
+    ],
+    "tree": [
+      {
+        "seconds": 0.023137176991440356,
+        "peak_bytes": 1063935,
+        "payload_peak_bytes": null,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.022705662006046623,
+        "peak_bytes": 1063935,
+        "payload_peak_bytes": null,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.022936480992939323,
+        "peak_bytes": 1063935,
+        "payload_peak_bytes": null,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.022991019999608397,
+        "peak_bytes": 1063935,
+        "payload_peak_bytes": null,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      },
+      {
+        "seconds": 0.02287973399506882,
+        "peak_bytes": 1063935,
+        "payload_peak_bytes": null,
+        "results": 96,
+        "read_bytes": 25174224,
+        "sha256": "0be4785ac3558f322b979ef7770ca78636d631d8f766841fe7a405e53dd0dc66"
+      }
+    ]
+  },
+  "median_seconds": {
+    "stream": 0.03944744699401781,
+    "tree": 0.022936480992939323
+  }
+}

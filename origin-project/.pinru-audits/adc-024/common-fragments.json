@@ -1,0 +1,398 @@
+[
+  {
+    "a": "feature-02",
+    "b": "feature-07",
+    "length": 14,
+    "text": "。payload峰值不得高于"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-08",
+    "length": 14,
+    "text": "。固定16批、每批4096行"
+  },
+  {
+    "a": "feature-08",
+    "b": "bug-01",
+    "length": 14,
+    "text": "完整解码与读取的五轮中位耗时"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-02",
+    "length": 12,
+    "text": "中位耗时及总峰值不得高于"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-02",
+    "length": 11,
+    "text": "List/Struct"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-01",
+    "length": 11,
+    "text": "正常资料的失败终止契约"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-04",
+    "length": 10,
+    "text": "payload预算，"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-07",
+    "length": 10,
+    "text": "每批4096行、4个"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-06",
+    "length": 10,
+    "text": "的Schema和字典"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-02",
+    "length": 9,
+    "text": "payload峰值"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-07",
+    "length": 9,
+    "text": "payload峰值"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-01",
+    "length": 9,
+    "text": "峰值payload"
+  },
+  {
+    "a": "feature-07",
+    "b": "opt-02",
+    "length": 9,
+    "text": "和Python峰值"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-03",
+    "length": 8,
+    "text": "的payload"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-08",
+    "length": 8,
+    "text": "消费者仍持有数组"
+  },
+  {
+    "a": "feature-01",
+    "b": "opt-02",
+    "length": 8,
+    "text": "Python峰值"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-02",
+    "length": 8,
+    "text": "Python峰值"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-02",
+    "length": 8,
+    "text": "payload分"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-04",
+    "length": 8,
+    "text": "压缩buffer"
+  },
+  {
+    "a": "feature-03",
+    "b": "opt-01",
+    "length": 8,
+    "text": "payload及"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-02",
+    "length": 8,
+    "text": "压缩buffer"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-06",
+    "length": 8,
+    "text": "输出的直接参照，"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-07",
+    "length": 8,
+    "text": "输出的直接参照，"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-05",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-06",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-01",
+    "b": "opt-01",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-03",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-04",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-05",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-06",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-02",
+    "b": "opt-01",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-05",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-06",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-07",
+    "length": 7,
+    "text": "Struct及"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-08",
+    "length": 7,
+    "text": "从Schema"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-01",
+    "length": 7,
+    "text": "五轮中位耗时及"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-05",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-01",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-04",
+    "b": "opt-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-07",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-01",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-05",
+    "b": "opt-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-06",
+    "b": "opt-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-08",
+    "length": 7,
+    "text": "每批4096行"
+  },
+  {
+    "a": "feature-07",
+    "b": "opt-01",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-07",
+    "b": "bug-01",
+    "length": 7,
+    "text": "、Struct"
+  },
+  {
+    "a": "feature-07",
+    "b": "bug-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "feature-08",
+    "b": "opt-01",
+    "length": 7,
+    "text": "的五轮中位耗时"
+  },
+  {
+    "a": "opt-01",
+    "b": "opt-02",
+    "length": 7,
+    "text": "Schema、"
+  },
+  {
+    "a": "opt-01",
+    "b": "bug-01",
+    "length": 7,
+    "text": "的五轮中位耗时"
+  },
+  {
+    "a": "opt-01",
+    "b": "bug-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "opt-02",
+    "b": "bug-02",
+    "length": 7,
+    "text": "payload"
+  },
+  {
+    "a": "bug-01",
+    "b": "bug-02",
+    "length": 7,
+    "text": "。对合法输入，"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-01",
+    "length": 6,
+    "text": "批次，消费者"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-08",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-01",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-08",
+    "length": 6,
+    "text": "Schema"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-01",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-08",
+    "length": 6,
+    "text": "Schema"
+  },
+  {
+    "a": "feature-08",
+    "b": "opt-02",
+    "length": 6,
+    "text": "Schema"
+  },
+  {
+    "a": "feature-08",
+    "b": "bug-02",
+    "length": 6,
+    "text": "buffer"
+  },
+  {
+    "a": "opt-02",
+    "b": "bug-01",
+    "length": 6,
+    "text": "Struct"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-01",
+    "length": 5,
+    "text": "的直接参照"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "python": "3.12.16 (main, Nov 24 2026, 05:07:44) [GCC 12.2.0]",
+  "platform": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+  "protocol": "warmup1 repeat5 median time; all actual traced peaks retained",
+  "raw": {
+    "stream": [
+      {
+        "seconds": 0.7004232479957864,
+        "peak_bytes": 202328,
+        "results": 10000
+      },
+      {
+        "seconds": 0.5639036259963177,
+        "peak_bytes": 81312,
+        "results": 10000
+      },
+      {
+        "seconds": 0.5556220190192107,
+        "peak_bytes": 81480,
+        "results": 10000
+      },
+      {
+        "seconds": 0.5594859439879656,
+        "peak_bytes": 81408,
+        "results": 10000
+      },
+      {
+        "seconds": 0.5512203769758344,
+        "peak_bytes": 81336,
+        "results": 10000
+      }
+    ],
+    "tree": [
+      {
+        "seconds": 0.036029577982844785,
+        "peak_bytes": 9857150,
+        "results": 10000
+      },
+      {
+        "seconds": 0.03405616100644693,
+        "peak_bytes": 9857150,
+        "results": 10000
+      },
+      {
+        "seconds": 0.03368697501718998,
+        "peak_bytes": 9857150,
+        "results": 10000
+      },
+      {
+        "seconds": 0.03387150599155575,
+        "peak_bytes": 9857150,
+        "results": 10000
+      },
+      {
+        "seconds": 0.03563372799544595,
+        "peak_bytes": 9857150,
+        "results": 10000
+      }
+    ]
+  },
+  "median_seconds": {
+    "stream": 0.5594859439879656,
+    "tree": 0.03405616100644693
+  }
+}

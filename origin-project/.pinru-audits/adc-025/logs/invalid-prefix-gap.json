@@ -1,0 +1,16 @@
+[
+  {
+    "blocks": 1,
+    "visible_node_ids": [],
+    "document_valid": false,
+    "error": "XML error at byte 9: mismatched tag: line 1, column 9"
+  },
+  {
+    "blocks": 2,
+    "visible_node_ids": [
+      2
+    ],
+    "document_valid": false,
+    "error": "XML error at byte 9: mismatched tag: line 1, column 9"
+  }
+]

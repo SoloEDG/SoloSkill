@@ -1,0 +1,17 @@
+{
+  "reference": "pyarrow21.0.0",
+  "streams": 100,
+  "batches": 200,
+  "seconds": [
+    0.0028513329999999976,
+    0.0028536249999999985,
+    0.0028746670000000113,
+    0.0037690420000000002,
+    0.002901917000000004
+  ],
+  "median": 0.0028746670000000113,
+  "python_peak": 380183,
+  "arrow_pool_max": 0,
+  "caveat": "Python allocation peak and Arrow memory pool are different incomplete scopes; not RSS"
+}
+null_count0 accepted null field: [1, None, -4, 9]
