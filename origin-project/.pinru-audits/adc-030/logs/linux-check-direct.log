@@ -1,0 +1,13 @@
+test_cache_identity (test_pt.Tests.test_cache_identity) ... ok
+test_freeze_samples (test_pt.Tests.test_freeze_samples) ... ok
+test_invalid (test_pt.Tests.test_invalid) ... ok
+test_joint_stationarity (test_pt.Tests.test_joint_stationarity) ... ok
+test_local_balance (test_pt.Tests.test_local_balance) ... ok
+test_repeat (test_pt.Tests.test_repeat) ... ok
+test_slots_replicas (test_pt.Tests.test_slots_replicas) ... ok
+test_zero_likelihood_beta0 (test_pt.Tests.test_zero_likelihood_beta0) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.022s
+
+OK

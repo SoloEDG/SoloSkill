@@ -1,0 +1,19 @@
+test_bad_numeric_and_row (test_diagnostic.DiagnosticTests.test_bad_numeric_and_row) ... ok
+test_complete_reference (test_diagnostic.DiagnosticTests.test_complete_reference) ... ok
+test_input_validation (test_diagnostic.DiagnosticTests.test_input_validation) ... ok
+test_nonreversibility_and_perturbation (test_diagnostic.DiagnosticTests.test_nonreversibility_and_perturbation) ... ok
+test_plan_events (test_diagnostic.DiagnosticTests.test_plan_events) ... ok
+test_scope_samples_and_warmup (test_diagnostic.DiagnosticTests.test_scope_samples_and_warmup) ... ok
+test_cache_identity (test_pt.Tests.test_cache_identity) ... ok
+test_freeze_samples (test_pt.Tests.test_freeze_samples) ... ok
+test_invalid (test_pt.Tests.test_invalid) ... ok
+test_joint_stationarity (test_pt.Tests.test_joint_stationarity) ... ok
+test_local_balance (test_pt.Tests.test_local_balance) ... ok
+test_repeat (test_pt.Tests.test_repeat) ... ok
+test_slots_replicas (test_pt.Tests.test_slots_replicas) ... ok
+test_zero_likelihood_beta0 (test_pt.Tests.test_zero_likelihood_beta0) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.345s
+
+OK

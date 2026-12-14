@@ -1,0 +1,398 @@
+[
+  {
+    "a": "feature-01",
+    "b": "feature-05",
+    "length": 16,
+    "text": "冷槽边际，残差不超过1e-12；"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-10",
+    "length": 14,
+    "text": "。完整5轮时间和峰值不得高于"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-08",
+    "length": 13,
+    "text": "诊断中位时间及峰值不得高于"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-02",
+    "length": 12,
+    "text": "时间和Python峰值不"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-02",
+    "length": 11,
+    "text": "在初始化随机源前验证，"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-03",
+    "length": 11,
+    "text": "残差不超过1e-12；"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-04",
+    "length": 11,
+    "text": "中位时间及峰值不得高于"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-06",
+    "length": 11,
+    "text": "残差不超过1e-12；"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-05",
+    "length": 11,
+    "text": "残差不超过1e-12；"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-06",
+    "length": 11,
+    "text": "残差不超过1e-12；"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-09",
+    "length": 11,
+    "text": "。固定4状态、3槽、每"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-05",
+    "length": 11,
+    "text": "中位时间及峰值不得高于"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-08",
+    "length": 11,
+    "text": "中位时间及峰值不得高于"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-06",
+    "length": 11,
+    "text": "残差不超过1e-12；"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-08",
+    "length": 11,
+    "text": "中位时间及峰值不得高于"
+  },
+  {
+    "a": "feature-08",
+    "b": "bug-02",
+    "length": 11,
+    "text": "。5轮完整诊断中位时间"
+  },
+  {
+    "a": "feature-09",
+    "b": "bug-02",
+    "length": 11,
+    "text": "时明确不可用。5轮完整"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-04",
+    "length": 10,
+    "text": "误差不超过1e-12"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-04",
+    "length": 10,
+    "text": "差不超过1e-12；"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-06",
+    "length": 10,
+    "text": "差不超过1e-12；"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-02",
+    "length": 9,
+    "text": "的同语义直接参照，"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-03",
+    "length": 9,
+    "text": "差不超过1e-12"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-05",
+    "length": 9,
+    "text": "差不超过1e-12"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-06",
+    "length": 9,
+    "text": "差不超过1e-12"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-08",
+    "length": 9,
+    "text": "误差不超过1e-1"
+  },
+  {
+    "a": "feature-02",
+    "b": "bug-01",
+    "length": 9,
+    "text": "和Python峰值"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-10",
+    "length": 9,
+    "text": "。固定4状态、3槽"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-09",
+    "length": 9,
+    "text": "。固定4状态、3槽"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-10",
+    "length": 9,
+    "text": "。固定4状态、3槽"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-07",
+    "length": 9,
+    "text": "时间和峰值不得高于"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-09",
+    "length": 9,
+    "text": "时间和峰值不得高于"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-09",
+    "length": 9,
+    "text": "时间和峰值不得高于"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-10",
+    "length": 9,
+    "text": "时间和峰值不得高于"
+  },
+  {
+    "a": "feature-09",
+    "b": "feature-10",
+    "length": 9,
+    "text": "。固定4状态、3槽"
+  },
+  {
+    "a": "bug-01",
+    "b": "bug-02",
+    "length": 9,
+    "text": "和Python峰值"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-08",
+    "length": 8,
+    "text": "差不超过1e-1"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-10",
+    "length": 8,
+    "text": "峰值不得高于每次"
+  },
+  {
+    "a": "feature-06",
+    "b": "feature-08",
+    "length": 8,
+    "text": "差不超过1e-1"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-02",
+    "length": 8,
+    "text": "，与独立枚举完整"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-10",
+    "length": 7,
+    "text": "直接参照，模型"
+  },
+  {
+    "a": "feature-08",
+    "b": "feature-09",
+    "length": 7,
+    "text": "。固定4状态、"
+  },
+  {
+    "a": "feature-08",
+    "b": "feature-10",
+    "length": 7,
+    "text": "。固定4状态、"
+  },
+  {
+    "a": "feature-10",
+    "b": "bug-01",
+    "length": 7,
+    "text": "差1e-12；"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-07",
+    "length": 6,
+    "text": "，调用者无法"
+  },
+  {
+    "a": "feature-01",
+    "b": "feature-09",
+    "length": 6,
+    "text": "目标温度样本"
+  },
+  {
+    "a": "feature-01",
+    "b": "bug-01",
+    "length": 6,
+    "text": "1e-12；"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-07",
+    "length": 6,
+    "text": "独立参照核对"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-09",
+    "length": 6,
+    "text": "独立参照核对"
+  },
+  {
+    "a": "feature-02",
+    "b": "feature-10",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-03",
+    "b": "feature-07",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-01",
+    "length": 6,
+    "text": "4状态、3槽"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-07",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-04",
+    "b": "feature-09",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-01",
+    "length": 6,
+    "text": "1e-12；"
+  },
+  {
+    "a": "feature-05",
+    "b": "feature-07",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-01",
+    "length": 6,
+    "text": "4状态、3槽"
+  },
+  {
+    "a": "feature-06",
+    "b": "bug-01",
+    "length": 6,
+    "text": "1e-12；"
+  },
+  {
+    "a": "feature-07",
+    "b": "feature-08",
+    "length": 6,
+    "text": "峰值不得高于"
+  },
+  {
+    "a": "feature-07",
+    "b": "bug-02",
+    "length": 6,
+    "text": "；本题不要求"
+  },
+  {
+    "a": "feature-09",
+    "b": "bug-01",
+    "length": 6,
+    "text": "4状态、3槽"
+  },
+  {
+    "a": "feature-10",
+    "b": "bug-02",
+    "length": 6,
+    "text": "差1e-12"
+  },
+  {
+    "a": "feature-03",
+    "b": "bug-02",
+    "length": 5,
+    "text": "1e-12"
+  },
+  {
+    "a": "feature-04",
+    "b": "bug-02",
+    "length": 5,
+    "text": "精确目标，"
+  },
+  {
+    "a": "feature-05",
+    "b": "bug-02",
+    "length": 5,
+    "text": "1e-12"
+  },
+  {
+    "a": "feature-07",
+    "b": "bug-01",
+    "length": 5,
+    "text": "产生NaN"
+  },
+  {
+    "a": "feature-08",
+    "b": "bug-01",
+    "length": 5,
+    "text": "奇偶周期，"
+  }
+]

@@ -1,0 +1,15 @@
+python3 -m unittest discover -s tests -v
+test_cache_identity (test_pt.Tests) ... ok
+test_freeze_samples (test_pt.Tests) ... ok
+test_invalid (test_pt.Tests) ... ok
+test_joint_stationarity (test_pt.Tests) ... ok
+test_local_balance (test_pt.Tests) ... ok
+test_repeat (test_pt.Tests) ... ok
+test_slots_replicas (test_pt.Tests) ... ok
+test_zero_likelihood_beta0 (test_pt.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.034s
+
+OK
+python3 -m compileall -q pt

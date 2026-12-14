@@ -1,0 +1,14 @@
+# coding: utf-8
+import pathlib,json,os,hashlib,shutil,datetime,sys
+A=pathlib.Path(__file__).resolve().parent;P=pathlib.Path('/Users/cool/.codex/skill-data/ai-infra-algorithm-prompts/project_topics.txt');tid='adc-030-parallel-tempering-invariant-diagnostics';lock=P.with_suffix('.txt.lock');fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+try:
+ raw=P.read_bytes();sha=lambda x:hashlib.sha256(x).hexdigest();r=[json.loads(l) for l in raw.decode().splitlines() if l and not l.startswith('#')];rev={}
+ for i,x in enumerate(r,1):
+  assert x['seq']==i;rev[x['topicId']]=rev.get(x['topicId'],0)+1;assert rev[x['topicId']]==x['revision']
+ assert all(x['topicId']==tid for x in r if x['projectId']=='adc-030'),'number identity conflict'
+ if sys.argv[1]=='reserved':assert sha(raw)=='f981c71b0167624e031cdd1c732d9f410b681e448eb1ab9441ec5a5adc1ee47a','bank changed; inspect new records before reserve'
+ e=dict(seq=len(r)+1,topicId=tid,revision=rev.get(tid,0)+1,projectId='adc-030',name='多温度并行MCMC采样诊断引擎',projectPath=str(A.parent.parent/'adc-030'),domain='AI Infra 与底层算法',subdirections=['无提示统计不变量排障'],stack='Python3.9+标准库，自写有限状态PT；emcee3.1.6仅项目外API核实',purpose='多温度局部采样和副本交换后收集目标温度样本，用精确有限状态转移及随机运行证据诊断采样偏差',inputs=['可枚举先验和似然及温度梯度','局部提议与交换计划','随机流种子、暖机和冻结时刻'],outputs=['带slot/replica身份的冷槽样本','精确核概率与目标测度残差','链路事件、混合和相关性诊断'],workflow=['密度求值与缓存','槽位随机流','局部提议及接受','副本交换','暖机自适应冻结','生产阶段冷槽采集','精确及随机统计核对'],capabilities=['带模型身份的密度缓存','随机流分配','可计算正反提议概率','链状态接受','跨温度交换','自适应冻结','冷槽样本和诊断'],contracts=['先验不随温度消失','replica随物理状态移动而温度属于slot','生产样本来自交换后目标温度槽','生产期固定转移规则','复合核需保目标测度而非强制逐对对称','同种子调度可重复'],status=sys.argv[1],reason=sys.argv[2],updatedAt=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(),sources=['https://emcee.readthedocs.io/en/v2.2.1/user/pt/','https://emcee.readthedocs.io/en/stable/user/upgrade/',str(A/'spike.json')],auditPath=str(A),relatedTopicIds=[],dedup={'sha256':sha(raw),'coveredThrough':len(r),'closest':['adc-015-historical','adc-019-gaussian-posterior-learning','adc-023-asynchronous-recurrent-trajectory-training','adc-029-nonlinear-particle-smoothing'],'conclusion':'54事件24摘要及新增adc029/adc026/自身58事件已补核；现有项目为窗口诊断、解析后验或策略训练，不是温度乘积目标的采样转移。1202条可见题面独立覆盖，通用随机/缓存/身份目标剔除，最终逐题再核。'})
+ if r and any(x['topicId']==tid and x['status']==e['status'] and x['reason']==e['reason'] for x in r):print('idempotent');sys.exit()
+ shutil.copy2(P,A/('topics-before-'+sys.argv[1]+'.txt'));out=raw+(json.dumps(e,ensure_ascii=False)+'\n').encode();tmp=P.with_suffix('.adc030.tmp');tmp.write_bytes(out);os.replace(tmp,P);assert P.read_bytes().startswith(raw)
+ result={'event':e,'beforeSha256':sha(raw),'afterSha256':sha(out),'events':len(r)+1,'projects':len(set(x['topicId'] for x in r)|{tid})};(A/('registration-'+sys.argv[1]+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2));print(e['status'],result['events'],result['projects'])
+finally:os.close(fd);lock.unlink()

@@ -1,0 +1,8 @@
+Collecting emcee==3.1.6
+  WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1129)'))': /packages/f9/ef/2196b9bf88ffa1bde45853c72df021fbd07a8fa91a0f59a22d14a050dc04/emcee-3.1.6-py2.py3-none-any.whl
+  Downloading emcee-3.1.6-py2.py3-none-any.whl (47 kB)
+Requirement already satisfied: numpy in /Users/cool/Library/Python/3.9/lib/python/site-packages (from emcee==3.1.6) (2.0.2)
+Installing collected packages: emcee
+Successfully installed emcee-3.1.6
+WARNING: You are using pip version 21.2.4; however, version 26.0.1 is available.
+You should consider upgrading via the '/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-030/env/bin/python3 -m pip install --upgrade pip' command.

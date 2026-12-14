@@ -1,0 +1,6 @@
+two_even {'time': True, 'peak': True}
+two_no_exchange {'time': True, 'peak': True}
+three_even {'time': True, 'peak': True}
+three_odd {'time': True, 'peak': True}
+two_cycle {'time': True, 'peak': True}
+three_cycle {'time': True, 'peak': True}

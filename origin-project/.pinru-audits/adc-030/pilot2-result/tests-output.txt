@@ -1,0 +1,19 @@
+test_audit (test_frequency.FrequencyTests.test_audit) ... ok
+test_independent_finite_length (test_frequency.FrequencyTests.test_independent_finite_length) ... ok
+test_path (test_frequency.FrequencyTests.test_path) ... ok
+test_preconditions (test_frequency.FrequencyTests.test_preconditions) ... ok
+test_three_slot_asymmetric (test_frequency.FrequencyTests.test_three_slot_asymmetric) ... ok
+test_timing (test_frequency.FrequencyTests.test_timing) ... ok
+test_cache_identity (test_pt.Tests.test_cache_identity) ... ok
+test_freeze_samples (test_pt.Tests.test_freeze_samples) ... ok
+test_invalid (test_pt.Tests.test_invalid) ... ok
+test_joint_stationarity (test_pt.Tests.test_joint_stationarity) ... ok
+test_local_balance (test_pt.Tests.test_local_balance) ... ok
+test_repeat (test_pt.Tests.test_repeat) ... ok
+test_slots_replicas (test_pt.Tests.test_slots_replicas) ... ok
+test_zero_likelihood_beta0 (test_pt.Tests.test_zero_likelihood_beta0) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.192s
+
+OK

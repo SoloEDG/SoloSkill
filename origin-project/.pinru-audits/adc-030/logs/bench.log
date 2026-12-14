@@ -1,0 +1,33 @@
+python3 tools/benchmark.py
+{
+  "environment": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.9.6",
+  "seed": 30,
+  "protocol": "warm1,time5,independent peak; full result alive; initialization and collection included",
+  "results": {
+    "sampling": {
+      "seconds": [
+        0.091796875,
+        0.09251695800000001,
+        0.095354667,
+        0.09268754200000001,
+        0.09256037499999997
+      ],
+      "median": 0.09256037499999997,
+      "python_peak": 2300296,
+      "current_with_output": 2299656
+    },
+    "exact64": {
+      "seconds": [
+        0.020368374999999994,
+        0.018799832999999988,
+        0.018920833000000026,
+        0.01813533300000003,
+        0.018218834000000017
+      ],
+      "median": 0.018799832999999988,
+      "python_peak": 154826,
+      "current_with_output": 139928
+    }
+  }
+}

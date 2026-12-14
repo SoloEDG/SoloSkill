@@ -1,0 +1,16 @@
+{
+  "states": 64,
+  "stationarity_fraction": "0",
+  "max_flow_asymmetry": 0.02503885234020015,
+  "row_sum_error": 0.0,
+  "seconds": [
+    0.041644,
+    0.041704291000000004,
+    0.04193812499999999,
+    0.041448790999999985,
+    0.041541249999999974
+  ],
+  "median_seconds": 0.041644,
+  "python_peak": 390272,
+  "reference": "independent Fraction full matrix; local+swap exact joint invariant, not necessarily reversible"
+}

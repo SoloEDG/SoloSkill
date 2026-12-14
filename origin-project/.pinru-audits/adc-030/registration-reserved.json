@@ -1,0 +1,77 @@
+{
+  "event": {
+    "seq": 59,
+    "topicId": "adc-030-parallel-tempering-invariant-diagnostics",
+    "revision": 2,
+    "projectId": "adc-030",
+    "name": "多温度并行MCMC采样诊断引擎",
+    "projectPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-030",
+    "domain": "AI Infra 与底层算法",
+    "subdirections": [
+      "无提示统计不变量排障"
+    ],
+    "stack": "Python3.9+标准库，自写有限状态PT；emcee3.1.6仅项目外API核实",
+    "purpose": "多温度局部采样和副本交换后收集目标温度样本，用精确有限状态转移及随机运行证据诊断采样偏差",
+    "inputs": [
+      "可枚举先验和似然及温度梯度",
+      "局部提议与交换计划",
+      "随机流种子、暖机和冻结时刻"
+    ],
+    "outputs": [
+      "带slot/replica身份的冷槽样本",
+      "精确核概率与目标测度残差",
+      "链路事件、混合和相关性诊断"
+    ],
+    "workflow": [
+      "密度求值与缓存",
+      "槽位随机流",
+      "局部提议及接受",
+      "副本交换",
+      "暖机自适应冻结",
+      "生产阶段冷槽采集",
+      "精确及随机统计核对"
+    ],
+    "capabilities": [
+      "带模型身份的密度缓存",
+      "随机流分配",
+      "可计算正反提议概率",
+      "链状态接受",
+      "跨温度交换",
+      "自适应冻结",
+      "冷槽样本和诊断"
+    ],
+    "contracts": [
+      "先验不随温度消失",
+      "replica随物理状态移动而温度属于slot",
+      "生产样本来自交换后目标温度槽",
+      "生产期固定转移规则",
+      "复合核需保目标测度而非强制逐对对称",
+      "同种子调度可重复"
+    ],
+    "status": "reserved",
+    "reason": "并行库55..58已补核；源码尚未创建，补记迟到预留并保留先前building流程偏差",
+    "updatedAt": "2026-12-12T22:10:23.042698+08:00",
+    "sources": [
+      "https://emcee.readthedocs.io/en/v2.2.1/user/pt/",
+      "https://emcee.readthedocs.io/en/stable/user/upgrade/",
+      "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-030/spike.json"
+    ],
+    "auditPath": "/Users/cool/work/self-project/solo/SoloSkill/origin-project/.pinru-audits/adc-030",
+    "relatedTopicIds": [],
+    "dedup": {
+      "sha256": "f981c71b0167624e031cdd1c732d9f410b681e448eb1ab9441ec5a5adc1ee47a",
+      "coveredThrough": 58,
+      "closest": [
+        "adc-015-historical",
+        "adc-019-gaussian-posterior-learning",
+        "adc-023-asynchronous-recurrent-trajectory-training",
+        "adc-029-bootstrap-particle-filter"
+      ],
+      "conclusion": "54事件24摘要及新增adc029/adc026/自身58事件已补核；现有项目为窗口诊断、解析后验或策略训练，不是温度乘积目标的采样转移。1202条可见题面独立覆盖，通用随机/缓存/身份目标剔除，最终逐题再核。"
+    }
+  },
+  "beforeSha256": "f981c71b0167624e031cdd1c732d9f410b681e448eb1ab9441ec5a5adc1ee47a",
+  "afterSha256": "54bafd7103f018dc9c01c8b171074ee581e1fb29ea89e122491b152654552935",
+  "events": 59,
+  "projects": 25
+}

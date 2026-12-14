@@ -1,0 +1,7 @@
+# 职责与冻结链路
+
+density拥有不可变Model和Cache，返回带模型身份的无温度Energy；streams拥有槽位/用途随机源，交换不搬随机源；proposal按固定混合生成候选并给总正反概率；state拥有不可变Replica及接受决定；exchange按公开阶段移动完整副本；warmup按槽累计并在边界冻结；collect仅在生产阶段、交换后记录beta1槽并保留不可变样本。engine协调但不另凑模块数；exact读取相同模型/提议，构造有限核并给基线诊断。
+
+所有七模块都由CLI采样链路调用，test_repeat/freeze/local_balance/cache_identity/slots_replicas/zero_support及demo提供端到端证据；数据/控制所有权见README，无空模块或纯包装计数。生产模型、温度和冻结参数明确；副本移动与槽位固定不会共用一个身份概念。
+
+源码冻结清单baseline-manifest.json，哈希a92812a8a1bb7ec8b9a7418bb6079bf2b7821575a911d9cdcd97350dd4a8800f；baseline.tar用于各隔离初始工作区。题面单独哈希，补句未改源码。所有修复、独立Fraction参照和原始解题产物都在项目外审计；不放进初始解题仓库。容器无网络/host mount；整个agent harness仍有宿主工具能力，仅由任务指令约束，不伪称OS层完全禁止宿主读取。

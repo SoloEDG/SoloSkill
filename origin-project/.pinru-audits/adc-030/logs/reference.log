@@ -1,0 +1,2 @@
+{"matrix_reference": "independent rational construction", "max_entry_error": 4.440892098500626e-16, "stationary_exact": "0", "current_audit": {"row_error": 4.440892098500626e-16, "balance_error": 0.022672367449056433, "passed": false}}
+{"observation": "cold state0 at two-step cycle end", "samples": 512, "hold": 0.9, "mean": 0.5052546483427648, "exact_finite_mean_variance": 0.020606930885346344, "independence_variance": 0.0004882273216226443, "stderr_ratio": 6.496741959716325, "method": "pure-Python fsum finite-lag covariance from independent rational cycle; no BLAS"}

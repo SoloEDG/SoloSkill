@@ -1,0 +1,14 @@
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-030/../.pinru-audits/adc-030/reference.py:33: RuntimeWarning: divide by zero encountered in matmul
+  pi,k0=kernel(F(9,10),0);_,k1=kernel(F(9,10),1);pi=np.array([float(x) for x in pi]);cycle=np.array(k0,dtype=float)@np.array(k1,dtype=float)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-030/../.pinru-audits/adc-030/reference.py:33: RuntimeWarning: overflow encountered in matmul
+  pi,k0=kernel(F(9,10),0);_,k1=kernel(F(9,10),1);pi=np.array([float(x) for x in pi]);cycle=np.array(k0,dtype=float)@np.array(k1,dtype=float)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-030/../.pinru-audits/adc-030/reference.py:33: RuntimeWarning: invalid value encountered in matmul
+  pi,k0=kernel(F(9,10),0);_,k1=kernel(F(9,10),1);pi=np.array([float(x) for x in pi]);cycle=np.array(k0,dtype=float)@np.array(k1,dtype=float)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-030/../.pinru-audits/adc-030/reference.py:35: RuntimeWarning: divide by zero encountered in matmul
+  for lag in range(1,n):v=cycle@v;var+=2*(n-lag)*float((pi*f)@v)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-030/../.pinru-audits/adc-030/reference.py:35: RuntimeWarning: overflow encountered in matmul
+  for lag in range(1,n):v=cycle@v;var+=2*(n-lag)*float((pi*f)@v)
+/Users/cool/work/self-project/solo/SoloSkill/origin-project/adc-030/../.pinru-audits/adc-030/reference.py:35: RuntimeWarning: invalid value encountered in matmul
+  for lag in range(1,n):v=cycle@v;var+=2*(n-lag)*float((pi*f)@v)
+{"matrix_reference": "independent rational construction", "max_entry_error": 4.440892098500626e-16, "stationary_exact": "0", "current_audit": {"row_error": 4.440892098500626e-16, "balance_error": 0.022672367449056433, "passed": false}}
+{"observation": "cold state0 at two-step cycle end", "samples": 512, "hold": 0.9, "mean": 0.5052546483427647, "exact_finite_mean_variance": 0.02060693088534644, "independence_variance": 0.0004882273216226443, "stderr_ratio": 6.49674195971634, "method": "finite-lag covariance using independently enumerated rational cycle"}
